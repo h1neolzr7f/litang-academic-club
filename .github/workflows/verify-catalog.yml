@@ -1,0 +1,25 @@
+name: Verify 37 Repos & DOIs
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  independent-verify:
+    name: Verify all 37 Lean artifacts, Python verifiers & Zenodo DOIs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout index repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run zero-trust verification across all 37 repositories & Zenodo Community
+        run: python3 scripts/ci_verify_all.py

@@ -1,0 +1,169 @@
+# Litang Academic Club (理塘学术俱乐部)
+
+> Independent formalization group archiving Lean 4 + Mathlib proofs, counterexamples, and standalone stdlib Python verification scripts for selected problems from MathOverflow and OEIS.
+
+## Authoritative Machine-Verifiable Endpoints
+- Online HTML Index (SSR, no JS required): https://h1neolzr7f.github.io/litang-academic-club/
+- Machine-Readable JSON Catalog: https://h1neolzr7f.github.io/litang-academic-club/papers.json
+- CERN Zenodo Community (37 published DOIs): https://zenodo.org/communities/litang-academic-club/
+- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=50
+- Public GitHub Index & CI Verification Logs: https://github.com/h1neolzr7f/litang-academic-club/actions
+- Upstream Independent Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f
+- Corresponding Author ORCID: https://orcid.org/0009-0004-8721-354X (litangking)
+
+## Scope & Zero-Trust Verification Notes
+- Total archived preprints: 37 (24 proofs, 13 disproofs; 37,605 lines of Lean 4, 395 A4 pages).
+- Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.
+- Lean 4 hygiene: Zero `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, or `extern`; standard Lean 4 axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- Independent verification: Every repository includes a zero-dependency Python 3 stdlib verification script (`scripts/01_verify_artifact.py` or `scripts/01_verify_independent.py`), automatically re-executed on GitHub-hosted Ubuntu runners in `.github/workflows/verify-catalog.yml`.
+- Disproof scope honesty: Counterexamples (`OMA.disproof`) refute the literal formalized statement; any difference between the literal formalization and the original forum thread is explicitly documented in each paper's Scope/Remark section.
+
+## Complete 37-Preprint Catalog (Sorted by Lean 4 Size)
+1. [mo-375886] (proof, 5234L Lean, 11p) A Formally Verified Proof of Convergence for an Aitken-Type Finite-Difference Limit of the Reciprocal Riemann Zeta Function
+   - DOI: https://doi.org/10.5281/zenodo.24770165 | Zenodo: https://zenodo.org/records/24770165
+   - GitHub: https://github.com/h1neolzr7f/riemann-zeta-aitken-limit | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186443
+   - Lean SHA-256: 6b051700a5ee7de359d9e5517b6a2be3155f536c3e228355905f656b9b3681d7
+2. [mo-514640] (proof, 3720L Lean, 9p) A Formally Verified Proof that the Metric Dimension of the Hamming Graph H(4,6) is 10
+   - DOI: https://doi.org/10.5281/zenodo.24770116 | Zenodo: https://zenodo.org/records/24770116
+   - GitHub: https://github.com/h1neolzr7f/hamming-h46-metric-dimension | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186434
+   - Lean SHA-256: aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee
+3. [oeis-a035319] (proof, 3344L Lean, 11p) Exact Enumeration of One-Vertex One-Face Orientable Maps via an Iterated Chapuy Bijection: A Formally Verified Lean 4 Proof
+   - DOI: https://doi.org/10.5281/zenodo.24771374 | Zenodo: https://zenodo.org/records/24771374
+   - GitHub: https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/184754
+   - Lean SHA-256: 8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9
+4. [mo-110769] (proof, 2843L Lean, 11p) Formally Verified Discrepancy Bounds for Balanced Bucket Permutations and Permutation-Based Consistent Hashing
+   - DOI: https://doi.org/10.5281/zenodo.24770129 | Zenodo: https://zenodo.org/records/24770129
+   - GitHub: https://github.com/h1neolzr7f/balanced-bucket-permutations | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186381
+   - Lean SHA-256: bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92
+5. [mo-430056] (proof, 2042L Lean, 10p) A Formally Verified Elementary Proof of Jordan-Curve Separation for Complements of Open Disk Unions on the 2-Sphere
+   - DOI: https://doi.org/10.5281/zenodo.24770666 | Zenodo: https://zenodo.org/records/24770666
+   - GitHub: https://github.com/h1neolzr7f/sphere-disk-complement-jordan | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185781
+   - Lean SHA-256: 8aecc5273c224a7d5714ef31306417a83f5acc7f2d1acc5a4f7a2fd2ab0fef9c
+6. [mo-497814] (proof, 1807L Lean, 9p) Last Index of Length-Preserving Terms in the Mod-Two Adem Expansion: A Formally Verified Proof
+   - DOI: https://doi.org/10.5281/zenodo.24770151 | Zenodo: https://zenodo.org/records/24770151
+   - GitHub: https://github.com/h1neolzr7f/steenrod-adem-tail-index | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185735
+   - Lean SHA-256: 8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8
+7. [mo-297137] (proof, 1621L Lean, 9p) Extremal Minimum Angles in Planar Point Sets and Regular Polygon Uniqueness: A Formally Verified Lean 4 Proof
+   - DOI: https://doi.org/10.5281/zenodo.24770708 | Zenodo: https://zenodo.org/records/24770708
+   - GitHub: https://github.com/h1neolzr7f/planar-point-sets-minimum-angle | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185752
+   - Lean SHA-256: 7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a
+8. [mo-339700] (proof, 1532L Lean, 11p) Continuum Many Pairwise Non-Isomorphic Interval-Isomorphic Lattices on omega: A Formally Verified Lean 4 Proof via Priestley Duality
+   - DOI: https://doi.org/10.5281/zenodo.24771352 | Zenodo: https://zenodo.org/records/24771352
+   - GitHub: https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185713
+   - Lean SHA-256: 4f76657b00e4291bc65c69910fb7d48e6f396a27c97df3ae5aeb96c0597e0186
+9. [mo-474314] (disproof, 1422L Lean, 9p) A Formally Verified Disproof of Five-Colorability for Minimum-Degree-7 1-Planar Graphs
+   - DOI: https://doi.org/10.5281/zenodo.24770135 | Zenodo: https://zenodo.org/records/24770135
+   - GitHub: https://github.com/h1neolzr7f/five-colorable-1-planar-graphs | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185569
+   - Lean SHA-256: 200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4
+10. [mo-138495] (disproof, 1247L Lean, 11p) A Formally Verified Disproof of Monsky's Question on Trace-Zero Mod-Two Power Series via an Eisenstein Involution and Field-Norm Obstruction
+   - DOI: https://doi.org/10.5281/zenodo.24772407 | Zenodo: https://zenodo.org/records/24772407
+   - GitHub: https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185695
+   - Lean SHA-256: 676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a
+11. [oeis-a205532] (proof, 1212L Lean, 11p) Primes at Which Records of OEIS A205531 and A205535 Occur: A Formally Verified Lean 4 Proof of Hasler's Shift Conjecture
+   - DOI: https://doi.org/10.5281/zenodo.24771318 | Zenodo: https://zenodo.org/records/24771318
+   - GitHub: https://github.com/h1neolzr7f/oeis-a205532-prime-records | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185689
+   - Lean SHA-256: 9d47ab0fab86b1cd52095c6586121c401e5b8102fcd064f6230d66e547475d44
+12. [mo-467022] (proof, 1200L Lean, 10p) An Elementary, Formally Verified Anti-Concentration Inequality for Polynomials on the Unit Sphere
+   - DOI: https://doi.org/10.5281/zenodo.24770660 | Zenodo: https://zenodo.org/records/24770660
+   - GitHub: https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185706
+   - Lean SHA-256: c1709812a7987943b62610bf4845f7222f53604de3709eeafc18560e6bab0554
+13. [mo-173212] (proof, 1109L Lean, 11p) Joint Asymptotics of an Alternating Circular Multiple Integral: A Formally Verified Lean 4 Proof
+   - DOI: https://doi.org/10.5281/zenodo.24771324 | Zenodo: https://zenodo.org/records/24771324
+   - GitHub: https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185711
+   - Lean SHA-256: 6a60d7748659fb23c1c68097dff741054b649632be20166c9f207e27754a958a
+14. [mo-131310] (proof, 1107L Lean, 10p) Formally Verified Asymptotic Local Edge Connectivity of Two Fixed Vertices in Erdős–Rényi Random Graphs
+   - DOI: https://doi.org/10.5281/zenodo.24770554 | Zenodo: https://zenodo.org/records/24770554
+   - GitHub: https://github.com/h1neolzr7f/random-graph-local-edge-connectivity | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186018
+   - Lean SHA-256: ac5f7f90bf59e1cba11fb2c7d3b18c8c2868d19c385522a81f3134a751cb83c2
+15. [mo-443843] (disproof, 996L Lean, 11p) A Formally Verified Disproof of the Direct Summand Conjecture for Restrictions to Maximal Unipotent Lie Subalgebras
+   - DOI: https://doi.org/10.5281/zenodo.24771425 | Zenodo: https://zenodo.org/records/24771425
+   - GitHub: https://github.com/h1neolzr7f/unipotent-restriction-direct-summands | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185512
+   - Lean SHA-256: 1311ae6999cb606e22326a145b8df259da1d4868016e076a9ab07eac19993123
+16. [oeis-a172470] (proof, 833L Lean, 11p) A Formally Verified Proof of Stephen Crowley's Three-Gap Conjecture for OEIS A172468 and A172470
+   - DOI: https://doi.org/10.5281/zenodo.24772525 | Zenodo: https://zenodo.org/records/24772525
+   - GitHub: https://github.com/h1neolzr7f/oeis-a172470-three-gaps | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185470
+   - Lean SHA-256: cbf887dab8e21c5c226ef3a2cb13d11c87b4b932fe1c0da90b8a6b6aa9a5bed4
+17. [mo-423475] (proof, 740L Lean, 11p) Every Positive-Dimensional Smooth Manifold Admits a Map to R^2 with Nowhere-Vanishing Differential: A Sard-Free Pigeonhole Proof in Lean 4
+   - DOI: https://doi.org/10.5281/zenodo.24772477 | Zenodo: https://zenodo.org/records/24772477
+   - GitHub: https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2 | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185454
+   - Lean SHA-256: 538bb2167951948d45d11c9c9d47f994f3817e79a9847b9770d306bf61637154
+18. [mo-156682] (proof, 706L Lean, 11p) A Formally Verified Realization of an Asymmetric Order-8 Fusion Pattern in the Finite Simple Group SL_5(F_17)
+   - DOI: https://doi.org/10.5281/zenodo.24772427 | Zenodo: https://zenodo.org/records/24772427
+   - GitHub: https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185363
+   - Lean SHA-256: 845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0
+19. [mo-433260] (proof, 664L Lean, 11p) Distinct Baer Involutions Fixing the Same Subplane: A Formally Verified Construction via the Hall Plane of Order 9
+   - DOI: https://doi.org/10.5281/zenodo.24772468 | Zenodo: https://zenodo.org/records/24772468
+   - GitHub: https://github.com/h1neolzr7f/baer-involutions-same-plane | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185327
+   - Lean SHA-256: 7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b
+20. [mo-499500] (disproof, 549L Lean, 11p) No Greatest One-Variable Sentence Forcing Commutativity in Unital Rings: A Formally Verified Disproof in Lean 4
+   - DOI: https://doi.org/10.5281/zenodo.24772986 | Zenodo: https://zenodo.org/records/24772986
+   - GitHub: https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185312
+   - Lean SHA-256: 02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d
+21. [mo-281713] (proof, 390L Lean, 11p) Two-Sided Multiplicative Loewner-Order Comparison for Truncated Matrix Neumann Series
+   - DOI: https://doi.org/10.5281/zenodo.24773003 | Zenodo: https://zenodo.org/records/24773003
+   - GitHub: https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185284
+   - Lean SHA-256: d427db0c54090a7ed6ac12d2d3b61003b3c12354c2a2c8d6b2945a7fc3a5c0a1
+22. [mo-447546] (disproof, 378L Lean, 11p) A Formally Verified Counterexample to Local Fiber Weak Homotopy Equivalence for Proper Maps Between Locally Weakly Contractible Spaces
+   - DOI: https://doi.org/10.5281/zenodo.24772992 | Zenodo: https://zenodo.org/records/24772992
+   - GitHub: https://github.com/h1neolzr7f/locally-weakly-contractible-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185269
+   - Lean SHA-256: 0993c9e6726e0509ca3cea41fa4b0333f25d8a2b242bf075cab5df4c53466e5f
+23. [mo-143065] (proof, 361L Lean, 10p) Formally Verified Non-Optimality of Minimal-Remainder Euclidean Division in Z[(1+sqrt(-11))/2]
+   - DOI: https://doi.org/10.5281/zenodo.24773040 | Zenodo: https://zenodo.org/records/24773040
+   - GitHub: https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185259
+   - Lean SHA-256: bf836ac00360c00efbc9da4842c161ebb573ab28c98939b44aeaac84cfeb7ab0
+24. [mo-415983] (proof, 325L Lean, 11p) A Formally Verified Vertex Upper Bound for Diagonal Sections of the Hypercube
+   - DOI: https://doi.org/10.5281/zenodo.24772868 | Zenodo: https://zenodo.org/records/24772868
+   - GitHub: https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185246
+   - Lean SHA-256: 9da8997963c0fe2b20276a759e72064b12317b7d0bd2b64a51b90c963d819188
+25. [mo-261580] (disproof, 304L Lean, 11p) Marginals and Strict Ordering Do Not Determine the Difference Law of Hypoexponential Random Variables: A Formally Verified Lean 4 Disproof
+   - DOI: https://doi.org/10.5281/zenodo.24773559 | Zenodo: https://zenodo.org/records/24773559
+   - GitHub: https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185238
+   - Lean SHA-256: 53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843
+26. [mo-182129] (disproof, 279L Lean, 11p) Formally Verified Counterexample to Detecting Real-Analyticity of Differential Forms by Low-Dimensional Pullbacks
+   - DOI: https://doi.org/10.5281/zenodo.24773567 | Zenodo: https://zenodo.org/records/24773567
+   - GitHub: https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185870
+   - Lean SHA-256: fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336
+27. [mo-484164] (proof, 250L Lean, 11p) Formally Verified Orbit Transitivity and Non-Finiteness for Laurent Polynomial Zeros Under Torus Scaling
+   - DOI: https://doi.org/10.5281/zenodo.24773607 | Zenodo: https://zenodo.org/records/24773607
+   - GitHub: https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185231
+   - Lean SHA-256: 530bd0b9c35e2712c5d45d8108d18c3d130f823c65a037c9852fb71723bbe9dc
+28. [mo-124897] (disproof, 201L Lean, 11p) Formally Verified Non-Liftability of Graded Subalgebras of gr_D(A) for Locally Nilpotent Derivations
+   - DOI: https://doi.org/10.5281/zenodo.24773488 | Zenodo: https://zenodo.org/records/24773488
+   - GitHub: https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185179
+   - Lean SHA-256: e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51
+29. [mo-331407] (proof, 192L Lean, 11p) Formally Verified Explicit Two-Stage Leibniz-Rule Bound for Higher Derivatives of (1-u)^n ln(1-u)/(1-ut)^{n+1}
+   - DOI: https://doi.org/10.5281/zenodo.24773498 | Zenodo: https://zenodo.org/records/24773498
+   - GitHub: https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185212
+   - Lean SHA-256: 69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da
+30. [mo-271194] (proof, 166L Lean, 11p) Formally Verified Finiteness of Non-Degenerate Projective Zero-Divisor Points of Algebraic Linear Recurrences
+   - DOI: https://doi.org/10.5281/zenodo.24774180 | Zenodo: https://zenodo.org/records/24774180
+   - GitHub: https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185179
+   - Lean SHA-256: 66e85f4c24469bbad8088e682585ae767a418e53af7425188d7cd6cb537793e6
+31. [mo-441514] (disproof, 157L Lean, 11p) Formally Verified Non-Free Polynomial Monad with a Nontrivial Quine Transformation
+   - DOI: https://doi.org/10.5281/zenodo.24774307 | Zenodo: https://zenodo.org/records/24774307
+   - GitHub: https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185096
+   - Lean SHA-256: 6c197657ea1074500ba713bbc725451d64b54c9a0052ab08103b1f6853561f88
+32. [mo-92533] (disproof, 127L Lean, 11p) Nowhere-Vanishing Fourier Transform Is Not Necessary for L1 Translate-Approximation of Radial Averages: A Formally Verified Disproof in Lean 4
+   - DOI: https://doi.org/10.5281/zenodo.24774195 | Zenodo: https://zenodo.org/records/24774195
+   - GitHub: https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185110
+   - Lean SHA-256: 134d53ab7da840226680e06adc23c1dc61b2d8ecd429b9076bc1f7d9ff74b231
+33. [mo-480706] (proof, 126L Lean, 11p) Exact Enumeration and Structure of Corner-to-Corner Grid Hamiltonian Paths: A Formally Verified Recursive Equivalence in Lean 4
+   - DOI: https://doi.org/10.5281/zenodo.24774118 | Zenodo: https://zenodo.org/records/24774118
+   - GitHub: https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185123
+   - Lean SHA-256: 6ceb2d82d88a97d3061584d0b745f6fe9af13189385e149498ac71702dcc76cc
+34. [mo-499696] (disproof, 124L Lean, 11p) Formally Verified Disproof of Global Constructibility in General Quasi-Compact Spaces (Görtz–Wedhorn Exercise 10.28(a))
+   - DOI: https://doi.org/10.5281/zenodo.24774373 | Zenodo: https://zenodo.org/records/24774373
+   - GitHub: https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185096
+   - Lean SHA-256: 5df5bac1f6d997694db1f96ce1d116ffffff55c2a239acd45fd082064c073c0d
+35. [mo-26365] (disproof, 110L Lean, 11p) Globally Convergent Jacobi Iteration Can Diverge Under Orthant Projection: A Formally Verified Disproof
+   - DOI: https://doi.org/10.5281/zenodo.24774645 | Zenodo: https://zenodo.org/records/24774645
+   - GitHub: https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185089
+   - Lean SHA-256: 9d68fef42300d6e94f8fbce4f9a83b89317e7c7e03c5630a12eed0348e6ac712
+36. [mo-460923] (disproof, 105L Lean, 11p) The Identity Does Not Minimize SL_n(R) Symmetric-Space Displacement: A Formally Verified Disproof in Lean 4
+   - DOI: https://doi.org/10.5281/zenodo.24774524 | Zenodo: https://zenodo.org/records/24774524
+   - GitHub: https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185110
+   - Lean SHA-256: f3c2c7c70efa01be021ec84f9f292a06abb7d343dbd545d3147b1f7a057ed895
+37. [mo-368779] (proof, 82L Lean, 11p) Formally Verified Directed-Graph Reachability and Maximum Interaction Count Under Asymmetric Separation
+   - DOI: https://doi.org/10.5281/zenodo.24774528 | Zenodo: https://zenodo.org/records/24774528
+   - GitHub: https://github.com/h1neolzr7f/directed-graph-reachability-interactions | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185027
+   - Lean SHA-256: 94629289fb8c0a367d47b318902e3a073e97d4ede9be24ff108a3cf8de63b272

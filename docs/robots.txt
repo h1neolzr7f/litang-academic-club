@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://h1neolzr7f.github.io/litang-academic-club/sitemap.xml

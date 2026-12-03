@@ -35,7 +35,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186434",
+      "upstream_pr_number": 186434
     },
     {
       "id": "mo-110769",
@@ -64,7 +67,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186381",
+      "upstream_pr_number": 186381
     },
     {
       "id": "mo-474314",
@@ -93,7 +99,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185569",
+      "upstream_pr_number": 185569
     },
     {
       "id": "mo-497814",
@@ -122,7 +131,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185735",
+      "upstream_pr_number": 185735
     },
     {
       "id": "mo-375886",
@@ -151,7 +163,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "6b051700a5ee7de359d9e5517b6a2be3155f536c3e228355905f656b9b3681d7",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186443",
+      "upstream_pr_number": 186443
     },
     {
       "id": "mo-131310",
@@ -180,7 +195,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "ac5f7f90bf59e1cba11fb2c7d3b18c8c2868d19c385522a81f3134a751cb83c2",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186018",
+      "upstream_pr_number": 186018
     },
     {
       "id": "mo-467022",
@@ -209,7 +227,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "c1709812a7987943b62610bf4845f7222f53604de3709eeafc18560e6bab0554",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185706",
+      "upstream_pr_number": 185706
     },
     {
       "id": "mo-430056",
@@ -238,7 +259,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "8aecc5273c224a7d5714ef31306417a83f5acc7f2d1acc5a4f7a2fd2ab0fef9c",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185781",
+      "upstream_pr_number": 185781
     },
     {
       "id": "mo-297137",
@@ -267,7 +291,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185752",
+      "upstream_pr_number": 185752
     },
     {
       "id": "oeis-a205532",
@@ -296,7 +323,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "9d47ab0fab86b1cd52095c6586121c401e5b8102fcd064f6230d66e547475d44",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185689",
+      "upstream_pr_number": 185689
     },
     {
       "id": "mo-173212",
@@ -325,7 +355,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "6a60d7748659fb23c1c68097dff741054b649632be20166c9f207e27754a958a",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185711",
+      "upstream_pr_number": 185711
     },
     {
       "id": "mo-339700",
@@ -354,7 +387,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "4f76657b00e4291bc65c69910fb7d48e6f396a27c97df3ae5aeb96c0597e0186",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185713",
+      "upstream_pr_number": 185713
     },
     {
       "id": "oeis-a035319",
@@ -383,7 +419,10 @@
         "JKLORI"
       ],
       "author_count": 7,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/184754",
+      "upstream_pr_number": 184754
     },
     {
       "id": "mo-443843",
@@ -413,7 +452,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "1311ae6999cb606e22326a145b8df259da1d4868016e076a9ab07eac19993123",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185512",
+      "upstream_pr_number": 185512
     },
     {
       "id": "mo-138495",
@@ -443,7 +485,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185695",
+      "upstream_pr_number": 185695
     },
     {
       "id": "mo-156682",
@@ -473,7 +518,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185363",
+      "upstream_pr_number": 185363
     },
     {
       "id": "mo-433260",
@@ -503,7 +551,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185327",
+      "upstream_pr_number": 185327
     },
     {
       "id": "mo-423475",
@@ -533,7 +584,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "538bb2167951948d45d11c9c9d47f994f3817e79a9847b9770d306bf61637154",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185454",
+      "upstream_pr_number": 185454
     },
     {
       "id": "oeis-a172470",
@@ -563,7 +617,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "cbf887dab8e21c5c226ef3a2cb13d11c87b4b932fe1c0da90b8a6b6aa9a5bed4",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185470",
+      "upstream_pr_number": 185470
     },
     {
       "id": "mo-415983",
@@ -593,7 +650,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "9da8997963c0fe2b20276a759e72064b12317b7d0bd2b64a51b90c963d819188",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185246",
+      "upstream_pr_number": 185246
     },
     {
       "id": "mo-499500",
@@ -623,7 +683,10 @@
         "zorda"
       ],
       "author_count": 8,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185312",
+      "upstream_pr_number": 185312
     },
     {
       "id": "mo-447546",
@@ -654,7 +717,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "0993c9e6726e0509ca3cea41fa4b0333f25d8a2b242bf075cab5df4c53466e5f",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185269",
+      "upstream_pr_number": 185269
     },
     {
       "id": "mo-281713",
@@ -685,7 +751,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "d427db0c54090a7ed6ac12d2d3b61003b3c12354c2a2c8d6b2945a7fc3a5c0a1",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185284",
+      "upstream_pr_number": 185284
     },
     {
       "id": "mo-143065",
@@ -716,7 +785,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "bf836ac00360c00efbc9da4842c161ebb573ab28c98939b44aeaac84cfeb7ab0",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185259",
+      "upstream_pr_number": 185259
     },
     {
       "id": "mo-124897",
@@ -747,7 +819,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185179",
+      "upstream_pr_number": 185179
     },
     {
       "id": "mo-331407",
@@ -778,7 +853,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185212",
+      "upstream_pr_number": 185212
     },
     {
       "id": "mo-261580",
@@ -809,7 +887,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185238",
+      "upstream_pr_number": 185238
     },
     {
       "id": "mo-182129",
@@ -840,7 +921,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185870",
+      "upstream_pr_number": 185870
     },
     {
       "id": "mo-484164",
@@ -871,7 +955,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "530bd0b9c35e2712c5d45d8108d18c3d130f823c65a037c9852fb71723bbe9dc",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185231",
+      "upstream_pr_number": 185231
     },
     {
       "id": "mo-480706",
@@ -902,7 +989,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "6ceb2d82d88a97d3061584d0b745f6fe9af13189385e149498ac71702dcc76cc",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185123",
+      "upstream_pr_number": 185123
     },
     {
       "id": "mo-271194",
@@ -933,7 +1023,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "66e85f4c24469bbad8088e682585ae767a418e53af7425188d7cd6cb537793e6",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185179",
+      "upstream_pr_number": 185179
     },
     {
       "id": "mo-92533",
@@ -964,7 +1057,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "134d53ab7da840226680e06adc23c1dc61b2d8ecd429b9076bc1f7d9ff74b231",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185110",
+      "upstream_pr_number": 185110
     },
     {
       "id": "mo-441514",
@@ -995,7 +1091,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "6c197657ea1074500ba713bbc725451d64b54c9a0052ab08103b1f6853561f88",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185096",
+      "upstream_pr_number": 185096
     },
     {
       "id": "mo-499696",
@@ -1026,7 +1125,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "5df5bac1f6d997694db1f96ce1d116ffffff55c2a239acd45fd082064c073c0d",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185096",
+      "upstream_pr_number": 185096
     },
     {
       "id": "mo-460923",
@@ -1057,7 +1159,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "f3c2c7c70efa01be021ec84f9f292a06abb7d343dbd545d3147b1f7a057ed895",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185110",
+      "upstream_pr_number": 185110
     },
     {
       "id": "mo-368779",
@@ -1088,7 +1193,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "94629289fb8c0a367d47b318902e3a073e97d4ede9be24ff108a3cf8de63b272",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185027",
+      "upstream_pr_number": 185027
     },
     {
       "id": "mo-26365",
@@ -1119,7 +1227,10 @@
         "Jasm1ne"
       ],
       "author_count": 9,
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "lean_sha256": "9d68fef42300d6e94f8fbce4f9a83b89317e7c7e03c5630a12eed0348e6ac712",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185089",
+      "upstream_pr_number": 185089
     }
   ]
 }
