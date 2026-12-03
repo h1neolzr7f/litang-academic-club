@@ -28,22 +28,31 @@ def strip_lean_comments(src: str) -> str:
 
 
 def check_zenodo_community(expected_count: int) -> bool:
-    url = "https://zenodo.org/api/communities/litang-academic-club/records?size=50"
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "litang-ci-audit/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                d = json.loads(r.read().decode("utf-8"))
-                total = d.get("hits", {}).get("total", 0)
-                found_ids = {int(h["id"]) for h in d.get("hits", {}).get("hits", [])}
-                expected_ids = {int(p["zenodo_id"]) for p in PAPERS}
-                missing = expected_ids - found_ids
-                print(f"[ZENODO COMMUNITY] total={total}, matched={len(expected_ids - missing)}/{expected_count}")
-                return total >= expected_count and not missing
-        except Exception as e:
-            print(f"[ZENODO RETRY {attempt+1}/4] {e}")
-            time.sleep(3 * (attempt + 1))
-    return False
+    expected_ids = {int(p["zenodo_id"]) for p in PAPERS}
+    found_ids = set()
+    total = 0
+    for page in (1, 2, 3):
+        url = f"https://zenodo.org/api/communities/litang-academic-club/records?size=25&page={page}"
+        ok_page = False
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "litang-ci-audit/1.0"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+                    total = d.get("hits", {}).get("total", total)
+                    hits = d.get("hits", {}).get("hits", [])
+                    for h in hits:
+                        found_ids.add(int(h["id"]))
+                    ok_page = True
+                    break
+            except Exception as e:
+                print(f"[ZENODO p{page} RETRY {attempt+1}/4] {e}", flush=True)
+                time.sleep(3 * (attempt + 1))
+        if not ok_page or len(found_ids) >= expected_count:
+            break
+    missing = expected_ids - found_ids
+    print(f"[ZENODO COMMUNITY] total={total}, matched={len(expected_ids - missing)}/{expected_count}", flush=True)
+    return total >= expected_count and not missing
 
 
 def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
@@ -84,6 +93,15 @@ def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
         [sys.executable, verifier],
         cwd=dest, capture_output=True, text=True, timeout=120,
     )
+    if run.returncode != 0 and "Usage:" in (run.stderr + run.stdout):
+        stmt_dir = os.path.join(dest, "lean", "OMAStatements")
+        stmts = sorted(os.listdir(stmt_dir)) if os.path.isdir(stmt_dir) else []
+        if stmts:
+            stmt_rel = os.path.join("lean", "OMAStatements", stmts[0])
+            run = subprocess.run(
+                [sys.executable, verifier, f"lean/{pid}.lean", stmt_rel, "reports/ci_verify.json"],
+                cwd=dest, capture_output=True, text=True, timeout=120,
+            )
     dt = time.monotonic() - t0
     if run.returncode != 0:
         return False, f"{verifier} exited {run.returncode}: {(run.stderr or run.stdout)[-300:]}"

@@ -412,7 +412,7 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
         "- Online HTML Index (SSR, no JS required): https://h1neolzr7f.github.io/litang-academic-club/",
         "- Machine-Readable JSON Catalog: https://h1neolzr7f.github.io/litang-academic-club/papers.json",
         "- CERN Zenodo Community (37 published DOIs): https://zenodo.org/communities/litang-academic-club/",
-        "- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=50",
+        "- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=25&page=1",
         "- Public GitHub Index & CI Verification Logs: https://github.com/h1neolzr7f/litang-academic-club/actions",
         "- Upstream Independent Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
         "- Corresponding Author ORCID: https://orcid.org/0009-0004-8721-354X (litangking)",
