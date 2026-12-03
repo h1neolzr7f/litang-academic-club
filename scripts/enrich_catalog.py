@@ -52,7 +52,7 @@ TIER_META = {
         "tier": "flagship",
         "novelty_category": "original_open_problem",
         "source_status": "MathOverflow unanswered for 14 years (0 answers; posed 2012)",
-        "scope_audit": "Matches the 5-part formalized benchmark specification OMA.S_mo_110769.main capturing finite-bucket (n=32, m=840/1024) and asymptotic discrepancy obstructions for permutation-based consistent hashing.",
+        "scope_audit": "Matches the 5-part formalized benchmark specification OMA.S_mo_110769.main (combining finite-bucket obstructions at n=32, m=840/1024 with a general asymptotic lower bound in m and t). Does not claim a single universal closed-form optimal constant for all (n,m) beyond those 5 formalized clauses.",
         "proof_technique_en": "Combines biased Boolean Fourier analysis, Gram-matrix positive-semidefinite obstructions, and modular arithmetic (840-item obstruction) in 2,843 lines of Lean 4.",
     },
     "oeis-a205532": {
@@ -293,6 +293,7 @@ def extract_statement_info(slug: str):
     stmt_rel = f"lean/OMAStatements/{stmt_file}"
     stmt_raw = subprocess.check_output(["git", "show", f"HEAD:{stmt_rel}"], cwd=rdir)
     stmt_sha256 = hashlib.sha256(stmt_raw).hexdigest()
+    stmt_blob_sha1 = hashlib.sha1(f"blob {len(stmt_raw)}\0".encode() + stmt_raw).hexdigest()
     stmt_txt = stmt_raw.decode("utf-8")
     rm_txt = open(os.path.join(rdir, "README.md"), encoding="utf-8").read()
 
@@ -333,6 +334,7 @@ def extract_statement_info(slug: str):
     return {
         "statement_file": f"lean/OMAStatements/{stmt_file}",
         "statement_sha256": stmt_sha256,
+        "statement_git_blob_sha1": stmt_blob_sha1,
         "statement_author": author,
         "statement_lean": thm_lean,
         "lean_toolchain": tc,
@@ -365,6 +367,9 @@ def main():
         p["proof_technique_en"] = meta["proof_technique_en"]
         p["statement_file"] = sinfo["statement_file"]
         p["statement_sha256"] = sinfo["statement_sha256"]
+        p["statement_git_blob_sha1"] = sinfo["statement_git_blob_sha1"]
+        p["upstream_statement_url"] = f"https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/{pid}.lean"
+        p["upstream_pr_status"] = "open (pending maintainer review; cited for timestamped provenance, not endorsement)"
         p["statement_author"] = sinfo["statement_author"]
         p["statement_lean"] = sinfo["statement_lean"]
         p["lean_toolchain"] = sinfo["lean_toolchain"]

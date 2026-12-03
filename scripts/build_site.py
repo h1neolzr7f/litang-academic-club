@@ -622,9 +622,10 @@ python3 scripts/01_verify_independent.py</pre>
         "- AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on Lean 4 kernel checking and independent scripts, never on LLM assertions.",
         "- Anti-Cherry-Picking / Frozen Statements: Every target theorem `OMA.S_<id>.main` is a frozen third-party specification authored by independent contributors in `lefttosolve2/open-math-agents` (credited per entry below).",
         "- Verification Boundary (Explicit Distinction):",
-        "  1. Per-Repository Lean 4.33.1 Kernel CI (ALL 37 / 37 Repositories): Every single repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners that installs `leanprover/lean4:v4.33.1`, fetches Mathlib (`0df444a3`) oleans, compiles the frozen third-party `OMAStatements` module and proof file via `lake env lean`, verifies exact kernel type match (`OMA.solution` / `OMA.disproof` vs `OMA.S_<id>.main`), checks `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`, and executes the standalone zero-dependency Python verifier. All 37 repositories also include `DEVIATIONS.md`.",
-        "  2. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness (37/37 DOIs), proof & frozen-statement SHA-256 integrity, zero forbidden tokens (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`), presence of `DEVIATIONS.md` + `lean-verify.yml` across all 37 repos, and re-runs all 37 standalone Python verifiers.",
-        "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
+        "  1. Per-Repository Lean 4.33.1 Kernel CI (ALL 37 / 37 Repositories): Every single repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners that installs `leanprover/lean4:v4.33.1`, fetches Mathlib (`0df444a3`) oleans, compiles the frozen third-party `OMAStatements` module and proof file via `lake env lean`, verifies exact kernel type match (`OMA.solution` / `OMA.disproof` vs `OMA.S_<id>.main`), enforces zero forbidden or metaprogramming/IO tokens (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`/`#eval`/`macro`/`elab`/`syntax`/`run_cmd`/`initialize`/`IO.println`), checks `#print axioms` strictly after an unforgeable runtime nonce within `{propext, Classical.choice, Quot.sound}`, logs exact statement SHA-256 and Git blob SHA-1, and executes the standalone zero-dependency Python verifier. All 37 repositories also include `DEVIATIONS.md`.",
+        "  2. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness (37/37 DOIs), proof & frozen-statement SHA-256 integrity, zero forbidden tokens, presence of `DEVIATIONS.md` + `lean-verify.yml` across all 37 repos, and re-runs all 37 standalone Python verifiers.",
+        "- Upstream PR Status Honesty: All submitted PRs to `lefttosolve2/open-math-agents` are currently `open` (pending maintainer review in a high-volume community queue); they are linked strictly as timestamped public provenance, NOT as peer-review acceptance.",
+        "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals. Note: Zenodo record descriptions from initial v1.0.0 upload do not yet mirror the newer GitHub `DEVIATIONS.md` AI-assistance disclosures.",
         "",
         f"## Tier 1: Selected Highlights ({len(flagships)} Papers — Live Lean 4.33.1 Kernel CI + DEVIATIONS.md)",
         "These 10 works (8 unanswered MathOverflow/OEIS open problems + 2 major self-contained formalization efforts) represent the core mathematical and formalization value of this archive.",
@@ -641,7 +642,8 @@ python3 scripts/01_verify_independent.py</pre>
             f"- Live Lean 4 Kernel CI: {p['lean_ci_workflow']}\n"
             f"- DEVIATIONS.md: {p['deviations_url']}\n"
             f"- DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Upstream PR: {p['upstream_pr']}\n"
-            f"- Proof SHA-256: `{p['lean_sha256']}` | Frozen Statement SHA-256: `{p.get('statement_sha256', '')}`\n"
+            f"- Proof SHA-256: `{p['lean_sha256']}` | Frozen Statement SHA-256: `{p.get('statement_sha256', '')}` | Statement Git Blob SHA-1: `{p.get('statement_git_blob_sha1', '')}`\n"
+            f"- Upstream Statement Source: {p.get('upstream_statement_url', '')}\n"
             f"- Frozen Lean 4 Main Theorem:\n"
             f"```lean\n{p['statement_lean']}\n```\n"
         )
@@ -713,7 +715,7 @@ python3 scripts/01_verify_independent.py</pre>
         "- **在线检索页（SSR 分层展示 + 冻结 Lean 声明展开 + BibTeX）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)",
         "- **AI Agent 审计直读入口**：[llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)",
         "- **Zenodo 官方合集（CERN）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)",
-        "- **第三方上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)",
+        "- **第三方上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)（当前均处于 `open` 待审队列，仅作公开时间戳溯源，不代表上游已审稿合并）",
         "- **通讯联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）",
         "",
         "## 方法论披露与验证边界（Methodology & Trust Boundary）",
