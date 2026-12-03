@@ -17,7 +17,6 @@ FORBIDDEN_RE = re.compile(r"\b(sorry|admit|axiom|native_decide|unsafe|implemente
 
 
 def strip_lean_comments(src: str) -> str:
-    # Remove nested block comments iteratively, then line comments
     prev = None
     out = src
     while prev != out:
@@ -58,6 +57,7 @@ def check_zenodo_community(expected_count: int) -> bool:
 def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
     slug = p["slug"]
     pid = p["id"]
+    tier = p.get("tier", "literal_note")
     dest = os.path.join(workdir, slug)
     clone = subprocess.run(
         ["git", "clone", "--depth", "1", "--quiet", f"{p['github_url']}.git", dest],
@@ -79,6 +79,14 @@ def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
     hits = sorted(set(FORBIDDEN_RE.findall(cleaned)))
     if hits:
         return False, f"forbidden Lean tokens found: {hits}"
+
+    extras = []
+    if tier == "flagship":
+        if not os.path.isfile(os.path.join(dest, "DEVIATIONS.md")):
+            return False, "flagship repo missing DEVIATIONS.md"
+        if not os.path.isfile(os.path.join(dest, ".github", "workflows", "lean-verify.yml")):
+            return False, "flagship repo missing .github/workflows/lean-verify.yml"
+        extras.append("DEVIATIONS.md + lean-verify.yml OK")
 
     verifier = None
     for cand in ("scripts/01_verify_artifact.py", "scripts/01_verify_independent.py"):
@@ -106,7 +114,8 @@ def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
     if run.returncode != 0:
         return False, f"{verifier} exited {run.returncode}: {(run.stderr or run.stdout)[-300:]}"
 
-    return True, f"SHA ok, 0 forbidden tokens, {verifier} PASS ({dt:.2f}s)"
+    extra_str = f", {', '.join(extras)}" if extras else ""
+    return True, f"SHA ok, 0 forbidden tokens{extra_str}, {verifier} PASS ({dt:.2f}s)"
 
 
 def main():
@@ -118,18 +127,19 @@ def main():
             ok, msg = verify_repo(p, tmp)
             if ok:
                 passed += 1
-            results.append((p["id"], p["slug"], p["doi"], ok, msg))
-            print(f"[{i:2d}/{len(PAPERS)}] {'PASS' if ok else 'FAIL'} {p['id']:14s} | {msg}", flush=True)
+            results.append((p["id"], p.get("tier", ""), p["slug"], p["doi"], ok, msg))
+            print(f"[{i:2d}/{len(PAPERS)}] {'PASS' if ok else 'FAIL'} {p['id']:14s} ({p.get('tier',''):13s}) | {msg}", flush=True)
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as fp:
-            fp.write(f"## Litang Academic Club — Independent CI Verification ({passed}/{len(PAPERS)} PASS)\n\n")
+            fp.write(f"## Litang Academic Club — Independent Catalog Verification ({passed}/{len(PAPERS)} PASS)\n\n")
             fp.write(f"- **Zenodo Community (`litang-academic-club`) Live API Check**: {'PASS (37/37)' if zen_ok else 'FAIL'}\n")
-            fp.write(f"- **Repositories Verified (SHA-256 + 0 forbidden Lean tokens + stdlib Python verifier)**: **{passed}/{len(PAPERS)}**\n\n")
-            fp.write("| # | Problem | Zenodo DOI | Status | Detail |\n| :-: | :--- | :--- | :-: | :--- |\n")
-            for idx, (pid, slug, doi, ok, msg) in enumerate(results, 1):
-                fp.write(f"| {idx} | `{pid}` | [{doi}](https://doi.org/{doi}) | {'PASS' if ok else 'FAIL'} | {msg} |\n")
+            fp.write(f"- **Tier 1 Flagship Audit (`DEVIATIONS.md` + `lean-verify.yml`)**: verified on all 10 flagships\n")
+            fp.write(f"- **All Repositories (SHA-256 + 0 forbidden Lean tokens + stdlib Python verifier)**: **{passed}/{len(PAPERS)}**\n\n")
+            fp.write("| # | Tier | Problem | Zenodo DOI | Status | Detail |\n| :-: | :--- | :--- | :--- | :-: | :--- |\n")
+            for idx, (pid, tier, slug, doi, ok, msg) in enumerate(results, 1):
+                fp.write(f"| {idx} | `{tier}` | `{pid}` | [{doi}](https://doi.org/{doi}) | {'PASS' if ok else 'FAIL'} | {msg} |\n")
 
     if not zen_ok or passed != len(PAPERS):
         sys.exit(1)

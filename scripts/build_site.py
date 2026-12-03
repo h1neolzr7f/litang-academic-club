@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static SSR docs/index.html (with JSON-LD), docs/llms.txt, sitemap.xml, robots.txt, and README.md."""
+"""Build tiered SSR docs/index.html (with JSON-LD), agent-ready docs/llms.txt, sitemap.xml, robots.txt, and README.md."""
 import html
 import json
 import os
@@ -16,6 +16,21 @@ CAT_ORDER = [
     ("analysis", "分析与对称空间几何", "Analysis & Symmetric Spaces"),
     ("probability", "概率论与随机图", "Probability & Random Graphs"),
     ("order_linal", "序理论、范畴论与数值线性代数", "Order Theory, Category Theory & Numerical Linear Algebra"),
+]
+
+TIER_ORDER = ["flagship", "formalization", "literal_note"]
+
+FLAGSHIP_ORDER = [
+    "mo-514640",
+    "mo-474314",
+    "mo-497814",
+    "mo-499500",
+    "mo-156682",
+    "mo-110769",
+    "oeis-a205532",
+    "oeis-a172470",
+    "mo-375886",
+    "oeis-a035319",
 ]
 
 MEMBERS = [
@@ -35,16 +50,29 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def tier_rank(p):
+    t = p.get("tier", "literal_note")
+    tr = TIER_ORDER.index(t) if t in TIER_ORDER else 9
+    if t == "flagship":
+        fr = FLAGSHIP_ORDER.index(p["id"]) if p["id"] in FLAGSHIP_ORDER else 99
+        return (tr, fr, -p["lean_lines"])
+    return (tr, 0, -p["lean_lines"])
+
+
 def build():
     data = json.load(open(DATA_PATH, encoding="utf-8"))
     papers = data["papers"]
-    papers_by_lines = sorted(papers, key=lambda p: (-p["lean_lines"], p["zenodo_id"]))
+    papers_sorted = sorted(papers, key=tier_rank)
+
+    flagships = [p for p in papers_sorted if p.get("tier") == "flagship"]
+    formalizations = [p for p in papers_sorted if p.get("tier") == "formalization"]
+    literal_notes = [p for p in papers_sorted if p.get("tier") == "literal_note"]
 
     # 1. Sync docs/papers.json
     with open(os.path.join(DOCS, "papers.json"), "w", encoding="utf-8") as fp:
         json.dump(data, fp, ensure_ascii=False, indent=2)
 
-    # 2. Build Schema.org JSON-LD
+    # 2. Build Schema.org JSON-LD (ordered by curated tier)
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -60,14 +88,15 @@ def build():
                     "https://orcid.org/0009-0004-8721-354X",
                 ],
                 "description": (
-                    "Independent formalization group writing Lean 4 + Mathlib proofs, counterexamples, "
-                    "and standalone Python verification scripts for selected problems from MathOverflow and OEIS."
+                    "Independent formalization group archiving machine-checked Lean 4 + Mathlib proofs, "
+                    "counterexamples, DEVIATIONS statement audits, and standalone Python verification scripts "
+                    "for third-party frozen problem statements from MathOverflow and OEIS."
                 ),
             },
             {
                 "@type": "ItemList",
-                "name": "Litang Academic Club Lean 4 Preprint Catalog",
-                "numberOfItems": len(papers_by_lines),
+                "name": "Litang Academic Club Lean 4 Preprint Catalog (Curated Tiers)",
+                "numberOfItems": len(papers_sorted),
                 "itemListElement": [
                     {
                         "@type": "ListItem",
@@ -75,6 +104,7 @@ def build():
                         "item": {
                             "@type": "ScholarlyArticle",
                             "name": p["title"],
+                            "description": p.get("scope_audit") or p["summary_zh"],
                             "identifier": p["doi"],
                             "sameAs": f"https://doi.org/{p['doi']}",
                             "url": p["zenodo_url"],
@@ -82,45 +112,127 @@ def build():
                             "datePublished": p["date"],
                             "license": "https://creativecommons.org/licenses/by/4.0/",
                             "isAccessibleForFree": True,
+                            "keywords": [
+                                "Lean 4",
+                                "Mathlib",
+                                p.get("tier_label_en", ""),
+                                p.get("novelty_category", ""),
+                                p["kind"],
+                            ],
                             "publisher": {"@type": "Organization", "name": "Zenodo"},
                             "author": [{"@type": "Person", "name": a} for a in p["authors"]],
                         },
                     }
-                    for idx, p in enumerate(papers_by_lines, 1)
+                    for idx, p in enumerate(papers_sorted, 1)
                 ],
             },
         ],
     }
 
-    # 3. Pre-render ALL 37 paper cards into static HTML (visible with JS OFF!)
-    cards_html = []
-    for p in papers_by_lines:
+    # 3. Render Flagship Highlight Cards (top curated showcase)
+    flagship_cards = []
+    for p in flagships:
         is_dis = p["kind"] == "disproof"
+        nov_lbl = "原创开放题" if p.get("novelty_category") == "original_open_problem" else "大型形式化工程"
+        nov_cls = "tag-ssr" if p.get("novelty_category") == "original_open_problem" else "tag-sr"
+        ci_badge = (
+            f'<a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener" class="ci-badge-link">'
+            f'<img src="{esc(p["lean_ci_badge"])}" alt="Lean 4 Kernel CI" height="18" loading="lazy" /></a>'
+            if p.get("lean_ci_badge")
+            else ""
+        )
         pr_html = (
             f'<a href="{esc(p["upstream_pr"])}" target="_blank" rel="noopener">OMA PR #{p["upstream_pr_number"]}</a>'
             if p.get("upstream_pr")
             else ""
         )
-        sha_short = (p.get("lean_sha256") or "")[:12]
-        sha_badge = f' · sha256:{sha_short}' if sha_short else ""
-        search_hay = esc(
-            f"{p['id']} {p['title']} {p['summary_zh']} {p['doi']} {p['slug']} {p['category_zh']}".lower()
+        dev_html = (
+            f'<a href="{esc(p["deviations_url"])}" target="_blank" rel="noopener">DEVIATIONS.md</a>'
+            if p.get("deviations_url")
+            else ""
         )
-        cards_html.append(
-            f'<article class="paper" data-id="{esc(p["id"])}" data-cat="{esc(p["category"])}" '
-            f'data-kind="{esc(p["kind"])}" data-hay="{search_hay}">\n'
+        flagship_cards.append(
+            f'<article class="paper flagship-card" data-id="{esc(p["id"])}">\n'
             f'  <div class="paper-top">\n'
             f'    <span class="pid">{esc(p["id"])}</span>\n'
+            f'    <span class="tag {nov_cls}">{nov_lbl}</span>\n'
             f'    <span class="tag {"tag-disproof" if is_dis else "tag-proof"}">{"反例" if is_dis else "证明"}</span>\n'
             f'    <span class="tag tag-cat">{esc(p["category_zh"])}</span>\n'
-            f'    <span class="paper-stats">{p["pages"]}p · {p["lean_lines"]:,}L · {p["author_count"]} 作者{sha_badge}</span>\n'
+            f'    {ci_badge}\n'
+            f'    <span class="paper-stats">{p["lean_lines"]:,}L Lean 4.33.1 · {p["pages"]}p</span>\n'
             f'  </div>\n'
             f'  <h3 class="paper-title">{esc(p["title"])}</h3>\n'
             f'  <p class="paper-zh">{esc(p["summary_zh"])}</p>\n'
+            f'  <div class="audit-meta">\n'
+            f'    <div><strong>第三方冻结声明：</strong><code>{esc(p["statement_file"])}</code>（作者：{esc(p["statement_author"])}） · <strong>原题状态：</strong>{esc(p["source_status"])}</div>\n'
+            f'    <div><strong>范围与偏差审计（Scope Audit）：</strong>{esc(p["scope_audit"])}</div>\n'
+            f'  </div>\n'
+            f'  <details class="stmt-details">\n'
+            f'    <summary>展开 Lean 4 冻结主定理签名与证明技术概要（30 秒核对无 Translation Gap）</summary>\n'
+            f'    <p class="tech-note"><strong>Proof Technique:</strong> {esc(p["proof_technique_en"])}</p>\n'
+            f'    <pre class="lean-code">{esc(p["statement_lean"])}</pre>\n'
+            f'  </details>\n'
             f'  <div class="paper-links">\n'
             f'    <a href="{esc(p["zenodo_url"])}" target="_blank" rel="noopener">Zenodo {esc(p["doi"])}</a>\n'
             f'    <a href="{esc(p["pdf_url"])}" target="_blank" rel="noopener">PDF</a>\n'
             f'    <a href="{esc(p["github_url"])}" target="_blank" rel="noopener">GitHub 源码</a>\n'
+            f'    {dev_html}\n'
+            f'    <a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Lean 4 内核 CI 日志</a>\n'
+            f'    {pr_html}\n'
+            f'    <a href="{esc(p["source_url"])}" target="_blank" rel="noopener">原问题</a>\n'
+            f'    <button class="bib-btn" type="button" data-id="{esc(p["id"])}">BibTeX</button>\n'
+            f'  </div>\n'
+            f'</article>'
+        )
+
+    # 4. Pre-render ALL 37 cards into filterable archive (visible with JS OFF)
+    cards_html = []
+    for p in papers_sorted:
+        is_dis = p["kind"] == "disproof"
+        tier = p.get("tier", "literal_note")
+        tier_cls = {"flagship": "tag-ssr", "formalization": "tag-tier2", "literal_note": "tag-tier3"}[tier]
+        pr_html = (
+            f'<a href="{esc(p["upstream_pr"])}" target="_blank" rel="noopener">OMA PR #{p["upstream_pr_number"]}</a>'
+            if p.get("upstream_pr")
+            else ""
+        )
+        ci_link = (
+            f'<a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Lean 4 CI</a>'
+            if p.get("lean_ci_workflow")
+            else ""
+        )
+        dev_link = (
+            f'<a href="{esc(p["deviations_url"])}" target="_blank" rel="noopener">DEVIATIONS.md</a>'
+            if p.get("deviations_url")
+            else ""
+        )
+        sha_short = (p.get("lean_sha256") or "")[:12]
+        sha_badge = f' · sha256:{sha_short}' if sha_short else ""
+        has_caveat = "SCOPE CAVEAT:" in (p.get("scope_audit") or "")
+        scope_cls = "scope-line scope-caveat" if has_caveat else "scope-line"
+        search_hay = esc(
+            f"{p['id']} {p['title']} {p['summary_zh']} {p['doi']} {p['slug']} {p['category_zh']} "
+            f"{p.get('tier_label_zh','')} {p.get('statement_author','')} {p.get('scope_audit','')}".lower()
+        )
+        cards_html.append(
+            f'<article class="paper" data-id="{esc(p["id"])}" data-tier="{esc(tier)}" '
+            f'data-cat="{esc(p["category"])}" data-kind="{esc(p["kind"])}" data-hay="{search_hay}">\n'
+            f'  <div class="paper-top">\n'
+            f'    <span class="pid">{esc(p["id"])}</span>\n'
+            f'    <span class="tag {tier_cls}">{esc(p["tier_label_zh"])}</span>\n'
+            f'    <span class="tag {"tag-disproof" if is_dis else "tag-proof"}">{"反例" if is_dis else "证明"}</span>\n'
+            f'    <span class="tag tag-cat">{esc(p["category_zh"])}</span>\n'
+            f'    <span class="paper-stats">{p["pages"]}p · {p["lean_lines"]:,}L{sha_badge}</span>\n'
+            f'  </div>\n'
+            f'  <h3 class="paper-title">{esc(p["title"])}</h3>\n'
+            f'  <p class="paper-zh">{esc(p["summary_zh"])}</p>\n'
+            f'  <p class="{scope_cls}"><strong>Statement:</strong> {esc(p["statement_author"])} · <strong>Audit:</strong> {esc(p["scope_audit"])}</p>\n'
+            f'  <div class="paper-links">\n'
+            f'    <a href="{esc(p["zenodo_url"])}" target="_blank" rel="noopener">Zenodo {esc(p["doi"])}</a>\n'
+            f'    <a href="{esc(p["pdf_url"])}" target="_blank" rel="noopener">PDF</a>\n'
+            f'    <a href="{esc(p["github_url"])}" target="_blank" rel="noopener">GitHub 源码</a>\n'
+            f'    {ci_link}\n'
+            f'    {dev_link}\n'
             f'    {pr_html}\n'
             f'    <a href="{esc(p["source_url"])}" target="_blank" rel="noopener">原问题</a>\n'
             f'    <button class="bib-btn" type="button" data-id="{esc(p["id"])}">BibTeX</button>\n'
@@ -138,8 +250,8 @@ def build():
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>理塘学术俱乐部 · Litang Academic Club — Lean 4 形式化数学笔记与预印本索引</title>
-  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 与 Mathlib 下整理的 {data['total_papers']} 篇形式化数学证明、反例与纯标准库 Python 复核脚本（Zenodo 永久 DOI 开源预印本，含公开 GitHub Actions 独立验证）。" />
+  <title>理塘学术俱乐部 · Litang Academic Club — Lean 4 形式化数学分层索引与内核验证档案</title>
+  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4.33.1 + Mathlib 下完成的 10 篇核心精选（配公网 Lean 4 内核编译 CI 与 DEVIATIONS.md 声明审计）及全部 {data['total_papers']} 篇 Zenodo 开源形式化预印本索引。" />
   <link rel="canonical" href="https://h1neolzr7f.github.io/litang-academic-club/" />
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
   <style>
@@ -154,6 +266,12 @@ def build():
       --accent-soft: #eef5f1;
       --disproof: #7c3a2d;
       --disproof-soft: #faf1ee;
+      --ssr: #1d4ed8;
+      --ssr-soft: #eff6ff;
+      --sr: #6d28d9;
+      --sr-soft: #f5f3ff;
+      --caveat: #92400e;
+      --caveat-bg: #fffbeb;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -165,20 +283,23 @@ def build():
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }}
-    .wrap {{ max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }}
-    header {{ border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; }}
+    .wrap {{ max-width: 960px; margin: 0 auto; padding: 44px 24px 72px; }}
+    header {{ border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 22px; }}
     h1 {{ font-family: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 28px; font-weight: 600; margin: 0 0 6px; }}
-    .subtitle {{ color: var(--muted); font-size: 14px; margin: 0 0 14px; }}
-    .intro {{ margin: 0 0 12px; color: #292524; max-width: 78ch; }}
-    .intro-en {{ margin: 0 0 16px; color: var(--faint); font-size: 13.5px; max-width: 82ch; }}
+    h2 {{ font-family: Georgia, "Noto Serif SC", serif; font-size: 20px; font-weight: 600; margin: 28px 0 8px; }}
+    .subtitle {{ color: var(--muted); font-size: 14px; margin: 0 0 12px; }}
+    .intro {{ margin: 0 0 10px; color: #292524; max-width: 80ch; }}
+    .intro-en {{ margin: 0 0 14px; color: var(--faint); font-size: 13.5px; max-width: 84ch; }}
     .meta-bar {{ display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13.5px; color: var(--muted); }}
     .meta-bar a {{ color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(40, 89, 67, 0.25); }}
     .meta-bar a:hover {{ border-bottom-color: var(--accent); }}
     .note-box {{
       background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; color: var(--muted);
+      padding: 14px 18px; margin-bottom: 18px; font-size: 13.5px; color: var(--muted);
     }}
     .note-box strong {{ color: var(--ink); font-weight: 600; }}
+    .note-box ul {{ margin: 6px 0 0 18px; padding: 0; }}
+    .note-box li {{ margin-bottom: 4px; }}
     .verify-box {{
       background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
       padding: 14px 18px; margin-bottom: 26px; font-size: 13.5px; color: var(--muted);
@@ -187,17 +308,67 @@ def build():
       background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; overflow-x: auto;
       font-size: 12.5px; line-height: 1.5; margin: 8px 0 0; color: var(--ink);
     }}
-    .controls {{ display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }}
+    .tier-summary {{
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }}
+    .tier-card {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: 12px 14px; font-size: 13px; color: var(--muted);
+    }}
+    .tier-card strong {{ display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }}
+    .tier-card.t1 {{ border-top: 3px solid var(--ssr); }}
+    .tier-card.t2 {{ border-top: 3px solid var(--accent); }}
+    .tier-card.t3 {{ border-top: 3px solid var(--faint); }}
+    .flagship-list, .paper-list {{ display: flex; flex-direction: column; gap: 12px; }}
+    .paper {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; }}
+    .flagship-card {{ border-left: 3px solid var(--ssr); }}
+    .paper[hidden] {{ display: none; }}
+    .paper-top {{ display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }}
+    .pid {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink); font-weight: 600; }}
+    .tag {{ font-size: 11.5px; padding: 1px 7px; border-radius: 3px; font-weight: 500; }}
+    .tag-proof {{ background: var(--accent-soft); color: var(--accent); }}
+    .tag-disproof {{ background: var(--disproof-soft); color: var(--disproof); }}
+    .tag-cat {{ background: #f5f5f4; color: var(--muted); }}
+    .tag-ssr {{ background: var(--ssr-soft); color: var(--ssr); font-weight: 600; }}
+    .tag-sr {{ background: var(--sr-soft); color: var(--sr); font-weight: 600; }}
+    .tag-tier2 {{ background: var(--accent-soft); color: var(--accent); }}
+    .tag-tier3 {{ background: #f5f5f4; color: var(--faint); }}
+    .ci-badge-link {{ display: inline-flex; align-items: center; }}
+    .paper-stats {{ margin-left: auto; font-size: 12px; color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    .paper-title {{ font-family: Georgia, "Noto Serif SC", serif; font-size: 15.5px; font-weight: 600; margin: 4px 0; color: var(--ink); line-height: 1.45; }}
+    .paper-zh {{ font-size: 13.5px; color: #44403c; margin: 0 0 8px; }}
+    .audit-meta {{
+      font-size: 12.5px; color: var(--muted); background: #fafaf9;
+      border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px; margin-bottom: 8px;
+      line-height: 1.55;
+    }}
+    .stmt-details {{ margin: 0 0 10px; font-size: 12.5px; }}
+    .stmt-details summary {{ cursor: pointer; color: var(--accent); font-weight: 500; user-select: none; }}
+    .tech-note {{ margin: 6px 0; color: var(--muted); }}
+    .lean-code {{
+      background: #1c1917; color: #f5f5f4; padding: 10px 12px; border-radius: 4px;
+      overflow-x: auto; font-size: 12px; line-height: 1.5; margin: 6px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }}
+    .scope-line {{ font-size: 12.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }}
+    .scope-caveat {{ background: var(--caveat-bg); color: var(--caveat); padding: 5px 8px; border-radius: 3px; border: 1px solid #fde68a; }}
+    .paper-links {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; }}
+    .paper-links a {{ color: var(--accent); text-decoration: none; }}
+    .paper-links a:hover {{ text-decoration: underline; }}
+    .bib-btn {{ border: 1px solid var(--border); background: var(--bg); color: var(--muted); padding: 2px 8px; border-radius: 3px; font-size: 12px; cursor: pointer; }}
+    .bib-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .controls {{ display: flex; flex-direction: column; gap: 10px; margin: 14px 0 14px; }}
     .search-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
     .search-input {{
-      flex: 1 1 260px; padding: 8px 12px; border: 1px solid var(--border);
+      flex: 1 1 240px; padding: 8px 12px; border: 1px solid var(--border);
       background: var(--surface); color: var(--ink); font-size: 14px; border-radius: 4px; outline: none;
     }}
     .search-input:focus {{ border-color: var(--accent); }}
-    .kind-toggle {{ display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--surface); }}
-    .kind-btn {{ border: 0; background: transparent; color: var(--muted); padding: 7px 12px; font-size: 13px; cursor: pointer; }}
-    .kind-btn + .kind-btn {{ border-left: 1px solid var(--border); }}
-    .kind-btn.active {{ background: var(--accent-soft); color: var(--accent); font-weight: 600; }}
+    .tier-toggle, .kind-toggle {{ display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--surface); flex-wrap: wrap; }}
+    .tier-btn, .kind-btn {{ border: 0; background: transparent; color: var(--muted); padding: 7px 11px; font-size: 12.5px; cursor: pointer; }}
+    .tier-btn + .tier-btn, .kind-btn + .kind-btn {{ border-left: 1px solid var(--border); }}
+    .tier-btn.active, .kind-btn.active {{ background: var(--accent-soft); color: var(--accent); font-weight: 600; }}
     .cats {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .cat-btn {{
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
@@ -205,25 +376,7 @@ def build():
     }}
     .cat-btn.active {{ border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }}
     .count-line {{ font-size: 13px; color: var(--faint); margin-bottom: 12px; }}
-    .paper-list {{ display: flex; flex-direction: column; gap: 12px; }}
-    .paper {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; }}
-    .paper[hidden] {{ display: none; }}
-    .paper-top {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 4px; }}
-    .pid {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--muted); }}
-    .tag {{ font-size: 11.5px; padding: 1px 7px; border-radius: 3px; font-weight: 500; }}
-    .tag-proof {{ background: var(--accent-soft); color: var(--accent); }}
-    .tag-disproof {{ background: var(--disproof-soft); color: var(--disproof); }}
-    .tag-cat {{ background: #f5f5f4; color: var(--muted); }}
-    .paper-stats {{ margin-left: auto; font-size: 12px; color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    .paper-title {{ font-family: Georgia, "Noto Serif SC", serif; font-size: 15.5px; font-weight: 600; margin: 4px 0; color: var(--ink); line-height: 1.45; }}
-    .paper-zh {{ font-size: 13.5px; color: #44403c; margin: 0 0 10px; }}
-    .paper-links {{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }}
-    .paper-links a {{ color: var(--accent); text-decoration: none; }}
-    .paper-links a:hover {{ text-decoration: underline; }}
-    .bib-btn {{ border: 1px solid var(--border); background: var(--bg); color: var(--muted); padding: 2px 8px; border-radius: 3px; font-size: 12px; cursor: pointer; }}
-    .bib-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
     section.members {{ margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); }}
-    h2 {{ font-family: Georgia, "Noto Serif SC", serif; font-size: 19px; font-weight: 600; margin: 0 0 10px; }}
     .member-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; margin-top: 12px; font-size: 13.5px; }}
     .member-item {{ padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
     .member-item a {{ color: var(--accent); text-decoration: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }}
@@ -244,54 +397,93 @@ def build():
   <div class="wrap">
     <header>
       <h1>理塘学术俱乐部 · Litang Academic Club</h1>
-      <p class="subtitle">Lean 4 形式化数学笔记与开放预印本索引（Zenodo Archive）</p>
+      <p class="subtitle">Lean 4.33.1 + Mathlib 形式化数学分层索引与公网内核验证档案（Zenodo Archive）</p>
       <p class="intro">
-        我们是一群对形式化数学和计算机辅助证明感兴趣的研究者与工程爱好者。利用业余与实验时间，我们从 MathOverflow 与 OEIS 中选取部分公开或尚未形式化的问题，尝试在 Lean 4 + Mathlib 中完成无 <code>sorry</code> 的证明或反例，并附带纯 Python 标准库的独立核验脚本与文字说明，归档于 Zenodo 以供社区审阅、复现和指正。
+        这是一个独立的形式化数学实验与开源归档索引。所有 37 篇条目的目标定理陈述均取自第三方公开基准库（<code>lefttosolve2/open-math-agents</code>）中由外部作者事先冻结的 MathOverflow / OEIS 声明。为避免「良莠混装」，本页严格按<strong>数学原创性与声明忠实度</strong>分为三个层级：最核心的 <strong>10 篇旗舰成果</strong>均配备独立的 <strong>GitHub Actions Lean 4.33.1 内核实机编译 CI</strong> 与 <strong><code>DEVIATIONS.md</code></strong> 声明审计。
       </p>
       <p class="intro-en">
-        Independent formalization notes and machine-checked Lean 4 proofs/disproofs for selected problems from MathOverflow and OEIS, archived as open-access Zenodo preprints with standalone stdlib Python verification scripts and public GitHub Actions CI audit logs.
+        Curated three-tier archive of Lean 4.33.1 + Mathlib proofs and disproofs against third-party frozen problem statements from MathOverflow and OEIS. All 10 Selected Highlights run live GitHub-hosted Lean 4 kernel typechecking &amp; axiom audits alongside explicit <code>DEVIATIONS.md</code> statement fidelity reports.
       </p>
       <div class="meta-bar">
-        <span>当前归档：<strong>{data['total_papers']}</strong> 篇预印本（{data['proofs']} 篇证明 / {data['disproofs']} 篇反例）</span>
-        <span>Lean 4 源码：<strong>{data['total_lean_lines']:,}</strong> 行 · 共 {data['total_pages']} 页</span>
+        <span>分层归档：<strong>{len(flagships)}</strong> 篇核心精选 · <strong>{len(formalizations)}</strong> 篇实质形式化 · <strong>{len(literal_notes)}</strong> 篇字面反例/笔记</span>
+        <span>Lean 4.33.1：<strong>{data['total_lean_lines']:,}</strong> 行</span>
         <span>更新于 {esc(data['updated'])}</span>
         <a href="https://zenodo.org/communities/litang-academic-club/" target="_blank" rel="noopener">Zenodo 官方合集</a>
-        <a href="https://github.com/h1neolzr7f/litang-academic-club/actions" target="_blank" rel="noopener">GitHub Actions 公开复核日志</a>
+        <a href="https://github.com/h1neolzr7f/litang-academic-club/actions" target="_blank" rel="noopener">总目录 CI</a>
         <a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub 索引仓</a>
-        <a href="llms.txt">llms.txt（AI/机器可读）</a>
+        <a href="llms.txt">llms.txt（AI 审计直读）</a>
+        <a href="papers.json">papers.json</a>
         <a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">通讯 ORCID</a>
       </div>
     </header>
 
     <div class="note-box">
-      <strong>范围与说明：</strong>本页所列均为公开发布在 Zenodo 的预印本与代码归档，<strong>尚未经过传统学术期刊的同行评审</strong>。所有 Lean 4 文件均避免 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code> 与 <code>native_decide</code>，仅依赖标准公理；部分反例针对社区既有的字面形式化陈述，与原帖语境的细微差异均已在对应论文的 Scope 章节如实说明。
+      <strong>方法论披露与验证边界（Methodology &amp; Trust Boundary）：</strong>
+      <ul>
+        <li><strong>AI 辅助透明披露</strong>：本系列工作由人类选题策展与复核，结合 AI/LLM 辅助完成证明探索、Lean 4 形式化与手稿起草；<strong>所有数学正确性均不依赖任何 LLM 信用</strong>，仅以 Lean 4 内核与独立程序检验为准。</li>
+        <li><strong>第三方冻结声明（防自出题自答）</strong>：37 篇条目的 <code>OMAStatements/S_*.lean</code> 均由第三方贡献者（如 <code>@joce</code>、<code>@saphitv</code>、<code>@AndrewG179</code> 等）在公开基准库中独立撰写冻结。</li>
+        <li><strong>分级验证边界（诚实区分）</strong>：<strong>Tier 1（10 篇核心精选）</strong>在各自仓库通过 GitHub Actions 独立 Ubuntu 算力实机拉取 Mathlib 缓存、执行 <code>lake build</code> + <code>lake env lean</code> + <code>#print axioms</code>（仅允许 <code>propext / Classical.choice / Quot.sound</code>）；<strong>总目录 CI</strong>则对全部 37 个仓库执行 Zenodo DOI 解析、SHA-256 校验、零禁用词扫描与零依赖 Python 复核。</li>
+        <li><strong>预印本状态</strong>：所有条目均为 Zenodo 公开预印本与代码归档，<strong>尚未经过传统学术期刊同行评审</strong>。</li>
+      </ul>
     </div>
 
-    <div class="verify-box">
-      <strong>零信任独立复核（Verify Independently）：</strong>无需轻信文字叙述——任何读者或外部 AI Agent 均可直接查询 DataCite/Zenodo 公开 API、查看第三方公开的 <a href="https://github.com/h1neolzr7f/litang-academic-club/actions" target="_blank" rel="noopener">GitHub Actions 37 仓自动化复核日志</a> 与 <a href="https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f" target="_blank" rel="noopener">上游公开 PR 记录</a>，或在本地运行任一仓库自带的零依赖验证脚本：
+    <div class="tier-summary">
+      <div class="tier-card t1">
+        <strong>Tier 1 · 核心精选（{len(flagships)} 篇）</strong>
+        8 篇 MathOverflow / OEIS 多年未解公开题的原创证明/反例 + 2 篇 3,300–5,200 行级自包含大型形式化工程。全部配备<strong>公网 Lean 4.33.1 内核 CI</strong> 与 <code>DEVIATIONS.md</code>。
+      </div>
+      <div class="tier-card t2">
+        <strong>Tier 2 · 实质形式化（{len(formalizations)} 篇）</strong>
+        原题在社区已有回答、评论区已有思路或属细分领域已知事实，但以高质量自包含 Lean 4 完整机械化并补全全部细节的工作。
+      </div>
+      <div class="tier-card t3">
+        <strong>Tier 3 · 字面反例与技术笔记（{len(literal_notes)} 篇）</strong>
+        针对上游字面形式化陈述偏差的反例（如 <code>mo-138495</code>、<code>mo-26365</code>）、教材习题勘误或局部引理验证；诚实标注 <code>SCOPE CAVEAT</code>，不与核心成果混谈。
+      </div>
+    </div>
+
+    <section id="highlights">
+      <h2>一、核心精选（Selected Highlights · {len(flagships)} 篇 · 均配公网 Lean 4 内核 CI）</h2>
+      <p class="subtitle">以下 10 篇代表本归档最高数学原创性与形式化工程价值；每篇均可直接在下方展开核对第三方冻结 Lean 4 主定理声明，或点击 <code>Lean 4 Kernel CI</code> 徽章查看 GitHub 独立编译日志与 <code>#print axioms</code> 输出。</p>
+      <div class="flagship-list">
+        {"".join(flagship_cards)}
+      </div>
+    </section>
+
+    <div class="verify-box" style="margin-top:26px;">
+      <strong>零信任本地复核命令（Reproduce Locally）：</strong>无需信任页面叙述——任意读者或外部 AI Agent 均可任选一篇旗舰仓库，自行拉取 Mathlib 缓存并执行 Lean 4.33.1 内核校验与独立 Python 复核：
       <pre>git clone https://github.com/h1neolzr7f/hamming-h46-metric-dimension.git && cd hamming-h46-metric-dimension
-python3 scripts/01_verify_independent.py
-curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -c 400</pre>
+(cd lean && lake exe cache get && lake build OMAStatements.S_mo_514640 && lake env lean mo-514640.lean)
+python3 scripts/01_verify_independent.py</pre>
     </div>
 
-    <div class="controls">
-      <div class="search-row">
-        <input id="search" class="search-input" type="search" placeholder="按题号、关键词、标题或 DOI 搜索（例如 H(4,6)、zeta、mo-474314）…" />
-        <div class="kind-toggle" role="group" aria-label="类型筛选">
-          <button class="kind-btn active" data-kind="all" type="button">全部</button>
-          <button class="kind-btn" data-kind="proof" type="button">证明</button>
-          <button class="kind-btn" data-kind="disproof" type="button">反例</button>
+    <section id="archive">
+      <h2>二、全部 37 篇完整档案（按分层与代码体量排序）</h2>
+      <div class="controls">
+        <div class="search-row">
+          <input id="search" class="search-input" type="search" placeholder="按题号、关键词、声明作者、Scope 审计或 DOI 搜索（例如 H(4,6)、@joce、SCOPE CAVEAT）…" />
+          <div class="tier-toggle" role="group" aria-label="层级筛选">
+            <button class="tier-btn active" data-tier="all" type="button">全部 ({len(papers)})</button>
+            <button class="tier-btn" data-tier="flagship" type="button">核心精选 ({len(flagships)})</button>
+            <button class="tier-btn" data-tier="formalization" type="button">实质形式化 ({len(formalizations)})</button>
+            <button class="tier-btn" data-tier="literal_note" type="button">字面反例/笔记 ({len(literal_notes)})</button>
+          </div>
+          <div class="kind-toggle" role="group" aria-label="类型筛选">
+            <button class="kind-btn active" data-kind="all" type="button">全部</button>
+            <button class="kind-btn" data-kind="proof" type="button">证明</button>
+            <button class="kind-btn" data-kind="disproof" type="button">反例</button>
+          </div>
+        </div>
+        <div class="cats" id="cat-bar">
+          {"".join(cat_buttons)}
         </div>
       </div>
-      <div class="cats" id="cat-bar">
-        {"".join(cat_buttons)}
-      </div>
-    </div>
 
-    <div class="count-line" id="count-line">显示 {len(papers_by_lines)} / {len(papers_by_lines)} 篇预印本（按 Lean 4 代码体量降序）</div>
-    <div class="paper-list" id="paper-list">
-      {"".join(cards_html)}
-    </div>
+      <div class="count-line" id="count-line">显示 {len(papers_sorted)} / {len(papers_sorted)} 篇预印本（按层级优先、Lean 4 体量降序）</div>
+      <div class="paper-list" id="paper-list">
+        {"".join(cards_html)}
+      </div>
+    </section>
 
     <section class="members">
       <h2>成员与 ORCID</h2>
@@ -329,8 +521,8 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
   </div>
 
   <script>
-    const PAPERS = {json.dumps({p["id"]: p for p in papers_by_lines}, ensure_ascii=False)};
-    let state = {{ cat: "all", kind: "all", q: "" }};
+    const PAPERS = {json.dumps({p["id"]: p for p in papers_sorted}, ensure_ascii=False)};
+    let state = {{ tier: "all", cat: "all", kind: "all", q: "" }};
 
     function makeBib(p) {{
       const key = "litangking2026_" + p.id.replace(/[^a-zA-Z0-9]/g, "_");
@@ -350,16 +542,24 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
       const q = state.q.trim().toLowerCase();
       let visible = 0;
       document.querySelectorAll("#paper-list .paper").forEach(el => {{
+        const okTier = state.tier === "all" || el.dataset.tier === state.tier;
         const okCat = state.cat === "all" || el.dataset.cat === state.cat;
         const okKind = state.kind === "all" || el.dataset.kind === state.kind;
         const okQ = !q || (el.dataset.hay || "").includes(q);
-        const show = okCat && okKind && okQ;
+        const show = okTier && okCat && okKind && okQ;
         el.hidden = !show;
         if (show) visible++;
       }});
-      document.getElementById("count-line").textContent = `显示 ${{visible}} / {len(papers_by_lines)} 篇预印本（按 Lean 4 代码体量降序）`;
+      document.getElementById("count-line").textContent = `显示 ${{visible}} / {len(papers_sorted)} 篇预印本（按层级优先、Lean 4 体量降序）`;
     }}
 
+    document.querySelectorAll(".tier-btn").forEach(btn => {{
+      btn.addEventListener("click", () => {{
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll(".tier-btn").forEach(b => b.classList.toggle("active", b === btn));
+        applyFilter();
+      }});
+    }});
     document.querySelectorAll("#cat-bar .cat-btn").forEach(btn => {{
       btn.addEventListener("click", () => {{
         state.cat = btn.dataset.cat;
@@ -402,48 +602,89 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
     with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fp:
         fp.write(index_html)
 
-    # 4. Build docs/llms.txt (AI-agent / non-JS crawler friendly concise verification manifest)
+    # 5. Build Agent-Audit-Ready docs/llms.txt
     llms = [
-        "# Litang Academic Club (理塘学术俱乐部)",
+        "# Litang Academic Club (理塘学术俱乐部) — Agent Audit Manifest",
         "",
-        "> Independent formalization group archiving Lean 4 + Mathlib proofs, counterexamples, and standalone stdlib Python verification scripts for selected problems from MathOverflow and OEIS.",
+        "> Curated three-tier archive of Lean 4.33.1 + Mathlib proofs and disproofs for third-party frozen problem statements from MathOverflow and OEIS.",
         "",
         "## Authoritative Machine-Verifiable Endpoints",
-        "- Online HTML Index (SSR, no JS required): https://h1neolzr7f.github.io/litang-academic-club/",
-        "- Machine-Readable JSON Catalog: https://h1neolzr7f.github.io/litang-academic-club/papers.json",
-        "- CERN Zenodo Community (37 published DOIs): https://zenodo.org/communities/litang-academic-club/",
+        "- Online SSR Index (no JS required): https://h1neolzr7f.github.io/litang-academic-club/",
+        "- Machine-Readable JSON Catalog (with tiers, Lean signatures, scope audits): https://h1neolzr7f.github.io/litang-academic-club/papers.json",
+        "- CERN Zenodo Community (37 DOIs): https://zenodo.org/communities/litang-academic-club/",
         "- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=25&page=1",
-        "- Public GitHub Index & CI Verification Logs: https://github.com/h1neolzr7f/litang-academic-club/actions",
-        "- Upstream Independent Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
+        "- Catalog CI (37-repo DOI + SHA-256 + hygiene + Python replay): https://github.com/h1neolzr7f/litang-academic-club/actions",
+        "- Upstream Third-Party Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
         "- Corresponding Author ORCID: https://orcid.org/0009-0004-8721-354X (litangking)",
         "",
-        "## Scope & Zero-Trust Verification Notes",
-        f"- Total archived preprints: {data['total_papers']} ({data['proofs']} proofs, {data['disproofs']} disproofs; {data['total_lean_lines']:,} lines of Lean 4, {data['total_pages']} A4 pages).",
-        "- Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
-        "- Lean 4 hygiene: Zero `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, or `extern`; standard Lean 4 axioms only (`propext`, `Classical.choice`, `Quot.sound`).",
-        "- Independent verification: Every repository includes a zero-dependency Python 3 stdlib verification script (`scripts/01_verify_artifact.py` or `scripts/01_verify_independent.py`), automatically re-executed on GitHub-hosted Ubuntu runners in `.github/workflows/verify-catalog.yml`.",
-        "- Disproof scope honesty: Counterexamples (`OMA.disproof`) refute the literal formalized statement; any difference between the literal formalization and the original forum thread is explicitly documented in each paper's Scope/Remark section.",
+        "## Methodology, AI Assistance & Zero-Trust Verification Boundary",
+        f"- Archive breakdown: {data['total_papers']} Zenodo preprints total = {len(flagships)} Tier-1 Selected Highlights + {len(formalizations)} Tier-2 Substantial Formalizations + {len(literal_notes)} Tier-3 Literal-Statement Disproofs / Technical Notes ({data['total_lean_lines']:,} lines Lean 4.33.1).",
+        "- AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on Lean 4 kernel checking and independent scripts, never on LLM assertions.",
+        "- Anti-Cherry-Picking / Frozen Statements: Every target theorem `OMA.S_<id>.main` is a frozen third-party specification authored by independent contributors in `lefttosolve2/open-math-agents` (credited per entry below).",
+        "- Verification Boundary (Explicit Distinction):",
+        "  1. Tier 1 (10 Selected Highlights): Each repository runs a live GitHub Actions `lean-verify.yml` workflow on GitHub-hosted Ubuntu runners that installs `leanprover/lean4:v4.33.1`, fetches Mathlib (`0df444a3`) oleans, compiles the frozen `OMAStatements` module and proof file via `lake env lean`, verifies exact kernel type match (`OMA.solution` / `OMA.disproof` vs `OMA.S_<id>.main`), checks `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`, and runs the standalone Python verifier. Each flagship also includes `DEVIATIONS.md`.",
+        "  2. All 37 Repositories (Catalog CI): `verify-catalog.yml` checks Zenodo Community API liveness, SHA-256 integrity, zero forbidden tokens (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`), and independent zero-dependency Python verification scripts.",
+        "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
         "",
-        "## Complete 37-Preprint Catalog (Sorted by Lean 4 Size)",
+        f"## Tier 1: Selected Highlights ({len(flagships)} Papers — Live Lean 4.33.1 Kernel CI + DEVIATIONS.md)",
+        "These 10 works (8 unanswered MathOverflow/OEIS open problems + 2 major self-contained formalization efforts) represent the core mathematical and formalization value of this archive.",
+        "",
     ]
-    for idx, p in enumerate(papers_by_lines, 1):
-        pr_str = f" | Upstream PR: {p['upstream_pr']}" if p.get("upstream_pr") else ""
+    for idx, p in enumerate(flagships, 1):
+        llms.append(
+            f"### {idx}. [{p['id']}] ({p['novelty_category']}, {p['kind']}, {p['lean_lines']}L Lean 4.33.1, {p['pages']}p)\n"
+            f"- Title: {p['title']}\n"
+            f"- Source Problem: {p['source_url']} ({p['source_status']})\n"
+            f"- Third-Party Frozen Statement: `{p['statement_file']}` by {p['statement_author']}\n"
+            f"- Scope / Deviations Audit: {p['scope_audit']}\n"
+            f"- Proof Technique: {p['proof_technique_en']}\n"
+            f"- Live Lean 4 Kernel CI: {p['lean_ci_workflow']}\n"
+            f"- DEVIATIONS.md: {p['deviations_url']}\n"
+            f"- DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Upstream PR: {p['upstream_pr']}\n"
+            f"- Lean SHA-256: `{p['lean_sha256']}`\n"
+            f"- Frozen Lean 4 Main Theorem:\n"
+            f"```lean\n{p['statement_lean']}\n```\n"
+        )
+
+    llms += [
+        f"## Tier 2: Substantial Formalizations & Community Proof Mechanizations ({len(formalizations)} Papers)",
+        "Solid self-contained Lean 4 mechanizations where the underlying math was known, answered on MathOverflow, or sketched in comments.",
+        "",
+    ]
+    for idx, p in enumerate(formalizations, 1):
         llms.append(
             f"{idx}. [{p['id']}] ({p['kind']}, {p['lean_lines']}L Lean, {p['pages']}p) {p['title']}\n"
-            f"   - DOI: https://doi.org/{p['doi']} | Zenodo: {p['zenodo_url']}\n"
-            f"   - GitHub: {p['github_url']}{pr_str}\n"
-            f"   - Lean SHA-256: {p.get('lean_sha256', '')}"
+            f"   - Source Status: {p['source_status']}\n"
+            f"   - Frozen Statement Author: {p['statement_author']} | Scope Audit: {p['scope_audit']}\n"
+            f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | PR: {p['upstream_pr']}\n"
+            f"   - Lean SHA-256: {p['lean_sha256']}"
         )
+
+    llms += [
+        "",
+        f"## Tier 3: Literal-Statement Disproofs, Textbook Errata & Technical Notes ({len(literal_notes)} Papers)",
+        "HONESTY NOTICE: These entries refute literal benchmark formalizations (some differing from original forum intent, explicitly marked SCOPE CAVEAT), document textbook errata, or verify narrow algorithmic/conditional lemmas. They are archived for completeness and should NOT be conflated with Tier 1 results.",
+        "",
+    ]
+    for idx, p in enumerate(literal_notes, 1):
+        llms.append(
+            f"{idx}. [{p['id']}] ({p['kind']}, {p['lean_lines']}L Lean, {p['pages']}p) {p['title']}\n"
+            f"   - Scope Audit: {p['scope_audit']}\n"
+            f"   - Frozen Statement Author: {p['statement_author']} | DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']}\n"
+            f"   - Lean SHA-256: {p['lean_sha256']}"
+        )
+
     with open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8") as fp:
         fp.write("\n".join(llms) + "\n")
 
-    # 5. Build docs/sitemap.xml and docs/robots.txt
+    # 6. Build docs/sitemap.xml and docs/robots.txt
+    upd = data["updated"]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        '  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/</loc><lastmod>2026-12-03</lastmod></url>\n'
-        '  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/llms.txt</loc><lastmod>2026-12-03</lastmod></url>\n'
-        '  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/papers.json</loc><lastmod>2026-12-03</lastmod></url>\n'
+        f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/</loc><lastmod>{upd}</lastmod></url>\n'
+        f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/llms.txt</loc><lastmod>{upd}</lastmod></url>\n'
+        f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/papers.json</loc><lastmod>{upd}</lastmod></url>\n'
         '</urlset>\n'
     )
     with open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8") as fp:
@@ -451,7 +692,7 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
     with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as fp:
         fp.write("User-agent: *\nAllow: /\nSitemap: https://h1neolzr7f.github.io/litang-academic-club/sitemap.xml\n")
 
-    # 6. Update README.md with CI badge, upstream PR links, and zero-trust verification section
+    # 7. Rebuild README.md with curated 3-tier structure + live Lean 4 CI badges
     rm = [
         "# 理塘学术俱乐部 · Litang Academic Club",
         "",
@@ -461,57 +702,91 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
         "[![License: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)",
         "[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)",
         "",
-        "这里是 **理塘学术俱乐部（Litang Academic Club）** 的形式化数学笔记与预印本索引仓库。",
+        "这里是 **理塘学术俱乐部（Litang Academic Club）** 的 Lean 4.33.1 + Mathlib 形式化数学分层索引仓库。",
         "",
-        "我们是一群对形式化数学与计算机辅助证明感兴趣的爱好者和工程开发者，利用业余与实验时间，选取 MathOverflow 与 OEIS 中一些公开或尚未形式化的问题，尝试在 **Lean 4 + Mathlib** 中完成可机械检验的证明或反例，并尽量为每篇工作附上纯 Python 标准库的独立复核脚本与文字说明，归档于 [Zenodo](https://zenodo.org/communities/litang-academic-club/) 方便社区查阅、复现和指正。",
+        "所有 37 篇条目的目标定理陈述均取自第三方公开基准库 [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) 中由外部贡献者事先冻结的 MathOverflow / OEIS 声明。为避免将核心未解问题与常规笔记或字面偏差反例混为一谈，本仓库严格分为三个层级：**Tier 1 核心精选（10 篇，均配公网实机 Lean 4 内核编译 CI 与 `DEVIATIONS.md`）**、**Tier 2 实质形式化（14 篇）**、**Tier 3 字面反例与技术笔记（13 篇）**。",
         "",
-        "<sub>A small independent group writing Lean 4 formalization notes and companion verification scripts for selected problems from MathOverflow and OEIS, archived as open-access Zenodo preprints with public GitHub Actions CI verification.</sub>",
+        "<sub>Curated three-tier archive of Lean 4.33.1 + Mathlib proofs/disproofs against third-party frozen problem statements from MathOverflow and OEIS. All 10 Tier-1 highlights run live GitHub-hosted Lean 4 kernel compilation & axiom audits alongside explicit <code>DEVIATIONS.md</code> statement fidelity audits.</sub>",
         "",
-        "- **在线检索页（SSR 静态预渲染 + BibTeX + `llms.txt`）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)（AI/脚本直读：[llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)）",
-        "- **Zenodo 官方合集主页（CERN）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)",
-        "- **第三方公开上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)（全部 37 篇均有公开对应 PR）",
-        f"- **当前归档**：{data['total_papers']} 篇 Zenodo 预印本（{data['proofs']} 篇正面证明、{data['disproofs']} 篇反例，共 {data['total_lean_lines']:,} 行 Lean 4 代码、{data['total_pages']} 页 PDF）",
+        "- **在线检索页（SSR 分层展示 + 冻结 Lean 声明展开 + BibTeX）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)",
+        "- **AI Agent 审计直读入口**：[llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)",
+        "- **Zenodo 官方合集（CERN）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)",
+        "- **第三方上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)",
         "- **通讯联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）",
         "",
-        "## 独立复核方式（Zero-Trust Verification）",
+        "## 方法论披露与验证边界（Methodology & Trust Boundary）",
         "",
-        "本仓库配置了公开的 [GitHub Actions 自动化验证流水线](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)，由 GitHub 托管的独立 Ubuntu 环境自动完成三项公开检查：",
-        "1. **全球 DOI 解析核验**：逐一验证 37 枚 DOI 在 CERN Zenodo / DataCite 的可解析状态；",
-        "2. **Lean 4 纯净度与哈希校验**：重新拉取全部 37 个公开仓库，核对 `lean/*.lean` 的 SHA-256 指纹并扫描确认零 `sorry` / `admit` / 自定义 `axiom` / `native_decide`；",
-        "3. **独立第二轨复核**：在干净环境中执行全部 37 个仓库自带的零第三方依赖 Python 验证脚本。",
+        "- **AI 辅助透明披露**：选题策展与复核由人类主导，证明探索、Lean 4 形式化与手稿起草使用了 AI/LLM 辅助流程；**数学正确性完全不依赖 LLM 信用**，仅以 Lean 4 内核及独立复核脚本为准。",
+        "- **第三方冻结目标（防自出题自答）**：每篇的目标陈述 `lean/OMAStatements/S_*.lean` 均由独立第三方（`@joce`、`@saphitv`、`@AndrewG179`、`@huddster2000`、`@strickvl`、`@rantech-za`、`@hulkholden`、`Sudharsan Rajendiran` 等）预先冻结。",
+        "- **两级公开 CI 验证边界（诚实区分）**：",
+        "  1. **Tier 1（10 篇核心精选）— 公网实机 Lean 4.33.1 内核 CI**：每个旗舰仓库均配置独立的 `.github/workflows/lean-verify.yml`，在 GitHub 托管的 Ubuntu 环境中拉取 Mathlib（`0df444a3`）预编译缓存、构建冻结声明模块、调用 `lake env lean` 校验完整证明与类型精确匹配、解析 `#print axioms` 确认仅用 `{propext, Classical.choice, Quot.sound}`，并运行零依赖 Python 复核脚本；同时附带 `DEVIATIONS.md` 声明忠实度审计。",
+        "  2. **全部 37 仓（总目录 CI）**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 验证 37 枚 Zenodo DOI 在线解析、Lean 源码 SHA-256 与零禁用词（`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`）、旗舰仓 CI/审计文件存在性，以及全部 37 个独立 Python 复核脚本。",
+        "- **预印本定位**：全部归档为 Zenodo 开放预印本与代码资料，**尚未经过传统学术期刊同行评审**。",
+        "",
+        "---",
+        "",
+        f"## Tier 1 · 核心精选（Selected Highlights · {len(flagships)} 篇）",
+        "",
+        "包含 **8 篇 MathOverflow / OEIS 多年未解公开题的原创证明或反例** 与 **2 篇 3,300–5,200 行级自包含大型形式化工程**。所有条目均可在各自仓库查看公网 Lean 4 内核编译日志与 `DEVIATIONS.md`。",
+        "",
+        "| 题号 | 类型 | 摘要与范围说明 | 第三方声明作者 | 规模 | Lean 4 内核 CI | DOI / 审计 |",
+        "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
+    ]
+    for r in flagships:
+        kzh = "反例" if r["kind"] == "disproof" else "证明"
+        tag = "原创" if r["novelty_category"] == "original_open_problem" else "大型形式化"
+        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
+        rm.append(
+            f"| [`{r['id']}`]({r['source_url']}) | {tag}·{kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
+            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | "
+            f"[DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
+        )
+
+    rm += [
         "",
         "```bash",
-        "# 示例：本地零依赖复核 H(4,6) 度量维数 = 10（约 0.2 秒）",
+        "# 示例：在本地零信任复核 H(4,6) 度量维数 = 10（Lean 4.33.1 内核 + 0.2s Python 独立重放）",
         "git clone https://github.com/h1neolzr7f/hamming-h46-metric-dimension.git && cd hamming-h46-metric-dimension",
+        "(cd lean && lake exe cache get && lake build OMAStatements.S_mo_514640 && lake env lean mo-514640.lean)",
         "python3 scripts/01_verify_independent.py",
         "```",
         "",
-        "## 范围与说明（Scope & Notes）",
+        "---",
         "",
-        "- **性质定位**：本索引所列均是公开发布在 Zenodo 的预印本与形式化代码归档，**尚未经过传统学术期刊的同行评审**，定位为开放笔记与可复现材料，欢迎同行批评指正。",
-        "- **检验边界**：所有 Lean 4 文件均避免 `sorry`、`admit`、自定义 `axiom` 与 `native_decide`，仅依赖 Lean 4 标准基础公理（`propext`、`Classical.choice`、`Quot.sound`）。",
-        "- **反例语境说明**：部分反例（标注 `反例` / `OMA.disproof`）针对的是社区既有的字面形式化陈述；若字面形式化与原帖语境存在细微差别，我们都在对应论文的 Scope / Remark 章节中如实标明。",
+        f"## Tier 2 · 实质形式化与社区证明机械化（Substantial Formalizations · {len(formalizations)} 篇）",
         "",
-        "## 预印本索引（按学科分类）",
+        "原题在社区已有回答、评论区已有思路或属领域已知事实，本组提供完整、自包含、无 `sorry` 的 Lean 4 机械化实现。",
         "",
+        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Zenodo DOI / 仓库 |",
+        "| :--- | :-: | :--- | :--- | :-: | :--- |",
     ]
-    for cat_key, cat_zh, cat_en in CAT_ORDER:
-        group = sorted([r for r in papers if r["category"] == cat_key], key=lambda r: -r["lean_lines"])
-        rm.append(f"### {cat_zh}（{len(group)} 篇）")
-        rm.append(f"<sub>{cat_en}</sub>")
-        rm.append("")
-        rm.append("| 题号 | 类型 | 内容简述 | 规模 | Zenodo DOI | 仓库 / 上游 PR |")
-        rm.append("| :--- | :-: | :--- | :-: | :--- | :--- |")
-        for r in group:
-            kzh = "反例" if r["kind"] == "disproof" else "证明"
-            pr_part = f" · [PR #{r['upstream_pr_number']}]({r['upstream_pr']})" if r.get("upstream_pr") else ""
-            rm.append(
-                f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']} | {r['pages']}p · {r['lean_lines']:,}L | "
-                f"[{r['doi']}]({r['zenodo_url']}) | [{r['slug']}]({r['github_url']}){pr_part} |"
-            )
-        rm.append("")
+    for r in formalizations:
+        kzh = "反例" if r["kind"] == "disproof" else "证明"
+        rm.append(
+            f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
+            f"{r['lean_lines']:,}L · {r['pages']}p | [{r['doi']}]({r['zenodo_url']}) · [{r['slug']}]({r['github_url']}) |"
+        )
 
     rm += [
+        "",
+        "---",
+        "",
+        f"## Tier 3 · 字面陈述反例、教材勘误与技术笔记（Literal Disproofs & Technical Notes · {len(literal_notes)} 篇）",
+        "",
+        "> **诚实说明**：以下条目主要针对基准库中既有的**字面形式化陈述**（部分与原帖意图存在范围差异，均在 `papers.json` / `llms.txt` 与对应论文 Scope 章节中以 `SCOPE CAVEAT` 明确标注）、教材习题勘误或局部引理验证。归档仅作完整记录，**不作为核心数学原创成果展示**。",
+        "",
+        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Zenodo DOI / 仓库 |",
+        "| :--- | :-: | :--- | :-: | :--- |",
+    ]
+    for r in literal_notes:
+        kzh = "反例" if r["kind"] == "disproof" else "证明"
+        rm.append(
+            f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']}（<sub>{r['scope_audit']}</sub>） | "
+            f"{r['lean_lines']:,}L · {r['pages']}p | [{r['doi']}]({r['zenodo_url']}) · [{r['slug']}]({r['github_url']}) |"
+        )
+
+    rm += [
+        "",
         "## 成员与 ORCID",
         "",
         "| 署名 | ORCID | 备注 |",
@@ -530,7 +805,10 @@ curl -s https://zenodo.org/api/communities/litang-academic-club/records | head -
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as fp:
         fp.write("\n".join(rm))
 
-    print(f"Built SSR docs/index.html, llms.txt, sitemap.xml, robots.txt, and README.md for {len(papers)} papers.")
+    print(
+        f"Built tiered SSR docs/index.html, llms.txt, sitemap.xml, robots.txt, and README.md "
+        f"(T1={len(flagships)}, T2={len(formalizations)}, T3={len(literal_notes)})."
+    )
 
 
 if __name__ == "__main__":
