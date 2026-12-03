@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理塘学术俱乐部 · Litang Academic Club — Lean 4 形式化数学笔记与预印本索引</title>
+  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 与 Mathlib 下整理的形式化数学证明、反例与独立复核脚本索引（Zenodo 开源预印本）。" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --faint: #78716c;
+      --border: #e7e5e4;
+      --accent: #285943;
+      --accent-soft: #eef5f1;
+      --disproof: #7c3a2d;
+      --disproof-soft: #faf1ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+    .intro {
+      margin: 0 0 14px;
+      color: #292524;
+      max-width: 78ch;
+    }
+    .intro-en {
+      margin: 0 0 18px;
+      color: var(--faint);
+      font-size: 13.5px;
+      max-width: 82ch;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .meta-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(40, 89, 67, 0.25);
+    }
+    .meta-bar a:hover { border-bottom-color: var(--accent); }
+
+    .note-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .note-box strong { color: var(--ink); font-weight: 600; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      border-radius: 4px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .kind-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .kind-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .kind-btn + .kind-btn { border-left: 1px solid var(--border); }
+    .kind-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .count-line {
+      font-size: 13px;
+      color: var(--faint);
+      margin-bottom: 12px;
+    }
+
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+    .paper-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .tag-proof { background: var(--accent-soft); color: var(--accent); }
+    .tag-disproof { background: var(--disproof-soft); color: var(--disproof); }
+    .tag-cat { background: #f5f5f4; color: var(--muted); }
+    .paper-stats {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--faint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .paper-title {
+      font-family: Georgia, "Noto Serif SC", serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 4px 0 4px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .paper-zh {
+      font-size: 13.5px;
+      color: #44403c;
+      margin: 0 0 10px;
+    }
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .paper-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .paper-links a:hover { text-decoration: underline; }
+    .bib-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .bib-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    section.members {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-family: Georgia, "Noto Serif SC", serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .member-item {
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .member-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .member-item a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--faint);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      max-width: 680px;
+      width: 100%;
+      padding: 18px 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>理塘学术俱乐部 · Litang Academic Club</h1>
+      <p class="subtitle">Lean 4 形式化数学笔记与开放预印本索引（Zenodo Archive）</p>
+      <p class="intro">
+        我们是一群对形式化数学和计算机辅助证明感兴趣的研究者与工程爱好者。利用业余与实验时间，我们从 MathOverflow 与 OEIS 中选取部分公开或尚未形式化的问题，尝试在 Lean 4 + Mathlib 中完成无 <code>sorry</code> 的证明或反例，并附带纯 Python 标准库的独立核验脚本与文字说明，归档于 Zenodo 以供社区审阅、复现和指正。
+      </p>
+      <p class="intro-en">
+        Independent formalization notes and machine-checked Lean 4 proofs/disproofs for selected problems from MathOverflow and OEIS, archived as open-access Zenodo preprints with standalone stdlib Python verification scripts.
+      </p>
+      <div class="meta-bar" id="summary-bar">
+        <span>归档加载中…</span>
+      </div>
+    </header>
+
+    <div class="note-box">
+      <strong>范围与说明：</strong>本页所列均为公开发布在 Zenodo 的预印本与代码归档，<strong>尚未经过传统学术期刊的同行评审</strong>。所有 Lean 4 文件均避免 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code> 与 <code>native_decide</code>，仅依赖标准公理；部分反例针对社区既有的字面形式化陈述，与原帖语境的细微差异均已在对应论文的 Scope 章节如实说明。欢迎在各仓库提 Issue 交流纠错。
+    </div>
+
+    <div class="controls">
+      <div class="search-row">
+        <input id="search" class="search-input" type="search" placeholder="按题号、关键词、标题或 DOI 搜索（例如 H(4,6)、zeta、mo-474314）…" />
+        <div class="kind-toggle" role="group" aria-label="类型筛选">
+          <button class="kind-btn active" data-kind="all">全部</button>
+          <button class="kind-btn" data-kind="proof">证明</button>
+          <button class="kind-btn" data-kind="disproof">反例</button>
+        </div>
+      </div>
+      <div class="cats" id="cat-bar"></div>
+    </div>
+
+    <div class="count-line" id="count-line"></div>
+    <div class="paper-list" id="paper-list"></div>
+
+    <section class="members">
+      <h2>成员与 ORCID</h2>
+      <p class="subtitle" style="margin-bottom:0">
+        成员均以公开笔名与已核验 ORCID 署名；第 1–13 篇为前 7 位，第 14–21 篇加入 <code>zorda</code>，第 22–37 篇为全部 9 位。
+      </p>
+      <div class="member-grid">
+        <div class="member-item"><span><strong>litangking</strong>（通讯）</span><a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">0009-0004-8721-354X</a></div>
+        <div class="member-item"><span>yv bian</span><a href="https://orcid.org/0009-0002-6149-1264" target="_blank" rel="noopener">0009-0002-6149-1264</a></div>
+        <div class="member-item"><span>hanhai bei</span><a href="https://orcid.org/0009-0002-3372-995X" target="_blank" rel="noopener">0009-0002-3372-995X</a></div>
+        <div class="member-item"><span>freeman</span><a href="https://orcid.org/0009-0004-0913-7297" target="_blank" rel="noopener">0009-0004-0913-7297</a></div>
+        <div class="member-item"><span>12gg</span><a href="https://orcid.org/0009-0001-2046-7703" target="_blank" rel="noopener">0009-0001-2046-7703</a></div>
+        <div class="member-item"><span>YAN SANG</span><a href="https://orcid.org/0009-0001-8935-8572" target="_blank" rel="noopener">0009-0001-8935-8572</a></div>
+        <div class="member-item"><span>JKLORI</span><a href="https://orcid.org/0009-0003-8860-3972" target="_blank" rel="noopener">0009-0003-8860-3972</a></div>
+        <div class="member-item"><span>zorda</span><a href="https://orcid.org/0009-0003-7762-847X" target="_blank" rel="noopener">0009-0003-7762-847X</a></div>
+        <div class="member-item"><span>Jasm1ne</span><a href="https://orcid.org/0009-0002-4589-3749" target="_blank" rel="noopener">0009-0002-4589-3749</a></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>理塘学术俱乐部（Litang Academic Club）· 预印本 CC-BY-4.0 / 代码 MIT</span>
+      <span>
+        <a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub 索引仓</a> ·
+        <a href="https://github.com/h1neolzr7f" target="_blank" rel="noopener">个人主页</a> ·
+        <a href="mailto:dinglitangking@gmail.com">联系邮箱</a>
+      </span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="bib-modal" role="dialog" aria-modal="true" aria-labelledby="bib-title">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="bib-title">BibTeX 引用</strong>
+        <button class="btn" id="bib-close" type="button">关闭</button>
+      </div>
+      <pre id="bib-content"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="bib-copy" type="button">复制 BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATS = [
+      ["all", "全部学科"],
+      ["combinatorics", "组合、图论与离散几何"],
+      ["number_theory", "数论与序列理论"],
+      ["algebra", "代数、群论与代数几何"],
+      ["topology", "拓扑与微分几何"],
+      ["analysis", "分析与对称空间几何"],
+      ["probability", "概率论与随机图"],
+      ["order_linal", "序理论、范畴论与数值线性代数"]
+    ];
+    let state = { papers: [], cat: "all", kind: "all", q: "" };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function makeBib(p) {
+      const key = "litangking2026_" + p.id.replace(/[^a-zA-Z0-9]/g, "_");
+      const authors = p.authors.join(" and ");
+      return `@misc{${key},\n` +
+        `  author       = {${authors}},\n` +
+        `  title        = {{${p.title}}},\n` +
+        `  month        = dec,\n` +
+        `  year         = 2026,\n` +
+        `  publisher    = {Zenodo},\n` +
+        `  version      = {1.0.0},\n` +
+        `  doi          = {${p.doi}},\n` +
+        `  url          = {https://doi.org/${p.doi}}\n` +
+        `}`;
+    }
+
+    function render() {
+      const q = state.q.trim().toLowerCase();
+      const filtered = state.papers.filter(p => {
+        if (state.cat !== "all" && p.category !== state.cat) return false;
+        if (state.kind !== "all" && p.kind !== state.kind) return false;
+        if (q) {
+          const hay = (p.id + " " + p.title + " " + p.summary_zh + " " + p.doi + " " + p.slug + " " + p.category_zh).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("count-line").textContent = `显示 ${filtered.length} / ${state.papers.length} 篇预印本（按 Lean 4 代码体量降序）`;
+      const list = document.getElementById("paper-list");
+      list.innerHTML = filtered.map(p => {
+        const isDis = p.kind === "disproof";
+        return `<article class="paper">
+          <div class="paper-top">
+            <span class="pid">${esc(p.id)}</span>
+            <span class="tag ${isDis ? "tag-disproof" : "tag-proof"}">${isDis ? "反例" : "证明"}</span>
+            <span class="tag tag-cat">${esc(p.category_zh)}</span>
+            <span class="paper-stats">${p.pages}p · ${p.lean_lines.toLocaleString()}L · ${p.author_count} 作者</span>
+          </div>
+          <div class="paper-title">${esc(p.title)}</div>
+          <p class="paper-zh">${esc(p.summary_zh)}</p>
+          <div class="paper-links">
+            <a href="${esc(p.zenodo_url)}" target="_blank" rel="noopener">Zenodo ${esc(p.doi)}</a>
+            <a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">PDF</a>
+            <a href="${esc(p.github_url)}" target="_blank" rel="noopener">GitHub 源码</a>
+            <a href="${esc(p.source_url)}" target="_blank" rel="noopener">原问题</a>
+            <button class="bib-btn" type="button" data-id="${esc(p.id)}">BibTeX</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      list.querySelectorAll(".bib-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = state.papers.find(x => x.id === btn.dataset.id);
+          if (!p) return;
+          document.getElementById("bib-title").textContent = `BibTeX · ${p.id}`;
+          document.getElementById("bib-content").textContent = makeBib(p);
+          document.getElementById("bib-copy").textContent = "复制 BibTeX";
+          document.getElementById("bib-modal").classList.add("open");
+        });
+      });
+    }
+
+    async function init() {
+      const resp = await fetch("papers.json");
+      const data = await resp.json();
+      state.papers = data.papers.slice().sort((a, b) => b.lean_lines - a.lean_lines);
+      document.getElementById("summary-bar").innerHTML =
+        `<span>当前归档：<strong>${data.total_papers}</strong> 篇预印本（${data.proofs} 篇证明 / ${data.disproofs} 篇反例）</span>` +
+        `<span>Lean 4 源码：<strong>${data.total_lean_lines.toLocaleString()}</strong> 行 · 共 ${data.total_pages} 页</span>` +
+        `<span>更新于 ${esc(data.updated)}</span>` +
+        `<a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub 索引仓</a>` +
+        `<a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">通讯 ORCID</a>`;
+
+      const catBar = document.getElementById("cat-bar");
+      catBar.innerHTML = CATS.map(([k, label]) => {
+        const cnt = k === "all" ? state.papers.length : state.papers.filter(p => p.category === k).length;
+        return `<button class="cat-btn ${k === "all" ? "active" : ""}" data-cat="${k}" type="button">${label} (${cnt})</button>`;
+      }).join("");
+
+      catBar.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.cat = btn.dataset.cat;
+          catBar.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      document.querySelectorAll(".kind-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.kind = btn.dataset.kind;
+          document.querySelectorAll(".kind-btn").forEach(b => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      document.getElementById("search").addEventListener("input", e => {
+        state.q = e.target.value;
+        render();
+      });
+
+      const modal = document.getElementById("bib-modal");
+      document.getElementById("bib-close").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("bib-copy").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(document.getElementById("bib-content").textContent);
+        document.getElementById("bib-copy").textContent = "已复制";
+      });
+
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
