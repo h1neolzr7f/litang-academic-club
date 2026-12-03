@@ -726,7 +726,7 @@
     {
       "id": "mo-138495",
       "slug": "monsky-trace-zero-mod2-power-series",
-      "title": "A Formally Verified Disproof of Monsky's Question on Trace-Zero Mod-Two Power Series via an Eisenstein Involution and Field-Norm Obstruction",
+      "title": "A Formally Verified Disproof of the Disjoint Formalization of Monsky's Question on Trace-Zero Mod-Two Power Series (OMA.S_mo_138495)",
       "summary_zh": "在 N=3 处以 g = G₃F² 与 Eisenstein 对合给出 Monsky 模 2 零迹幂级数不相交陈述的反例",
       "category": "algebra",
       "category_zh": "代数、群论与代数几何",

@@ -358,6 +358,11 @@ def main():
         tier_counts[tier] += 1
         zh_lbl, en_lbl = TIER_LABELS[tier]
 
+        if pid == "mo-138495":
+            p["title"] = (
+                "A Formally Verified Disproof of the Disjoint Formalization of Monsky's Question "
+                "on Trace-Zero Mod-Two Power Series (OMA.S_mo_138495)"
+            )
         p["tier"] = tier
         p["tier_label_zh"] = zh_lbl
         p["tier_label_en"] = en_lbl
