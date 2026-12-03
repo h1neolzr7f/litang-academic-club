@@ -3,6 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Online Index](https://img.shields.io/badge/Index-GitHub%20Pages-2f6f4e.svg)](https://h1neolzr7f.github.io/litang-academic-club/)
+[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)
 
 这里是 **理塘学术俱乐部（Litang Academic Club）** 的形式化数学笔记与预印本索引仓库。
 
@@ -11,6 +12,7 @@
 <sub>A small independent group writing Lean 4 formalization notes and companion verification scripts for open or unformalized problems from MathOverflow and OEIS, archived as open-access Zenodo preprints for community inspection and reuse.</sub>
 
 - **在线检索页（支持按学科筛选与一键复制 BibTeX）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)
+- **Zenodo 官方合集主页（CERN）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)
 - **当前归档**：37 篇 Zenodo 预印本（24 篇正面证明、13 篇反例，共 37,605 行 Lean 4 代码、395 页 PDF）
 - **通讯联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）
 
