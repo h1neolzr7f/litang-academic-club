@@ -32,7 +32,7 @@ These 10 works (8 unanswered MathOverflow/OEIS open problems + 2 major self-cont
 - Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml
 - DEVIATIONS.md: https://github.com/h1neolzr7f/hamming-h46-metric-dimension/blob/main/DEVIATIONS.md
 - DOI: https://doi.org/10.5281/zenodo.24770116 | GitHub: https://github.com/h1neolzr7f/hamming-h46-metric-dimension | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186434
-- Proof SHA-256: `aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee` | Frozen Statement SHA-256: `d794a4c61e7fa048ae9afeecb685292ce419026735a3f7344d98e3bdfbbe69fd`
+- Proof SHA-256: `aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee` | Frozen Statement SHA-256: `76ce9816f97752e117f78bbd55e347c74b4f751522e112770233a99454e02082`
 - Frozen Lean 4 Main Theorem:
 ```lean
 theorem main : IsLeast {k : ℕ | ∃ S : Finset Word, S.card = k ∧ Resolves S} 10 := by

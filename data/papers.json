@@ -54,7 +54,7 @@
       "lean_ci_workflow": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml/badge.svg",
       "deviations_url": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/blob/main/DEVIATIONS.md",
-      "statement_sha256": "d794a4c61e7fa048ae9afeecb685292ce419026735a3f7344d98e3bdfbbe69fd"
+      "statement_sha256": "76ce9816f97752e117f78bbd55e347c74b4f751522e112770233a99454e02082"
     },
     {
       "id": "mo-110769",

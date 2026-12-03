@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRATCH = os.path.dirname(ROOT)
@@ -289,7 +290,8 @@ def extract_statement_info(slug: str):
     stmt_dir = os.path.join(rdir, "lean", "OMAStatements")
     stmt_file = sorted(os.listdir(stmt_dir))[0]
     stmt_path = os.path.join(stmt_dir, stmt_file)
-    stmt_raw = open(stmt_path, "rb").read()
+    stmt_rel = f"lean/OMAStatements/{stmt_file}"
+    stmt_raw = subprocess.check_output(["git", "show", f"HEAD:{stmt_rel}"], cwd=rdir)
     stmt_sha256 = hashlib.sha256(stmt_raw).hexdigest()
     stmt_txt = stmt_raw.decode("utf-8")
     rm_txt = open(os.path.join(rdir, "README.md"), encoding="utf-8").read()
