@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Enrich data/papers.json with curated tiers, statement audits, Lean signatures, and CI metadata."""
+import hashlib
 import json
 import os
 import re
@@ -288,7 +289,9 @@ def extract_statement_info(slug: str):
     stmt_dir = os.path.join(rdir, "lean", "OMAStatements")
     stmt_file = sorted(os.listdir(stmt_dir))[0]
     stmt_path = os.path.join(stmt_dir, stmt_file)
-    stmt_txt = open(stmt_path, encoding="utf-8").read()
+    stmt_raw = open(stmt_path, "rb").read()
+    stmt_sha256 = hashlib.sha256(stmt_raw).hexdigest()
+    stmt_txt = stmt_raw.decode("utf-8")
     rm_txt = open(os.path.join(rdir, "README.md"), encoding="utf-8").read()
 
     # Statement author
@@ -327,6 +330,7 @@ def extract_statement_info(slug: str):
 
     return {
         "statement_file": f"lean/OMAStatements/{stmt_file}",
+        "statement_sha256": stmt_sha256,
         "statement_author": author,
         "statement_lean": thm_lean,
         "lean_toolchain": tc,
@@ -358,28 +362,24 @@ def main():
         p["scope_audit"] = meta["scope_audit"]
         p["proof_technique_en"] = meta["proof_technique_en"]
         p["statement_file"] = sinfo["statement_file"]
+        p["statement_sha256"] = sinfo["statement_sha256"]
         p["statement_author"] = sinfo["statement_author"]
         p["statement_lean"] = sinfo["statement_lean"]
         p["lean_toolchain"] = sinfo["lean_toolchain"]
         p["mathlib_rev"] = sinfo["mathlib_rev"]
-
-        if tier == "flagship":
-            p["lean_ci_workflow"] = f"{p['github_url']}/actions/workflows/lean-verify.yml"
-            p["lean_ci_badge"] = f"{p['github_url']}/actions/workflows/lean-verify.yml/badge.svg"
-            p["deviations_url"] = f"{p['github_url']}/blob/main/DEVIATIONS.md"
-        else:
-            p["lean_ci_workflow"] = None
-            p["lean_ci_badge"] = None
-            p["deviations_url"] = None
+        p["lean_ci_workflow"] = f"{p['github_url']}/actions/workflows/lean-verify.yml"
+        p["lean_ci_badge"] = f"{p['github_url']}/actions/workflows/lean-verify.yml/badge.svg"
+        p["deviations_url"] = f"{p['github_url']}/blob/main/DEVIATIONS.md"
 
     data["updated"] = "2026-12-04"
     data["tier_counts"] = tier_counts
     data["methodology_disclosure"] = (
         "Human problem curation and verification paired with AI-assisted proof exploration, "
         "Lean 4 formalization, and manuscript drafting. Mathematical validity does not rely on any LLM output: "
-        "all 37 target statements are third-party frozen definitions from lefttosolve2/open-math-agents, "
-        "the 10 Selected Highlights run live Lean 4.33.1 + Mathlib kernel compilation & axiom audits on GitHub Actions, "
-        "and all 37 repositories carry independent zero-dependency Python verification scripts."
+        "all 37 target statements are third-party frozen definitions from lefttosolve2/open-math-agents "
+        "(with frozen statement SHA-256 hashes verified in catalog CI), all 37 repositories run live Lean 4.33.1 + Mathlib "
+        "kernel compilation & #print axioms audits on GitHub-hosted Ubuntu runners, and all 37 repositories carry "
+        "DEVIATIONS.md statement audits and independent zero-dependency Python verification scripts."
     )
 
     with open(DATA_PATH, "w", encoding="utf-8") as fp:

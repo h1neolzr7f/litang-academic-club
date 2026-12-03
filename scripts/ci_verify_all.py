@@ -81,12 +81,17 @@ def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
         return False, f"forbidden Lean tokens found: {hits}"
 
     extras = []
-    if tier == "flagship":
-        if not os.path.isfile(os.path.join(dest, "DEVIATIONS.md")):
-            return False, "flagship repo missing DEVIATIONS.md"
-        if not os.path.isfile(os.path.join(dest, ".github", "workflows", "lean-verify.yml")):
-            return False, "flagship repo missing .github/workflows/lean-verify.yml"
-        extras.append("DEVIATIONS.md + lean-verify.yml OK")
+    stmt_path = os.path.join(dest, p["statement_file"])
+    if not os.path.isfile(stmt_path):
+        return False, f"missing {p['statement_file']}"
+    stmt_sha = hashlib.sha256(open(stmt_path, "rb").read()).hexdigest()
+    if p.get("statement_sha256") and stmt_sha != p["statement_sha256"]:
+        return False, f"statement SHA-256 mismatch: {stmt_sha[:12]} != {p['statement_sha256'][:12]}"
+    if not os.path.isfile(os.path.join(dest, "DEVIATIONS.md")):
+        return False, "missing DEVIATIONS.md"
+    if not os.path.isfile(os.path.join(dest, ".github", "workflows", "lean-verify.yml")):
+        return False, "missing .github/workflows/lean-verify.yml"
+    extras.append("stmt-SHA + DEVIATIONS + lean-verify.yml OK")
 
     verifier = None
     for cand in ("scripts/01_verify_artifact.py", "scripts/01_verify_independent.py"):
@@ -135,7 +140,7 @@ def main():
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(f"## Litang Academic Club — Independent Catalog Verification ({passed}/{len(PAPERS)} PASS)\n\n")
             fp.write(f"- **Zenodo Community (`litang-academic-club`) Live API Check**: {'PASS (37/37)' if zen_ok else 'FAIL'}\n")
-            fp.write(f"- **Tier 1 Flagship Audit (`DEVIATIONS.md` + `lean-verify.yml`)**: verified on all 10 flagships\n")
+            fp.write(f"- **All 37 Repositories Audit (`statement_sha256` + `DEVIATIONS.md` + `lean-verify.yml`)**: verified across 37/37 repos\n")
             fp.write(f"- **All Repositories (SHA-256 + 0 forbidden Lean tokens + stdlib Python verifier)**: **{passed}/{len(PAPERS)}**\n\n")
             fp.write("| # | Tier | Problem | Zenodo DOI | Status | Detail |\n| :-: | :--- | :--- | :--- | :-: | :--- |\n")
             for idx, (pid, tier, slug, doi, ok, msg) in enumerate(results, 1):

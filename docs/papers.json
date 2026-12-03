@@ -53,7 +53,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension/blob/main/DEVIATIONS.md",
+      "statement_sha256": "d794a4c61e7fa048ae9afeecb685292ce419026735a3f7344d98e3bdfbbe69fd"
     },
     {
       "id": "mo-110769",
@@ -100,7 +101,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/balanced-bucket-permutations/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/balanced-bucket-permutations/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/balanced-bucket-permutations/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/balanced-bucket-permutations/blob/main/DEVIATIONS.md",
+      "statement_sha256": "422bf50939ae82ad29874e3a9ef159544c07deb8b34009dee3990ee51abbeaa2"
     },
     {
       "id": "mo-474314",
@@ -147,7 +149,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/blob/main/DEVIATIONS.md",
+      "statement_sha256": "a7f1edb1e01cabfd167c93be07492c7e04d5842c4462076ab2982f79cd80af24"
     },
     {
       "id": "mo-497814",
@@ -194,7 +197,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/steenrod-adem-tail-index/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/steenrod-adem-tail-index/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/steenrod-adem-tail-index/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/steenrod-adem-tail-index/blob/main/DEVIATIONS.md",
+      "statement_sha256": "4306357898b156bbceeae4ded47978db92afc915b5ae22bba3a81aa43d954b46"
     },
     {
       "id": "mo-375886",
@@ -241,7 +245,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/blob/main/DEVIATIONS.md",
+      "statement_sha256": "ad54f5fe06ffdc63913b714957b6495cd49c79a78882b6d0fded91796edb06f7"
     },
     {
       "id": "mo-131310",
@@ -286,9 +291,10 @@
       "statement_lean": "theorem main :\n  (∀ (p : ℕ → ℝ), (∀ᶠ n in atTop, 0 ≤ p n ∧ p n ≤ 1) →\n    Tendsto (fun n : ℕ => (n:ℝ)*p n) atTop atTop →\n    ∀ ε : ℝ, 0 < ε → Tendsto (cutProbability p ε) atTop (𝓝 1)) ∧\n  (∀ (r : ℕ), 0 < r → ∀ ε : ℝ, 0 < ε →\n    Tendsto (cutProbability (CutLimit.log_prob r) ε) atTop (𝓝 1)) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/random-graph-local-edge-connectivity/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/random-graph-local-edge-connectivity/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/random-graph-local-edge-connectivity/blob/main/DEVIATIONS.md",
+      "statement_sha256": "2db05216974ffee399a6904e18d75af7dc6f53f19a927d87569bd8d1fa0be47f"
     },
     {
       "id": "mo-467022",
@@ -333,9 +339,10 @@
       "statement_lean": "theorem main :\n    ∀ n d : ℕ, 2 ≤ n → ∃ c : ℝ, 0 < c ∧ ∃ c' : ℝ,\n      ∀ P : MvPolynomial (Fin n) ℝ, P.totalDegree = d →\n        variance (evalS P) (unifSphere n) = 1 →\n        ∀ ε : ℝ, 0 ≤ ε →\n          ((unifSphere n) {x | |evalS P x| ≤ ε}).toReal ≤ c' * ε ^ c := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/blob/main/DEVIATIONS.md",
+      "statement_sha256": "b0fd90205354dfc368ab6f1d3c29319d814d8d9e140bd7fb473d1f510d0c4df9"
     },
     {
       "id": "mo-430056",
@@ -380,9 +387,10 @@
       "statement_lean": "theorem main :\n    ∀ (n : ℕ) (D : Fin n → Set S2), (∀ i, IsClosedDisk (D i)) →\n      ∀ x y : S2, x ∉ (⋃ i, interior (D i)) → y ∉ (⋃ i, interior (D i)) →\n        (connectedComponentIn (⋃ i, interior (D i))ᶜ x =\n            connectedComponentIn (⋃ i, interior (D i))ᶜ y ↔\n          ¬ ∃ C : Set S2, IsJordanCurve C ∧ C ⊆ (⋃ i, interior (D i)) ∧ Separates C x y) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/sphere-disk-complement-jordan/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/sphere-disk-complement-jordan/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/sphere-disk-complement-jordan/blob/main/DEVIATIONS.md",
+      "statement_sha256": "2f821081537955132407309755e6d5bdc871a3a6da9ce4a6fced86ca64bbcf3c"
     },
     {
       "id": "mo-297137",
@@ -427,9 +435,10 @@
       "statement_lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    IsGreatest\n      {θ : ℝ | ∃ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n ∧ θ = smallestAngle S}\n      (Real.pi / n) ∧\n    ∀ S : Finset (EuclideanSpace ℝ (Fin 2)), S.card = n →\n      smallestAngle S = Real.pi / n → IsRegularPolygon n S := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/planar-point-sets-minimum-angle/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/planar-point-sets-minimum-angle/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/planar-point-sets-minimum-angle/blob/main/DEVIATIONS.md",
+      "statement_sha256": "3bc4acd16c6d7c55ba66124aa1a142584f53b0308e17537e32993cd918530b47"
     },
     {
       "id": "oeis-a205532",
@@ -476,7 +485,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/oeis-a205532-prime-records/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/oeis-a205532-prime-records/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/oeis-a205532-prime-records/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/oeis-a205532-prime-records/blob/main/DEVIATIONS.md",
+      "statement_sha256": "36bf8f8262325286ba5aff956058b587946ff8af35a30afa90fea034128ee5eb"
     },
     {
       "id": "mo-173212",
@@ -521,9 +531,10 @@
       "statement_lean": "theorem main :\n    ∀ m : ℕ, 4 ≤ m → Even m → ∀ t : Fin m → ℝ, (∀ i, 0 < t i) →\n      Tendsto (fun p : ℝ × ℝ => (p.2 + 1) ^ (m / 2) * f m p.1 p.2 t)\n        (𝓝[{p : ℝ × ℝ | -1 < p.2}] ((0 : ℝ), (-1 : ℝ))) (𝓝 (C t)) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics/blob/main/DEVIATIONS.md",
+      "statement_sha256": "3af20d071a805d1e085e2b457c8d135b007e292d4425d8737bf754076b32ef4d"
     },
     {
       "id": "mo-339700",
@@ -568,9 +579,10 @@
       "statement_lean": "theorem main :\n    ∃ F : Set ℕ → Lattice ℕ,\n      (∀ s, @IntervalIsomorphic ℕ (F s)) ∧\n      ∀ s t, s ≠ t →\n        IsEmpty (@OrderIso ℕ ℕ (F s).toLE (F t).toLE) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices/blob/main/DEVIATIONS.md",
+      "statement_sha256": "c21d9bea33388758510e29e4c79ec754cdfc208835fd65811c845b60fcc9fa4e"
     },
     {
       "id": "oeis-a035319",
@@ -617,7 +629,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/blob/main/DEVIATIONS.md",
+      "statement_sha256": "7aa0790d39ee04d70c2c3033312900bf36fbf84a79a343dcc5da88ddacd031ca"
     },
     {
       "id": "mo-443843",
@@ -663,9 +676,10 @@
       "statement_lean": "theorem main : ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g],\n    LieAlgebra.radical ℂ g = ⊥ → ∀ n : LieSubalgebra ℂ g, Maximal Unipotent n →\n    ∀ (N : Type) [AddCommGroup N] [Module ℂ N] [FiniteDimensional ℂ N]\n      (ρ : n →ₗ⁅ℂ⁆ Module.End ℂ N), (∀ x, IsNilpotent (ρ x)) →\n    ∃ (M : Type) (_ : AddCommGroup M) (_ : Module ℂ M) (_ : FiniteDimensional ℂ M)\n      (σ : g →ₗ⁅ℂ⁆ Module.End ℂ M) (j : N →ₗ[ℂ] M) (p : M →ₗ[ℂ] N),\n      p.comp j = LinearMap.id ∧ ∀ x : n,\n        (σ (x : g)).comp j = j.comp (ρ x) ∧ p.comp (σ (x : g)) = (ρ x).comp p := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/unipotent-restriction-direct-summands/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/unipotent-restriction-direct-summands/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/unipotent-restriction-direct-summands/blob/main/DEVIATIONS.md",
+      "statement_sha256": "1b02aa632e6240aa686841076b7af7043107635ad690772e9623d60c3e09fb4b"
     },
     {
       "id": "mo-138495",
@@ -711,9 +725,10 @@
       "statement_lean": "theorem main :\n    ∀ N : ℕ, N.Prime → Odd N →\n      {g : Series | traceZero N g} =\n        {g : Series | ∃ a b : Series,\n          oddIntegral N a ∧ supportedOn N IsSquare a ∧\n          oddIntegral N b ∧ supportedOn N (fun r ↦ ¬ IsSquare r) b ∧ a + b = g} := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series/blob/main/DEVIATIONS.md",
+      "statement_sha256": "14cbf62e87eaf993d83777ccdb00841b27e46795bb47d78e384e80a4d94cb349"
     },
     {
       "id": "mo-156682",
@@ -761,7 +776,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/blob/main/DEVIATIONS.md",
+      "statement_sha256": "d12aad5d35ba2c172fc5330024de1f36456c8f5b02a98c6ab10b28c36151f8e0"
     },
     {
       "id": "mo-433260",
@@ -807,9 +823,10 @@
       "statement_lean": "theorem main :\n    ∃ q : ℕ, 2 ≤ q ∧\n      ∃ (big : Inc (size (q^2))) (small : Inc (size q))\n        (points lines : Fin (size q) → Fin (size (q^2)))\n        (σ α : Equiv.Perm (Fin (size (q^2)))),\n        isPlane big ∧ isPlane small ∧ Function.Injective points ∧ Function.Injective lines ∧\n        (∀ l p, small l p = big (lines l) (points p)) ∧\n        σ ≠ α ∧ fixes big points σ ∧ fixes big points α := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/baer-involutions-same-plane/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/baer-involutions-same-plane/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/baer-involutions-same-plane/blob/main/DEVIATIONS.md",
+      "statement_sha256": "2806e6280a7be79e80b2a00c5acc6a67a336bc0e9431603eb71022f9b3ae361b"
     },
     {
       "id": "mo-423475",
@@ -855,9 +872,10 @@
       "statement_lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n → ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M],\n      ∃ f : M → EuclideanSpace ℝ (Fin 2), ContMDiff (𝓡 n) (𝓡 2) ∞ f ∧\n        ∀ x : M, mfderiv (𝓡 n) (𝓡 2) f x ≠ 0 := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2/blob/main/DEVIATIONS.md",
+      "statement_sha256": "a12efe5511e8ee08a5eebb06fef162351f0d9bef670f9394e8ace138dde8ab63"
     },
     {
       "id": "oeis-a172470",
@@ -905,7 +923,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/oeis-a172470-three-gaps/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/oeis-a172470-three-gaps/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/oeis-a172470-three-gaps/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/oeis-a172470-three-gaps/blob/main/DEVIATIONS.md",
+      "statement_sha256": "177c4e82a8126282b2c21af97c1de3f2c74d14f55993d325fa58ac68e0db78fc"
     },
     {
       "id": "mo-415983",
@@ -951,9 +970,10 @@
       "statement_lean": "theorem main : ∀ (n m : ℕ) (V : Submodule ℝ (Fin n → ℝ)),\n    Module.finrank ℝ V = m → (1 : Fin n → ℝ) ∈ V →\n    (Set.extremePoints ℝ (Set.Icc (0 : Fin n → ℝ) 1 ∩ (V : Set (Fin n → ℝ)))).encard ≤\n      ((2 + n.choose m * (2 ^ m - 2) : ℕ) : ℕ∞) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/blob/main/DEVIATIONS.md",
+      "statement_sha256": "10f349ff518d83d969c094cd4bfef250860606d3dbd41b8d04f16260bf3a1aed"
     },
     {
       "id": "mo-499500",
@@ -1001,7 +1021,8 @@
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean_ci_workflow": "https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/actions/workflows/lean-verify.yml",
       "lean_ci_badge": "https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/actions/workflows/lean-verify.yml/badge.svg",
-      "deviations_url": "https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/blob/main/DEVIATIONS.md"
+      "deviations_url": "https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/blob/main/DEVIATIONS.md",
+      "statement_sha256": "ea047eb23a658de46fce5a40b58fbfda8cc3465977f6ff75301f70c932edf1df"
     },
     {
       "id": "mo-447546",
@@ -1048,9 +1069,10 @@
       "statement_lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y]\n      [ParacompactSpace X] [ParacompactSpace Y],\n      locallyWeaklyContractible X → locallyWeaklyContractible Y →\n      ∀ (f : X → Y), IsProperMap f → ∀ (y : Y) (V : Set Y), IsOpen V → y ∈ V →\n        ∃ U : Set Y, IsOpen U ∧ y ∈ U ∧ U ⊆ V ∧\n          sameWeakType (TopCat.of (f ⁻¹' U : Set X)) (TopCat.of (f ⁻¹' {y} : Set X)) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "e266d4c07a50a3e42932fb8707e05af42609d6fd96c9b10af717910c3a57ca5d"
     },
     {
       "id": "mo-281713",
@@ -1097,9 +1119,10 @@
       "statement_lean": "theorem main : ∀ (n : ℕ) (A B : Mat n) (ε : ℝ), 0 ≤ A → 0 ≤ B →\n    ‖A‖ < 1 → ‖B‖ < 1 → 0 ≤ ε → ε < 1 →\n    (1 - ε) • (1 - B) ≤ 1 - A → 1 - A ≤ (1 + ε) • (1 - B) →\n    ∀ t : ℕ,\n      let g := gamma (partialSum A t) (partialSum B t)\n      let gTop := gamma (totalSum A) (totalSum B)\n      IsLeast (scales (partialSum A t) (partialSum B t)) g ∧\n      IsLeast (scales (totalSum A) (totalSum B)) gTop ∧\n      (1 - ‖A‖ ^ (t + 1)) * gTop ≤ g ∧ g ≤ gTop / (1 - ‖B‖ ^ (t + 1)) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner/blob/main/DEVIATIONS.md",
+      "statement_sha256": "bd6de7acb87842171703dc19b861a78a5bfbeaf6149a4d9c014840b7c9863005"
     },
     {
       "id": "mo-143065",
@@ -1146,9 +1169,10 @@
       "statement_lean": "theorem main :\n    IsDomain O ∧\n    (∀ z : O, 0 ≤ N z ∧ (N z = 0 ↔ z = 0)) ∧\n    (∀ a b : O, b ≠ 0 → ∃ q r : O, a = q * b + r ∧ N r < N b) ∧\n    Chain false A B 5 ∧ (∀ k, Chain false A B k → 5 ≤ k) ∧\n    Chain true A B 6 ∧ (∀ k, Chain true A B k → k = 6) := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal/blob/main/DEVIATIONS.md",
+      "statement_sha256": "bf789021a58a306fadf62883f96347800158e7d464d1108a9234212f5e468da4"
     },
     {
       "id": "mo-124897",
@@ -1195,9 +1219,10 @@
       "statement_lean": "theorem main : ∀ (A : Type) [CommRing A] [Algebra ℂ A] [Algebra.FiniteType ℂ A] [IsReduced A]\n    (D : Derivation ℂ A A), IsLocallyNilpotentDer D →\n    ∀ S : ℕ → Submodule ℂ A, IsGradedSubalgebra D S →\n      ∃ B : Subalgebra ℂ A, (∀ b ∈ B, D b ∈ B) ∧ ∀ i, grOf D B i = S i := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "d2542b6e21a1d5a284e236b8a1da39032f48e6df9c00d5140208f06f9d15933c"
     },
     {
       "id": "mo-331407",
@@ -1244,9 +1269,10 @@
       "statement_lean": "theorem main : ∀ (n : ℕ) (t u : ℝ),\n    2 ≤ n → 0 < t → t < 1 → 0 < u → u < 1 →\n    |iteratedDeriv n (f n t) u| ≤ bound n t u := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/blob/main/DEVIATIONS.md",
+      "statement_sha256": "33d6e4d2fd7be4286a6a5f7fb0f2de2293bb9c97ce1cd8d2f50b17c4646ac5cc"
     },
     {
       "id": "mo-261580",
@@ -1293,9 +1319,10 @@
       "statement_lean": "theorem main : ∀ (a b : List ℝ), 0 < b.length → b.length < a.length →\n    (∀ r ∈ a, 0 < r) → (∀ r ∈ b, 0 < r) →\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X Y X' Y' : Ω → ℝ),\n    Measurable X → Measurable Y → Measurable X' → Measurable Y' →\n    μ.map X = hypoexp a → μ.map Y = hypoexp b →\n    μ.map X' = hypoexp a → μ.map Y' = hypoexp b →\n    (∀ ω, Y ω < X ω) → (∀ ω, Y' ω < X' ω) →\n    μ.map (fun ω => X ω - Y ω) = μ.map (fun ω => X' ω - Y' ω) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "a75e51b0bb8dc3d672a12e3880c43b5bc656752caff2b4283eac9e68dbb7c010"
     },
     {
       "id": "mo-182129",
@@ -1342,9 +1369,10 @@
       "statement_lean": "theorem main :\n    ∀ (n k : ℕ), 1 ≤ k →\n      ∀ (V : Set (Coord n)), IsOpen V →\n        ∀ (ω : Coord n → Form n k),\n          (∀ (m : ℕ), m ≤ k →\n            ∀ (U : Set (Coord m)), IsOpen U →\n              ∀ (f : Coord m → Coord n), ContDiffOn ℝ ⊤ f U → Set.MapsTo f U V →\n                ContDiffOn ℝ ⊤\n                  (fun p => (ω (f p)).compContinuousLinearMap (fderivWithin ℝ f U p)) U) →\n          ContDiffOn ℝ ⊤ ω V := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490"
     },
     {
       "id": "mo-484164",
@@ -1391,9 +1419,10 @@
       "statement_lean": "theorem main : (∀ (K : Type) [Field K] [IsAlgClosed K] (u v : Kˣ × Kˣ),\n    fullOrbit u = fullOrbit v) ∧ ¬ FiniteFixedOrbits := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness/blob/main/DEVIATIONS.md",
+      "statement_sha256": "a7f593693235ecf58b2f645f994413fb05b4c235a27b21f7e7c7783cae91dee5"
     },
     {
       "id": "mo-480706",
@@ -1440,9 +1469,10 @@
       "statement_lean": "theorem main : ∀ n : ℕ, Odd (n + 1) →\n    letI : DecidableRel (@latticeAdj (n + 1)) := fun u v => inferInstanceAs (Decidable (_ = 1))\n    Nat.card (CornerPaths n) =\n      continuations latticeAdj (Fin.last n, Fin.last n) ((n + 1) ^ 2 - 1)\n        (0, 0) (univ.erase (0, 0)) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths/blob/main/DEVIATIONS.md",
+      "statement_sha256": "7e0281f8c61f2dc3edb0c331d54a7fde6df7b12b4b91525f6fe5f74464a83cec"
     },
     {
       "id": "mo-271194",
@@ -1489,9 +1519,10 @@
       "statement_lean": "theorem main :\n    ∀ (t : ℕ) (c r : Fin (t + 1) → ℂ)\n      (_hc : ∀ i, IsAlgebraic ℚ (c i)) (_hr : ∀ i, IsAlgebraic ℚ (r i))\n      (j : Fin (t + 1)) (hj : r j ≠ 0)\n      (s : Finset (ℕ × ℕ)),\n      {n | recurrence c r n = 0} =\n        ⋃ p ∈ (s : Set (ℕ × ℕ)), Set.range (fun k : ℕ => p.1 + p.2 * k) →\n      Set.Finite {P : ℙ ℂ (Fin (t + 1) → ℂ) |\n        ∃ n d : ℕ, 0 < d ∧ d ∣ n ∧ recurrence c r n = 0 ∧\n          (∀ A : Finset (Fin (t + 1)), A.Nonempty → A ≠ Finset.univ →\n            ∑ i ∈ A, c i * (r i ^ (n / d)) ^ d ≠ 0) ∧\n          P = Projectivization.mk ℂ (fun i => r i ^ (n / d))\n            (fun h => (pow_ne_zero _ hj) (congrFun h j))} := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/blob/main/DEVIATIONS.md",
+      "statement_sha256": "949288913274fe399ade0adb14e08dab322c73123f8f62fd8ba11038165672fa"
     },
     {
       "id": "mo-92533",
@@ -1538,9 +1569,10 @@
       "statement_lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (μ : Measure (Rot n))\n    [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] (f : V n → ℂ),\n    Integrable f →\n    (∀ ε : ℝ, 0 < ε → ∃ (m : ℕ) (c : Fin m → ℂ) (v : Fin m → V n),\n      (∫ x, ‖radial μ f x - ∑ j, c j * f (x + v j)‖) < ε) →\n    ∀ ξ : V n, fourier f ξ ≠ 0 := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "80fd709c529a8f4f9c897a728018755bdf9e5a1d3ed0536f3fd4409bbfa767c2"
     },
     {
       "id": "mo-441514",
@@ -1587,9 +1619,10 @@
       "statement_lean": "theorem main : ∀ (P : Signature) (M : PolyMonad P), HasQuine M → IsFree M := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "2e129691786e0caaba50026b2489248ee8f7ba632810ec733687e9ede5a92b23"
     },
     {
       "id": "mo-499696",
@@ -1636,9 +1669,10 @@
       "statement_lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X], CompactSpace X →\n      ∀ C : Set X, Constructible C ↔ GloballyConstructible C := by\n  sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "1242cfd94b477cc2704cb5f1b0de3b23262a95973f87640d59f69e47b9f118d1"
     },
     {
       "id": "mo-460923",
@@ -1685,9 +1719,10 @@
       "statement_lean": "theorem main : ∀ (n : ℕ) (A M : Mat n), A.det = 1 → InSymmetricSpace M →\n    distance 1 (A * 1 * A.transpose) ≤ distance M (A * M * A.transpose) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof/blob/main/DEVIATIONS.md",
+      "statement_sha256": "db0661ad923f9bd5acbd9b640eae2b1abc8519abd73e397bf06d77fb3daf16af"
     },
     {
       "id": "mo-368779",
@@ -1734,9 +1769,10 @@
       "statement_lean": "theorem main : ∀ (n N : ℕ) (A B : Finset (Fin n)), A.Nonempty → B.Nonempty →\n    A.card = B.card → n ≤ N →\n    ((best A B N = none ↔ ¬ ∃ E, Feasible A B N E) ∧\n      ∀ E ∈ best A B N, Feasible A B N E ∧\n        ∀ F, Feasible A B N F → interactions F ≤ interactions E) := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/directed-graph-reachability-interactions/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/directed-graph-reachability-interactions/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/directed-graph-reachability-interactions/blob/main/DEVIATIONS.md",
+      "statement_sha256": "20459b8872cef3b611c73a34d824b5c5e3efaf2b063626b9fcf7ab52442aad9f"
     },
     {
       "id": "mo-26365",
@@ -1783,9 +1819,10 @@
       "statement_lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ),\n    (∀ i, A i i ≠ 0) →\n    (∀ x, convergesFrom (jacobi A b) x) →\n    ∀ x, (∀ i, 0 ≤ x i) → convergesFrom (projection ∘ jacobi A b) x := by sorry",
       "lean_toolchain": "leanprover/lean4:v4.33.1",
       "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "lean_ci_workflow": null,
-      "lean_ci_badge": null,
-      "deviations_url": null
+      "lean_ci_workflow": "https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence/actions/workflows/lean-verify.yml",
+      "lean_ci_badge": "https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence/actions/workflows/lean-verify.yml/badge.svg",
+      "deviations_url": "https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence/blob/main/DEVIATIONS.md",
+      "statement_sha256": "25ac8b191558b24ed66b073794a04701b5555e8cbc85072c1ab52e5b0cea96d5"
     }
   ],
   "tier_counts": {
@@ -1793,5 +1830,5 @@
     "formalization": 14,
     "literal_note": 13
   },
-  "methodology_disclosure": "Human problem curation and verification paired with AI-assisted proof exploration, Lean 4 formalization, and manuscript drafting. Mathematical validity does not rely on any LLM output: all 37 target statements are third-party frozen definitions from lefttosolve2/open-math-agents, the 10 Selected Highlights run live Lean 4.33.1 + Mathlib kernel compilation & axiom audits on GitHub Actions, and all 37 repositories carry independent zero-dependency Python verification scripts."
+  "methodology_disclosure": "Human problem curation and verification paired with AI-assisted proof exploration, Lean 4 formalization, and manuscript drafting. Mathematical validity does not rely on any LLM output: all 37 target statements are third-party frozen definitions from lefttosolve2/open-math-agents (with frozen statement SHA-256 hashes verified in catalog CI), all 37 repositories run live Lean 4.33.1 + Mathlib kernel compilation & #print axioms audits on GitHub-hosted Ubuntu runners, and all 37 repositories carry DEVIATIONS.md statement audits and independent zero-dependency Python verification scripts."
 }

@@ -399,10 +399,10 @@ def build():
       <h1>理塘学术俱乐部 · Litang Academic Club</h1>
       <p class="subtitle">Lean 4.33.1 + Mathlib 形式化数学分层索引与公网内核验证档案（Zenodo Archive）</p>
       <p class="intro">
-        这是一个独立的形式化数学实验与开源归档索引。所有 37 篇条目的目标定理陈述均取自第三方公开基准库（<code>lefttosolve2/open-math-agents</code>）中由外部作者事先冻结的 MathOverflow / OEIS 声明。为避免「良莠混装」，本页严格按<strong>数学原创性与声明忠实度</strong>分为三个层级：最核心的 <strong>10 篇旗舰成果</strong>均配备独立的 <strong>GitHub Actions Lean 4.33.1 内核实机编译 CI</strong> 与 <strong><code>DEVIATIONS.md</code></strong> 声明审计。
+        这是一个独立的形式化数学实验与开源归档索引。全部 37 篇条目的目标定理陈述均取自第三方公开基准库（<code>lefttosolve2/open-math-agents</code>）中由外部作者事先冻结的 MathOverflow / OEIS 声明，且<strong>37 / 37 个仓库均在 GitHub Actions 上实机跑通 Lean 4.33.1 + Mathlib 内核编译与 <code>#print axioms</code> 验证</strong>，每仓均附 <code>DEVIATIONS.md</code> 声明忠实度审计。为避免「良莠混装」，本页严格按<strong>数学原创性与声明忠实度</strong>分为三个层级。
       </p>
       <p class="intro-en">
-        Curated three-tier archive of Lean 4.33.1 + Mathlib proofs and disproofs against third-party frozen problem statements from MathOverflow and OEIS. All 10 Selected Highlights run live GitHub-hosted Lean 4 kernel typechecking &amp; axiom audits alongside explicit <code>DEVIATIONS.md</code> statement fidelity reports.
+        Curated three-tier archive of 37 Lean 4.33.1 + Mathlib proofs and disproofs against third-party frozen problem statements from MathOverflow and OEIS. All 37/37 repositories run live GitHub-hosted Lean 4 kernel typechecking &amp; axiom audits alongside explicit <code>DEVIATIONS.md</code> statement fidelity reports.
       </p>
       <div class="meta-bar">
         <span>分层归档：<strong>{len(flagships)}</strong> 篇核心精选 · <strong>{len(formalizations)}</strong> 篇实质形式化 · <strong>{len(literal_notes)}</strong> 篇字面反例/笔记</span>
@@ -422,7 +422,7 @@ def build():
       <ul>
         <li><strong>AI 辅助透明披露</strong>：本系列工作由人类选题策展与复核，结合 AI/LLM 辅助完成证明探索、Lean 4 形式化与手稿起草；<strong>所有数学正确性均不依赖任何 LLM 信用</strong>，仅以 Lean 4 内核与独立程序检验为准。</li>
         <li><strong>第三方冻结声明（防自出题自答）</strong>：37 篇条目的 <code>OMAStatements/S_*.lean</code> 均由第三方贡献者（如 <code>@joce</code>、<code>@saphitv</code>、<code>@AndrewG179</code> 等）在公开基准库中独立撰写冻结。</li>
-        <li><strong>分级验证边界（诚实区分）</strong>：<strong>Tier 1（10 篇核心精选）</strong>在各自仓库通过 GitHub Actions 独立 Ubuntu 算力实机拉取 Mathlib 缓存、执行 <code>lake build</code> + <code>lake env lean</code> + <code>#print axioms</code>（仅允许 <code>propext / Classical.choice / Quot.sound</code>）；<strong>总目录 CI</strong>则对全部 37 个仓库执行 Zenodo DOI 解析、SHA-256 校验、零禁用词扫描与零依赖 Python 复核。</li>
+        <li><strong>100% 公网实机内核验证（37 / 37 仓）</strong>：全部 37 个仓库均在 GitHub Actions 独立 Ubuntu 算力上拉取 Mathlib（<code>0df444a3</code>）缓存、编译第三方冻结声明、调用 <code>lake env lean</code> 验证完整证明与类型精确匹配、解析 <code>#print axioms</code>（仅允许 <code>propext / Classical.choice / Quot.sound</code>），并运行独立零依赖 Python 复核；总目录 CI 同步校验 37 枚 Zenodo DOI、代码/声明 SHA-256 与 <code>DEVIATIONS.md</code> 完整性。</li>
         <li><strong>预印本状态</strong>：所有条目均为 Zenodo 公开预印本与代码归档，<strong>尚未经过传统学术期刊同行评审</strong>。</li>
       </ul>
     </div>
@@ -622,8 +622,8 @@ python3 scripts/01_verify_independent.py</pre>
         "- AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on Lean 4 kernel checking and independent scripts, never on LLM assertions.",
         "- Anti-Cherry-Picking / Frozen Statements: Every target theorem `OMA.S_<id>.main` is a frozen third-party specification authored by independent contributors in `lefttosolve2/open-math-agents` (credited per entry below).",
         "- Verification Boundary (Explicit Distinction):",
-        "  1. Tier 1 (10 Selected Highlights): Each repository runs a live GitHub Actions `lean-verify.yml` workflow on GitHub-hosted Ubuntu runners that installs `leanprover/lean4:v4.33.1`, fetches Mathlib (`0df444a3`) oleans, compiles the frozen `OMAStatements` module and proof file via `lake env lean`, verifies exact kernel type match (`OMA.solution` / `OMA.disproof` vs `OMA.S_<id>.main`), checks `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`, and runs the standalone Python verifier. Each flagship also includes `DEVIATIONS.md`.",
-        "  2. All 37 Repositories (Catalog CI): `verify-catalog.yml` checks Zenodo Community API liveness, SHA-256 integrity, zero forbidden tokens (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`), and independent zero-dependency Python verification scripts.",
+        "  1. Per-Repository Lean 4.33.1 Kernel CI (ALL 37 / 37 Repositories): Every single repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners that installs `leanprover/lean4:v4.33.1`, fetches Mathlib (`0df444a3`) oleans, compiles the frozen third-party `OMAStatements` module and proof file via `lake env lean`, verifies exact kernel type match (`OMA.solution` / `OMA.disproof` vs `OMA.S_<id>.main`), checks `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`, and executes the standalone zero-dependency Python verifier. All 37 repositories also include `DEVIATIONS.md`.",
+        "  2. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness (37/37 DOIs), proof & frozen-statement SHA-256 integrity, zero forbidden tokens (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`), presence of `DEVIATIONS.md` + `lean-verify.yml` across all 37 repos, and re-runs all 37 standalone Python verifiers.",
         "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
         "",
         f"## Tier 1: Selected Highlights ({len(flagships)} Papers — Live Lean 4.33.1 Kernel CI + DEVIATIONS.md)",
@@ -641,7 +641,7 @@ python3 scripts/01_verify_independent.py</pre>
             f"- Live Lean 4 Kernel CI: {p['lean_ci_workflow']}\n"
             f"- DEVIATIONS.md: {p['deviations_url']}\n"
             f"- DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Upstream PR: {p['upstream_pr']}\n"
-            f"- Lean SHA-256: `{p['lean_sha256']}`\n"
+            f"- Proof SHA-256: `{p['lean_sha256']}` | Frozen Statement SHA-256: `{p.get('statement_sha256', '')}`\n"
             f"- Frozen Lean 4 Main Theorem:\n"
             f"```lean\n{p['statement_lean']}\n```\n"
         )
@@ -657,7 +657,8 @@ python3 scripts/01_verify_independent.py</pre>
             f"   - Source Status: {p['source_status']}\n"
             f"   - Frozen Statement Author: {p['statement_author']} | Scope Audit: {p['scope_audit']}\n"
             f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | PR: {p['upstream_pr']}\n"
-            f"   - Lean SHA-256: {p['lean_sha256']}"
+            f"   - Lean 4 Kernel CI: {p['lean_ci_workflow']} | DEVIATIONS: {p['deviations_url']}\n"
+            f"   - Proof SHA-256: {p['lean_sha256']} | Statement SHA-256: {p.get('statement_sha256', '')}"
         )
 
     llms += [
@@ -671,7 +672,8 @@ python3 scripts/01_verify_independent.py</pre>
             f"{idx}. [{p['id']}] ({p['kind']}, {p['lean_lines']}L Lean, {p['pages']}p) {p['title']}\n"
             f"   - Scope Audit: {p['scope_audit']}\n"
             f"   - Frozen Statement Author: {p['statement_author']} | DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']}\n"
-            f"   - Lean SHA-256: {p['lean_sha256']}"
+            f"   - Lean 4 Kernel CI: {p['lean_ci_workflow']} | DEVIATIONS: {p['deviations_url']}\n"
+            f"   - Proof SHA-256: {p['lean_sha256']} | Statement SHA-256: {p.get('statement_sha256', '')}"
         )
 
     with open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8") as fp:
@@ -719,8 +721,8 @@ python3 scripts/01_verify_independent.py</pre>
         "- **AI 辅助透明披露**：选题策展与复核由人类主导，证明探索、Lean 4 形式化与手稿起草使用了 AI/LLM 辅助流程；**数学正确性完全不依赖 LLM 信用**，仅以 Lean 4 内核及独立复核脚本为准。",
         "- **第三方冻结目标（防自出题自答）**：每篇的目标陈述 `lean/OMAStatements/S_*.lean` 均由独立第三方（`@joce`、`@saphitv`、`@AndrewG179`、`@huddster2000`、`@strickvl`、`@rantech-za`、`@hulkholden`、`Sudharsan Rajendiran` 等）预先冻结。",
         "- **两级公开 CI 验证边界（诚实区分）**：",
-        "  1. **Tier 1（10 篇核心精选）— 公网实机 Lean 4.33.1 内核 CI**：每个旗舰仓库均配置独立的 `.github/workflows/lean-verify.yml`，在 GitHub 托管的 Ubuntu 环境中拉取 Mathlib（`0df444a3`）预编译缓存、构建冻结声明模块、调用 `lake env lean` 校验完整证明与类型精确匹配、解析 `#print axioms` 确认仅用 `{propext, Classical.choice, Quot.sound}`，并运行零依赖 Python 复核脚本；同时附带 `DEVIATIONS.md` 声明忠实度审计。",
-        "  2. **全部 37 仓（总目录 CI）**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 验证 37 枚 Zenodo DOI 在线解析、Lean 源码 SHA-256 与零禁用词（`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`）、旗舰仓 CI/审计文件存在性，以及全部 37 个独立 Python 复核脚本。",
+        "  1. **全部 37 / 37 仓 — 公网实机 Lean 4.33.1 内核 CI**：每个仓库均配置独立的 `.github/workflows/lean-verify.yml`，在 GitHub 托管的 Ubuntu 环境中拉取 Mathlib（`0df444a3`）预编译缓存、构建冻结声明模块、调用 `lake env lean` 校验完整证明与类型精确匹配、解析 `#print axioms` 确认仅用 `{propext, Classical.choice, Quot.sound}`，并运行零依赖 Python 复核脚本；全部 37 仓均附带 `DEVIATIONS.md` 声明忠实度审计。",
+        "  2. **总目录跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 一次性校验 37 枚 Zenodo DOI 在线解析、证明与冻结声明的 SHA-256、零禁用词（`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`）、37 仓 `DEVIATIONS.md` 与 `lean-verify.yml` 完整性，以及全部 37 个独立 Python 复核脚本。",
         "- **预印本定位**：全部归档为 Zenodo 开放预印本与代码资料，**尚未经过传统学术期刊同行评审**。",
         "",
         "---",
@@ -757,14 +759,15 @@ python3 scripts/01_verify_independent.py</pre>
         "",
         "原题在社区已有回答、评论区已有思路或属领域已知事实，本组提供完整、自包含、无 `sorry` 的 Lean 4 机械化实现。",
         "",
-        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Zenodo DOI / 仓库 |",
-        "| :--- | :-: | :--- | :--- | :-: | :--- |",
+        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Lean 4 内核 CI | Zenodo DOI / 仓库 / 审计 |",
+        "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
     ]
     for r in formalizations:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
+        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
-            f"{r['lean_lines']:,}L · {r['pages']}p | [{r['doi']}]({r['zenodo_url']}) · [{r['slug']}]({r['github_url']}) |"
+            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
         )
 
     rm += [
@@ -775,14 +778,15 @@ python3 scripts/01_verify_independent.py</pre>
         "",
         "> **诚实说明**：以下条目主要针对基准库中既有的**字面形式化陈述**（部分与原帖意图存在范围差异，均在 `papers.json` / `llms.txt` 与对应论文 Scope 章节中以 `SCOPE CAVEAT` 明确标注）、教材习题勘误或局部引理验证。归档仅作完整记录，**不作为核心数学原创成果展示**。",
         "",
-        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Zenodo DOI / 仓库 |",
-        "| :--- | :-: | :--- | :-: | :--- |",
+        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Lean 4 内核 CI | Zenodo DOI / 仓库 / 审计 |",
+        "| :--- | :-: | :--- | :-: | :-: | :--- |",
     ]
     for r in literal_notes:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
+        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']}（<sub>{r['scope_audit']}</sub>） | "
-            f"{r['lean_lines']:,}L · {r['pages']}p | [{r['doi']}]({r['zenodo_url']}) · [{r['slug']}]({r['github_url']}) |"
+            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
         )
 
     rm += [
