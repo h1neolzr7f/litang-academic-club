@@ -90,7 +90,7 @@ def build():
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "ResearchOrganization",
+                "@type": "Organization",
                 "@id": "https://h1neolzr7f.github.io/litang-academic-club/#org",
                 "name": "Litang Academic Club",
                 "alternateName": "理塘学术俱乐部",
@@ -98,12 +98,14 @@ def build():
                 "sameAs": [
                     "https://zenodo.org/communities/litang-academic-club/",
                     "https://github.com/h1neolzr7f/litang-academic-club",
+                    "https://github.com/h1neolzr7f/lean-harness-audit",
                     "https://orcid.org/0009-0004-8721-354X",
                 ],
                 "description": (
-                    "Independent formalization group archiving machine-checked Lean 4 + Mathlib proofs: "
-                    f"{len(dk_flagships)} dual-kernel + live GitHub CI verified (Lean 4.34.1 + Rust nanoda_bin) pure-Mathlib flagships in quantum many-body physics "
-                    "and metric geometry, plus 37 live-CI verified Lean 4.33.1 solutions against third-party frozen MathOverflow/OEIS statements."
+                    "Informal hobbyist group archiving empirical Lean 4 + Mathlib outputs from an automated AI formal-verification harness "
+                    "(open audit gate at h1neolzr7f/lean-harness-audit): "
+                    f"{len(dk_flagships)} dual-kernel verified repos (Lean 4.34.1 + Rust nanoda_bin) "
+                    f"+ {oma_count} public GitHub-CI verified repos against third-party frozen MathOverflow/OEIS statements."
                 ),
             },
             {
@@ -318,7 +320,7 @@ def build():
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>理塘学术俱乐部 · Litang Academic Club — {data['total_papers']} 篇 Lean 4 双内核与公网 CI 形式化数学档案</title>
-  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 + Mathlib 下完成的 {len(dk_flagships)} 篇双内核 + 公网 CI 认证旗舰（Lean 4.34.1 + Rust nanoda_bin）与 37 篇公网内核 CI 基准证明（总计 {data['total_papers']} 篇 Zenodo DOI，{data['total_lean_lines']:,} 行零 sorry Lean 4）。" />
+  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 + Mathlib 下完成的 {len(dk_flagships)} 篇双内核与公网 CI 验证归档（Lean 4.34.1 + Rust nanoda_bin）与 37 篇公网内核 CI 基准证明（总计 {data['total_papers']} 篇 Zenodo DOI，{data['total_lean_lines']:,} 行零 sorry Lean 4）。" />
   <link rel="canonical" href="https://h1neolzr7f.github.io/litang-academic-club/" />
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
   <style>
@@ -469,88 +471,90 @@ def build():
   <div class="wrap">
     <header>
       <h1>理塘学术俱乐部 · Litang Academic Club</h1>
-      <p class="subtitle">Lean 4 + Mathlib 双内核认证与公网 CI 形式化数学分层索引档案（42 枚 Zenodo DOI）</p>
+      <p class="subtitle">AI 形式化验证 Harness 压测与 Lean 4 机械验证归档站（{data['total_papers']} 仓 · 业余兴趣项目）</p>
       <p class="intro">
-        这是一个独立的形式化数学研究与开源归档总站，共收录 <strong>{data['total_papers']} 篇</strong>零 <code>sorry</code>、零 <code>native_decide</code>、仅依赖标准公理的 Lean 4 + Mathlib 成果（合计 <strong>{data['total_lean_lines']:,} 行</strong> Lean 4 代码、<strong>{data['total_pages']} 页</strong>开放预印本 PDF、<strong>42 枚永久 Zenodo DOI</strong>）：包含 <strong>Tier 0 的 {len(dk_flagships)} 篇双内核认证旗舰（Lean 4.34.1 + 独立 Rust <code>nanoda_bin</code>，覆盖量子多体局域性/质量间隙与度量几何，{dk_theorems} 条纯 Mathlib 主定理）</strong>，以及 <strong>Tier 1–3 的 {oma_count} 篇第三方冻结声明公网 CI 证明（Lean 4.33.1 + <code>DEVIATIONS.md</code> 审计）</strong>。
+        这是一个由几位朋友出于兴趣搭着玩的开源归档站（非正式学术研究机构），主要用来集中存放自研 <strong>AI 形式化验证 Harness</strong>（求解编排闭源，开源防作弊审计层与 12 项工程复盘见 <a href="https://github.com/h1neolzr7f/lean-harness-audit" target="_blank" rel="noopener"><code>lean-harness-audit</code></a>）的批量实测产出，现收录 <strong>{data['total_papers']} 个</strong>零 <code>sorry</code>、零 <code>native_decide</code>、仅依赖标准公理的 Lean 4 仓库（合计 <strong>{data['total_lean_lines']:,} 行</strong>代码、<strong>{data['total_pages']} 页</strong>配套手稿与 {data['total_papers']} 枚 Zenodo 归档时间戳）。
       </p>
       <p class="intro-en">
-        Curated four-tier archive of {data['total_papers']} Lean 4 + Mathlib formalizations ({data['total_lean_lines']:,} LOC, {data['total_papers']} Zenodo DOIs): {len(dk_flagships)} dual-kernel certified flagships (Lean 4.34.1 + independent Rust <code>nanoda_bin</code>, pure-Mathlib TCB) in quantum many-body physics and metric geometry, plus {oma_count} live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.
+        Informal hobbyist archive storing {data['total_papers']} machine-verified Lean 4 + Mathlib outputs ({data['total_lean_lines']:,} LOC) produced by an LLM-driven formalization harness (open anti-cheat audit gate &amp; telemetry at <code>h1neolzr7f/lean-harness-audit</code>): {len(dk_flagships)} dual-kernel repos (Lean 4.34.1 + independent Rust <code>nanoda_bin</code>) + {oma_count} live GitHub-CI repos against third-party frozen MathOverflow/OEIS benchmark statements.
       </p>
       <div class="meta-bar">
-        <span>分层归档：<strong>{len(dk_flagships)}</strong> 篇双内核旗舰 · <strong>{len(flagships)}</strong> 篇 OMA 精选 · <strong>{len(formalizations)}</strong> 篇实质形式化 · <strong>{len(literal_notes)}</strong> 篇字面反例/笔记</span>
+        <span>分组归档：<strong>{len(dk_flagships)}</strong> 仓双内核验证 · <strong>{len(flagships)}</strong> 仓 OMA 较复杂题 · <strong>{len(formalizations)}</strong> 仓常规形式化 · <strong>{len(literal_notes)}</strong> 仓字面反例/备注</span>
         <span>Lean 4 总计：<strong>{data['total_lean_lines']:,}</strong> 行</span>
         <span>更新于 {esc(data['updated'])}</span>
-        <a href="https://zenodo.org/communities/litang-academic-club/" target="_blank" rel="noopener">Zenodo 官方合集 (42)</a>
+        <a href="https://h1neolzr7f.github.io/lean-harness-audit/" target="_blank" rel="noopener">Harness 架构与审计看板</a>
+        <a href="https://zenodo.org/communities/litang-academic-club/" target="_blank" rel="noopener">Zenodo 归档 ({data['total_papers']})</a>
         <a href="https://github.com/h1neolzr7f/litang-academic-club/actions" target="_blank" rel="noopener">总目录 CI</a>
         <a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub 索引仓</a>
-        <a href="llms.txt">llms.txt（AI 审计直读）</a>
+        <a href="llms.txt">llms.txt</a>
         <a href="papers.json">papers.json</a>
-        <a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">通讯 ORCID</a>
       </div>
     </header>
 
     <div class="note-box">
-      <strong>方法论披露与验证边界（Methodology &amp; Trust Boundary）：</strong>
+      <strong>边界声明与验证局限（Scope &amp; Honest Limitations）：</strong>
       <ul>
-        <li><strong>AI 辅助透明披露</strong>：本系列工作由人类选题策展与复核，结合 AI/LLM 辅助完成证明探索、Lean 4 形式化与手稿起草；<strong>所有数学正确性均不依赖任何 LLM 信用</strong>，仅以独立类型检查内核为准。</li>
-        <li><strong>Tier 0 双内核纯 Mathlib 认证（5 / 5 仓 · Lean 4.34.1 + Rust <code>nanoda_bin</code>）</strong>：所有主定理均在 <code>Challenge.lean</code> 中仅 <code>import Mathlib</code> 原生陈述（零自定义 TCB 定义），单趟通过 Lean 4.34.1 默认内核与独立 Rust <code>nanoda_bin</code> 内核（经 <code>comparator</code> + <code>lean4export</code>），零 <code>sorry</code>、零 <code>native_decide</code>、仅使用标准公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code>，完整审计报告落盘于各仓 <code>palomar_audit.json</code>。</li>
-        <li><strong>Tier 1–3 公网实机内核 CI（37 / 37 仓 · Lean 4.33.1）</strong>：目标陈述 <code>OMAStatements/S_*.lean</code> 均由第三方贡献者预先冻结，全部 37 仓运行独立 GitHub Actions 内核编译、<code>#print axioms</code> 检查与零依赖 Python 复核，并附 <code>DEVIATIONS.md</code> 忠实度审计。</li>
-        <li><strong>预印本状态</strong>：全部 {data['total_papers']} 篇均为 Zenodo 开放预印本与代码归档，<strong>尚未经过传统学术期刊同行评审</strong>。</li>
+        <li><strong>项目性质与 AI 披露</strong>：主要作者是软件/系统工程师，并非传统数学学者；俱乐部为朋友间兴趣小站。全部 Lean 4 证明均由自研自动化多 Agent Harness 驱动大模型协作产出，开源审计器见 <a href="https://github.com/h1neolzr7f/lean-harness-audit" target="_blank" rel="noopener"><code>lean-harness-audit</code></a>。</li>
+        <li><strong>机器内核能证明什么、不能证明什么</strong>：Lean 4 + 独立 Rust <code>nanoda_bin</code> 双内核与 GitHub Actions CI <strong>仅保证「给定 <code>Challenge.lean</code> / 冻结声明之后的逻辑推导无误」</strong>（零 <code>sorry</code>、零 <code>native_decide</code>、仅标准公理）；<strong>不能自动证明</strong>人工或 AI 编写的 <code>Challenge.lean</code> 陈述与原文献公开问题 100% 等价——陈述忠实度仍需领域专业人士人工核对。</li>
+        <li><strong>双内核验证集（{len(dk_flagships)} / {len(dk_flagships)} 仓 · Lean 4.34.1 + Rust <code>nanoda_bin</code>）</strong>：共 {dk_theorems} 条陈述在 <code>Challenge.lean</code> 仅 <code>import Mathlib</code>（零自定义 TCB 定义），均配锁版 <code>lake-manifest.json</code>、公网 GitHub Actions 重编译与 <code>palomar_audit.json</code>。</li>
+        <li><strong>第三方基准验证集（{oma_count} / {oma_count} 仓 · Lean 4.33.1）</strong>：针对第三方 <code>lefttosolve2/open-math-agents</code> 冻结声明构建，全配公网 CI 与 <code>DEVIATIONS.md</code>；真正的外部人工验收以 <a href="https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f" target="_blank" rel="noopener">上游 PR 审阅结果</a> 为准，Zenodo DOI 仅作开放时间戳存档，未经传统数学期刊同行评审。</li>
       </ul>
     </div>
 
     <div class="tier-summary">
       <div class="tier-card t0">
-        <strong>Tier 0 · 双内核旗舰（{len(dk_flagships)} 篇）</strong>
-        Lean 4.34.1 + Rust <code>nanoda_bin</code> 双内核认证（{dk_lines:,}L · {dk_theorems} 条纯 Mathlib 定理），覆盖量子多体 Lieb–Robinson / Hastings 聚类 / LSM &amp; AKLT 间隙与度量几何 Ball 扩张 / Lang–Plaut / ℓ₁ Cotype 2。
+        <strong>A 组 · 双内核验证集（{len(dk_flagships)} 仓）</strong>
+        Lean 4.34.1 + Rust <code>nanoda_bin</code> 双内核与公网 CI 重编译（{dk_lines:,}L · {dk_theorems} 条纯 Mathlib 陈述），用作 Harness 高难度长证明压测。
       </div>
       <div class="tier-card t1">
-        <strong>Tier 1 · OMA 核心精选（{len(flagships)} 篇）</strong>
-        8 篇 MathOverflow / OEIS 多年未解公开题的原创证明/反例 + 2 篇 3,300–5,200 行级自包含大型形式化工程，全配公网 Lean 4.33.1 内核 CI 与 <code>DEVIATIONS.md</code>。
+        <strong>B 组 · OMA 较复杂题（{len(flagships)} 仓）</strong>
+        针对第三方 <code>open-math-agents</code> 冻结陈述中体量较大或原帖未答的 10 个条目，全配公网 Lean 4.33.1 CI 与 <code>DEVIATIONS.md</code>。
       </div>
       <div class="tier-card t2">
-        <strong>Tier 2 · 实质形式化（{len(formalizations)} 篇）</strong>
-        社区已有解答或细分领域已知结论的高质量自包含 Lean 4 完整机械化实现。
+        <strong>C 组 · OMA 常规形式化（{len(formalizations)} 仓）</strong>
+        社区已有解答或细分领域已知结论的完整 Lean 4 机械化实现。
       </div>
       <div class="tier-card t3">
-        <strong>Tier 3 · 字面反例与技术笔记（{len(literal_notes)} 篇）</strong>
-        针对基准库字面陈述偏差的反例、教材习题勘误或局部引理验证；诚实标注 <code>SCOPE CAVEAT</code>，绝不与核心成果混谈。
+        <strong>D 组 · 字面反例与范围备注（{len(literal_notes)} 仓）</strong>
+        针对基准库字面陈述偏差的反例、习题勘误或局部引理；均明确标注 <code>SCOPE CAVEAT</code>。
       </div>
     </div>
 
     <section id="dual-kernel">
-      <h2>一、双内核认证旗舰（Tier 0 · Lean 4.34.1 + Rust <code>nanoda_bin</code> · {len(dk_flagships)} 篇）</h2>
-      <p class="subtitle">本组代表俱乐部最高数学深度与验证标准：全部 {dk_theorems} 条主定理均在纯 Mathlib <code>Challenge.lean</code>（零自定义 TCB）下陈述，并同时通过 Lean 4.34.1 默认内核与独立 Rust <code>nanoda_bin</code> 内核验证（总计 {dk_lines:,} 行零 <code>sorry</code> Lean 4）。</p>
+      <h2>一、双内核验证集（A 组 · Lean 4.34.1 + Rust <code>nanoda_bin</code> · {len(dk_flagships)} 仓）</h2>
+      <p class="subtitle">以下 {len(dk_flagships)} 仓共 {dk_theorems} 条陈述在纯 Mathlib <code>Challenge.lean</code>（零自定义 TCB）下声明，单趟通过 Lean 4.34.1 与独立 Rust <code>nanoda_bin</code> 双内核及 GitHub Actions 重编译（合计 {dk_lines:,} 行）；陈述与文献原题的等价性欢迎专业人士直接审阅 <code>Challenge.lean</code>。</p>
       <div class="flagship-list">
         {"".join(dk_cards)}
       </div>
     </section>
 
     <section id="highlights">
-      <h2>二、OMA 第三方基准核心精选（Tier 1 · {len(flagships)} 篇 · 均配公网 Lean 4.33.1 内核 CI）</h2>
-      <p class="subtitle">围绕 <code>lefttosolve2/open-math-agents</code> 第三方冻结声明完成的 10 篇精选成果；每篇均可展开核对冻结主定理签名，并查看 GitHub Actions 独立编译日志与 <code>DEVIATIONS.md</code>。</p>
+      <h2>二、OMA 第三方基准较高复杂度归档（B 组 · {len(flagships)} 仓 · Lean 4.33.1 公网 CI）</h2>
+      <p class="subtitle">围绕 <code>lefttosolve2/open-math-agents</code> 第三方冻结声明完成的 10 个较大体量条目；每条均可展开核对冻结主定理签名、GitHub Actions 日志与 <code>DEVIATIONS.md</code>。</p>
       <div class="flagship-list">
         {"".join(flagship_cards)}
       </div>
     </section>
 
     <div class="verify-box" style="margin-top:26px;">
-      <strong>零信任本地复核命令（Reproduce Locally）：</strong>任选一篇双内核旗舰仓（如 Batch #5 量子多体局域性与质量间隙），拉取 Mathlib 缓存即可实机零信任复核：
-      <pre>git clone https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean.git && cd quantum-mass-gap-locality-lean
-lake exe cache get && lake build</pre>
+      <strong>零信任本地复核命令（Reproduce Locally）：</strong>无需信任本页任何文字，直接用开源审计器 + Lean 编译器本地核验：
+      <pre>git clone https://github.com/h1neolzr7f/lean-harness-audit.git
+git clone https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean.git
+python3 -m lean_audit audit-repo sharp-ball-l1-cotype-lean   # 需在 lean-harness-audit 目录运行
+cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
     </div>
 
     <section id="archive">
-      <h2>三、全部 {len(papers_sorted)} 篇完整档案（按分层与代码体量排序）</h2>
+      <h2>三、全部 {len(papers_sorted)} 仓完整归档（按分组与代码体量排序）</h2>
       <div class="controls">
         <div class="search-row">
-          <input id="search" class="search-input" type="search" placeholder="按题号、关键词、定理名、作者或 DOI 搜索（例如 Lieb-Robinson、AKLT、Lang-Plaut、H(4,6)）…" />
-          <div class="tier-toggle" role="group" aria-label="层级筛选">
+          <input id="search" class="search-input" type="search" placeholder="按题号、关键词、定理名或 DOI 搜索（例如 Lieb-Robinson、AKLT、H(4,6)）…" />
+          <div class="tier-toggle" role="group" aria-label="分组筛选">
             <button class="tier-btn active" data-tier="all" type="button">全部 ({len(papers)})</button>
-            <button class="tier-btn" data-tier="dual_kernel_flagship" type="button">双内核旗舰 ({len(dk_flagships)})</button>
-            <button class="tier-btn" data-tier="flagship" type="button">OMA 精选 ({len(flagships)})</button>
-            <button class="tier-btn" data-tier="formalization" type="button">实质形式化 ({len(formalizations)})</button>
-            <button class="tier-btn" data-tier="literal_note" type="button">字面反例/笔记 ({len(literal_notes)})</button>
+            <button class="tier-btn" data-tier="dual_kernel_flagship" type="button">A 组双内核 ({len(dk_flagships)})</button>
+            <button class="tier-btn" data-tier="flagship" type="button">B 组 OMA 重点 ({len(flagships)})</button>
+            <button class="tier-btn" data-tier="formalization" type="button">C 组常规 ({len(formalizations)})</button>
+            <button class="tier-btn" data-tier="literal_note" type="button">D 组范围备注 ({len(literal_notes)})</button>
           </div>
           <div class="kind-toggle" role="group" aria-label="类型筛选">
             <button class="kind-btn active" data-kind="all" type="button">全部</button>
@@ -563,30 +567,32 @@ lake exe cache get && lake build</pre>
         </div>
       </div>
 
-      <div class="count-line" id="count-line">显示 {len(papers_sorted)} / {len(papers_sorted)} 篇预印本（按层级优先、Lean 4 体量降序）</div>
+      <div class="count-line" id="count-line">显示 {len(papers_sorted)} / {len(papers_sorted)} 仓归档</div>
       <div class="paper-list" id="paper-list">
         {"".join(cards_html)}
       </div>
     </section>
 
     <section class="members">
-      <h2>成员与 ORCID</h2>
-      <p class="subtitle" style="margin-bottom:0">
-        成员均以公开笔名与已核验 ORCID 署名；第 1–13 篇为前 7 位，第 14–21 篇加入 <code>zorda</code>，第 22–{data['total_papers']} 篇（含全部 {len(dk_flagships)} 篇双内核旗舰）为全部 9 位。
-      </p>
-      <div class="member-grid">
-        {"".join(f'<div class="member-item"><span>{"<strong>"+esc(n)+"</strong>（通讯）" if i==0 else esc(n)}</span><a href="https://orcid.org/{o}" target="_blank" rel="noopener">{o}</a></div>' for i,(n,o,_) in enumerate(MEMBERS))}
-      </div>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;font-size:15px;">归档共同参与者（兴趣小组 · Zenodo 元数据署名）</summary>
+        <p class="subtitle" style="margin-top:8px;margin-bottom:0">
+          注：本小站由几位熟人/朋友一起折腾着玩，并非正规学术机构；以下仅列出 Zenodo 归档记录中对应的笔名与 ORCID 元数据。
+        </p>
+        <div class="member-grid">
+          {"".join(f'<div class="member-item"><span>{"<strong>"+esc(n)+"</strong>（维护）" if i==0 else esc(n)}</span><a href="https://orcid.org/{o}" target="_blank" rel="noopener">{o}</a></div>' for i,(n,o,_) in enumerate(MEMBERS))}
+        </div>
+      </details>
     </section>
 
     <footer>
-      <span>理塘学术俱乐部（Litang Academic Club）· 预印本 CC-BY-4.0 / 代码 MIT</span>
+      <span>理塘学术俱乐部（业余 AI 形式化验证归档）· 文本 CC-BY-4.0 / 代码 MIT</span>
       <span>
-        <a href="https://zenodo.org/communities/litang-academic-club/" target="_blank" rel="noopener">Zenodo 合集 (42)</a> ·
-        <a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub 索引仓</a> ·
+        <a href="https://h1neolzr7f.github.io/lean-harness-audit/" target="_blank" rel="noopener">Harness 审计看板</a> ·
+        <a href="https://zenodo.org/communities/litang-academic-club/" target="_blank" rel="noopener">Zenodo ({data['total_papers']})</a> ·
+        <a href="https://github.com/h1neolzr7f/litang-academic-club" target="_blank" rel="noopener">GitHub</a> ·
         <a href="llms.txt">llms.txt</a> ·
-        <a href="papers.json">papers.json</a> ·
-        <a href="mailto:dinglitangking@gmail.com">联系邮箱</a>
+        <a href="papers.json">papers.json</a>
       </span>
     </footer>
   </div>
@@ -688,29 +694,27 @@ lake exe cache get && lake build</pre>
 
     # 5. Build Agent-Audit-Ready docs/llms.txt
     llms = [
-        "# Litang Academic Club (理塘学术俱乐部) — Agent Audit Manifest",
+        "# Litang Academic Club (理塘学术俱乐部) — AI Formal-Verification Harness Archive Manifest",
         "",
-        f"> Curated four-tier archive of {data['total_papers']} Lean 4 + Mathlib proofs and disproofs ({data['total_lean_lines']:,} LOC, {data['total_pages']} pages, {data['total_papers']} permanent Zenodo DOIs): {len(dk_flagships)} dual-kernel certified flagships (Lean 4.34.1 + Rust nanoda_bin) + {oma_count} live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.",
+        f"> Informal hobbyist archive of {data['total_papers']} Lean 4 + Mathlib outputs ({data['total_lean_lines']:,} LOC, {data['total_pages']} pages) generated by an automated LLM formalization harness (open anti-cheat audit gate & 12 failure modes at https://github.com/h1neolzr7f/lean-harness-audit). Not a formal research institute; not peer-reviewed.",
         "",
         "## Authoritative Machine-Verifiable Endpoints",
+        "- Open Harness Audit Gate & Telemetry Dashboard: https://h1neolzr7f.github.io/lean-harness-audit/ (Code: https://github.com/h1neolzr7f/lean-harness-audit)",
         "- Online SSR Index (no JS required): https://h1neolzr7f.github.io/litang-academic-club/",
-        "- Machine-Readable JSON Catalog (with tiers, Lean signatures, scope audits): https://h1neolzr7f.github.io/litang-academic-club/papers.json",
-        f"- CERN Zenodo Community ({data['total_papers']} DOIs): https://zenodo.org/communities/litang-academic-club/",
+        "- Machine-Readable JSON Catalog: https://h1neolzr7f.github.io/litang-academic-club/papers.json",
+        f"- Zenodo Archival Timestamps ({data['total_papers']} records): https://zenodo.org/communities/litang-academic-club/",
         "- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=25&page=1",
         f"- Catalog CI ({data['total_papers']}-repo DOI + SHA-256 + hygiene + replay): https://github.com/h1neolzr7f/litang-academic-club/actions",
-        "- Upstream Third-Party Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
-        "- Corresponding Author ORCID: https://orcid.org/0009-0004-8721-354X (litangking)",
+        "- External Third-Party Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
+        "- Maintainer ORCID: https://orcid.org/0009-0004-8721-354X (litangking)",
         "",
-        "## Methodology, AI Assistance & Zero-Trust Verification Boundary",
-        f"- Archive breakdown: {data['total_papers']} Zenodo preprints total = {len(dk_flagships)} Tier-0 Dual-Kernel Flagships ({dk_lines:,} LOC Lean 4.34.1, {dk_theorems} pure-Mathlib theorems) + {len(flagships)} Tier-1 OMA Selected Highlights + {len(formalizations)} Tier-2 Substantial Formalizations + {len(literal_notes)} Tier-3 Literal-Statement Disproofs / Technical Notes ({oma_lines:,} LOC Lean 4.33.1).",
-        "- AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on independent kernel typechecking, never on LLM assertions.",
-        "- Verification Boundary (Explicit Distinction):",
-        "  1. Tier 0 Dual-Kernel + Live GitHub CI Certified Flagships (6 / 6 Repositories · Lean 4.34.1 + Rust nanoda_bin + Pinned lake-manifest.json): Every headline theorem is stated in `Challenge.lean` importing ONLY `Mathlib` (0 custom definitions in the TCB), compiled with 0 `sorry` and 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and independently verified by both the Lean 4.34.1 default kernel and the independent Rust `nanoda_bin` kernel via `comparator` + `lean4export` (attestations archived in each repo's `palomar_audit.json`).",
-        "  2. Tier 1–3 Per-Repository Lean 4.33.1 Kernel CI (37 / 37 Repositories): Every OMA repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners against third-party frozen `OMAStatements/S_*.lean`, checks `#print axioms` after an unforgeable runtime nonce, includes `DEVIATIONS.md`, and runs a zero-dependency Python verifier.",
-        f"  3. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness ({data['total_papers']}/{data['total_papers']} DOIs), Challenge/proof/statement SHA-256 integrity, zero forbidden tokens across all {data['total_papers']} repos, dual-kernel attestations ({len(dk_flagships)}/{len(dk_flagships)}), and Python replay scripts (37/37).",
-        "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
+        "## Honest Provenance & Verification Boundaries",
+        "- Project Nature: Informal side-project archive created with friends to store empirical outputs of a private multi-agent Lean 4 proving harness; the maintainer is a systems/tooling engineer, not a traditional research mathematician.",
+        f"- Archive Breakdown: {data['total_papers']} repos total = {len(dk_flagships)} Group-A Dual-Kernel Repos ({dk_lines:,} LOC Lean 4.34.1, {dk_theorems} pure-Mathlib statements) + {oma_count} Group B–D OMA Benchmark Repos ({oma_lines:,} LOC Lean 4.33.1, including {len(literal_notes)} literal-statement disproofs/caveat notes).",
+        "- Critical Limitation (Logical Soundness != Literature Equivalence): Lean 4 + Rust nanoda_bin dual-kernel checking and public GitHub Actions CI prove ONLY that the formal proof is logically sound given `Challenge.lean` (0 sorry, 0 native_decide, standard axioms `{propext, Classical.choice, Quot.sound}`). They do NOT automatically certify that `Challenge.lean` matches the exact intended scope of an open literature problem; external specialist review is required for statement fidelity.",
+        "- External Review Yardstick: Self-archived Zenodo DOIs serve only as immutable archival timestamps. Meaningful external validation comes from third-party benchmark PR review (e.g. lefttosolve2/open-math-agents) and independent inspection of `Challenge.lean`.",
         "",
-        f"## Tier 0: Dual-Kernel Certified Flagships ({len(dk_flagships)} Papers — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)",
+        f"## Group A: Dual-Kernel Verified Stress-Test Set ({len(dk_flagships)} Repos — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)",
         "",
     ]
     for idx, p in enumerate(dk_flagships, 1):
@@ -787,45 +791,44 @@ lake exe cache get && lake build</pre>
     with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as fp:
         fp.write("User-agent: *\nAllow: /\nSitemap: https://h1neolzr7f.github.io/litang-academic-club/sitemap.xml\n")
 
-    # 7. Rebuild README.md with curated 4-tier structure
+    # 7. Rebuild README.md with calm, honest Harness-archive structure
     rm = [
         "# 理塘学术俱乐部 · Litang Academic Club",
         "",
         f"[![Verify {data['total_papers']} Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)",
-        f"[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20({data['total_papers']})-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)",
-        "[![Dual-Kernel Verified](https://img.shields.io/badge/Tier%200-Lean%204.34.1%20%2B%20Rust%20nanoda-b45309.svg)](#tier-0--双内核认证旗舰dual-kernel-flagships--5-篇)",
+        "[![Harness Audit Gate](https://img.shields.io/badge/Harness-Open%20Audit%20Gate-0284c7.svg)](https://github.com/h1neolzr7f/lean-harness-audit)",
+        f"[![Zenodo Archive](https://img.shields.io/badge/Zenodo-Archive%20({data['total_papers']})-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)",
         "[![Online Index](https://img.shields.io/badge/Index-GitHub%20Pages-2f6f4e.svg)](https://h1neolzr7f.github.io/litang-academic-club/)",
         "[![License: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)",
         "[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)",
         "",
-        f"这里是 **理塘学术俱乐部（Litang Academic Club）** 的 Lean 4 + Mathlib 形式化数学分层索引仓库，现收录 **{data['total_papers']} 篇**零 `sorry`、零 `native_decide` 的机器验证成果（合计 **{data['total_lean_lines']:,} 行** Lean 4、**{data['total_pages']} 页**预印本、**{data['total_papers']} 枚永久 Zenodo DOI**）。",
+        f"这里是几位朋友出于兴趣一起搭着玩的 **Lean 4 形式化验证归档站**（非正式学术机构），主要用来集中存放自研 **AI 形式化验证 Harness** 的批量实测产出，现收录 **{data['total_papers']} 个**零 `sorry`、零 `native_decide` 的公开仓库（合计 **{data['total_lean_lines']:,} 行** Lean 4 代码、**{data['total_pages']} 页**配套手稿与 {data['total_papers']} 枚 Zenodo 归档时间戳）。",
         "",
-        f"为避免将高难度原创突破、常规形式化与字面偏差反例混为一谈，本仓库严格按验证强度与数学原创性分为四个层级：**Tier 0 双内核认证旗舰（{len(dk_flagships)} 篇，Lean 4.34.1 + Rust `nanoda_bin`）**、**Tier 1 OMA 核心精选（{len(flagships)} 篇）**、**Tier 2 实质形式化（{len(formalizations)} 篇）**、**Tier 3 字面反例与技术笔记（{len(literal_notes)} 篇）**。",
+        f"<sub>Informal hobbyist archive storing {data['total_papers']} machine-checked Lean 4 + Mathlib outputs ({data['total_lean_lines']:,} LOC) produced by an automated LLM formalization harness (open anti-cheat verifier &amp; failure-mode notes at <code>h1neolzr7f/lean-harness-audit</code>). Not a formal research institute; not peer-reviewed.</sub>",
         "",
-        f"<sub>Curated four-tier archive of {data['total_papers']} Lean 4 + Mathlib formalizations ({data['total_lean_lines']:,} LOC, {data['total_papers']} Zenodo DOIs): {len(dk_flagships)} dual-kernel certified flagships (Lean 4.34.1 + independent Rust <code>nanoda_bin</code>, pure-Mathlib TCB) + {oma_count} live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.</sub>",
+        "- **Harness 开源防作弊审计层与遥测看板**：[lean-harness-audit 源码](https://github.com/h1neolzr7f/lean-harness-audit) · [架构与遥测看板](https://h1neolzr7f.github.io/lean-harness-audit/) · [12 项工程翻车复盘](https://github.com/h1neolzr7f/lean-harness-audit/blob/main/docs/FAILURE_MODES.md)",
+        "- **在线检索页**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/) · [llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)",
+        f"- **Zenodo 时间戳归档（{data['total_papers']} 条）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)",
+        "- **第三方上游审阅入口**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)（当前处于 `open` 待审队列，以此作为真正的外部同行审阅准绳）",
+        "- **维护联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）",
         "",
-        "- **在线检索页（SSR 分层展示 + 声明展开 + BibTeX）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)",
-        "- **AI Agent 审计直读入口**：[llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)",
-        f"- **Zenodo 官方合集（CERN · {data['total_papers']} 篇）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)",
-        "- **第三方上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)（当前处于 `open` 待审队列，仅作公开时间戳溯源）",
-        "- **通讯联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）",
+        "## 边界声明与已知局限（Scope & Honest Limitations）",
         "",
-        "## 方法论披露与验证边界（Methodology & Trust Boundary）",
-        "",
-        "- **AI 辅助透明披露**：选题策展与复核由人类主导，证明探索、Lean 4 形式化与手稿起草使用了 AI/LLM 辅助流程；**数学正确性完全不依赖 LLM 信用**，仅以独立内核检验为准。",
-        "- **三层公开验证边界（诚实区分）**：",
-        f"  1. **Tier 0 双内核认证旗舰（{len(dk_flagships)} / {len(dk_flagships)} 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：所有主定理（共 {dk_theorems} 条）均在 `Challenge.lean` 仅 `import Mathlib` 原生陈述（零自定义 TCB 定义），单趟通过 Lean 4.34.1 默认内核与独立 Rust `nanoda_bin` 内核验证（零 `sorry`、零 `native_decide`、仅用 `{{propext, Classical.choice, Quot.sound}}`），审计报告落盘于各仓 `palomar_audit.json`。",
-        f"  2. **Tier 1–3 公网实机内核 CI（{oma_count} / {oma_count} 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，全部 {oma_count} 仓在 GitHub Actions 独立 Ubuntu 环境实机跑通 `lake env lean`、`#print axioms` 校验与零依赖 Python 复核，并附 `DEVIATIONS.md` 声明审计。",
-        f"  3. **总目录跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 一次性校验全部 {data['total_papers']} 枚 Zenodo DOI 在线解析、代码与声明 SHA-256、零禁用词扫描、双内核审计报告（5/5）与独立 Python 复核脚本（37/37）。",
-        "- **预印本定位**：全部归档为 Zenodo 开放预印本与代码资料，**尚未经过传统学术期刊同行评审**。",
+        "- **项目背景与 AI 披露**：维护者是系统与 AI 工具链工程师，并非传统数学研究者；本仓全部 Lean 4 代码与手稿均由自研闭源多 Agent 求解 Harness 驱动大模型协作产出，开源审计器见 [`lean-harness-audit`](https://github.com/h1neolzr7f/lean-harness-audit)。",
+        "- **机器内核能保证什么、不能保证什么**：Lean 4 与独立 Rust `nanoda_bin` 双内核及 GitHub Actions CI **仅保证「给定 `Challenge.lean` / 冻结声明后的形式化推导逻辑无误」**（零 `sorry`、零 `native_decide`、仅 `{propext, Classical.choice, Quot.sound}`）；**无法自动保证**形式化陈述与文献原始公开问题 100% 等价——陈述忠实度仍需领域专业人士人工核验。",
+        "- **公开验证与外部准绳**：",
+        f"  1. **A 组双内核验证集（{len(dk_flagships)} / {len(dk_flagships)} 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：{dk_theorems} 条陈述在 `Challenge.lean` 仅 `import Mathlib`（零自定义 TCB），均配锁版 `lake-manifest.json`、公网 CI 重编译与 `palomar_audit.json`。",
+        f"  2. **B–D 组第三方 OMA 基准（{oma_count} / {oma_count} 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，全配公网 CI 与 `DEVIATIONS.md`（其中 D 组 {len(literal_notes)} 仓明确标注 `SCOPE CAVEAT`）。",
+        f"  3. **跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 校验全部 {data['total_papers']} 条 Zenodo 记录在线状态、SHA-256、零禁用词扫描与复核脚本。",
+        "- **非期刊同行评审**：Zenodo DOI 仅作为开放时间戳备份，所有条目均未经传统数学期刊同行评审。",
         "",
         "---",
         "",
-        f"## Tier 0 · 双内核认证旗舰（Dual-Kernel Flagships · {len(dk_flagships)} 篇）",
+        f"## A 组 · 双内核验证集（Lean 4.34.1 + Rust `nanoda_bin` · {len(dk_flagships)} 仓）",
         "",
-        f"覆盖**量子多体局域性 / 质量间隙 / Haldane–LSM 二分法**与**度量几何 / 泛函分析**五大核心课题，共 **{dk_theorems} 条纯 Mathlib 主定理**、**{dk_lines:,} 行** Lean 4.34.1 代码，全部同时通过 Lean 4.34.1 与独立 Rust `nanoda_bin` 双内核认证。",
+        f"用作 Harness 长证明与防作弊双内核流水线的压力测试集，共 **{dk_theorems} 条纯 Mathlib 陈述**、**{dk_lines:,} 行** Lean 4.34.1 代码（每仓均可直接查阅 `Challenge.lean` 核对陈述范围）：",
         "",
-        "| 编号 | 学科 | 核心突破与主要定理 | 规模与验证 | DOI / 仓库 / 审计 |",
+        "| 编号 | 领域 | 形式化内容与范围说明 | 规模与双内核耗时 | 归档 / 仓库 / 审计 |",
         "| :--- | :--- | :--- | :-: | :--- |",
     ]
     for r in dk_flagships:
@@ -834,45 +837,47 @@ lake exe cache get && lake build</pre>
         rm.append(
             f"| `{r['id']}` | {r['category_zh']} | {r['summary_zh']} | "
             f"{r['lean_lines']:,}L · {r.get('headline_theorem_count',0)} 定理 · {r['pages']}p (`{r.get('palomar_duration_sec',0)}s`) | "
-            f"[DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [Challenge]({ch_url}) · [Audit]({pa_url}) |"
+            f"[Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [Challenge]({ch_url}) · [Audit]({pa_url}) |"
         )
 
     rm += [
         "",
         "```bash",
-        "# 示例：本地零信任复核 Batch #5 量子多体局域性与质量间隙（5 条 100% 无条件纯 Mathlib 定理）",
-        "git clone https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean.git && cd quantum-mass-gap-locality-lean",
-        "lake exe cache get && lake build",
+        "# 零信任本地复核示例（用开源 lean-harness-audit 预检 + Lean 编译器重编译）",
+        "git clone https://github.com/h1neolzr7f/lean-harness-audit.git",
+        "git clone https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean.git",
+        "(cd lean-harness-audit && python3 -m lean_audit audit-repo ../sharp-ball-l1-cotype-lean)",
+        "cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build",
         "```",
         "",
         "---",
         "",
-        f"## Tier 1 · OMA 第三方基准核心精选（Selected Highlights · {len(flagships)} 篇）",
+        f"## B 组 · OMA 第三方基准较高复杂度归档（{len(flagships)} 仓）",
         "",
-        "包含 **8 篇 MathOverflow / OEIS 多年未解公开题的原创证明或反例** 与 **2 篇 3,300–5,200 行级自包含大型形式化工程**。所有条目均可在各自仓库查看公网 Lean 4.33.1 内核编译日志与 `DEVIATIONS.md`。",
+        "针对第三方 `lefttosolve2/open-math-agents` 冻结陈述中体量较大或原帖尚无回答的 10 个条目，每仓均含公网 Lean 4.33.1 内核 CI 与 `DEVIATIONS.md`。",
         "",
-        "| 题号 | 类型 | 摘要与范围说明 | 第三方声明作者 | 规模 | Lean 4 内核 CI | DOI / 审计 |",
+        "| 题号 | 类型 | 摘要与范围说明 | 第三方声明作者 | 规模 | Lean 4 内核 CI | 归档 / 审计 |",
         "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
     ]
     for r in flagships:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
-        tag = "原创" if r["novelty_category"] == "original_open_problem" else "大型形式化"
+        tag = "开放题" if r["novelty_category"] == "original_open_problem" else "长证明"
         badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {tag}·{kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
             f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | "
-            f"[DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
+            f"[Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
         )
 
     rm += [
         "",
         "---",
         "",
-        f"## Tier 2 · 实质形式化与社区证明机械化（Substantial Formalizations · {len(formalizations)} 篇）",
+        f"## C 组 · OMA 常规形式化归档（{len(formalizations)} 仓）",
         "",
-        "原题在社区已有回答、评论区已有思路或属领域已知事实，本组提供完整、自包含、无 `sorry` 的 Lean 4 机械化实现。",
+        "原题在社区已有回答、评论区已有思路或属领域已知事实，本组记录无 `sorry` 的 Lean 4 机械化实现。",
         "",
-        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Lean 4 内核 CI | Zenodo DOI / 仓库 / 审计 |",
+        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Lean 4 内核 CI | 归档 / 仓库 / 审计 |",
         "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
     ]
     for r in formalizations:
@@ -880,18 +885,18 @@ lake exe cache get && lake build</pre>
         badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
-            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
+            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
         )
 
     rm += [
         "",
         "---",
         "",
-        f"## Tier 3 · 字面陈述反例、教材勘误与技术笔记（Literal Disproofs & Technical Notes · {len(literal_notes)} 篇）",
+        f"## D 组 · 字面陈述反例与范围备注（{len(literal_notes)} 仓）",
         "",
-        "> **诚实说明**：以下条目主要针对基准库中既有的**字面形式化陈述**（部分与原帖意图存在范围差异，均在 `papers.json` / `llms.txt` 与对应论文 Scope 章节中以 `SCOPE CAVEAT` 明确标注）、教材习题勘误或局部引理验证。归档仅作完整记录，**不作为核心数学原创成果展示**。",
+        "> **诚实说明**：以下条目主要针对基准库中既有的**字面形式化陈述**（部分与原帖意图存在范围差异，均以 `SCOPE CAVEAT` 明确标注）、教材习题勘误或局部引理验证，仅作完整实验记录。",
         "",
-        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Lean 4 内核 CI | Zenodo DOI / 仓库 / 审计 |",
+        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Lean 4 内核 CI | 归档 / 仓库 / 审计 |",
         "| :--- | :-: | :--- | :-: | :-: | :--- |",
     ]
     for r in literal_notes:
@@ -899,12 +904,15 @@ lake exe cache get && lake build</pre>
         badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']}（<sub>{r['scope_audit']}</sub>） | "
-            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [DOI]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
+            f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
         )
 
     rm += [
         "",
-        "## 成员与 ORCID",
+        "<details>",
+        "<summary><strong>归档共同参与者（兴趣小组 · Zenodo 元数据署名）</strong></summary>",
+        "",
+        "本仓为几位朋友一起折腾着玩的业余项目，以下仅列出 Zenodo 归档记录中对应的笔名与 ORCID 元数据：",
         "",
         "| 署名 | ORCID | 备注 |",
         "| :--- | :--- | :--- |",
@@ -913,10 +921,11 @@ lake exe cache get && lake build</pre>
         rm.append(f"| `{n}` | [{o}](https://orcid.org/{o}) | {note} |")
     rm += [
         "",
-        "## 许可与引用",
+        "</details>",
         "",
-        "- 预印本 PDF 与文字说明采用 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) 许可；Lean 4 源码、验证脚本与本索引站代码采用 [MIT](LICENSE) 许可。",
-        "- 每篇独立仓库均附有 `CITATION.cff` 与 `.zenodo.json`，也可直接在[在线索引页](https://h1neolzr7f.github.io/litang-academic-club/)复制对应 BibTeX。",
+        "## 许可",
+        "",
+        "- 配套手稿与文字说明采用 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) 许可；Lean 4 源码、验证脚本与本索引站代码采用 [MIT](LICENSE) 许可。",
         "",
     ]
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as fp:

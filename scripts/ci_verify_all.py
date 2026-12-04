@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent zero-trust CI verifier for all 42 Litang Academic Club repositories (5 Dual-Kernel + 37 OMA CI) & Zenodo DOIs."""
+"""Independent zero-trust CI verifier for all 43 Litang Academic Club repositories (6 Dual-Kernel + 37 OMA CI) & Zenodo DOIs."""
 import hashlib
 import json
 import os
@@ -193,8 +193,8 @@ def main():
         with open(summary_path, "a", encoding="utf-8") as fp:
             fp.write(f"## Litang Academic Club — Independent Catalog Verification ({passed}/{len(PAPERS)} PASS)\n\n")
             fp.write(f"- **Zenodo Community (`litang-academic-club`) Live API Check**: {'PASS' if zen_ok else 'FAIL'} ({len(PAPERS)}/{len(PAPERS)})\n")
-            fp.write(f"- **Tier 0 Dual-Kernel Flagships (5/5)**: Pure-Mathlib `Challenge.lean` SHA-256 + 0 forbidden tokens + Lean 4.34.1 & Rust `nanoda_bin` audit\n")
-            fp.write(f"- **Tier 1–3 OMA Repositories (37/37)**: `statement_sha256` + `DEVIATIONS.md` + `lean-verify.yml` + stdlib Python verifier\n")
+            fp.write(f"- **Group A Dual-Kernel Set (6/6)**: Pure-Mathlib `Challenge.lean` SHA-256 + 0 forbidden tokens + Lean 4.34.1 & Rust `nanoda_bin` audit\n")
+            fp.write(f"- **Group B–D OMA Repositories (37/37)**: `statement_sha256` + `DEVIATIONS.md` + `lean-verify.yml` + stdlib Python verifier\n")
             fp.write(f"- **Total Verified**: **{passed}/{len(PAPERS)}**\n\n")
             fp.write("| # | Tier | Problem | Zenodo DOI | Status | Detail |\n| :-: | :--- | :--- | :--- | :-: | :--- |\n")
             for idx, (pid, tier, slug, doi, ok, msg) in enumerate(results, 1):
