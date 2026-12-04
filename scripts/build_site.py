@@ -22,7 +22,7 @@ CAT_ORDER = [
 
 TIER_ORDER = ["dual_kernel_flagship", "flagship", "formalization", "literal_note"]
 
-DK_ORDER = ["lac-dk-05", "lac-dk-04", "lac-dk-03", "lac-dk-02", "lac-dk-01"]
+DK_ORDER = ["lac-dk-06", "lac-dk-05", "lac-dk-04", "lac-dk-03", "lac-dk-02", "lac-dk-01"]
 
 FLAGSHIP_ORDER = [
     "mo-514640",
@@ -102,7 +102,7 @@ def build():
                 ],
                 "description": (
                     "Independent formalization group archiving machine-checked Lean 4 + Mathlib proofs: "
-                    "5 dual-kernel verified (Lean 4.34.1 + Rust nanoda_bin) pure-Mathlib flagships in quantum many-body physics "
+                    f"{len(dk_flagships)} dual-kernel + live GitHub CI verified (Lean 4.34.1 + Rust nanoda_bin) pure-Mathlib flagships in quantum many-body physics "
                     "and metric geometry, plus 37 live-CI verified Lean 4.33.1 solutions against third-party frozen MathOverflow/OEIS statements."
                 ),
             },
@@ -317,8 +317,8 @@ def build():
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>理塘学术俱乐部 · Litang Academic Club — 42 篇 Lean 4 双内核与公网 CI 形式化数学档案</title>
-  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 + Mathlib 下完成的 5 篇双内核认证旗舰（Lean 4.34.1 + Rust nanoda_bin）与 37 篇公网内核 CI 基准证明（总计 {data['total_papers']} 篇 Zenodo DOI，{data['total_lean_lines']:,} 行零 sorry Lean 4）。" />
+  <title>理塘学术俱乐部 · Litang Academic Club — {data['total_papers']} 篇 Lean 4 双内核与公网 CI 形式化数学档案</title>
+  <meta name="description" content="理塘学术俱乐部（Litang Academic Club）在 Lean 4 + Mathlib 下完成的 {len(dk_flagships)} 篇双内核 + 公网 CI 认证旗舰（Lean 4.34.1 + Rust nanoda_bin）与 37 篇公网内核 CI 基准证明（总计 {data['total_papers']} 篇 Zenodo DOI，{data['total_lean_lines']:,} 行零 sorry Lean 4）。" />
   <link rel="canonical" href="https://h1neolzr7f.github.io/litang-academic-club/" />
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
   <style>
@@ -495,7 +495,7 @@ def build():
         <li><strong>AI 辅助透明披露</strong>：本系列工作由人类选题策展与复核，结合 AI/LLM 辅助完成证明探索、Lean 4 形式化与手稿起草；<strong>所有数学正确性均不依赖任何 LLM 信用</strong>，仅以独立类型检查内核为准。</li>
         <li><strong>Tier 0 双内核纯 Mathlib 认证（5 / 5 仓 · Lean 4.34.1 + Rust <code>nanoda_bin</code>）</strong>：所有主定理均在 <code>Challenge.lean</code> 中仅 <code>import Mathlib</code> 原生陈述（零自定义 TCB 定义），单趟通过 Lean 4.34.1 默认内核与独立 Rust <code>nanoda_bin</code> 内核（经 <code>comparator</code> + <code>lean4export</code>），零 <code>sorry</code>、零 <code>native_decide</code>、仅使用标准公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code>，完整审计报告落盘于各仓 <code>palomar_audit.json</code>。</li>
         <li><strong>Tier 1–3 公网实机内核 CI（37 / 37 仓 · Lean 4.33.1）</strong>：目标陈述 <code>OMAStatements/S_*.lean</code> 均由第三方贡献者预先冻结，全部 37 仓运行独立 GitHub Actions 内核编译、<code>#print axioms</code> 检查与零依赖 Python 复核，并附 <code>DEVIATIONS.md</code> 忠实度审计。</li>
-        <li><strong>预印本状态</strong>：全部 42 篇均为 Zenodo 开放预印本与代码归档，<strong>尚未经过传统学术期刊同行评审</strong>。</li>
+        <li><strong>预印本状态</strong>：全部 {data['total_papers']} 篇均为 Zenodo 开放预印本与代码归档，<strong>尚未经过传统学术期刊同行评审</strong>。</li>
       </ul>
     </div>
 
@@ -572,7 +572,7 @@ lake exe cache get && lake build</pre>
     <section class="members">
       <h2>成员与 ORCID</h2>
       <p class="subtitle" style="margin-bottom:0">
-        成员均以公开笔名与已核验 ORCID 署名；第 1–13 篇为前 7 位，第 14–21 篇加入 <code>zorda</code>，第 22–42 篇（含全部 5 篇双内核旗舰）为全部 9 位。
+        成员均以公开笔名与已核验 ORCID 署名；第 1–13 篇为前 7 位，第 14–21 篇加入 <code>zorda</code>，第 22–{data['total_papers']} 篇（含全部 {len(dk_flagships)} 篇双内核旗舰）为全部 9 位。
       </p>
       <div class="member-grid">
         {"".join(f'<div class="member-item"><span>{"<strong>"+esc(n)+"</strong>（通讯）" if i==0 else esc(n)}</span><a href="https://orcid.org/{o}" target="_blank" rel="noopener">{o}</a></div>' for i,(n,o,_) in enumerate(MEMBERS))}
@@ -705,9 +705,9 @@ lake exe cache get && lake build</pre>
         f"- Archive breakdown: {data['total_papers']} Zenodo preprints total = {len(dk_flagships)} Tier-0 Dual-Kernel Flagships ({dk_lines:,} LOC Lean 4.34.1, {dk_theorems} pure-Mathlib theorems) + {len(flagships)} Tier-1 OMA Selected Highlights + {len(formalizations)} Tier-2 Substantial Formalizations + {len(literal_notes)} Tier-3 Literal-Statement Disproofs / Technical Notes ({oma_lines:,} LOC Lean 4.33.1).",
         "- AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on independent kernel typechecking, never on LLM assertions.",
         "- Verification Boundary (Explicit Distinction):",
-        "  1. Tier 0 Dual-Kernel Certified Flagships (5 / 5 Repositories · Lean 4.34.1 + Rust nanoda_bin): Every headline theorem is stated in `Challenge.lean` importing ONLY `Mathlib` (0 custom definitions in the TCB), compiled with 0 `sorry` and 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and independently verified by both the Lean 4.34.1 default kernel and the independent Rust `nanoda_bin` kernel via `comparator` + `lean4export` (attestations archived in each repo's `palomar_audit.json`).",
+        "  1. Tier 0 Dual-Kernel + Live GitHub CI Certified Flagships (6 / 6 Repositories · Lean 4.34.1 + Rust nanoda_bin + Pinned lake-manifest.json): Every headline theorem is stated in `Challenge.lean` importing ONLY `Mathlib` (0 custom definitions in the TCB), compiled with 0 `sorry` and 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and independently verified by both the Lean 4.34.1 default kernel and the independent Rust `nanoda_bin` kernel via `comparator` + `lean4export` (attestations archived in each repo's `palomar_audit.json`).",
         "  2. Tier 1–3 Per-Repository Lean 4.33.1 Kernel CI (37 / 37 Repositories): Every OMA repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners against third-party frozen `OMAStatements/S_*.lean`, checks `#print axioms` after an unforgeable runtime nonce, includes `DEVIATIONS.md`, and runs a zero-dependency Python verifier.",
-        f"  3. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness ({data['total_papers']}/{data['total_papers']} DOIs), Challenge/proof/statement SHA-256 integrity, zero forbidden tokens across all {data['total_papers']} repos, dual-kernel attestations (5/5), and Python replay scripts (37/37).",
+        f"  3. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness ({data['total_papers']}/{data['total_papers']} DOIs), Challenge/proof/statement SHA-256 integrity, zero forbidden tokens across all {data['total_papers']} repos, dual-kernel attestations ({len(dk_flagships)}/{len(dk_flagships)}), and Python replay scripts (37/37).",
         "- Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.",
         "",
         f"## Tier 0: Dual-Kernel Certified Flagships ({len(dk_flagships)} Papers — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)",
@@ -721,7 +721,8 @@ lake exe cache get && lake build</pre>
             f"- Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `{p['challenge_sha256']}`)\n"
             f"- Scope Audit: {p['scope_audit']}\n"
             f"- Proof Technique: {p['proof_technique_en']}\n"
-            f"- DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Palomar Audit: {p['github_url']}/blob/main/{p['palomar_audit_file']}\n"
+            f"- DOI: https://doi.org/{p['doi']} | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/{p['zenodo_id']} | PDF Mirror: {p['pdf_url']}\n"
+            f"- GitHub: {p['github_url']} | Independent Lean CI: {p['github_url']}/actions/workflows/lean_ci.yml | Palomar Audit: {p['github_url']}/blob/main/{p['palomar_audit_file']}\n"
             f"- Headline Declarations:\n```lean\n{p['statement_lean']}\n```\n"
         )
 
@@ -790,7 +791,7 @@ lake exe cache get && lake build</pre>
     rm = [
         "# 理塘学术俱乐部 · Litang Academic Club",
         "",
-        "[![Verify 42 Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)",
+        f"[![Verify {data['total_papers']} Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)",
         f"[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20({data['total_papers']})-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)",
         "[![Dual-Kernel Verified](https://img.shields.io/badge/Tier%200-Lean%204.34.1%20%2B%20Rust%20nanoda-b45309.svg)](#tier-0--双内核认证旗舰dual-kernel-flagships--5-篇)",
         "[![Online Index](https://img.shields.io/badge/Index-GitHub%20Pages-2f6f4e.svg)](https://h1neolzr7f.github.io/litang-academic-club/)",

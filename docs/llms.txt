@@ -1,34 +1,56 @@
 # Litang Academic Club (理塘学术俱乐部) — Agent Audit Manifest
 
-> Curated four-tier archive of 42 Lean 4 + Mathlib proofs and disproofs (63,270 LOC, 430 pages, 42 permanent Zenodo DOIs): 5 dual-kernel certified flagships (Lean 4.34.1 + Rust nanoda_bin) + 37 live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.
+> Curated four-tier archive of 43 Lean 4 + Mathlib proofs and disproofs (69,871 LOC, 438 pages, 43 permanent Zenodo DOIs): 6 dual-kernel certified flagships (Lean 4.34.1 + Rust nanoda_bin) + 37 live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.
 
 ## Authoritative Machine-Verifiable Endpoints
 - Online SSR Index (no JS required): https://h1neolzr7f.github.io/litang-academic-club/
 - Machine-Readable JSON Catalog (with tiers, Lean signatures, scope audits): https://h1neolzr7f.github.io/litang-academic-club/papers.json
-- CERN Zenodo Community (42 DOIs): https://zenodo.org/communities/litang-academic-club/
+- CERN Zenodo Community (43 DOIs): https://zenodo.org/communities/litang-academic-club/
 - Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=25&page=1
-- Catalog CI (42-repo DOI + SHA-256 + hygiene + replay): https://github.com/h1neolzr7f/litang-academic-club/actions
+- Catalog CI (43-repo DOI + SHA-256 + hygiene + replay): https://github.com/h1neolzr7f/litang-academic-club/actions
 - Upstream Third-Party Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f
 - Corresponding Author ORCID: https://orcid.org/0009-0004-8721-354X (litangking)
 
 ## Methodology, AI Assistance & Zero-Trust Verification Boundary
-- Archive breakdown: 42 Zenodo preprints total = 5 Tier-0 Dual-Kernel Flagships (25,665 LOC Lean 4.34.1, 22 pure-Mathlib theorems) + 10 Tier-1 OMA Selected Highlights + 14 Tier-2 Substantial Formalizations + 13 Tier-3 Literal-Statement Disproofs / Technical Notes (37,605 LOC Lean 4.33.1).
+- Archive breakdown: 43 Zenodo preprints total = 6 Tier-0 Dual-Kernel Flagships (32,266 LOC Lean 4.34.1, 31 pure-Mathlib theorems) + 10 Tier-1 OMA Selected Highlights + 14 Tier-2 Substantial Formalizations + 13 Tier-3 Literal-Statement Disproofs / Technical Notes (37,605 LOC Lean 4.33.1).
 - AI Assistance Disclosure: Proof search, Lean 4 formalization, and manuscript drafting involved AI/LLM workflows under human curation and verification. Mathematical validity relies strictly on independent kernel typechecking, never on LLM assertions.
 - Verification Boundary (Explicit Distinction):
-  1. Tier 0 Dual-Kernel Certified Flagships (5 / 5 Repositories · Lean 4.34.1 + Rust nanoda_bin): Every headline theorem is stated in `Challenge.lean` importing ONLY `Mathlib` (0 custom definitions in the TCB), compiled with 0 `sorry` and 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and independently verified by both the Lean 4.34.1 default kernel and the independent Rust `nanoda_bin` kernel via `comparator` + `lean4export` (attestations archived in each repo's `palomar_audit.json`).
+  1. Tier 0 Dual-Kernel + Live GitHub CI Certified Flagships (6 / 6 Repositories · Lean 4.34.1 + Rust nanoda_bin + Pinned lake-manifest.json): Every headline theorem is stated in `Challenge.lean` importing ONLY `Mathlib` (0 custom definitions in the TCB), compiled with 0 `sorry` and 0 `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, and independently verified by both the Lean 4.34.1 default kernel and the independent Rust `nanoda_bin` kernel via `comparator` + `lean4export` (attestations archived in each repo's `palomar_audit.json`).
   2. Tier 1–3 Per-Repository Lean 4.33.1 Kernel CI (37 / 37 Repositories): Every OMA repository runs `.github/workflows/lean-verify.yml` on GitHub-hosted Ubuntu runners against third-party frozen `OMAStatements/S_*.lean`, checks `#print axioms` after an unforgeable runtime nonce, includes `DEVIATIONS.md`, and runs a zero-dependency Python verifier.
-  3. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness (42/42 DOIs), Challenge/proof/statement SHA-256 integrity, zero forbidden tokens across all 42 repos, dual-kernel attestations (5/5), and Python replay scripts (37/37).
+  3. Catalog-Wide Audit CI (`verify-catalog.yml`): Independently verifies Zenodo Community API liveness (43/43 DOIs), Challenge/proof/statement SHA-256 integrity, zero forbidden tokens across all 43 repos, dual-kernel attestations (6/6), and Python replay scripts (37/37).
 - Publication Status: Open-access Zenodo preprints (CC-BY-4.0 text / MIT code); not yet peer-reviewed by traditional academic journals.
 
-## Tier 0: Dual-Kernel Certified Flagships (5 Papers — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)
+## Tier 0: Dual-Kernel Certified Flagships (6 Papers — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)
 
-### 0.1. [lac-dk-05] (proof, 7370L Lean 4.34.1, 5 theorems, 7p, dual-kernel 293.7s)
+### 0.1. [lac-dk-06] (proof, 6601L Lean 4.34.1, 9 theorems, 8p, dual-kernel 109.16s)
+- Title: Exact Variational Optimality (K = 8, Unique φ₂) and Improved Explicit Constants for Ball's Hilbert-to-ℓ₁ Lipschitz Extension Problem and Continuous L₁(Ω, μ) Metric Markov Cotype Two
+- Status: 9/9 Pure-Mathlib Unconditional (Lean 4.34.1 + Rust nanoda_bin + Live GitHub Actions CI + Pinned lake-manifest.json)
+- Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `e6476038f469217fc8b653d86bfbf7aac814a1ac584104f9eccc47fef2639af1`)
+- Scope Audit: Theorem 1.1 proves exact optimality (K=8) and zero-regularity pointwise uniqueness of φ₂ (matching lower bound on Fin 2, zero continuity/measurability assumptions). Global Ball extension (2√2, 8√2/π) and continuous L₁(Ω,μ) Markov cotype 2 (6× anchor weight at C²≤32 real; 512/π²+ε and 52 complex) are improved explicit upper bounds complementary to Assaf Naor (arXiv:2609.07564) and OpenAI Math (Oct 2026). Remark 1.4 transparently notes trivial nearest-neighbor gives 2 < 4/√3 for k=1 alone, so (16/3)L² matters strictly for simultaneous multi-point (k≥2) extension. Verified by Lean 4.34.1 + Rust nanoda_bin (109.16s) and independent GitHub Actions CI.
+- Proof Technique: 3-line SOS proof of K=8 for piecewise-quadratic φ₂ + square-root-free finite telescoping proof of zero-regularity lower bound K≥8 and pointwise uniqueness φ≡φ₂ on [0,1]; boundary-potential recycling in Ball's excursion martingale (anchor weight 1→3) and Markov resolvent sum (anchor weight 1→6 at C²=32); inverse-geometric upper-window averaging (G(2/(t+2)) ≤ 2W_t); and Grünbaum–Rutovitz M-gon complex tight frames achieving asymptotic 4/π distortion.
+- DOI: https://doi.org/10.5281/zenodo.24833486 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24833486 | PDF Mirror: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/releases/download/v1.1.0/sharp-ball-l1-cotype-lean-v1.1.0.pdf
+- GitHub: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean | Independent Lean CI: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/blob/main/reports/palomar_audit.json
+- Headline Declarations:
+```lean
+theorem variational_flat_potential_optimal_lower_bound ...
+theorem variational_flat_potential_unique_extremizer ...
+theorem ball_extension_hilbert_to_l1_real_sharp ...
+theorem ball_extension_hilbert_to_l1_real_one_point ...
+theorem ball_extension_hilbert_to_l1_complex_grunbaum ...
+theorem ball_extension_hilbert_to_Lp1_real_finite_sharp ...
+theorem Lp1_real_markov_cotype_two_sharp ...
+theorem Lp1_complex_markov_cotype_two_grunbaum ...
+theorem Lp1_complex_markov_cotype_two_52 ...
+```
+
+### 0.2. [lac-dk-05] (proof, 7370L Lean 4.34.1, 5 theorems, 7p, dual-kernel 293.7s)
 - Title: Unconditional Dual-Kernel Verified Quantum Many-Body Locality, Mass-Gap Exponential Clustering, and the Haldane–Lieb–Schultz–Mattis Dichotomy in Lean 4
 - Status: 100% Unconditional Pure-Mathlib (0 external hypotheses, Lean 4.34.1 + Rust nanoda_bin)
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `dd1e3fdd80137c1bac58db83b21d55cc0a0a25d387665c7997f6f0733e55f274`)
 - Scope Audit: All 5 headline theorems are 100% unconditional in pure Mathlib (zero custom TCB defs, zero sorry, zero native_decide, standard axioms only), verified by both Lean 4.34.1 and Rust nanoda_bin in 293.7s.
 - Proof Technique: Zero-overhead finite-depth arbitrary-graph Lieb–Robinson bound (eliminating time-ordered exponentials and redundant e^{W|t|}), original contour-free real-Gaussian Hastings clustering via odd commutator + real Fubini Gaussian-sinc duality, quantitative LSM/Affleck–Lieb via Casimir XY bound, and end-to-end AKLT ground-state uniqueness (dim ker = 1) + exponential clustering.
-- DOI: https://doi.org/10.5281/zenodo.24827264 | GitHub: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean | Palomar Audit: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24827264 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24827264 | PDF Mirror: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/releases/download/v1.0.0/main.pdf
+- GitHub: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean | Independent Lean CI: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/blob/main/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem general_lieb_robinson_bound_pure ...
@@ -38,13 +60,14 @@ theorem affleck_lieb_half_integer_spin_gapless_pure ...
 theorem aklt_periodic_unique_ground_state_and_exponential_clustering_pure ...
 ```
 
-### 0.2. [lac-dk-04] (proof, 5624L Lean 4.34.1, 5 theorems, 9p, dual-kernel 155.2s)
+### 0.3. [lac-dk-04] (proof, 5624L Lean 4.34.1, 5 theorems, 9p, dual-kernel 155.2s)
 - Title: Dual-Kernel Verified Spectral Gaps of Periodic Spin-1 Quantum Chains: Unconditional AKLT Gap (>= 1/6), Finite-Dimensional Trotter Spatial Transfer, and a 12x Sharper Asymmetric Haldane Purity Bootstrap
 - Status: 4/5 Unconditional + 1 Conditional Heisenberg Bootstrap (Lean 4.34.1 + Rust nanoda_bin)
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `544b20cee777c393256bf840bbcf3b16fd5fbbdcebb0ef1d6580be13f213dd8b`)
 - Scope Audit: Theorems 1–4 (periodic AKLT gap >= 1/6, Knabe m=3, finite-dim Trotter spatial transfer positivity, Heisenberg energy bounds) are 100% unconditional; Theorem 5 (Haldane bootstrap gamma_L > 0.0057 for even L >= 60) assumes only the explicit two-point initialization S(60, 105/4) >= 7/8, T(120, 105/4) >= 7/8 (11.9x sharper, eliminating Appendix B). Verified by Lean 4.34.1 + Rust nanoda_bin in 155.2s.
 - Proof Technique: Pure-kernel 4-site open AKLT gap >= 4/9 via Klein-four spin parity + spatial reversal + small-integer Cholesky SOS certificates (zero native_decide), Cartesian Pauli VBS ground state, finite-dimensional Lie-Trotter space-time swap eliminating infinite-dim measure spaces, and asymmetric coupled tail invariant cutting quadratic constant from C=5 to K=2.11.
-- DOI: https://doi.org/10.5281/zenodo.24818007 | GitHub: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean | Palomar Audit: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24818007 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24818007 | PDF Mirror: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/releases/download/v1.0.0/main.pdf
+- GitHub: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean | Independent Lean CI: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/blob/main/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem aklt_periodic_uniform_spectral_gap_pure ...
@@ -54,13 +77,14 @@ theorem heisenberg_spin1_energy_bounds_pure ...
 theorem pure_spin1_heisenberg_haldane_gap_sharpened_pure ...
 ```
 
-### 0.3. [lac-dk-03] (proof, 4050L Lean 4.34.1, 5 theorems, 7p, dual-kernel 96.0s)
+### 0.4. [lac-dk-03] (proof, 4050L Lean 4.34.1, 5 theorems, 7p, dual-kernel 96.0s)
 - Title: A Direct Excursion-Martingale Proof of Ball's Hilbert-to-l1 Lipschitz Extension Problem with Explicit Constants 9*sqrt(2) and 18, and Continuous L1(Omega, mu) Metric Markov Cotype Two
 - Status: 100% Unconditional Pure-Mathlib (Ball 1992 + Continuous L1 Cotype 2, Lean 4.34.1 + Rust nanoda_bin)
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `24413816dcff3f5afd0429a6784778aa66f356e265cafbb99808a5593b5a2f06`)
 - Scope Audit: All 5 theorems in Challenge.lean import only Mathlib (0 custom defs, 0 sorry, 0 native_decide), holding for arbitrary real inner product spaces H (even non-separable) and arbitrary measure spaces (Omega, mu). Dual-kernel verified in 96.0s.
 - Proof Technique: Direct Neumann excursion-martingale + exact Hilbert Dirichlet minimization + finite-dimensional Hahn-Banach + Tychonoff compactness; reusable HasCutDecomp E abstraction covering discrete lp 1 and continuous MeasureTheory.Lp 1 mu.
-- DOI: https://doi.org/10.5281/zenodo.24815209 | GitHub: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean | Palomar Audit: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24815209 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24815209 | PDF Mirror: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/releases/download/v1.0.0/main.pdf
+- GitHub: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean | Independent Lean CI: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/blob/main/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem ball_extension_hilbert_to_l1_real ...
@@ -70,13 +94,14 @@ theorem Lp1_real_markov_cotype_two ...
 theorem Lp1_complex_markov_cotype_two ...
 ```
 
-### 0.4. [lac-dk-02] (disproof, 3853L Lean 4.34.1, 3 theorems, 7p, dual-kernel 113.2s)
+### 0.5. [lac-dk-02] (disproof, 3853L Lean 4.34.1, 3 theorems, 7p, dual-kernel 113.2s)
 - Title: A Differentiation-Free, Dual-Kernel Verified Counterexample to the Lang-Plaut Problem with Sharpened Doubling Constants
 - Status: 100% Unconditional Pure-Mathlib (Lang–Plaut 2001, 30.9x sharper, Lean 4.34.1 + Rust nanoda_bin)
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `81df47ef43ab5391f24c3c46b738ea6861e07dc30598065eee56909ac5f2b6be`)
 - Scope Audit: All 3 headline theorems are 100% unconditional in pure Mathlib (0 custom defs, 0 sorry, 0 Dvoretzky axioms); compact obstruction holds in every infinite-dimensional real Hilbert space H with doubling constant <= 2,484^2 = 6,170,256. Dual-kernel verified in 113.2s.
 - Proof Technique: Completely replaces 2D Rademacher/Lebesgue differentiation and Fubini slicing with exact continuous-edge rectangle slopes and fine finite-grid telescoping, scale ratio 64 with 6x6 base cells (doubling 2,484), and Gram-Schmidt isometric cluster assembly with Tychonoff compactness.
-- DOI: https://doi.org/10.5281/zenodo.24813579 | GitHub: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean | Palomar Audit: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24813579 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24813579 | PDF Mirror: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/releases/download/v1.0.0/lang-plaut-doubling-hilbert-lean-v1.0.0.pdf
+- GitHub: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean | Independent Lean CI: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/blob/main/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem lang_plaut_l2_verbatim ...
@@ -84,13 +109,14 @@ theorem lang_plaut_l2_sharp ...
 theorem lang_plaut_compact_hilbert ...
 ```
 
-### 0.5. [lac-dk-01] (proof, 4768L Lean 4.34.1, 4 theorems, 5p, dual-kernel 62.6s)
+### 0.6. [lac-dk-01] (proof, 4768L Lean 4.34.1, 4 theorems, 5p, dual-kernel 62.6s)
 - Title: Metric Markov Cotype Two of l1 with Sharpened Universal Constants: A Dual-Kernel Verified Lean 4 Formalization
 - Status: 100% Unconditional Pure-Mathlib (Mendel–Naor Q1.15, 35.7% sharper C^2, Lean 4.34.1 + Rust nanoda_bin)
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `fdfc1ccb2223d178eab2c49243a4a45dd10443180fa9f519419df2d29cb9f320`)
 - Scope Audit: All 4 theorems in Challenge.lean import only Mathlib (0 custom defs, 0 sorry, 0 native_decide), certifying both verbatim constants (3024 / 6048) and sharpened constants (1944 / 3888) for arbitrary index type iota and arbitrary non-reversible stationary Markov chains. Dual-kernel verified in 62.6s.
 - Proof Technique: Sharpened zero-integral quartic flat potential bound (81 vs 108), sharper geometric-to-Cesaro comparison (24*W vs 28*W), finite cut decomposition on lp (fun _ : iota => R) 1, and measure-free algebraic martingale telescoping with coordinatewise expected 3-sample median.
-- DOI: https://doi.org/10.5281/zenodo.24811658 | GitHub: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean | Palomar Audit: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/blob/main/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24811658 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24811658 | PDF Mirror: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/releases/download/v1.0.0/l1-markov-cotype-two-lean-v1.0.0.pdf
+- GitHub: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean | Independent Lean CI: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/blob/main/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem theorem_1_2_l1_real ...

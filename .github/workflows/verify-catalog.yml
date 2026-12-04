@@ -1,4 +1,4 @@
-name: Verify 42 Repos & DOIs
+name: Verify 43 Repos & DOIs
 
 on:
   push:

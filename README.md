@@ -1,21 +1,21 @@
 # 理塘学术俱乐部 · Litang Academic Club
 
-[![Verify 42 Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)
-[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20(42)-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)
+[![Verify 43 Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)
+[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20(43)-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)
 [![Dual-Kernel Verified](https://img.shields.io/badge/Tier%200-Lean%204.34.1%20%2B%20Rust%20nanoda-b45309.svg)](#tier-0--双内核认证旗舰dual-kernel-flagships--5-篇)
 [![Online Index](https://img.shields.io/badge/Index-GitHub%20Pages-2f6f4e.svg)](https://h1neolzr7f.github.io/litang-academic-club/)
 [![License: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-这里是 **理塘学术俱乐部（Litang Academic Club）** 的 Lean 4 + Mathlib 形式化数学分层索引仓库，现收录 **42 篇**零 `sorry`、零 `native_decide` 的机器验证成果（合计 **63,270 行** Lean 4、**430 页**预印本、**42 枚永久 Zenodo DOI**）。
+这里是 **理塘学术俱乐部（Litang Academic Club）** 的 Lean 4 + Mathlib 形式化数学分层索引仓库，现收录 **43 篇**零 `sorry`、零 `native_decide` 的机器验证成果（合计 **69,871 行** Lean 4、**438 页**预印本、**43 枚永久 Zenodo DOI**）。
 
-为避免将高难度原创突破、常规形式化与字面偏差反例混为一谈，本仓库严格按验证强度与数学原创性分为四个层级：**Tier 0 双内核认证旗舰（5 篇，Lean 4.34.1 + Rust `nanoda_bin`）**、**Tier 1 OMA 核心精选（10 篇）**、**Tier 2 实质形式化（14 篇）**、**Tier 3 字面反例与技术笔记（13 篇）**。
+为避免将高难度原创突破、常规形式化与字面偏差反例混为一谈，本仓库严格按验证强度与数学原创性分为四个层级：**Tier 0 双内核认证旗舰（6 篇，Lean 4.34.1 + Rust `nanoda_bin`）**、**Tier 1 OMA 核心精选（10 篇）**、**Tier 2 实质形式化（14 篇）**、**Tier 3 字面反例与技术笔记（13 篇）**。
 
-<sub>Curated four-tier archive of 42 Lean 4 + Mathlib formalizations (63,270 LOC, 42 Zenodo DOIs): 5 dual-kernel certified flagships (Lean 4.34.1 + independent Rust <code>nanoda_bin</code>, pure-Mathlib TCB) + 37 live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.</sub>
+<sub>Curated four-tier archive of 43 Lean 4 + Mathlib formalizations (69,871 LOC, 43 Zenodo DOIs): 6 dual-kernel certified flagships (Lean 4.34.1 + independent Rust <code>nanoda_bin</code>, pure-Mathlib TCB) + 37 live GitHub-CI verified proofs/disproofs against third-party frozen MathOverflow/OEIS statements.</sub>
 
 - **在线检索页（SSR 分层展示 + 声明展开 + BibTeX）**：[h1neolzr7f.github.io/litang-academic-club](https://h1neolzr7f.github.io/litang-academic-club/)
 - **AI Agent 审计直读入口**：[llms.txt](https://h1neolzr7f.github.io/litang-academic-club/llms.txt) · [papers.json](https://h1neolzr7f.github.io/litang-academic-club/papers.json)
-- **Zenodo 官方合集（CERN · 42 篇）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)
+- **Zenodo 官方合集（CERN · 43 篇）**：[zenodo.org/communities/litang-academic-club](https://zenodo.org/communities/litang-academic-club/)
 - **第三方上游提交记录**：[lefttosolve2/open-math-agents PRs](https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f)（当前处于 `open` 待审队列，仅作公开时间戳溯源）
 - **通讯联系**：`litangking`（ORCID: [0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X) · `dinglitangking@gmail.com`）
 
@@ -23,19 +23,20 @@
 
 - **AI 辅助透明披露**：选题策展与复核由人类主导，证明探索、Lean 4 形式化与手稿起草使用了 AI/LLM 辅助流程；**数学正确性完全不依赖 LLM 信用**，仅以独立内核检验为准。
 - **三层公开验证边界（诚实区分）**：
-  1. **Tier 0 双内核认证旗舰（5 / 5 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：所有主定理（共 22 条）均在 `Challenge.lean` 仅 `import Mathlib` 原生陈述（零自定义 TCB 定义），单趟通过 Lean 4.34.1 默认内核与独立 Rust `nanoda_bin` 内核验证（零 `sorry`、零 `native_decide`、仅用 `{propext, Classical.choice, Quot.sound}`），审计报告落盘于各仓 `palomar_audit.json`。
+  1. **Tier 0 双内核认证旗舰（6 / 6 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：所有主定理（共 31 条）均在 `Challenge.lean` 仅 `import Mathlib` 原生陈述（零自定义 TCB 定义），单趟通过 Lean 4.34.1 默认内核与独立 Rust `nanoda_bin` 内核验证（零 `sorry`、零 `native_decide`、仅用 `{propext, Classical.choice, Quot.sound}`），审计报告落盘于各仓 `palomar_audit.json`。
   2. **Tier 1–3 公网实机内核 CI（37 / 37 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，全部 37 仓在 GitHub Actions 独立 Ubuntu 环境实机跑通 `lake env lean`、`#print axioms` 校验与零依赖 Python 复核，并附 `DEVIATIONS.md` 声明审计。
-  3. **总目录跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 一次性校验全部 42 枚 Zenodo DOI 在线解析、代码与声明 SHA-256、零禁用词扫描、双内核审计报告（5/5）与独立 Python 复核脚本（37/37）。
+  3. **总目录跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 一次性校验全部 43 枚 Zenodo DOI 在线解析、代码与声明 SHA-256、零禁用词扫描、双内核审计报告（5/5）与独立 Python 复核脚本（37/37）。
 - **预印本定位**：全部归档为 Zenodo 开放预印本与代码资料，**尚未经过传统学术期刊同行评审**。
 
 ---
 
-## Tier 0 · 双内核认证旗舰（Dual-Kernel Flagships · 5 篇）
+## Tier 0 · 双内核认证旗舰（Dual-Kernel Flagships · 6 篇）
 
-覆盖**量子多体局域性 / 质量间隙 / Haldane–LSM 二分法**与**度量几何 / 泛函分析**五大核心课题，共 **22 条纯 Mathlib 主定理**、**25,665 行** Lean 4.34.1 代码，全部同时通过 Lean 4.34.1 与独立 Rust `nanoda_bin` 双内核认证。
+覆盖**量子多体局域性 / 质量间隙 / Haldane–LSM 二分法**与**度量几何 / 泛函分析**五大核心课题，共 **31 条纯 Mathlib 主定理**、**32,266 行** Lean 4.34.1 代码，全部同时通过 Lean 4.34.1 与独立 Rust `nanoda_bin` 双内核认证。
 
 | 编号 | 学科 | 核心突破与主要定理 | 规模与验证 | DOI / 仓库 / 审计 |
 | :--- | :--- | :--- | :-: | :--- |
+| `lac-dk-06` | 度量几何与泛函分析 | 9 条纯 Mathlib 主定理（Lean 4.34.1 + Rust nanoda_bin 双内核 + GitHub CI 全绿）：分段二次极值 φ₂ 的零正则性精确最优性与逐点唯一性（K = 8，无连续/可测假设）、Ball 游程鞅边界势能回收显式上界（K_ℝ ≤ 2√2, K_ℂ ≤ 8√2/π）、逆几何上窗平均（G ≤ 2W）+ 6× 锚点回收连续 L₁ 非可逆 Markov cotype 2（C² ≤ 32 实数 / 512/π²+ε 与 52 复数），并完整对比 Assaf Naor (arXiv:2609.07564) 与 OpenAI Math | 6,601L · 9 定理 · 8p (`109.16s`) | [DOI](https://zenodo.org/records/24833486) · [Repo](https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean) · [Challenge](https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/blob/main/Challenge.lean) · [Audit](https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/blob/main/reports/palomar_audit.json) |
 | `lac-dk-05` | 数学物理与量子多体 | 5 条 100% 无条件纯 Mathlib 量子多体主定理：零开销任意图 Lieb–Robinson 界、原创无围道实高斯 Hastings 质量间隙指数聚类、定量自旋-1/2 LSM 与全半整数 Affleck–Lieb 无间隙定理、周期自旋-1 AKLT 基态唯一性与指数聚类 | 7,370L · 5 定理 · 7p (`293.7s`) | [DOI](https://zenodo.org/records/24827264) · [Repo](https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean) · [Challenge](https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/blob/main/Challenge.lean) · [Audit](https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/blob/main/reports/palomar_audit.json) |
 | `lac-dk-04` | 数学物理与量子多体 | 全球首个无条件双内核认证周期自旋-1 AKLT 链一致谱间隙（γ_L ≥ 1/6, ∀L ≥ 4）+ 通用 Knabe m=3 定理 + 原创有限维 Trotter 空间转移正定性 + 11.9× 锐化非对称双纯度 Haldane 自举（γ_L > 0.0057，彻底消除附录 B 3^12 矩阵计算） | 5,624L · 5 定理 · 9p (`155.2s`) | [DOI](https://zenodo.org/records/24818007) · [Repo](https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean) · [Challenge](https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/blob/main/Challenge.lean) · [Audit](https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/blob/main/reports/palomar_audit.json) |
 | `lac-dk-03` | 度量几何与泛函分析 | 攻克 Keith Ball (1992) Hilbert→ℓ₁/L₁ Lipschitz 扩张问题并给出显式普适常数 K_ℝ = 9√2 ≈ 12.73 与 K_ℂ = 18，同时将非可逆度量 Markov cotype 2 推广至任意测度空间连续 L₁(Ω, μ)（C² = 1944 / 3888） | 4,050L · 5 定理 · 7p (`96.0s`) | [DOI](https://zenodo.org/records/24815209) · [Repo](https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean) · [Challenge](https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/blob/main/Challenge.lean) · [Audit](https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/blob/main/reports/palomar_audit.json) |
