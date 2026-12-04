@@ -1,4 +1,4 @@
-name: Verify 37 Repos & DOIs
+name: Verify 42 Repos & DOIs
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   independent-verify:
-    name: Verify all 37 Lean artifacts, Python verifiers & Zenodo DOIs
+    name: Verify all 42 Lean artifacts (5 Dual-Kernel + 37 OMA CI) & Zenodo DOIs
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -21,5 +21,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run zero-trust verification across all 37 repositories & Zenodo Community
+      - name: Run zero-trust verification across all 42 repositories & Zenodo Community
         run: python3 scripts/ci_verify_all.py
