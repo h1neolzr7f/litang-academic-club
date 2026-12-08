@@ -45,7 +45,7 @@
   \small \href{https://github.com/h1neolzr7f/hamming-h46-metric-dimension}{\code{github.com/h1neolzr7f/hamming-h46-metric-dimension}}
 }
 
-\date{December 3, 2026}
+\date{December 8, 2026 (v1.1.0)}
 
 \begin{document}
 \maketitle
@@ -72,7 +72,7 @@ For integers $d \ge 1$ and $q \ge 2$, the \emph{Hamming graph} $H(d,q) = K_q^{\s
 \]
 Determining $\dimm(H(d,q))$ is equivalent to finding the minimum number of non-adaptive black-peg queries needed to uniquely identify a hidden codeword in static Mastermind~\cite{chvatal1983mastermind}. While asymptotic rates are known for large $d$ or large $q$~\cite{chvatal1983mastermind,caceres2007cartesian,jiang2019cartesian}, exact values for small $(d,q)$ remain surprisingly elusive. Even for hypercubes $Q_d = H(d,2)$ exact values are only known for small dimensions, and recent algebraic and computational studies~\cite{laird2020resolvability,fostergreenwood2022diagonal,fernandez2025weak} emphasize how rapidly the search space explodes as both $d$ and $q$ grow.
 
-In MathOverflow Question~514640~\cite{mo514640}, the exact value of $\dimm(H(4,6))$ was asked. Prior observations established $\dimm(H(4,6)) \in \{9,10\}$: randomized constructions produce $10$-element resolving sets, while lower-bound comparisons with $H(3,6)$ rule out size~$8$ but leave open whether a $9$-element resolving set exists. The problem was formalized in Lean~4 by \code{@joce} as \code{OMA.S_mo_514640.main} in \code{lefttosolve2/open-math-agents} (PR~\#124876).
+In MathOverflow Question~514640~\cite{mo514640}, the exact value of $\dimm(H(4,6))$ was asked. Prior community work established $\dimm(H(4,6)) \le 10$ via Abdollahi's $10$-probe upper-bound construction~\cite{mo514640}, while \code{@joce} formalized the benchmark target \code{OMA.S_mo_514640.main} in \code{lefttosolve2/open-math-agents} along with early exhaustive search work (PR~\#124876~\cite{joce2026pr124876}). Furthermore, an earlier Lean~4 proof submission for the same benchmark target appeared on December~2, 2026 in PR~\#181828~\cite{oma2026pr181828}, predating our own upstream proof submission PR~\#186434. Accordingly, we do not claim priority or an absence of competing submissions; rather, our contribution is an independent explicit $10$-word construction $W_{10}$ paired with a distinct structural lower-bound proof in which special-fiber acyclicity collapses the search space to $275$ canonical classes certified by a finite kernel-checked Lean~4 certificate.
 
 \begin{theorem}[Main Theorem]
 \label{thm:main}
@@ -402,8 +402,8 @@ To provide defense-in-depth beyond the Lean~4 kernel, an independent Python veri
   \item All $275$ canonical profiles and all $7{,}066$ tokens ($372$ forced steps, $1{,}598$ MRV branchings, $5{,}096$ leaf collisions, max depth $12$) pass an independent state-machine replay ($0.111\text{ s}$).
 \end{enumerate}
 
-\paragraph{Prior-Art Audit and Methodology Statement.}
-Prior to publication (December~3, 2026), an automated primary-source audit (\code{02_audit_prior_art.py}) checked: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-514640.lean} (formalized by \code{@joce}, PR~\#124876) exists while \code{proofs/mo-514640.lean} is absent (no merged proof); (ii)~the Left to Solve pending queue (\texttt{\small earliest: \{\}}, zero competing open proof PRs); and (iii)~Zenodo, arXiv, and OpenAlex APIs, finding no published proof or preprint settling $\dimm(H(4,6)) = 10$. In the interest of full methodological transparency, automated search algorithms and AI-assisted formalization tools were used during proof discovery, certificate compression, and manuscript preparation; mathematical correctness rests solely on the machine-checked Lean~4 kernel proof and independent Python replay. All source files, verification reports, and this manuscript are archived openly at \url{https://github.com/h1neolzr7f/hamming-h46-metric-dimension}.
+\paragraph{Related Work, Prior-Art Revision (v1.1.0), and Methodology Statement.}
+In addition to Abdollahi's $10$-probe upper bound on MathOverflow~\cite{mo514640} and \code{@joce}'s statement formalization and early exhaustive search notes (PR~\#124876~\cite{joce2026pr124876}), an earlier Lean~4 proof submission for \code{mo-514640} was opened on December~2, 2026 in \code{lefttosolve2/open-math-agents} PR~\#181828~\cite{oma2026pr181828}, prior to our submission PR~\#186434. Version~1.0.0 of this preprint erroneously relied on an automated queue snapshot (\texttt{\small earliest: \{\}}) to state that there were zero competing proof pull requests; this revision (v1.1.0) removes that claim and explicitly cites~\cite{mo514640,joce2026pr124876,oma2026pr181828}. Our contribution stands as an independent formalization featuring our explicit distance-$3$ resolving set $W_{10}$ and an alternative lower-bound architecture: special-fiber acyclicity collapses all candidate $9$-tuples modulo symmetry to $275$ canonical classes, each refuted by a finite Lean~4 kernel-checked certificate ($7{,}066$ tokens, zero \code{native_decide}). In the interest of full methodological transparency, automated search algorithms and AI-assisted formalization tools were used during proof discovery, certificate compression, and manuscript preparation; mathematical correctness rests solely on the machine-checked Lean~4 kernel proof and independent Python replay. All source files, verification reports, and this manuscript are archived openly at \url{https://github.com/h1neolzr7f/hamming-h46-metric-dimension}.
 
 \section{Concluding Remarks}
 \label{sec:conclusion}
@@ -411,7 +411,7 @@ Prior to publication (December~3, 2026), an automated primary-source audit (\cod
 The special-fiber acyclicity theorem (Theorem~\ref{thm:acyclic}) is not specific to $(d,q) = (4,6)$: for any Hamming graph $H(d,q)$ and candidate $m$-word resolving set, the bipartite incidence graph between coordinates $\{0,\dots,d-1\}$ and empty/singleton fibers must be acyclic whenever base-$(d+1)$ linearization applies. Exploring how far this forest reduction paired with row-symmetry-reduced MRV certificates extends---for example to $H(4,7)$, $H(5,5)$, or higher-dimensional small Hamming graphs---is a natural direction for future certified combinatorics.
 
 \section*{Acknowledgments}
-The authors thank the MathOverflow community for posing Question~514640~\cite{mo514640}, \code{@joce} for formalizing the statement \code{OMA.S_mo_514640.main} in \code{lefttosolve2/open-math-agents} (PR~\#124876), and the Lean~4 and Mathlib communities for the verification infrastructure.
+The authors thank the MathOverflow community and Alireza Abdollahi for Question~514640 and its $10$-probe upper bound~\cite{mo514640}, \code{@joce} for formalizing \code{OMA.S_mo_514640.main} and sharing early exhaustive search work (PR~\#124876~\cite{joce2026pr124876}), the contributors of PR~\#181828~\cite{oma2026pr181828} for their earlier Lean~4 submission on the same target, and the Lean~4 and Mathlib communities for the verification infrastructure.
 
 \begingroup
 \small

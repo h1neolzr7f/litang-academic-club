@@ -55,7 +55,7 @@
   \small \href{https://github.com/h1neolzr7f/oeis-a172470-three-gaps}{\code{github.com/h1neolzr7f/oeis-a172470-three-gaps}}
 }
 
-\date{December 3, 2026}
+\date{December 8, 2026 (v1.1.0)}
 
 \begin{document}
 \maketitle
@@ -90,9 +90,9 @@ Taking first differences $a_{172468}(n+1) - a_{172468}(n)$ produces OEIS sequenc
 \[
   9,\, 52,\, 9,\, 61,\, 61,\, 9,\, 52,\, 9,\, 61,\, 61,\, 61,\, 9,\, 52,\, 9,\, 61,\, 61,\, 9,\, 52,\, 9,\, 61,\, \dots
 \]
-Crowley observed that only the three integers $9$, $52$, and $61 = 9 + 52$ appear among all computed differences, and conjectured that \code{A172470} takes values exclusively in $\{9, 52, 61\}$ for all $n \ge 1$~\cite{oeisA172470,crowley2012mysterious}. This three-gap conjecture was formalized in Lean~4 by \code{@hulkholden} as \code{OMA.S_oeis_a172470.main} in \code{lefttosolve2/open-math-agents}.
+Crowley observed that only the three integers $9$, $52$, and $61 = 9 + 52$ appear among all computed differences, and conjectured that \code{A172470} takes values exclusively in $\{9, 52, 61\}$ for all $n \ge 1$~\cite{oeisA172470,crowley2012mysterious}. This three-gap conjecture was formalized as a Lean~4 benchmark statement by \code{@hulkholden} as \code{OMA.S_oeis_a172470.main} in \code{lefttosolve2/open-math-agents} (statement PR~\#118337~\cite{hulkholden2026pr118337}); \code{@hulkholden} also published an earlier complete Lean~4 proof via GitHub Gist on November~29, 2026~\cite{hulkholden2026gist}.
 
-In this paper, we present a complete, elementary, and fully machine-checked proof of Crowley's conjecture inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}.
+In this paper, we present an independent, self-contained, and fully machine-checked proof of Crowley's conjecture inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}. While both \code{@hulkholden}'s proof~\cite{hulkholden2026gist} and ours reduce qualification to a shrinking-window circle rotation, they differ in how the transcendental Lambert-$W$ branch is controlled: \code{@hulkholden} establishes monotonicity of the branch equation via derivatives, whereas our proof uses a derivative-free uniform scaling inequality and piecewise five-stage staircase bounds that avoid calculus on the implicit branch altogether. We do not claim priority over~\cite{hulkholden2026gist}; our contribution is an independent derivative-free formalization and companion dual-verification artifact.
 
 \begin{theorem}[Main Theorem, \code{OMA.solution}]
 \label{thm:main}
@@ -796,9 +796,9 @@ $g = 61$ & $1{,}115$ & $0.451234$ & $(\delta_9 + \delta_{52} - W_\infty)/W_\inft
 \end{tabular}
 \end{table}
 
-\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+\subsection{Related Concurrent Work, Prior-Art Record, and Methodology Disclosure}
 
-On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) queried five primary registries directly: (i)~at commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, the statement \code{statements/oeis-a172470.lean} (formalized by \code{@hulkholden}) is present while \code{proofs/oeis-a172470.lean} is absent; (ii)~the Left to Solve live pending queue reports zero competing open proof pull requests (\code{earliest} empty as of \code{2026-12-03T05:09:19Z}); and (iii)~direct API queries to Zenodo, arXiv, and OpenAlex returned zero published preprints or peer-reviewed articles establishing a formally verified proof of Stephen Crowley's three-gap conjecture for \code{A172468} and \code{A172470}.
+An earlier complete Lean~4 proof of the same theorem was published by \code{@hulkholden} on November~29, 2026 as a public GitHub Gist~\cite{hulkholden2026gist} (while \code{lefttosolve2/open-math-agents} PR~\#118337~\cite{hulkholden2026pr118337} is the statement formalization PR). Both proofs employ a rotating-window reduction for $\fract{(n+2)/\ln 2}$, but differ methodologically: \code{@hulkholden}'s proof proves monotonicity using derivatives, whereas the present proof establishes uniform non-asymptotic bounds via a derivative-free scaling inequality and piecewise staircase estimates. Accordingly, this work is presented as an independent formalization with a distinct proof architecture rather than a priority claim. In our earlier automated registry snapshot on December~3, 2026 (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}), \code{proofs/oeis-a172470.lean} was not yet merged on \code{main} at commit \code{29f946d4efca} and no journal/preprint entry appeared on Zenodo, arXiv, or OpenAlex; that automated check did not index external GitHub Gists, which is corrected in this revision (v1.1.0).
 
 In the interest of full methodological transparency, AI-assisted formalization, verification scripting, and manuscript editing tools were utilized during proof engineering and preparation of this preprint; mathematical validity rests solely on the machine-checked Lean~4 kernel proof and the independent pure-stdlib Python verification. All source files and audit logs are publicly archived at \href{https://github.com/h1neolzr7f/oeis-a172470-three-gaps}{\code{github.com/h1neolzr7f/oeis-a172470-three-gaps}}.
 
@@ -814,7 +814,7 @@ Two methodological features of the formalization may prove reusable in formalize
 \end{enumerate}
 
 \section*{Acknowledgments}
-The authors thank Stephen Crowley for discovering and posing the three-gap conjecture for OEIS \code{A172468} and \code{A172470}~\cite{oeisA172470,crowley2012mysterious}, \code{@hulkholden} for formalizing \code{OMA.S_oeis_a172470.main} in \code{lefttosolve2/open-math-agents}, the OEIS Foundation for maintaining the sequence archive, and the Lean~4 and Mathlib communities for the verification infrastructure.
+The authors thank Stephen Crowley for discovering and posing the three-gap conjecture for OEIS \code{A172468} and \code{A172470}~\cite{oeisA172470,crowley2012mysterious}, \code{@hulkholden} for formalizing \code{OMA.S_oeis_a172470.main} (PR~\#118337~\cite{hulkholden2026pr118337}) and publishing an earlier independent Lean~4 proof~\cite{hulkholden2026gist}, the OEIS Foundation for maintaining the sequence archive, and the Lean~4 and Mathlib communities for the verification infrastructure.
 
 \begingroup
 \footnotesize

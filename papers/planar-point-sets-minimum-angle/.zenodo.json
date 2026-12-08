@@ -2,7 +2,8 @@
   "title": "Extremal Minimum Angles in Planar Point Sets and Regular Polygon Uniqueness: A Formally Verified Lean 4 Proof",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-03",
+  "publication_date": "2026-12-08",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "litangking",
@@ -40,7 +41,7 @@
       "orcid": "0009-0003-8860-3972"
     }
   ],
-  "description": "<p>We present a self-contained, formally verified Lean 4 proof of the extremal minimum-angle theorem for finite planar point sets (MathOverflow Question 297137, Q1): for every integer n &gt;= 3, the maximum possible smallest angle formed by three distinct points of an n-point set S in the Euclidean plane is exactly pi/n, and S attains pi/n if and only if S is the vertex set of a regular n-gon.</p><p><strong>Proof architecture:</strong> Identifying the plane with the complex numbers, we construct a counterclockwise gift-wrapping convex hull cycle of length m (3 &lt;= m &lt;= n) and establish a unified Vertex-Wedge Pigeonhole Bound showing that each hull interior angle is at least (n-2) times the minimum angle. Summing over all m hull vertices yields m(n-2) * theta_min(S) &lt;= (m-2) * pi, which simultaneously proves theta_min(S) &lt;= pi/n and forces strict convex position (m = n) with all interior angles equal to (n-2)pi/n at equality. Equal wedge decomposition at every vertex then forces consecutive edge lengths to coincide via the cross-product sine law and exterior turns to equal 2pi/n, explicitly reconstructing the circumcenter, circumradius, and phase of a regular n-gon.</p><p><strong>Verification:</strong> The complete 1,621-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_mo_297137.main, PR #185752) contains zero sorry, zero admit, zero axiom, and zero native_decide, supplemented by an independent stdlib-only Python geometric verification across n = 3..12.</p>",
+  "description": "<p>We present a self-contained, formally verified Lean 4 formalization of the known extremal minimum-angle theorem for finite planar point sets (proved by Jaudon and Parlier, Geombinatorics 2008; posed in MathOverflow Question 297137, Q1): for every integer n &gt;= 3, the maximum possible smallest angle formed by three distinct points of an n-point set S in the Euclidean plane is exactly pi/n, and S attains pi/n if and only if S is the vertex set of a regular n-gon.</p><p><strong>Proof architecture:</strong> Identifying the plane with the complex numbers, we construct a counterclockwise gift-wrapping convex hull cycle of length m (3 &lt;= m &lt;= n) and establish a unified Vertex-Wedge Pigeonhole Bound showing that each hull interior angle is at least (n-2) times the minimum angle. Summing over all m hull vertices yields m(n-2) * theta_min(S) &lt;= (m-2) * pi, which simultaneously proves theta_min(S) &lt;= pi/n and forces strict convex position (m = n) with all interior angles equal to (n-2)pi/n at equality. Equal wedge decomposition at every vertex then forces consecutive edge lengths to coincide via the cross-product sine law and exterior turns to equal 2pi/n, explicitly reconstructing the circumcenter, circumradius, and phase of a regular n-gon.</p><p><strong>Verification:</strong> The complete 1,621-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_mo_297137.main, PR #185752) contains zero sorry, zero admit, zero axiom, and zero native_decide, supplemented by an independent stdlib-only Python geometric verification across n = 3..12.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
@@ -63,7 +64,12 @@
       "identifier": "https://mathoverflow.net/questions/297137",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://archive-ouverte.unige.ch/unige:10690",
+      "relation": "references",
+      "scheme": "url"
     }
   ],
-  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Problem posed by Joseph O'Rourke (MathOverflow #297137); statement formalized in Lean 4 by @max-otc as OMA.S_mo_297137.main in lefttosolve2/open-math-agents (proof PR #185752). Proof SHA-256: 7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a."
+  "notes": "Version 1.1.0 revision: explicitly cites Jaudon & Parlier (Geombinatorics 17(4), 2008, pp. 157-165; unige:10690) and positions this preprint strictly as a Lean 4 formalization of a known theorem. Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Proof SHA-256: 7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a."
 }

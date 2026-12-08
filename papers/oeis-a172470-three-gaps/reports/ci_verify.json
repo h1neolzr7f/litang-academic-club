@@ -189,12 +189,12 @@
       2000
     ],
     "decimal_max_complex_residual": "4.300e-63",
-    "decimal_branch_check_seconds": 1.9388,
+    "decimal_branch_check_seconds": 1.571,
     "enumeration_range": [
       1,
       100000
     ],
-    "enumeration_seconds": 0.0321,
+    "enumeration_seconds": 0.0242,
     "decimal_boundary_refinements": 1,
     "a172468_count_up_to_n_max": 2472,
     "a172468_first_21_terms": [
@@ -389,6 +389,6 @@
       }
     ]
   },
-  "total_verification_seconds": 2.0983,
+  "total_verification_seconds": 1.6935,
   "all_checks_passed": true
 }

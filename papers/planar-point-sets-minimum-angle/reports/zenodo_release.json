@@ -1,13 +1,15 @@
 {
   "repo": "planar-point-sets-minimum-angle",
-  "zenodo_record_id": 24770708,
-  "doi": "10.5281/zenodo.24770708",
-  "doi_url": "https://doi.org/10.5281/zenodo.24770708",
+  "zenodo_record_id": 24978497,
+  "previous_record_id": 24770708,
+  "previous_doi": "10.5281/zenodo.24770708",
+  "doi": "10.5281/zenodo.24978497",
+  "doi_url": "https://doi.org/10.5281/zenodo.24978497",
   "conceptdoi": "10.5281/zenodo.24770707",
   "conceptdoi_url": "https://doi.org/10.5281/zenodo.24770707",
-  "record_html": "https://zenodo.org/record/24770708",
-  "publication_date": "2026-12-03",
-  "version": "1.0.0",
+  "record_html": "https://zenodo.org/record/24978497",
+  "publication_date": "2026-12-08",
+  "version": "1.1.0",
   "title": "Extremal Minimum Angles in Planar Point Sets and Regular Polygon Uniqueness: A Formally Verified Lean 4 Proof",
   "creators": [
     {
@@ -47,10 +49,10 @@
     }
   ],
   "files": [
-    "mo-297137.lean",
     "prior_art_report.json",
-    "review_harness_report.json",
+    "mo-297137.lean",
     "verification_report.json",
-    "planar-point-sets-minimum-angle-v1.0.0.pdf"
+    "planar-point-sets-minimum-angle-v1.1.0.pdf",
+    "review_harness_report.json"
   ]
 }

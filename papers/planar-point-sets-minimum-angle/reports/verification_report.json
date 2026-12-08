@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T01:50:21Z",
+  "generated_at_utc": "2026-12-08T14:57:17Z",
   "problem_id": "mo-297137",
   "proof_file": "lean/mo-297137.lean",
   "proof_sha256": "7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a",
@@ -186,6 +186,6 @@
         "max_random_pert_ratio": 0.95115131
       }
     ],
-    "elapsed_sec": 0.0517
+    "elapsed_sec": 0.0683
   }
 }

@@ -1,13 +1,15 @@
 {
   "repo": "hamming-h46-metric-dimension",
-  "zenodo_record_id": 24770116,
-  "doi": "10.5281/zenodo.24770116",
-  "doi_url": "https://doi.org/10.5281/zenodo.24770116",
+  "zenodo_record_id": 24978474,
+  "previous_record_id": 24770116,
+  "previous_doi": "10.5281/zenodo.24770116",
+  "doi": "10.5281/zenodo.24978474",
+  "doi_url": "https://doi.org/10.5281/zenodo.24978474",
   "conceptdoi": "10.5281/zenodo.24770115",
   "conceptdoi_url": "https://doi.org/10.5281/zenodo.24770115",
-  "record_html": "https://zenodo.org/record/24770116",
-  "publication_date": "2026-12-03",
-  "version": "1.0.0",
+  "record_html": "https://zenodo.org/record/24978474",
+  "publication_date": "2026-12-08",
+  "version": "1.1.0",
   "title": "A Formally Verified Proof that the Metric Dimension of the Hamming Graph H(4,6) is 10",
   "creators": [
     {
@@ -47,11 +49,11 @@
     }
   ],
   "files": [
-    "hamming-h46-metric-dimension-v1.0.0.pdf",
-    "lean_check_verdict.json",
-    "mo-514640.lean",
     "prior_art_report.json",
-    "review_harness_report.json",
-    "verification_report.json"
+    "hamming-h46-metric-dimension-v1.1.0.pdf",
+    "mo-514640.lean",
+    "lean_check_verdict.json",
+    "verification_report.json",
+    "review_harness_report.json"
   ]
 }

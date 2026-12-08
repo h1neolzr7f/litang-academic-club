@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T01:50:09Z",
+  "generated_at_utc": "2026-12-08T14:57:05Z",
   "proof_file": "lean/mo-514640.lean",
   "proof_sha256": "aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee",
   "static_hygiene": {
@@ -19,7 +19,7 @@
     "resolves_H46": true,
     "inclusion_minimal_resolving_set": true,
     "min_pairwise_hamming_dist_in_W10": 3,
-    "elapsed_sec": 0.0881
+    "elapsed_sec": 0.0898
   },
   "independent_lower_bound_replay": {
     "total_profiles": 275,

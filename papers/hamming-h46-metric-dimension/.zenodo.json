@@ -2,7 +2,8 @@
   "title": "A Formally Verified Proof that the Metric Dimension of the Hamming Graph H(4,6) is 10",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-03",
+  "publication_date": "2026-12-08",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "litangking",
@@ -40,7 +41,7 @@
       "orcid": "0009-0003-8860-3972"
     }
   ],
-  "description": "<p>We prove that the exact metric dimension of the four-dimensional senary Hamming graph H(4,6) = K_6^{\\square 4} is 10, settling MathOverflow Question 514640.</p><p><strong>Upper bound:</strong> An explicit 10-word resolving set W_10 (an inclusion-minimal distance-3 code in H(4,6)) certified injective on all 1,296 vertices via a kernel-verified depth-11 balanced binary search tree.</p><p><strong>Lower bound:</strong> Base-5 fiber linearization and a special-fiber acyclicity theorem (the bipartite graph between coordinates and empty/singleton fibers must be a forest) collapse the 6^36 search space modulo S_4 x S_9 to exactly 275 canonical profiles, refuted by a 7,066-token row-symmetry-reduced MRV certificate.</p><p><strong>Verification:</strong> Complete 3,720-line Lean 4.33.1 + Mathlib proof checked strictly inside the Lean kernel (zero sorry, zero native_decide, standard axioms propext/Classical.choice/Quot.sound) with an independent Python verifier replaying all 839,160 vertex pairs and all 275 refutation trees in 0.20 s.</p>",
+  "description": "<p>We present an independent, formally verified Lean 4 proof that the metric dimension of the four-dimensional senary Hamming graph H(4,6) = K_6^{\\square 4} is 10 (MathOverflow Question 514640; benchmark statement OMA.S_mo_514640.main).</p><p><strong>Related Work (v1.1.0 Revision):</strong> This revision removes the v1.0.0 statement of zero competing proof PRs and explicitly cites Abdollahi's 10-probe upper bound on MathOverflow #514640, @joce's statement PR #124876 and early exhaustive search, and the earlier December 2, 2026 Lean 4 proof submission PR #181828 (which predates our upstream submission PR #186434).</p><p><strong>Our Construction &amp; Lower-Bound Architecture:</strong> We provide an explicit inclusion-minimal distance-3 resolving set W_10 certified via a depth-11 balanced BST, together with a structural lower bound based on base-5 fiber linearization and a special-fiber acyclicity theorem that collapses all 6^36 candidate 9-tuples modulo S_4 x S_9 to exactly 275 canonical classes, refuted by a finite 7,066-token Lean 4 kernel-checked certificate (zero sorry, zero native_decide; independent Python replay in 0.20 s).</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
@@ -63,7 +64,12 @@
       "identifier": "https://mathoverflow.net/questions/514640",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/181828",
+      "relation": "references",
+      "scheme": "url"
     }
   ],
-  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Statement formalized in Lean 4 by @joce as OMA.S_mo_514640.main in lefttosolve2/open-math-agents (PR #124876). Proof SHA-256: aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee."
+  "notes": "Version 1.1.0 revision: removes the v1.0.0 'no competing proof PR' claim and cites Abdollahi's 10-probe bound (MO #514640), @joce's early exhaustive work (PR #124876), and the earlier December 2, 2026 Lean submission PR #181828 (predating our PR #186434). Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Proof SHA-256: aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee."
 }

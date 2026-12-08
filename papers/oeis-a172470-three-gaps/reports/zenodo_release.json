@@ -1,13 +1,15 @@
 {
   "repo": "oeis-a172470-three-gaps",
-  "zenodo_record_id": 24772525,
-  "doi": "10.5281/zenodo.24772525",
-  "doi_url": "https://doi.org/10.5281/zenodo.24772525",
+  "zenodo_record_id": 24978435,
+  "previous_record_id": 24772525,
+  "previous_doi": "10.5281/zenodo.24772525",
+  "doi": "10.5281/zenodo.24978435",
+  "doi_url": "https://doi.org/10.5281/zenodo.24978435",
   "conceptdoi": "10.5281/zenodo.24772524",
   "conceptdoi_url": "https://doi.org/10.5281/zenodo.24772524",
-  "record_html": "https://zenodo.org/record/24772525",
-  "publication_date": "2026-12-03",
-  "version": "1.0.0",
+  "record_html": "https://zenodo.org/record/24978435",
+  "publication_date": "2026-12-08",
+  "version": "1.1.0",
   "title": "A Formally Verified Proof of Stephen Crowley's Three-Gap Conjecture for OEIS A172468 and A172470",
   "creators": [
     {
@@ -52,10 +54,10 @@
     }
   ],
   "files": [
-    "oeis-a172470.lean",
     "review_harness_report.json",
+    "oeis-a172470.lean",
+    "oeis-a172470-three-gaps-v1.1.0.pdf",
     "prior_art_report.json",
-    "verification_report.json",
-    "oeis-a172470-three-gaps-v1.0.0.pdf"
+    "verification_report.json"
   ]
 }

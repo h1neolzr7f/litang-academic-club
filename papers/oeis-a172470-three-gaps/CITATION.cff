@@ -32,9 +32,9 @@ authors:
   - family-names: "zorda"
     affiliation: "理塘学术俱乐部"
     orcid: "https://orcid.org/0009-0003-7762-847X"
-date-released: "2026-12-03"
-version: "1.0.0"
-doi: "10.5281/zenodo.24772525"
+date-released: "2026-12-08"
+version: "1.1.0"
+doi: "10.5281/zenodo.24978435"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/h1neolzr7f/oeis-a172470-three-gaps"
 keywords:

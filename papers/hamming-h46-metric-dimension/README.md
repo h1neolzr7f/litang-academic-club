@@ -1,14 +1,15 @@
 # A Formally Verified Proof that the Metric Dimension of the Hamming Graph $H(4,6)$ is $10$
 
 [![Lean 4 Kernel CI](https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770116.svg)](https://doi.org/10.5281/zenodo.24770116)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24978474.svg)](https://doi.org/10.5281/zenodo.24978474)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
 **Preprint PDF:** [`paper/main.pdf`](paper/main.pdf) · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
-**Problem Source:** [MathOverflow Question 514640](https://mathoverflow.net/questions/514640) (third-party frozen statement by `@joce` as `OMA.S_mo_514640.main`, PR #124876; upstream proof PR [#186434](https://github.com/lefttosolve2/open-math-agents/pull/186434))
+**Problem Source:** [MathOverflow Question 514640](https://mathoverflow.net/questions/514640) (including Abdollahi's 10-probe upper bound; statement & early exhaustive search by `@joce` in PR [#124876](https://github.com/lefttosolve2/open-math-agents/pull/124876))  
+**Related Work (v1.1.0):** An earlier Lean 4 proof submission appeared on Dec 2, 2026 in PR [#181828](https://github.com/lefttosolve2/open-math-agents/pull/181828), predating our upstream proof PR [#186434](https://github.com/lefttosolve2/open-math-agents/pull/186434). We present an independent construction $W_{10}$ and an alternative lower bound via special-fiber acyclicity (275 canonical classes) with a finite Lean-kernel certificate.
 
 ## Formal Statement (Third-Party Frozen)
 
