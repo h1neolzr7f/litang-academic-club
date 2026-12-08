@@ -55,6 +55,8 @@ def esc(s):
 
 
 MONOREPO_BASE = "https://github.com/h1neolzr7f/litang-academic-club"
+CATALOG_AUDIT_WORKFLOW = f"{MONOREPO_BASE}/actions/workflows/verify-catalog.yml"
+CATALOG_AUDIT_BADGE = f"{CATALOG_AUDIT_WORKFLOW}/badge.svg"
 
 
 def paper_blob_url(p, relpath):
@@ -111,8 +113,8 @@ def build():
                 "description": (
                     "Informal hobbyist group archiving empirical Lean 4 + Mathlib outputs from an automated AI formal-verification harness "
                     "(open audit gate at h1neolzr7f/lean-harness-audit): "
-                    f"{len(dk_flagships)} dual-kernel verified repos (Lean 4.34.1 + Rust nanoda_bin) "
-                    f"+ {oma_count} public GitHub-CI verified repos against third-party frozen MathOverflow/OEIS statements."
+                    f"{len(dk_flagships)} dual-kernel archived repos (Lean 4.34.1 + Rust nanoda_bin) "
+                    f"+ {oma_count} archived OMA entries against third-party frozen MathOverflow/OEIS statements."
                 ),
             },
             {
@@ -195,8 +197,8 @@ def build():
         nov_lbl = "原创开放题" if p.get("novelty_category") == "original_open_problem" else "大型形式化工程"
         nov_cls = "tag-ssr" if p.get("novelty_category") == "original_open_problem" else "tag-sr"
         ci_badge = (
-            f'<a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener" class="ci-badge-link">'
-            f'<img src="{esc(p["lean_ci_badge"])}" alt="Lean 4 Kernel CI" height="18" loading="lazy" /></a>'
+            f'<a href="{esc(CATALOG_AUDIT_WORKFLOW)}" target="_blank" rel="noopener" class="ci-badge-link">'
+            f'<img src="{esc(CATALOG_AUDIT_BADGE)}" alt="Catalog audit" height="18" loading="lazy" /></a>'
             if p.get("lean_ci_badge")
             else ""
         )
@@ -236,7 +238,7 @@ def build():
             f'    <a href="{esc(p["pdf_url"])}" target="_blank" rel="noopener">PDF</a>\n'
             f'    <a href="{esc(p["github_url"])}" target="_blank" rel="noopener">GitHub 源码</a>\n'
             f'    {dev_html}\n'
-            f'    <a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Lean 4 内核 CI 日志</a>\n'
+            f'    <a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Archived Lean workflow</a>\n'
             f'    {pr_html}\n'
             f'    <a href="{esc(p["source_url"])}" target="_blank" rel="noopener">原问题</a>\n'
             f'    <button class="bib-btn" type="button" data-id="{esc(p["id"])}">BibTeX</button>\n'
@@ -267,7 +269,7 @@ def build():
             sha_short = (p.get("challenge_sha256") or "")[:12]
         else:
             ci_link = (
-                f'<a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Lean 4 CI</a>'
+                f'<a href="{esc(p["lean_ci_workflow"])}" target="_blank" rel="noopener">Archived Lean workflow</a>'
                 if p.get("lean_ci_workflow")
                 else ""
             )
@@ -511,11 +513,11 @@ def build():
     <div class="tier-summary">
       <div class="tier-card t0">
         <strong>A 组 · 双内核验证集（{len(dk_flagships)} 仓）</strong>
-        Lean 4.34.1 + Rust <code>nanoda_bin</code> 双内核与公网 CI 重编译（{dk_lines:,}L · {dk_theorems} 条纯 Mathlib 陈述），用作 Harness 高难度长证明压测。
+        Lean 4.34.1 + Rust <code>nanoda_bin</code> 双内核归档证明（{dk_lines:,}L · {dk_theorems} 条纯 Mathlib 陈述），用作 Harness 高难度长证明压测；根目录 CI 仅跑目录与凭证审计，不重跑 Lean。
       </div>
       <div class="tier-card t1">
         <strong>B 组 · OMA 较复杂题（{len(flagships)} 仓）</strong>
-        针对第三方 <code>open-math-agents</code> 冻结陈述中体量较大或原帖未答的 10 个条目，全配公网 Lean 4.33.1 CI 与 <code>DEVIATIONS.md</code>。
+        针对第三方 <code>open-math-agents</code> 冻结陈述中体量较大或原帖未答的 10 个条目，均附归档 Lean 4.33.1 工作流（Archived Lean workflow）与 <code>DEVIATIONS.md</code>。
       </div>
       <div class="tier-card t2">
         <strong>C 组 · OMA 常规形式化（{len(formalizations)} 仓）</strong>
@@ -529,15 +531,15 @@ def build():
 
     <section id="dual-kernel">
       <h2>一、双内核验证集（A 组 · Lean 4.34.1 + Rust <code>nanoda_bin</code> · {len(dk_flagships)} 仓）</h2>
-      <p class="subtitle">以下 {len(dk_flagships)} 仓共 {dk_theorems} 条陈述在纯 Mathlib <code>Challenge.lean</code>（零自定义 TCB）下声明，单趟通过 Lean 4.34.1 与独立 Rust <code>nanoda_bin</code> 双内核及 GitHub Actions 重编译（合计 {dk_lines:,} 行）；陈述与文献原题的等价性欢迎专业人士直接审阅 <code>Challenge.lean</code>。</p>
+      <p class="subtitle">以下 {len(dk_flagships)} 仓共 {dk_theorems} 条陈述在纯 Mathlib <code>Challenge.lean</code>（零自定义 TCB）下声明，单趟通过 Lean 4.34.1 与独立 Rust <code>nanoda_bin</code> 双内核归档审计（合计 {dk_lines:,} 行；历史 Lean 编译对应原提交，合仓根工作流仅执行 Catalog audit，不自动重跑 Lean）；陈述与文献原题的等价性欢迎专业人士直接审阅 <code>Challenge.lean</code>。</p>
       <div class="flagship-list">
         {"".join(dk_cards)}
       </div>
     </section>
 
     <section id="highlights">
-      <h2>二、OMA 第三方基准较高复杂度归档（B 组 · {len(flagships)} 仓 · Lean 4.33.1 公网 CI）</h2>
-      <p class="subtitle">围绕 <code>lefttosolve2/open-math-agents</code> 第三方冻结声明完成的 10 个较大体量条目；每条均可展开核对冻结主定理签名、GitHub Actions 日志与 <code>DEVIATIONS.md</code>。</p>
+      <h2>二、OMA 第三方基准较高复杂度归档（B 组 · {len(flagships)} 仓 · Lean 4.33.1 归档工作流）</h2>
+      <p class="subtitle">围绕 <code>lefttosolve2/open-math-agents</code> 第三方冻结声明完成的 10 个较大体量条目；每条均可展开核对冻结主定理签名、归档工作流定义（Archived Lean workflow）、根目录 Catalog audit 状态与 <code>DEVIATIONS.md</code>。</p>
       <div class="flagship-list">
         {"".join(flagship_cards)}
       </div>
@@ -711,7 +713,7 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "- Machine-Readable JSON Catalog: https://h1neolzr7f.github.io/litang-academic-club/papers.json",
         f"- Zenodo Archival Timestamps ({data['total_papers']} records): https://zenodo.org/communities/litang-academic-club/",
         "- Zenodo Public API (unauthenticated): https://zenodo.org/api/communities/litang-academic-club/records?size=25&page=1",
-        f"- Catalog CI ({data['total_papers']}-repo DOI + SHA-256 + hygiene + replay): https://github.com/h1neolzr7f/litang-academic-club/actions",
+        f"- Catalog audit ({data['total_papers']}-entry metadata, SHA-256, archived certificates & configured Python checks; does not re-run Lean): {CATALOG_AUDIT_WORKFLOW}",
         "- External Third-Party Benchmark PRs (lefttosolve2/open-math-agents): https://github.com/lefttosolve2/open-math-agents/pulls/h1neolzr7f",
         "- Maintainer ORCID: https://orcid.org/0009-0004-8721-354X (litangking)",
         "",
@@ -733,12 +735,12 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
             f"- Scope Audit: {p['scope_audit']}\n"
             f"- Proof Technique: {p['proof_technique_en']}\n"
             f"- DOI: https://doi.org/{p['doi']} | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/{p['zenodo_id']} | PDF Mirror: {p['pdf_url']}\n"
-            f"- GitHub: {p['github_url']} | Monorepo CI: {MONOREPO_BASE}/actions/workflows/verify-catalog.yml | Palomar Audit: {paper_blob_url(p, p['palomar_audit_file'])}\n"
+            f"- GitHub: {p['github_url']} | Catalog audit: {CATALOG_AUDIT_WORKFLOW} | Palomar Audit: {paper_blob_url(p, p['palomar_audit_file'])}\n"
             f"- Headline Declarations:\n```lean\n{p['statement_lean']}\n```\n"
         )
 
     llms += [
-        f"## Tier 1: OMA Selected Highlights ({len(flagships)} Papers — Live Lean 4.33.1 Kernel CI + DEVIATIONS.md)",
+        f"## Tier 1: OMA Selected Highlights ({len(flagships)} Papers — Archived Lean 4.33.1 Workflow + DEVIATIONS.md)",
         "",
     ]
     for idx, p in enumerate(flagships, 1):
@@ -749,7 +751,7 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
             f"- Third-Party Frozen Statement: `{p['statement_file']}` by {p['statement_author']}\n"
             f"- Scope / Deviations Audit: {p['scope_audit']}\n"
             f"- Proof Technique: {p['proof_technique_en']}\n"
-            f"- Live Lean 4 Kernel CI: {p['lean_ci_workflow']} | DEVIATIONS.md: {p['deviations_url']}\n"
+            f"- Archived Lean workflow: {p['lean_ci_workflow']} | Catalog audit: {CATALOG_AUDIT_WORKFLOW} | DEVIATIONS.md: {p['deviations_url']}\n"
             f"- DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Upstream PR: {p['upstream_pr']}\n"
             f"- Proof SHA-256: `{p['lean_sha256']}` | Frozen Statement SHA-256: `{p.get('statement_sha256', '')}`\n"
             f"- Frozen Lean 4 Main Theorem:\n```lean\n{p['statement_lean']}\n```\n"
@@ -764,7 +766,7 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
             f"{idx}. [{p['id']}] ({p['kind']}, {p['lean_lines']}L Lean, {p['pages']}p) {p['title']}\n"
             f"   - Source Status: {p['source_status']} | Author: {p['statement_author']}\n"
             f"   - Scope Audit: {p['scope_audit']}\n"
-            f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | CI: {p['lean_ci_workflow']}"
+            f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Archived Lean workflow: {p['lean_ci_workflow']}"
         )
 
     llms += [
@@ -777,7 +779,7 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         llms.append(
             f"{idx}. [{p['id']}] ({p['kind']}, {p['lean_lines']}L Lean, {p['pages']}p) {p['title']}\n"
             f"   - Scope Audit: {p['scope_audit']}\n"
-            f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | CI: {p['lean_ci_workflow']}"
+            f"   - DOI: https://doi.org/{p['doi']} | GitHub: {p['github_url']} | Archived Lean workflow: {p['lean_ci_workflow']}"
         )
 
     with open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8") as fp:
@@ -802,7 +804,7 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
     rm = [
         "# 理塘学术俱乐部 · Litang Academic Club",
         "",
-        f"[![Verify {data['total_papers']} Repos & DOIs](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml/badge.svg)](https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml)",
+        f"[![Catalog audit]({CATALOG_AUDIT_BADGE})]({CATALOG_AUDIT_WORKFLOW})",
         "[![Harness Audit Gate](https://img.shields.io/badge/Harness-Open%20Audit%20Gate-0284c7.svg)](https://github.com/h1neolzr7f/lean-harness-audit)",
         f"[![Zenodo Archive](https://img.shields.io/badge/Zenodo-Archive%20({data['total_papers']})-1682d4.svg)](https://zenodo.org/communities/litang-academic-club/)",
         "[![Online Index](https://img.shields.io/badge/Index-GitHub%20Pages-2f6f4e.svg)](https://h1neolzr7f.github.io/litang-academic-club/)",
@@ -826,9 +828,9 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "- **项目背景与 AI 披露**：维护者是系统与 AI 工具链工程师，并非传统数学研究者；本仓全部 Lean 4 代码与手稿均由自研闭源多 Agent 求解 Harness 驱动大模型协作产出，开源审计器见 [`lean-harness-audit`](https://github.com/h1neolzr7f/lean-harness-audit)。",
         "- **机器内核能保证什么、不能保证什么**：Lean 4 与独立 Rust `nanoda_bin` 双内核及 GitHub Actions CI **仅保证「给定 `Challenge.lean` / 冻结声明后的形式化推导逻辑无误」**（零 `sorry`、零 `native_decide`、仅 `{propext, Classical.choice, Quot.sound}`）；**无法自动保证**形式化陈述与文献原始公开问题 100% 等价——陈述忠实度仍需领域专业人士人工核验。",
         "- **公开验证与外部准绳**：",
-        f"  1. **A 组双内核验证集（{len(dk_flagships)} / {len(dk_flagships)} 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：{dk_theorems} 条陈述在 `Challenge.lean` 仅 `import Mathlib`（零自定义 TCB），均配锁版 `lake-manifest.json`、公网 CI 重编译与 `palomar_audit.json`。",
-        f"  2. **B–D 组第三方 OMA 基准（{oma_count} / {oma_count} 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，全配公网 CI 与 `DEVIATIONS.md`（其中 D 组 {len(literal_notes)} 仓明确标注 `SCOPE CAVEAT`）。",
-        f"  3. **跨仓审计 CI**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 校验全部 {data['total_papers']} 条 Zenodo 记录在线状态、SHA-256、零禁用词扫描与复核脚本。",
+        f"  1. **A 组双内核验证集（{len(dk_flagships)} / {len(dk_flagships)} 仓 · Lean 4.34.1 + Rust `nanoda_bin`）**：{dk_theorems} 条陈述在 `Challenge.lean` 仅 `import Mathlib`（零自定义 TCB），均配锁版 `lake-manifest.json` 与归档的 `palomar_audit.json`（历史 Lean 运行对应当时提交；合仓根 CI 不自动重跑 Lean）。",
+        f"  2. **B–D 组第三方 OMA 基准（{oma_count} / {oma_count} 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，各条目保留归档 Lean 工作流定义（`Archived Lean workflow`）与 `DEVIATIONS.md`（其中 D 组 {len(literal_notes)} 仓明确标注 `SCOPE CAVEAT`）。",
+        f"  3. **目录审计（Catalog audit）**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 校验全部 {data['total_papers']} 条 Zenodo 记录在线状态、归档 SHA-256、零禁用词扫描与配置的 Python 检查；**该工作流不重跑 Lean 编译器**，只有提供匹配提交的 Lean 运行链接时才表示 Lean 已重跑。",
         "- **非期刊同行评审**：Zenodo DOI 仅作为开放时间戳备份，所有条目均未经传统数学期刊同行评审。",
         "",
         "---",
@@ -863,15 +865,15 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "",
         f"## B 组 · OMA 第三方基准较高复杂度归档（{len(flagships)} 仓）",
         "",
-        "针对第三方 `lefttosolve2/open-math-agents` 冻结陈述中体量较大或原帖尚无回答的 10 个条目，每仓均含公网 Lean 4.33.1 内核 CI 与 `DEVIATIONS.md`。",
+        "针对第三方 `lefttosolve2/open-math-agents` 冻结陈述中体量较大或原帖尚无回答的 10 个条目，每条均附归档 Lean 4.33.1 工作流（`Archived Lean workflow`）与 `DEVIATIONS.md`；绿标对应根目录 `Catalog audit`（不重跑 Lean）。",
         "",
-        "| 题号 | 类型 | 摘要与范围说明 | 第三方声明作者 | 规模 | Lean 4 内核 CI | 归档 / 审计 |",
+        "| 题号 | 类型 | 摘要与范围说明 | 第三方声明作者 | 规模 | Catalog audit / 归档工作流 | 归档 / 审计 |",
         "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
     ]
     for r in flagships:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
         tag = "开放题" if r["novelty_category"] == "original_open_problem" else "长证明"
-        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
+        badge = f"[![Catalog audit]({CATALOG_AUDIT_BADGE})]({CATALOG_AUDIT_WORKFLOW}) · [Archived Lean workflow]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {tag}·{kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
             f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | "
@@ -886,12 +888,12 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "",
         "原题在社区已有回答、评论区已有思路或属领域已知事实，本组记录无 `sorry` 的 Lean 4 机械化实现。",
         "",
-        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Lean 4 内核 CI | 归档 / 仓库 / 审计 |",
+        "| 题号 | 类型 | 内容简述 | 声明作者 | 规模 | Catalog audit / 归档工作流 | 归档 / 仓库 / 审计 |",
         "| :--- | :-: | :--- | :--- | :-: | :-: | :--- |",
     ]
     for r in formalizations:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
-        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
+        badge = f"[![Catalog audit]({CATALOG_AUDIT_BADGE})]({CATALOG_AUDIT_WORKFLOW}) · [Archived Lean workflow]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']} | `{r['statement_author']}` | "
             f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
@@ -905,12 +907,12 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "",
         "> **诚实说明**：以下条目主要针对基准库中既有的**字面形式化陈述**（部分与原帖意图存在范围差异，均以 `SCOPE CAVEAT` 明确标注）、教材习题勘误或局部引理验证，仅作完整实验记录。",
         "",
-        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Lean 4 内核 CI | 归档 / 仓库 / 审计 |",
+        "| 题号 | 类型 | 内容与范围限定说明 | 规模 | Catalog audit / 归档工作流 | 归档 / 仓库 / 审计 |",
         "| :--- | :-: | :--- | :-: | :-: | :--- |",
     ]
     for r in literal_notes:
         kzh = "反例" if r["kind"] == "disproof" else "证明"
-        badge = f"[![Lean 4 CI]({r['lean_ci_badge']})]({r['lean_ci_workflow']})"
+        badge = f"[![Catalog audit]({CATALOG_AUDIT_BADGE})]({CATALOG_AUDIT_WORKFLOW}) · [Archived Lean workflow]({r['lean_ci_workflow']})"
         rm.append(
             f"| [`{r['id']}`]({r['source_url']}) | {kzh} | {r['summary_zh']}（<sub>{r['scope_audit']}</sub>） | "
             f"{r['lean_lines']:,}L · {r['pages']}p | {badge} | [Zenodo]({r['zenodo_url']}) · [Repo]({r['github_url']}) · [DEVIATIONS]({r['deviations_url']}) |"
