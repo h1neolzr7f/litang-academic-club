@@ -1,0 +1,79 @@
+{
+  "title": "Formally Verified Counterexample to Detecting Real-Analyticity of Differential Forms by Low-Dimensional Pullbacks",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 disproof (OMA.disproof for OMA.S_mo_182129.main, addressing the Lean 4 formalization by @romechenko of MathOverflow Question 182129 posed by Ulrich Bunke) establishing that real-analyticity of a differential k-form on an open subset of R^n cannot be detected solely from the real-analyticity of its pullbacks along real-analytic maps from coordinate spaces of dimension m <= k. Because Mathlib's smoothness order WithTop ENat assigns top (ContDiffOn R top) to real-analyticity C^omega rather than C^infty (denoted infty), OMA.S_mo_182129.main asserts the real-analytic pullback-detection principle, which fails dramatically already at n = 2, k = 1.</p><p><strong>Counterexample and Proof Architecture:</strong> Using the classical arc-analytic scalar function g(x, y) = x^3 / (x^2 + y^2) (with g(0, 0) = 0), we define the 1-form omega(x, y) = g(x, y) dx on R^2. Our 279-line (12,109-byte) Lean 4.33.1 + Mathlib disproof (5 theorems/lemmas, 6 definitions, 2 abbreviations; zero sorry, zero axiom, zero native_decide) proves via local valuation factorization (analyticAt_g_comp) that g composed with every real-analytic curve in R^2 is real-analytic, hence every pullback f^* omega from dimension m <= 1 is real-analytic (pullback_analytic). Yet evaluating omega on e_0 = (1, 0) recovers g, whose directional derivatives at the origin satisfy D_{e_0} g(0) = 1, D_{e_1} g(0) = 0, and D_{e_0 + e_1} g(0) = 1/2 != 1 + 0, refuting Frechet differentiability at 0 and therefore ContDiffOn R top omega Set.univ (not_contDiffOn_omegaForm).</p><p><strong>Independent Verification and C^infty vs. C^omega Dichotomy:</strong> A standalone pure-stdlib Python verifier independently validates static Lean hygiene, degree-1 homogeneity across 2,541 rational points, directional non-additivity across 2,304 pairs, the exact global Lipschitz constant L = 3*sqrt(3)/4 (L^2 = 27/16), exact truncated formal power-series identities modulo t^13 across 26 real-analytic curves (numerical error <= 2.21e-16), and an explicit C^infty bump-train curve gamma_inf whose pullback satisfies (gamma_inf^* omega)''(2^{-n}) = 2^{n^2 - 1} -> +infty, illustrating the sharp contrast between Boman's C^infty curve-testing theorem and Kriegl-Michor's characterization of real-analytic maps.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "differential forms",
+    "pullback",
+    "arc-analytic functions",
+    "real-analytic geometry",
+    "Boman theorem",
+    "convenient calculus",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/182129",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Ulrich Bunke on MathOverflow 182129 (2014-09-30); formalized in Lean 4 by @romechenko as OMA.S_mo_182129.main in lefttosolve2/open-math-agents. Proof SHA-256: fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336."
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Formally Verified Disproof of Global Constructibility in General Quasi-Compact Spaces (Görtz–Wedhorn Exercise 10.28(a))",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 disproof (OMA.disproof of OMA.S_mo_499696.main, addressing MathOverflow Question 499696 posed by Yuhao Cheng regarding Exercise 10.28(a) of Görtz and Wedhorn's Algebraic Geometry I, formalized in Lean 4 by @thomasfredrickson) refuting the claim that in every quasi-compact topological space, locally constructible and globally constructible subsets coincide.</p><p><strong>Counterexample Architecture:</strong> Taking the closed unit interval X = [0, 1] equipped with the Euclidean topology and the open subset C = (0, 1], our 124-line (4,645-byte) Lean 4.33.1 + Mathlib formalization (9 theorems/lemmas, 4 definitions/abbreviations, 3 instances; zero sorry, zero axiom, zero native_decide) proves that: (i) because X is compact, Hausdorff, and connected, its only retro-compact open subsets are empty and X, forcing the Boolean algebra of globally constructible subsets of X to collapse to {empty, X} and excluding C; yet (ii) C is locally constructible, witnessed by the 2-set open cover {C, W1} with W1 = [0, 1), since C cap C = univ is globally constructible in C, while W1 is homeomorphic to [0, 1) and connected yet non-compact, so its sole compact open subset is empty, rendering C cap W1 = (0, 1) vacuously retro-compact open—and hence globally constructible—in W1. Notably, C = (0, 1] is open yet fails to be retro-compact in X, demonstrating why the hypothesis of a basis of quasi-compact (or retro-compact) open sets is indispensable even for open subsets.</p><p><strong>Independent Verification:</strong> A standalone pure-stdlib Python verifier independently validates static Lean hygiene, an exact symbolic interval-algebra model over rational partitions (233 open subsets of X with 2 compact opens; 144 open subsets of W1 with 1 compact open; 50 explicit finite-subcover obstructions; 1,103 rational points), an exhaustive audit of all 389 labeled topologies on n = 1, 2, 3, 4 points (5,930 space-subset triples, zero finite counterexamples—reflecting the general theorem that every Noetherian space satisfies local-equals-global constructibility), and a comparative analysis of the compact Hausdorff Stone space S = {0} U {1/n : n >= 1}.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "constructible sets",
+    "globally constructible sets",
+    "retro-compact subsets",
+    "quasi-compact spaces",
+    "algebraic geometry",
+    "general topology",
+    "spectral spaces",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/499696",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Yuhao Cheng on MathOverflow 499696 (2025-08-28) concerning Exercise 10.28(a) of Görtz and Wedhorn, Algebraic Geometry I; formalized in Lean 4 by @thomasfredrickson as OMA.S_mo_499696.main in lefttosolve2/open-math-agents. Disproof SHA-256: 5df5bac1f6d997694db1f96ce1d116ffffff55c2a239acd45fd082064c073c0d."
+}

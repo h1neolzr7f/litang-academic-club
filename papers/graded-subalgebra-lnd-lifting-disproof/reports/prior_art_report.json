@@ -1,0 +1,323 @@
+{
+  "generated_at_utc": "2026-12-03T07:46:43Z",
+  "problem_id": "mo-124897",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "mathoverflow_primary_audit": {
+    "question_id": 124897,
+    "title": "Is every graded subalgebra of gr(A) equal to gr(B) for some subalgebra B of A?",
+    "owner": "Isac Hed&#233;n",
+    "creation_date_utc": "2013-03-18T22:01:05Z",
+    "answer_count": 0,
+    "is_answered": false,
+    "tags": [
+      "ag.algebraic-geometry",
+      "ac.commutative-algebra"
+    ],
+    "link": "https://mathoverflow.net/questions/124897/is-every-graded-subalgebra-of-gra-equal-to-grb-for-some-subalgebra-b-of-a"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.5281/zenodo.24123917",
+      "title": "The Makar-Limanov Invariant Equals Its Slice Version in Dimension Three",
+      "publication_date": "2026-11-11",
+      "creators": [
+        "Bhattacharjee, Deep"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.5281/zenodo.23091692",
+      "title": "Invariant Rings of Adjacent-Quadratic Triangular Derivations",
+      "publication_date": "2026-10-02",
+      "creators": [
+        "Adly, Ahmed M."
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "\"locally nilpotent derivation\" \"graded subalgebra\" \"Lean\"",
+      "doi": "10.5281/zenodo.20034395",
+      "title": "SciLib Mathlib Knowledge Graph (asserted-only RDF dump)",
+      "publication_date": "2026-05-05",
+      "creators": [
+        "Khalov, Andrey P.",
+        "Ataeva, Olga M.",
+        "Tuchkova, Natalia P."
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.16052272",
+      "title": "International guayule conference",
+      "publication_date": "1980",
+      "creators": [
+        "NA"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-124897",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Affine $ \\mathbb{T} $ -varieties of complexity one and locally nilpotent derivations",
+      "year": 2010,
+      "doi": "https://doi.org/10.1007/s00031-010-9089-2",
+      "authors": [
+        "Alvaro Liendo"
+      ]
+    },
+    {
+      "title": "Locally Nilpotent Derivations and the Cancellation Problem in Affine Algebraic Geometry",
+      "year": 2011,
+      "doi": "https://doi.org/10.20381/ruor-19508",
+      "authors": [
+        "Nur, Alexandra"
+      ]
+    },
+    {
+      "title": "Homogeneous locally nilpotent derivations and affine ML-surfaces",
+      "year": 2010,
+      "doi": "https://doi.org/10.20381/ruor-13262",
+      "authors": [
+        "Ratnadha Kolhatkar"
+      ]
+    },
+    {
+      "title": "Nilpotent algebras and affinely homogeneous surfaces",
+      "year": 2011,
+      "doi": "https://doi.org/10.1007/s00208-011-0718-4",
+      "authors": [
+        "Gregor Fels",
+        "Wilhelm Kaup"
+      ]
+    },
+    {
+      "title": "Locally Nilpotent Derivations and Their Quasi-Extensions",
+      "year": 2016,
+      "doi": "https://doi.org/10.20381/ruor-5232",
+      "authors": [
+        "Michael Chitayat"
+      ]
+    },
+    {
+      "title": "Affine T-varieties of complexity one and locally nilpotent derivations",
+      "year": 2008,
+      "doi": null,
+      "authors": [
+        "Alvaro Liendo"
+      ]
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1007/s00031-015-9348-3",
+      "status": "VERIFIED",
+      "title": "AFFINE EXTENSIONS OF PRINCIPAL ADDITIVE BUNDLES OVER A PUNCTURED SURFACE",
+      "container": "Transformation Groups",
+      "volume": "21",
+      "issue": "2",
+      "page": "427-449",
+      "year": 2015
+    },
+    {
+      "doi": "10.1007/978-3-662-55350-3",
+      "status": "VERIFIED",
+      "title": "Algebraic Theory of Locally Nilpotent Derivations",
+      "container": "Encyclopaedia of Mathematical Sciences",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2017
+    },
+    {
+      "doi": "10.1007/978-3-0348-8440-2",
+      "status": "VERIFIED",
+      "title": "Polynomial Automorphisms",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2000
+    },
+    {
+      "doi": "10.1007/BF02937314",
+      "status": "VERIFIED",
+      "title": "On the hypersurfacex+x 2y+z 2+t 3=0 in ℂ4 or a ℂ4-like threefold which is not C3",
+      "container": "Israel Journal of Mathematics",
+      "volume": "96",
+      "issue": "2",
+      "page": "419-429",
+      "year": 1996
+    },
+    {
+      "doi": "10.1006/jabr.1998.7465",
+      "status": "VERIFIED",
+      "title": "Locally Nilpotent Derivations over a UFD and an Application to Rank Two Locally Nilpotent Derivations ofk[X1,…,X]",
+      "container": "Journal of Algebra",
+      "volume": "204",
+      "issue": "2",
+      "page": "353-371",
+      "year": 1998
+    },
+    {
+      "doi": "10.1007/s00209-006-0013-3",
+      "status": "VERIFIED",
+      "title": "Additive group actions on Danielewski varieties and the cancellation problem",
+      "container": "Mathematische Zeitschrift",
+      "volume": "255",
+      "issue": "1",
+      "page": "77-93",
+      "year": 2006
+    },
+    {
+      "doi": "10.1007/s00031-022-09753-5",
+      "status": "VERIFIED",
+      "title": "Locally Nilpotent Derivations of Graded Integral Domains and Cylindricity",
+      "container": "Transformation Groups",
+      "volume": "29",
+      "issue": "2",
+      "page": "591-620",
+      "year": 2022
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

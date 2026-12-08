@@ -1,0 +1,380 @@
+{
+  "generated_at_utc": "2026-12-03T05:07:28Z",
+  "problem_id": "mo-497814",
+  "lefttosolve_primary_audit": {
+    "upstream_repo": "lefttosolve2/open-math-agents",
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "submitted_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185735",
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T04:53:45.984Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.1463014",
+      "title": "Computing Steenrod cup-i Coproducts",
+      "publication_date": "2018-10-15",
+      "creators": [
+        "Medina-Mardones"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.6329875",
+      "title": "Secondary Steenrod algebra calculations",
+      "publication_date": "2022-03-04",
+      "creators": [
+        "Dexter Chua"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.3473101",
+      "title": "The Steenrod Tcl library v2.1",
+      "publication_date": "2019-10-04",
+      "creators": [
+        "Christian Nassau"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.7865526",
+      "title": "Cohomology of the Mod 2 Steenrod algebra",
+      "publication_date": "2023-03-30",
+      "creators": [
+        "Lin, Weinan"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5061/dryad.631j930",
+      "title": "Data from: Effects of vertical position on trematode parasitism in larval anurans",
+      "publication_date": "2019-02-14",
+      "creators": [
+        "Jones, Jacob R.",
+        "Steenrod, Camille L.",
+        "Marino, John A."
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.14750621",
+      "title": "NSF CAREER Award: Strategies for Success",
+      "publication_date": "2025-01-27",
+      "creators": [
+        "Correa, Lisa",
+        "Jager, Beth",
+        "Steenrod, Sara"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.30819/881",
+      "title": "Ein neuer Algorithmus zur Untersuchung der Kohomologie der Steenrod-Algebra",
+      "publication_date": "2019-02-13",
+      "creators": [
+        "Christian Nassau"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.20325947",
+      "title": "Homotopy Theory and Cohomological Structures in Univalent Type Theory",
+      "publication_date": "2025-07-02",
+      "creators": [
+        "Kalom Lego",
+        "Dr. Bankyrasoilang Mawthoh"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.6987157",
+      "title": "Classical and C-motivic Adams charts",
+      "publication_date": "2022-08-12",
+      "creators": [
+        "Isaksen, Daniel C.",
+        "Wang, Guozhen",
+        "Xu, Zhouli"
+      ]
+    },
+    {
+      "query": "\"Adem expansion\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.24151012",
+      "title": "Prime periods of geodesics on Besse manifolds of complex projective type",
+      "publication_date": "2026-11-09",
+      "creators": [
+        "Nifa, Anass"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.1463014",
+      "title": "Computing Steenrod cup-i Coproducts",
+      "publication_date": "2018-10-15",
+      "creators": [
+        "Medina-Mardones"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.6329875",
+      "title": "Secondary Steenrod algebra calculations",
+      "publication_date": "2022-03-04",
+      "creators": [
+        "Dexter Chua"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.3473101",
+      "title": "The Steenrod Tcl library v2.1",
+      "publication_date": "2019-10-04",
+      "creators": [
+        "Christian Nassau"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.7865526",
+      "title": "Cohomology of the Mod 2 Steenrod algebra",
+      "publication_date": "2023-03-30",
+      "creators": [
+        "Lin, Weinan"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5061/dryad.631j930",
+      "title": "Data from: Effects of vertical position on trematode parasitism in larval anurans",
+      "publication_date": "2019-02-14",
+      "creators": [
+        "Jones, Jacob R.",
+        "Steenrod, Camille L.",
+        "Marino, John A."
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.14750621",
+      "title": "NSF CAREER Award: Strategies for Success",
+      "publication_date": "2025-01-27",
+      "creators": [
+        "Correa, Lisa",
+        "Jager, Beth",
+        "Steenrod, Sara"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.30819/881",
+      "title": "Ein neuer Algorithmus zur Untersuchung der Kohomologie der Steenrod-Algebra",
+      "publication_date": "2019-02-13",
+      "creators": [
+        "Christian Nassau"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.20325947",
+      "title": "Homotopy Theory and Cohomological Structures in Univalent Type Theory",
+      "publication_date": "2025-07-02",
+      "creators": [
+        "Kalom Lego",
+        "Dr. Bankyrasoilang Mawthoh"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.6987157",
+      "title": "Classical and C-motivic Adams charts",
+      "publication_date": "2022-08-12",
+      "creators": [
+        "Isaksen, Daniel C.",
+        "Wang, Guozhen",
+        "Xu, Zhouli"
+      ]
+    },
+    {
+      "query": "\"tail-excess\" \"Steenrod\"",
+      "doi": "10.5281/zenodo.24151012",
+      "title": "Prime periods of geodesics on Besse manifolds of complex projective type",
+      "publication_date": "2026-11-09",
+      "creators": [
+        "Nifa, Anass"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    },
+    {
+      "query": "mo-497814",
+      "doi": "10.5281/zenodo.6569097",
+      "title": "NOCHIZIQLI ELEMENTLАR АSOSIDАGI KONTАKTSIZ KOMMUTАTSIYALOVCHI BOSHQАRUV  ZАNJIRLАRINING TАDQIQ QILISH",
+      "publication_date": "2022-05-21",
+      "creators": [
+        "Xaydarov Shoxboz Ochil o'g'li",
+        "To'xtamishev Muzaffar Rustamjon o'g'li"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "A cochain level proof of Adem relations in the mod 2 Steenrod algebra",
+      "year": 2021,
+      "doi": "https://doi.org/10.1007/s40062-021-00287-3",
+      "authors": [
+        "G. W. Brumfiel",
+        "Anibal M. Medina-Mardones",
+        "John Morgan"
+      ]
+    },
+    {
+      "title": "A construction of the quantum Steenrod squares and their algebraic relations",
+      "year": 2020,
+      "doi": "https://doi.org/10.2140/gt.2020.24.885",
+      "authors": [
+        "Nicholas Wilkins"
+      ]
+    },
+    {
+      "title": "An algebraic introduction to the Steenrod algebra",
+      "year": 2007,
+      "doi": "https://doi.org/10.2140/gtm.2007.11.327",
+      "authors": [
+        "Larry Smith"
+      ]
+    },
+    {
+      "title": "Centralisers in the unit group of the Steenrod algebra",
+      "year": 2011,
+      "doi": null,
+      "authors": [
+        "Robert Sandling"
+      ]
+    },
+    {
+      "title": "A cochain complex associated to the Steenrod algebra",
+      "year": 1994,
+      "doi": "https://doi.org/10.18910/12828",
+      "authors": [
+        "Nobuo Shimada"
+      ]
+    },
+    {
+      "title": "Dyadic Steenrod algebra and its applications",
+      "year": 2017,
+      "doi": "https://doi.org/10.48550/arxiv.1709.06962",
+      "authors": [
+        "Ali Sarbaz Janfada",
+        "Ghorban Soleymanpour"
+      ]
+    },
+    {
+      "title": "The odd-primary Kudo–Araki–May algebra of algebraic Steenrod operations and invariant theory",
+      "year": 2007,
+      "doi": "https://doi.org/10.2140/gtm.2007.11.217",
+      "authors": [
+        "David Pengelley",
+        "Frank Williams"
+      ]
+    },
+    {
+      "title": "The $t$-family and decomposable classes in the sixth cohomology of the Steenrod algebra",
+      "year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23273191",
+      "authors": [
+        "Đặng Võ Phúc"
+      ]
+    }
+  ]
+}

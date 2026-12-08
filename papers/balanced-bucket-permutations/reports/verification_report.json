@@ -1,0 +1,79 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:10Z",
+  "problem": "mo-110769",
+  "proof_file": "lean/mo-110769.lean",
+  "proof_sha256": "bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92",
+  "static_hygiene": {
+    "lines": 2843,
+    "bytes": 136720,
+    "sha256": "bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92",
+    "theorem_and_lemma_count": 77,
+    "definition_count": 21,
+    "forbidden_token_hits": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "implemented_by": 0
+    },
+    "hygiene_passed": true
+  },
+  "independent_verification": {
+    "part2a_biased_bessel_32_1024": {
+      "index_set_size_32_times_C31_2": 14880,
+      "S1_upper_bound": "384",
+      "sum_choose2_one_ninth_4terms": "1036/59049",
+      "S2_lower_bound": "1060864/59049",
+      "bessel_lower_bound_exact": "294938624/9152595",
+      "bessel_lower_bound_float": 32.22459,
+      "popoviciu_upper_bound": 32,
+      "contradiction_margin_exact": "2055584/9152595",
+      "contradiction_margin_float": 0.22459,
+      "passed": true
+    },
+    "part2b_three_deletion_counting": {
+      "zero_del_exact_wins": 32,
+      "one_del_decomposition": "31 * 33 + 1 = 1024 (unique excess +1)",
+      "two_del_upper_bound": 35,
+      "three_del_upper_bound": 36,
+      "three_del_disjoint_lower_bound": 37,
+      "contradiction": "37 <= winSet(S, w) <= 36",
+      "passed": true
+    },
+    "part3_gram_beta_constants": {
+      "c_t_exact_values": {
+        "t=0": "1",
+        "t=1": "1/3",
+        "t=2": "2/15",
+        "t=3": "2/35",
+        "t=4": "8/315",
+        "t=5": "8/693"
+      },
+      "constant_check_9_16_gt_2_16": true,
+      "passed": true
+    },
+    "part4_840_linear_dependence_beta": {
+      "beta_integrals_verified_count": 49,
+      "beta_3_3_exact": "1/140",
+      "divisibility_840_quotients": {
+        "4": 210,
+        "5": 168,
+        "6": 140,
+        "7": 120
+      },
+      "num_triples_C31_3": 4495,
+      "ambient_dimension": 840,
+      "rank_excess": 3655,
+      "passed": true
+    },
+    "part5_opposite_exhaustive_n1_to_10": {
+      "max_n_exhaustively_tested": 10,
+      "total_nonempty_subsets_checked": 2036,
+      "max_gap_observed": 1,
+      "passed": true
+    },
+    "elapsed_seconds": 0.0322,
+    "all_passed": true
+  }
+}

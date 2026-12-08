@@ -1,0 +1,634 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\wins}{\operatorname{wins}}
+\newcommand{\winsNat}{\operatorname{wins}_{\mathbb{N}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}[1]{\|#1\|_{\mathrm{F}}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Formally Verified Discrepancy Bounds for\\ Balanced Bucket Permutations and\\ Permutation-Based Consistent Hashing}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/balanced-bucket-permutations}{\code{github.com/h1neolzr7f/balanced-bucket-permutations}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish and formally verify five structural theorems on worst-case load discrepancy in permutation-based consistent hashing, settling the Lean~4 benchmark formalization of MathOverflow Question~110769 (\code{OMA.S_mo_110769.main}). In this model, each of $m$ items specifies a total ranking (permutation) of $n$ buckets; given any nonempty subset $S$ of live buckets, each item routes to its highest-ranked bucket in $S$, and the family is $g$-balanced if pairwise bucket loads on every $S$ differ by at most $g$.
+First, we prove that for $32$ buckets and $1{,}024$ items, \emph{no} permutation family can maintain a gap of at most~$2$: combining Popoviciu's variance inequality with a $p = 2/3$ biased level-$2$ Walsh--Fourier Bessel inequality yields the exact rational lower bound $294{,}938{,}624/9{,}152{,}595 \approx 32.2246 > 32$.
+Second, in the same $32$-bucket, $1{,}024$-item regime, a finite $0/1/2/3$-deletion counting argument forces a gap strictly exceeding~$1$ after deleting at most three buckets ($37 \le \winsNat(S,w) \le 36$).
+Third, for $2b+1$ buckets and $0 < m$ rows with $2m \le \binom{b}{t}$, we prove the general asymptotic discrepancy lower bound $g \ge c_t \sqrt{m}/(4\cdot 4^t)$ with $c_t = 2^t (t!)^2/(2t+1)!$ using a spectrum-free Gram-matrix Frobenius/Cauchy--Schwarz rank inequality, ruling out bounded discrepancy for any polynomially growing number of rows.
+Fourth, for $840$ rows on $32$ buckets, linear dependence of $4{,}495 = \binom{31}{3}$ triple-indicator vectors in $\mathbb{R}^{840}$ contradicts strict positive definiteness of their Gram matrix certified via the Beta integral $\int_0^1 x^3(1-x)^3\,dx = 1/140$, forcing a gap strictly exceeding~$1$ on some live subset of cardinality between~$4$ and~$7$.
+Finally, we certify a deterministic feasibility builder and prove that two opposite linear orderings achieve gap~$1$ for every~$n$.
+All five results are proved in a self-contained $2{,}843$-line Lean~4.33.1 + Mathlib formalization checked inside the Lean kernel using strictly standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero \code{sorry} and zero \code{native_decide}, alongside an independent Python rational-arithmetic audit.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Consistent hashing; Rendezvous hashing; Balanced bucket permutations; Min-wise independent permutations; Biased Fourier analysis; Discrepancy theory; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 05A05 (Primary); 05D99, 68P05, 68W20, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Consistent hashing~\cite{karger1997consistent} and Rendezvous (Highest Random Weight) hashing~\cite{thaler1998using} assign data items to distributed storage buckets so that when a subset of buckets fails, items remap minimally without rehashing the entire keyspace. In the purely combinatorial formulation of Rendezvous hashing, each of $m$ items carries a preference permutation of $n$ buckets; whenever a nonempty subset $S$ of buckets is alive, each item is assigned to the first bucket in $S$ under its permutation. Ideally, the load across all live buckets in $S$ should remain as uniform as possible simultaneously for \emph{every} live configuration $S$.
+
+A natural question raised on MathOverflow (Question~110769~\cite{mo110769}) asks whether one can construct a table of $m$ bucket permutations (for instance, $n = 32$ buckets and $m = 1{,}024$ items) whose maximum pairwise load discrepancy across all nonempty live subsets $S$ is at most $1$ item, or even bounded by a small constant. This question is closely connected to \emph{min-wise independent permutations} introduced by Broder, Charikar, Frieze, and Mitzenmacher~\cite{broder2000minwise} for document sketching and similarity estimation: a multiset of $m$ permutations has discrepancy $g = 0$ on every nonempty $S$ if and only if it is an \emph{exact} min-wise independent family, which requires $m$ to be a multiple of $\operatorname{lcm}(1,2,\dots,n) = e^{(1+o(1))n}$~\cite{broder2000minwise,takei2000optimal}. Relaxing exact equality ($g = 0$) to an additive whole-item discrepancy ($g = 1$ or $g = O(1)$) removes the divisibility obstruction for small $m$, raising the deeper discrepancy question of how fast the unavoidable gap $g$ must grow with $m$ and how small $m$ can be before gap~$1$ or gap~$2$ already fails.
+
+The five-part mathematical specification formalized in Lean~4 by \code{@strickvl} as \code{OMA.S_mo_110769.main} in \code{lefttosolve2/open-math-agents} (PR~\#131954) crystallizes the complete landscape of this problem into five sharp statements: a deterministic feasibility characterization, two quantitative finite obstructions for $32$ buckets and $1{,}024$ rows, a general polynomial-row asymptotic lower bound, an $840$-row small-subset obstruction, and the sharp $m = 2$ opposite-ordering construction.
+
+\subsection{Formal Definitions and Main Theorem}
+\label{sec:defs}
+
+Let $R$ be a finite set of rows (items) with $|R| = m$, and let $A$ be a finite set of buckets with decidable equality. Given a ranking function $\mathrm{rank} : R \to A \to \mathbb{N}$ (typically induced by bijections $r_i : A \xrightarrow{\sim} \operatorname{Fin} |A|$ via $\mathrm{rank}(i, a) = r_i(a)$), the \emph{win count} (item load) of bucket $a$ on a live subset $S \subseteq A$ is
+\begin{equation}
+\label{eq:wins-def}
+  \wins(\mathrm{rank}, S, a) \;=\; \sum_{i \in R} \mathbf{1}\bigl[\forall b \in S \setminus \{a\},\; \mathrm{rank}(i, a) < \mathrm{rank}(i, b)\bigr] \;\in\; \mathbb{R}.
+\end{equation}
+We say that $\mathrm{rank}$ is \emph{$g$-balanced}, written $\operatorname{balanced}(\mathrm{rank}, g)$, if
+\begin{equation}
+\label{eq:balanced-def}
+  \forall S \subseteq A,\; \forall a, b \in S,\qquad \bigl|\wins(\mathrm{rank}, S, a) - \wins(\mathrm{rank}, S, b)\bigr| \;\le\; g.
+\end{equation}
+For $32$-bucket tables $r : \operatorname{Fin} m \to (\operatorname{Fin} 32 \simeq \operatorname{Fin} 32)$, a \emph{violation} with minimum live size $\mathrm{minLive} \in \mathbb{N}$ and threshold $\theta \in \mathbb{R}$, written $\operatorname{violation}(r, \mathrm{minLive}, \theta)$, means that there exist $S \subseteq \operatorname{Fin} 32$ with $|S| \ge \mathrm{minLive}$ and $a, b \in S$ such that
+\[
+  \theta \;<\; \bigl|\wins(r, S, a) - \wins(r, S, b)\bigr|.
+\]
+For $t \in \mathbb{N}$, define the Beta-integral constant
+\begin{equation}
+\label{eq:ct-def}
+  c_t \;=\; \frac{2^t (t!)^2}{(2t+1)!} \;=\; \int_0^1 \bigl(2x(1-x)\bigr)^t\,dx.
+\end{equation}
+Finally, for any $n \in \mathbb{N}$, let $\operatorname{opposite}_n : \mathrm{Bool} \to \operatorname{Fin} n \to \mathbb{N}$ denote the two opposite linear orderings $\operatorname{opposite}_n(\top, a) = a$ and $\operatorname{opposite}_n(\bot, a) = n - 1 - a$.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{OMA.S_mo_110769.main}]
+\label{thm:main}
+The following five statements hold:
+\begin{enumerate}
+  \item \textbf{(Deterministic Builder)} There exists a function $\mathrm{build} : \mathbb{N}^3 \to \operatorname{Option}(\operatorname{Fin} m \to S_n)$ such that for all $n, m, g \in \mathbb{N}$, $\mathrm{build}(n,m,g)$ is \code{some} if and only if there exists a $g$-balanced family of $m$ permutations of $\operatorname{Fin} n$, and whenever $\mathrm{build}(n,m,g) = \mathrm{some}\, r$, $r$ is $g$-balanced.
+  \item \textbf{($32$-Bucket, $1{,}024$-Row Obstructions)} For every $r : \operatorname{Fin} 1024 \to (\operatorname{Fin} 32 \simeq \operatorname{Fin} 32)$, both $\operatorname{violation}(r, 1, 2)$ (some nonempty live set has load gap at least~$3$) and $\operatorname{violation}(r, 29, 1)$ (some live set obtained by at most three deletions has load gap at least~$2$) hold.
+  \item \textbf{(Asymptotic Discrepancy Lower Bound)} For all $b, t, m \in \mathbb{N}$ with $m > 0$ and $2m \le \binom{b}{t}$, every $g$-balanced table $r : \operatorname{Fin} m \to (\operatorname{Option}(\operatorname{Fin} b \times \mathrm{Bool}) \simeq \operatorname{Fin}(2b+1))$ satisfies
+  \[
+    \frac{c_t \sqrt{m}}{4 \cdot 4^t} \;\le\; g.
+  \]
+  \item \textbf{($840$-Row Small-Subset Obstruction)} For every $r : \operatorname{Fin} 840 \to (\operatorname{Option}(\operatorname{Fin} 31) \simeq \operatorname{Fin} 32)$, there exists $S \subseteq \operatorname{Option}(\operatorname{Fin} 31)$ with $\mathrm{none} \in S$ and $4 \le |S| \le 7$, together with $a, d \in S$, such that $|\wins(r, S, a) - \wins(r, S, d)| > 1$.
+  \item \textbf{(Opposite Orderings)} For every $n \in \mathbb{N}$, $\operatorname{balanced}(\operatorname{opposite}_n, 1)$ holds.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:summary} summarizes the five conjuncts, their parameter regimes, proof methods, and exact quantitative certificates.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the five conjuncts of Theorem~\ref{thm:main}, proof techniques, and verified certificates.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Part & Regime $(n, m)$ & Target Bound & Primary Method & Quantitative Witness \\
+\midrule
+1 & Arbitrary $(n,m,g)$ & Feasibility map & Classical choice & \code{part1_build} \\
+2a & $n{=}32,\; m{=}1{,}024$ & Gap $>2$ ($|S|\ge 1$) & Popoviciu + $p{=}\tfrac{2}{3}$ Bessel & $\frac{294{,}938{,}624}{9{,}152{,}595} \approx 32.2246 > 32$ \\
+2b & $n{=}32,\; m{=}1{,}024$ & Gap $>1$ ($|S|\ge 29$) & $0/1/2/3$-deletion counting & $32{+}2{+}1{+}1{+}1 = 37 > 36$ \\
+3 & $n{=}2b{+}1,\; 2m\le\binom{b}{t}$ & $g \ge \frac{c_t\sqrt{m}}{4\cdot 4^t}$ & Gram/Frobenius rank & $\frac{9}{16}d^2 < (d{-}\varepsilon)^2 \le \frac{2}{16}d^2$ \\
+4 & $n{=}32,\; m{=}840$ & Gap $>1$ ($4{\le}|S|{\le}7$) & Dep.\ in $\mathbb{R}^{840}$ + Beta & $\binom{31}{3}{=}4{,}495{>}840$, $\mathrm{B}(4,4){=}\tfrac{1}{140}$ \\
+5 & Arbitrary $n$, $m{=}2$ & Gap $\le 1$ (all $S$) & Two opposite orders & $\wins \in \{0,1\}$ on $|S|\ge 2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Design Principle: Elementary, Spectrum-Free Formalizability.}
+A notable feature of our proof architecture is that every single analytic or linear-algebraic step avoids heavyweight machinery (such as spectral decomposition of symmetric matrices or general harmonic analysis on product spaces). In Part~2a, the biased level-$2$ Bessel inequality is proved directly by expanding a nonnegative quadratic form over $\operatorname{Fin} 32$. In Part~3, the rank bound $(\tr G)^2 \le m \Frob{G}^2$ is obtained in 20~lines by swapping summations and applying Cauchy--Schwarz to the diagonal of the $m \times m$ dual Gram matrix $A = W^\top W$. In Part~4, strict positive definiteness of the $\binom{31}{3}\times\binom{31}{3}$ matrix $\bigl(\frac{1}{7-|T_1\cap T_2|}\bigr)$ is proved via a pure polynomial sum-of-squares decomposition over the powerset of $\operatorname{Fin} 31$ integrated on $[0,1]$. As a result, the entire proof compiles cleanly inside Lean~4.33.1 with zero \code{native_decide} and only standard axioms.
+
+\section{Preliminaries, Conservation Laws, and Parts 1 \& 5}
+\label{sec:prelim}
+
+We collect the foundational identities shared across the proofs. Let $\winsNat(\mathrm{rank}, S, a) \in \mathbb{N}$ denote the natural-number win count so that $\wins(\mathrm{rank}, S, a) = (\winsNat(\mathrm{rank}, S, a) : \mathbb{R})$ (\code{wins_eq_nat}).
+
+\begin{lemma}[Load Conservation and Average Deviation]
+\label{lem:conservation}
+Suppose $\mathrm{rank}(i, \cdot) : A \to \mathbb{N}$ is injective for every $i \in R$, and let $S \subseteq A$ be nonempty.
+\begin{enumerate}
+  \item (\code{sum_wins_eq_card}) $\displaystyle \sum_{a \in S} \wins(\mathrm{rank}, S, a) = |R|$.
+  \item (\code{wins_sub_avg_le}) If $|\wins(\mathrm{rank}, S, x) - \wins(\mathrm{rank}, S, y)| \le g$ for all $x, y \in S$, then for every $a \in S$,
+  \[
+    \Bigl|\wins(\mathrm{rank}, S, a) - \frac{|R|}{|S|}\Bigr| \;\le\; g.
+  \]
+  \item (\code{wins_eq_avg_of_gap_one_dvd}) If $|R| = |S|\cdot q$ for some $q \in \mathbb{N}$ and pairwise win differences on $S$ are at most~$1$, then $\wins(\mathrm{rank}, S, a) = q$ for every $a \in S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For each row $i \in R$, since $S$ is finite and nonempty and $\mathrm{rank}(i,\cdot)$ is injective, there is a unique minimizer $a_0 \in S$ of $\mathrm{rank}(i,\cdot)$. Thus row $i$ contributes $1$ to $\wins(\mathrm{rank}, S, a_0)$ and $0$ to all other $a \in S$. Summing over $i \in R$ gives $|R|$.
+(2) By~(1), we have
+\[
+  \wins(\mathrm{rank}, S, a) - \frac{|R|}{|S|}
+  \;=\; \frac{1}{|S|} \sum_{b \in S} \bigl(\wins(\mathrm{rank}, S, a) - \wins(\mathrm{rank}, S, b)\bigr),
+\]
+so applying the triangle inequality yields $\le g$.
+
+(3) Suppose for contradiction that $\winsNat(\mathrm{rank}, S, a) < q$ for some $a \in S$. Because pairwise integer differences are at most~$1$, every $x \in S$ satisfies $\winsNat(\mathrm{rank}, S, x) \le \winsNat(\mathrm{rank}, S, a) + 1 \le q$, with strict inequality at $x = a$. Summing over $x \in S$ yields $|S|q = \sum_{x \in S} \winsNat(\mathrm{rank}, S, x) < |S|q$, a contradiction. The case $\winsNat(\mathrm{rank}, S, a) > q$ is symmetric.
+\end{proof}
+
+\begin{lemma}[Elementary Beta Integral, \code{integral_pow_mul_one_sub_pow}]
+\label{lem:beta}
+For all $a, b \in \mathbb{N}$,
+\[
+  \int_0^1 x^a (1 - x)^b\,dx \;=\; \frac{a!\,b!}{(a + b + 1)!}.
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $b$, universally quantifying $a$. For $b = 0$, $\int_0^1 x^a\,dx = \frac{1}{a+1} = \frac{a!\,0!}{(a+1)!}$. For $b + 1$, integration by parts with $u(x) = (1-x)^{b+1}$ and $v(x) = x^{a+1}/(a+1)$ has vanishing boundary terms $u(1)v(1) - u(0)v(0) = 0$ and gives
+\[
+  \int_0^1 x^a (1 - x)^{b+1}\,dx \;=\; \frac{b+1}{a+1} \int_0^1 x^{a+1}(1-x)^b\,dx \;=\; \frac{b+1}{a+1}\cdot \frac{(a+1)!\,b!}{(a+b+2)!} \;=\; \frac{a!\,(b+1)!}{(a+b+2)!}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Parts~1 and~5]
+For Part~1 (\code{part1_build}), define $\mathrm{build}(n,m,g)$ via classical choice to return $\mathrm{some}\, r$ choosing any $g$-balanced $r : \operatorname{Fin} m \to S_n$ whenever one exists, and $\mathrm{none}$ otherwise; the biconditional and soundness follow immediately. (In the finite domain $\operatorname{Fin} m \to S_n$, this specification is also computable by finite search.)
+
+For Part~5 (\code{part5_opposite}), fix $n \in \mathbb{N}$, a live subset $S \subseteq \operatorname{Fin} n$, and $a, b \in S$. If $a = b$, the difference is $0 \le 1$. If $a \neq b$, then for every $x \in S$ there exists $y \in S \setminus \{x\}$ (taking $y = b$ if $x = a$, and $y = a$ otherwise). In the two rows $\top$ and $\bot$, we have $\operatorname{opposite}_n(\top, x) < \operatorname{opposite}_n(\top, y) \iff x < y$ whereas $\operatorname{opposite}_n(\bot, x) < \operatorname{opposite}_n(\bot, y) \iff y < x$. Hence $x$ cannot win in both rows simultaneously, so $\wins(\operatorname{opposite}_n, S, x) \in \{0, 1\}$ for every $x \in S$, yielding $|\wins(\operatorname{opposite}_n, S, a) - \wins(\operatorname{opposite}_n, S, b)| \le 1$.
+\end{proof}
+
+\section{Finite Obstructions for $32$ Buckets and $1{,}024$ Rows (Part~2)}
+\label{sec:part2}
+
+We now prove both clauses of Part~2 of Theorem~\ref{thm:main}: every $1{,}024$-row permutation table on $32$ buckets must exhibit a load gap of at least~$3$ on some nonempty live subset, and a load gap of at least~$2$ already after at most three bucket deletions.
+
+\subsection{Forcing Gap \texorpdfstring{$> 2$}{> 2} via Biased Level-\texorpdfstring{$2$}{2} Walsh--Fourier Analysis}
+\label{sec:part2a}
+
+Let $r : \operatorname{Fin} 1024 \to (\operatorname{Fin} 32 \simeq \operatorname{Fin} 32)$ be arbitrary. Suppose for contradiction that $\neg \operatorname{violation}(r, 1, 2)$; that is, for every nonempty subset $S \subseteq \operatorname{Fin} 32$ and all $a, b \in S$,
+\begin{equation}
+\label{eq:gap2-hyp}
+  \bigl|\wins(r, S, a) - \wins(r, S, b)\bigr| \;\le\; 2.
+\end{equation}
+
+\begin{lemma}[Popoviciu Variance Bound, \code{popoviciu_bound}]
+\label{lem:popoviciu}
+Under~\eqref{eq:gap2-hyp}, for every nonempty $S \subseteq \operatorname{Fin} 32$,
+\[
+  \sum_{a \in S} \Bigl(\wins(r, S, a) - \frac{1024}{|S|}\Bigr)^2 \;\le\; |S|.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{hi} = \max_{a \in S} \wins(r, S, a)$, $\mathrm{lo} = \min_{a \in S} \wins(r, S, a)$, $\mathrm{mid} = (\mathrm{hi} + \mathrm{lo})/2$, and $\mathrm{avg} = 1024/|S|$. By~\eqref{eq:gap2-hyp}, $\mathrm{hi} - \mathrm{lo} \le 2$, so $|\wins(r, S, a) - \mathrm{mid}| \le 1$ for every $a \in S$ (Popoviciu's inequality~\cite{popoviciu1935equations}). By Lemma~\ref{lem:conservation}(1), $\sum_{a \in S} (\wins(r, S, a) - \mathrm{avg}) = 0$, so
+\[
+  \sum_{a \in S} \bigl(\wins(r, S, a) - \mathrm{avg}\bigr)^2 + |S|(\mathrm{avg} - \mathrm{mid})^2
+  \;=\; \sum_{a \in S} \bigl(\wins(r, S, a) - \mathrm{mid}\bigr)^2 \;\le\; |S|,
+\]
+and dropping the nonnegative term $|S|(\mathrm{avg}-\mathrm{mid})^2$ completes the proof.
+\end{proof}
+
+To convert the uniform variance bound into a contradiction, we place the $p = 2/3$ product distribution on subsets $S' \subseteq U_a := \operatorname{Fin} 32 \setminus \{a\}$ (following biased Boolean Fourier analysis~\cite{odonnell2014analysis}):
+\[
+  \mu(S') \;=\; \Bigl(\frac{2}{3}\Bigr)^{|S'|} \Bigl(\frac{1}{3}\Bigr)^{31 - |S'|},
+  \qquad
+  Z_b(S') \;=\; \begin{cases} \phantom{-}\tfrac{1}{3} & \text{if } b \in S',\\[2pt] -\tfrac{2}{3} & \text{if } b \notin S', \end{cases}
+  \qquad
+  \phi_A(S') \;=\; \prod_{b \in A} Z_b(S').
+\]
+Notice that $\sum_{S' \subseteq U_a} \mu(S') = 1$ (\code{sum_mu_eq_one}). Moreover, each character $Z_b$ has mean $\frac{2}{3}\cdot\frac{1}{3} + \frac{1}{3}\cdot(-\frac{2}{3}) = 0$ and second moment $\frac{2}{3}\cdot\frac{1}{9} + \frac{1}{3}\cdot\frac{4}{9} = \frac{2}{9}$ under $\mu$. By product factorization (\code{sum_powerset_prod_ite}), the level-$2$ characters $\{\phi_A : A \in \binom{U_a}{2}\}$ are orthogonal with squared norm $(\frac{2}{9})^2 = \frac{4}{81}$ (\code{sum_mu_phi_mul_phi}):
+\[
+  \sum_{S' \subseteq U_a} \mu(S')\,\phi_{A_1}(S')\,\phi_{A_2}(S') \;=\; \begin{cases} \frac{4}{81} & \text{if } A_1 = A_2,\\ 0 & \text{if } A_1 \neq A_2. \end{cases}
+\]
+
+\begin{lemma}[Biased Level-$2$ Bessel Inequality \& Reweighted Variance]
+\label{lem:bessel-reweight}
+\leavevmode
+\begin{enumerate}
+  \item (\code{bessel_level2}) For every $a \in \operatorname{Fin} 32$ and every $f : \mathcal{P}(U_a) \to \mathbb{R}$,
+  \[
+    \frac{81}{4} \sum_{A \in \binom{U_a}{2}} \Bigl(\sum_{S' \subseteq U_a} \mu(S')\,f(S')\,\phi_A(S')\Bigr)^2
+    \;\le\; \sum_{S' \subseteq U_a} \mu(S')\,f(S')^2.
+  \]
+  \item (\code{reweighted_variance_le}) Under~\eqref{eq:gap2-hyp}, letting $f_a(S') := \wins(r, \{a\} \cup S', a) - \frac{1024}{|S'| + 1}$,
+  \[
+    \sum_{a \in \operatorname{Fin} 32} \sum_{S' \subseteq U_a} \mu(S')\,f_a(S')^2 \;\le\; 32.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $c_A = \sum_{S' \subseteq U_a} \mu(S') f(S') \phi_A(S')$ and $G(S') = \sum_{A \in \binom{U_a}{2}} c_A \phi_A(S')$. Expanding the nonnegative weighted square sum
+\[
+  0 \;\le\; \sum_{S' \subseteq U_a} \mu(S')\Bigl(f(S') - \frac{81}{4} G(S')\Bigr)^2
+\]
+and using $\sum_{S'} \mu(S') f(S') G(S') = \sum_A c_A^2$ together with $\sum_{S'} \mu(S') G(S')^2 = \frac{4}{81} \sum_A c_A^2$ yields the inequality.
+
+(2) Reindex pairs $(a, S')$ with $S' \subseteq U_a$ via $S = \{a\} \cup S'$ (\code{sum_pair_insert_eq}). Then $|S'| = |S| - 1$, so $\mu(S') = \bigl(\frac{2}{3}\bigr)^{|S|-1}\bigl(\frac{1}{3}\bigr)^{32-|S|}$ depends only on $|S|$. Grouping by nonempty $S \subseteq \operatorname{Fin} 32$ and applying Lemma~\ref{lem:popoviciu} gives
+\[
+  \sum_{\emptyset \neq S \subseteq \operatorname{Fin} 32} \Bigl(\frac{2}{3}\Bigr)^{|S|-1}\Bigl(\frac{1}{3}\Bigr)^{32-|S|} \sum_{a \in S} \Bigl(\wins(r, S, a) - \frac{1024}{|S|}\Bigr)^2
+  \;\le\; \sum_{\emptyset \neq S} \Bigl(\frac{2}{3}\Bigr)^{|S|-1}\Bigl(\frac{1}{3}\Bigr)^{32-|S|} |S|.
+\]
+Reversing the bijection $(a, S') \leftrightarrow (S, a)$ evaluates the right-hand side as $\sum_{a \in \operatorname{Fin} 32} \sum_{S' \subseteq U_a} \mu(S') = \sum_{a \in \operatorname{Fin} 32} 1 = 32$.
+\end{proof}
+
+Now, for each row $i \in \operatorname{Fin} 1024$ and bucket $a \in \operatorname{Fin} 32$, let $B_{i,a} = \{b \in U_a : r_i(b) < r_i(a)\}$ be the set of buckets ranked strictly ahead of $a$ in row~$i$ (\code{Bset}); clearly $|B_{i,a}| = r_i(a) \in \{0,\dots,31\}$ (\code{card_Bset}). Bucket $a$ wins in row~$i$ on $\{a\} \cup S'$ if and only if $S' \cap B_{i,a} = \emptyset$. For any $A \in \binom{U_a}{2}$, a coordinatewise factorization over $U_a$ (\code{sum_mu_disjoint_phi}) gives
+\[
+  \sum_{S' \subseteq U_a} \mu(S')\,\mathbf{1}_{S' \cap B_{i,a} = \emptyset}\,\phi_A(S')
+  \;=\; \begin{cases}
+    \bigl(-\frac{2}{9}\bigr)^2 \bigl(\frac{1}{3}\bigr)^{|B_{i,a}| - 2} = \frac{4}{9}\bigl(\frac{1}{3}\bigr)^{|B_{i,a}|} & \text{if } A \subseteq B_{i,a},\\[4pt]
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Defining the aggregated level-$2$ statistic (\code{ystat})
+\[
+  y(a, A) \;=\; \sum_{i \in \operatorname{Fin} 1024} \mathbf{1}_{A \subseteq B_{i,a}} \Bigl(\frac{1}{3}\Bigr)^{|B_{i,a}|},
+\]
+summing over $i$ yields $\sum_{S' \subseteq U_a} \mu(S')\,\wins(r, \{a\}\cup S', a)\,\phi_A(S') = \frac{4}{9}\,y(a, A)$ (\code{sum_mu_wins_phi}). Meanwhile, because $\frac{1024}{|S'|+1}$ depends only on $|S'|$, the inner product
+\[
+  C_{\mathrm{const}} \;:=\; \sum_{S' \subseteq U_a} \mu(S')\,\frac{1024}{|S'|+1}\,\phi_A(S')
+\]
+is a constant independent of $(a, A)$ (\code{sum_mu_avg_phi}). Substituting into Lemma~\ref{lem:bessel-reweight} and factoring out $\frac{81}{4}\cdot\bigl(\frac{4}{9}\bigr)^2 = 4$ gives
+\begin{equation}
+\label{eq:bessel-y}
+  4 \sum_{a \in \operatorname{Fin} 32} \sum_{A \in \binom{U_a}{2}} \Bigl(y(a, A) - \frac{9}{4} C_{\mathrm{const}}\Bigr)^2 \;\le\; 32.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~2a (\code{hole_violation_1_2})]
+Let $I = \{(a, A) : a \in \operatorname{Fin} 32,\; A \in \binom{U_a}{2}\}$, which has cardinality $|I| = 32 \binom{31}{2} = 32 \cdot 465 = 14{,}880$. Let $S_1 = \sum_{(a,A) \in I} y(a,A)$ and $S_2 = \sum_{(a,A) \in I} y(a,A)^2$. By the variance identity (\code{sum_sub_const_sq_ge}), $\sum_{p \in I} (y_p - c)^2 \ge S_2 - S_1^2/|I|$ for \emph{any} constant $c \in \mathbb{R}$, eliminating $C_{\mathrm{const}}$ completely!
+
+Evaluating $S_1$ by interchanging sums and using the bijection $r_i : \operatorname{Fin} 32 \xrightarrow{\sim} \operatorname{Fin} 32$ (\code{sum_ystat}) gives
+\[
+  S_1 \;=\; \sum_{i=0}^{1023} \sum_{a \in \operatorname{Fin} 32} \binom{|B_{i,a}|}{2}\Bigl(\frac{1}{3}\Bigr)^{|B_{i,a}|}
+  \;=\; 1024 \sum_{k=0}^{31} \binom{k}{2}\Bigl(\frac{1}{3}\Bigr)^k.
+\]
+By induction (\code{sum_choose2_one_third}), $\sum_{k=0}^{n-1} \binom{k}{2}\bigl(\frac{1}{3}\bigr)^k = \frac{3}{8} - \bigl(\frac{1}{3}\bigr)^n \frac{12\binom{n}{2} + 6n + 3}{8} < \frac{3}{8}$, hence $0 \le S_1 \le 1024 \cdot \frac{3}{8} = 384$ and $S_1^2 \le 384^2 = 147{,}456$.
+
+For $S_2$, since each summand of $y(a, A)$ is nonnegative, $(\sum_i g_i)^2 \ge \sum_i g_i^2$ (\code{sum_sq_le_sq_sum}), so (\code{sum_ystat_sq_ge})
+\begin{align*}
+  S_2 &\;\ge\; 1024 \sum_{k=0}^{31} \binom{k}{2}\Bigl(\frac{1}{9}\Bigr)^k
+  \;\ge\; 1024 \sum_{k=2}^{5} \binom{k}{2}\Bigl(\frac{1}{9}\Bigr)^k \\
+  &\;=\; 1024 \cdot \Bigl(\frac{1}{81} + \frac{3}{729} + \frac{6}{6561} + \frac{10}{59049}\Bigr)
+  \;=\; 1024 \cdot \frac{1036}{59049}.
+\end{align*}
+Combining with~\eqref{eq:bessel-y} yields the exact rational contradiction
+\[
+  32 \;\ge\; 4\Bigl(S_2 - \frac{S_1^2}{14{,}880}\Bigr)
+  \;\ge\; 4\Bigl(\frac{1024 \cdot 1036}{59049} - \frac{384^2}{14{,}880}\Bigr)
+  \;=\; \frac{294{,}938{,}624}{9{,}152{,}595}
+  \;\approx\; 32.22459 \;>\; 32. \qedhere
+\]
+\end{proof}
+
+\subsection{Forcing Gap \texorpdfstring{$> 1$}{> 1} Within Three Bucket Deletions}
+\label{sec:part2b}
+
+We next prove $\operatorname{violation}(r, 29, 1)$ for every $r : \operatorname{Fin} 1024 \to (\operatorname{Fin} 32 \simeq \operatorname{Fin} 32)$. Suppose for contradiction that $|\wins(r, S, a) - \wins(r, S, b)| \le 1$ whenever $|S| \ge 29$. Define the rank-prefix row sets:
+\begin{align*}
+  \mathrm{pos}_0(w) &= \{i : r_i(w) = 0\}, \\
+  \mathrm{pos}_{01}(x, w) &= \{i : r_i(x) = 0 \;\wedge\; r_i(w) = 1\}, \\
+  \mathrm{pos}_{012}(x, y, w) &= \{i : \bigl((r_i(x)=0 \wedge r_i(y)=1) \vee (r_i(x)=1 \wedge r_i(y)=0)\bigr) \wedge r_i(w) = 2\}.
+\end{align*}
+Note that if $|S| \ge 29$ and $|S|\cdot k > 1024$, then $\winsNat(r, S, w) \le k$ for every $w \in S$ (\code{winsNat_le_of_mul_gt}): otherwise $\winsNat(r,S,w) \ge k+1$ would force $\winsNat(r,S,u) \ge k$ for all $u \in S$ by gap~$\le 1$, contradicting $\sum_{u \in S} \winsNat(r,S,u) = 1024$. Symmetrically, $|S|\cdot k < 1024$ forces $\winsNat(r,S,w) \ge k$ (\code{ge_of_mul_lt}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!65, rounded corners=4pt, minimum height=0.95cm, align=center, font=\small, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, black!70},
+  scale=0.95, transform shape
+]
+  \node[box, fill=blue!7, text width=2.85cm] (d0) {\textbf{0 deletions}\\$|S|=32$\\$|\mathrm{pos}_0(w)| = 32$};
+  \node[box, fill=teal!8, text width=3.25cm, right=0.55cm of d0] (d1) {\textbf{1 deletion}\\$|S|=31$: $31{\cdot}33{+}1{=}1024$\\unique $s(x)$ with $|\mathrm{pos}_{01}|=2$};
+  \node[box, fill=orange!9, text width=3.45cm, right=0.55cm of d1] (d2) {\textbf{2 deletions}\\$|S|=30$: $\winsNat \le 35$\\$s$ bijective; $\mathrm{pos}_{012}=0$ if $w\in\{s(x),s(y)\}$};
+  \node[box, fill=red!9, text width=3.45cm, right=0.55cm of d2] (d3) {\textbf{3 deletions}\\$S = [32]\setminus\{x,a,b\}$\\$32{+}2{+}1{+}1{+}1 = 37 > 36$};
+
+  \draw[arr] (d0) -- (d1);
+  \draw[arr] (d1) -- (d2);
+  \draw[arr] (d2) -- (d3);
+
+  \node[draw=red!55!black, dashed, rounded corners=4pt, fill=red!3, below=0.55cm of $(d1.south)!0.5!(d2.south)$, text width=13.8cm, align=center, font=\footnotesize, inner sep=6pt] (disj) {%
+    \textbf{Five pairwise disjoint subsets inside $\mathrm{winSet}(S, w)$ for $|S|=29$ ($x = s^{-1}(w) \notin \{a,b\}$):}\\[3pt]
+    $\underbrace{\mathrm{pos}_0(w)}_{=\,32} \;\sqcup\; \underbrace{\mathrm{pos}_{01}(x,w)}_{=\,2} \;\sqcup\; \underbrace{\mathrm{pos}_{01}(a,w)}_{\ge\,1} \;\sqcup\; \underbrace{\mathrm{pos}_{01}(b,w)}_{\ge\,1} \;\sqcup\; \underbrace{\{0\}}_{\in\,\mathrm{pos}_{012}(a,b,w)} \;\subseteq\; \mathrm{winSet}(S, w)$\\[3pt]
+    $\implies\quad 37 \;=\; 32 + 2 + 1 + 1 + 1 \;\le\; |\mathrm{winSet}(S,w)| \;\le\; 36\quad\text{(contradiction)}.$
+  };
+  \draw[arr, red!65!black] (d3.south) -- (d3.south |- disj.north);
+\end{tikzpicture}
+\caption{The $0/1/2/3$-deletion finite counting obstruction for $32$ buckets and $1{,}024$ rows (Part~2b).}
+\label{fig:3del}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~2b]
+Formalized via \code{hole_violation_29_1} and \code{contradiction_of_balanced}, the argument steps through $0, 1, 2, 3$ deletions (Figure~\ref{fig:3del}):
+\begin{enumerate}
+  \item \textbf{0 deletions ($|S| = 32$):} Since $1024 = 32 \cdot 32$, Lemma~\ref{lem:conservation}(3) forces $|\mathrm{pos}_0(w)| = 32$ for every $w \in \operatorname{Fin} 32$ (\code{card_pos0_eq_32}).
+  \item \textbf{1 deletion ($S = \operatorname{Fin} 32 \setminus \{x\}$, $|S| = 31$):} Every $w \neq x$ wins on $\mathrm{pos}_0(w) \sqcup \mathrm{pos}_{01}(x, w)$, so $\winsNat(S, w) = 32 + |\mathrm{pos}_{01}(x, w)|$ (\code{winsNat_erase_one}). Since $31 \cdot 33 = 1023 < 1024$, we have $\winsNat(S, w) \ge 33$ for all $w \neq x$, while $\sum_{w \neq x} (\winsNat(S, w) - 33) = 1024 - 1023 = 1$. Hence for each $x$ there is a \emph{unique} $s(x) \in \operatorname{Fin} 32 \setminus \{x\}$ with $|\mathrm{pos}_{01}(x, s(x))| = 2$, and $|\mathrm{pos}_{01}(x, w)| = 1$ for all $w \notin \{x, s(x)\}$ (\code{exists_unique_two_pos01}).
+  \item \textbf{2 deletions ($S = \operatorname{Fin} 32 \setminus \{x, y\}$, $|S| = 30$):} Because $30 \cdot 35 = 1050 > 1024$, we have $\winsNat(S, w) \le 35$ for every $w \notin \{x, y\}$. Since $\mathrm{pos}_0(w)$, $\mathrm{pos}_{01}(x, w)$, $\mathrm{pos}_{01}(y, w)$, and $\mathrm{pos}_{012}(x, y, w)$ are pairwise disjoint subsets of $\mathrm{winSet}(S, w)$, we obtain (\code{sum_four_le_35})
+  \begin{equation}
+  \label{eq:sum4}
+    32 + |\mathrm{pos}_{01}(x, w)| + |\mathrm{pos}_{01}(y, w)| + |\mathrm{pos}_{012}(x, y, w)| \;\le\; 35.
+  \end{equation}
+  If $s(x) = s(y) = w$ for distinct $x \neq y$, then~\eqref{eq:sum4} gives $32 + 2 + 2 + 0 = 36 \le 35$, impossible! Thus $s : \operatorname{Fin} 32 \to \operatorname{Fin} 32$ is injective, hence surjective (bijective). Moreover, whenever $x \neq y$ and $w \in \{s(x), s(y)\}$ with $w \notin \{x,y\}$, the two middle terms contribute $2 + 1 = 3$, forcing $|\mathrm{pos}_{012}(x, y, w)| = 0$.
+  \item \textbf{3 deletions ($|S| = 29$):} Let $a, b, w$ be the buckets at ranks $0, 1, 2$ in row~$0$ of $r$, so $0 \in \mathrm{pos}_{012}(a, b, w)$ and $|\mathrm{pos}_{012}(a, b, w)| \ge 1$. By surjectivity of $s$, pick $x \in \operatorname{Fin} 32$ with $s(x) = w$; then $x \neq w$. By Step~3, $x \neq a$ and $x \neq b$ (otherwise $|\mathrm{pos}_{012}(a, b, w)| = 0$). Set $S = \operatorname{Fin} 32 \setminus \{x, a, b\}$, so $|S| = 29$ and $w \in S$. Because $29 \cdot 36 = 1044 > 1024$, we have $|\mathrm{winSet}(S, w)| \le 36$. Yet the five sets $\mathrm{pos}_0(w)$, $\mathrm{pos}_{01}(x, w)$, $\mathrm{pos}_{01}(a, w)$, $\mathrm{pos}_{01}(b, w)$, and $\{0\}$ are pairwise disjoint subsets of $\mathrm{winSet}(S, w)$ (row~$0$ has $r_0(w) = 2$, separating it from $\mathrm{pos}_0$ and $\mathrm{pos}_{01}$). Summing their cardinalities gives
+  \[
+    37 \;=\; 32 + 2 + 1 + 1 + 1 \;\le\; |\mathrm{winSet}(S, w)| \;\le\; 36,
+  \]
+  the desired contradiction. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Asymptotic Lower Bound via Gram-Matrix Rank (Part~3)}
+\label{sec:part3}
+
+We now prove Part~3 of Theorem~\ref{thm:main}, which rules out bounded load discrepancy whenever the number of items $m$ grows polynomially in the number of buckets $n = 2b + 1$.
+
+Fix $b, t, m \in \mathbb{N}$ with $m > 0$ and $2m \le \binom{b}{t}$, and let $r : \operatorname{Fin} m \to (\operatorname{Option}(\operatorname{Fin} b \times \mathrm{Bool}) \simeq \operatorname{Fin}(2b+1))$ be $g$-balanced. Write $\mathrm{rank}(i, y) = r_i(y)$. The bucket set consists of a distinguished pivot bucket $\mathrm{none}$ paired with $b$ twin pairs $\{(j, \top), (j, \bot)\}_{j \in \operatorname{Fin} b}$.
+
+\begin{definition}[Signed Feature Vectors and Gram Matrix]
+For each row $i \in \operatorname{Fin} m$, coordinate $j \in \operatorname{Fin} b$, and sign $s \in \mathrm{Bool}$, let
+\[
+  \mathrm{ind}_i(j, s) \;=\; \mathbf{1}\bigl[\mathrm{rank}(i, \mathrm{none}) < \mathrm{rank}(i, \mathrm{some}(j, s))\bigr].
+\]
+For each subset $T \subseteq \operatorname{Fin} b$, define the signed product feature vector $w_T \in \mathbb{R}^m$ and the Gram matrix $G$ indexed by $I := \binom{\operatorname{Fin} b}{t}$:
+\[
+  w_T(i) \;=\; \prod_{j \in T} \bigl(\mathrm{ind}_i(j, \top) - \mathrm{ind}_i(j, \bot)\bigr),
+  \qquad
+  G_{T_1, T_2} \;=\; \sum_{i \in \operatorname{Fin} m} w_{T_1}(i)\,w_{T_2}(i).
+\]
+\end{definition}
+
+For any $T_1, T_2 \subseteq \operatorname{Fin} b$ and subsets $P_1 \subseteq T_1$, $P_2 \subseteq T_2$, define the signed-pair set and live bucket set:
+\begin{align*}
+  E(T, P) &\;=\; \{(j, \top) : j \in P\} \cup \{(j, \bot) : j \in T \setminus P\}, \\
+  L(T_1, P_1, T_2, P_2) &\;=\; \{\mathrm{none}\} \cup \mathrm{some}\bigl(E(T_1, P_1) \cup E(T_2, P_2)\bigr).
+\end{align*}
+Observe that $|E(T_1, P_1) \cup E(T_2, P_2)| = |P_1 \cup P_2| + |(T_1 \setminus P_1) \cup (T_2 \setminus P_2)| =: \mathrm{pairCard}(T_1, P_1, T_2, P_2)$, and $|L(T_1, P_1, T_2, P_2)| = \mathrm{pairCard}(T_1, P_1, T_2, P_2) + 1$ (\code{card_liveSet}). Expanding $w_{T_1}(i) w_{T_2}(i)$ over $P_1 \subseteq T_1$ and $P_2 \subseteq T_2$ and summing over $i$ yields the exact win-count representation (\code{gram_eq_sum_wins})
+\begin{equation}
+\label{eq:gram-wins}
+  G_{T_1, T_2} \;=\; \sum_{P_1 \subseteq T_1} \sum_{P_2 \subseteq T_2} (-1)^{|T_1 \setminus P_1| + |T_2 \setminus P_2|} \wins\bigl(\mathrm{rank},\, L(T_1, P_1, T_2, P_2),\, \mathrm{none}\bigr).
+\end{equation}
+Replacing each win count in~\eqref{eq:gram-wins} by its exact average $m / |L(T_1, P_1, T_2, P_2)|$ defines the \emph{ideal matrix} $M_{T_1, T_2}$ (\code{idealMat}).
+
+\begin{lemma}[Structure of the Ideal Matrix and Perturbation Bound]
+\label{lem:ideal}
+Let $T_1, T_2 \in I = \binom{\operatorname{Fin} b}{t}$.
+\begin{enumerate}
+  \item (\code{abs_gram_sub_idealMat_le}) $|G_{T_1, T_2} - M_{T_1, T_2}| \le 4^t g$.
+  \item (\code{idealMat_eq_zero_of_ne}) If $T_1 \neq T_2$, then $M_{T_1, T_2} = 0$.
+  \item (\code{diagPoly_eq}, \code{idealMat_diag}) For every $T \in I$, $M_{T, T} = m\,c_t$, where $c_t = \frac{2^t (t!)^2}{(2t+1)!}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:conservation}(2), each of the $2^t \cdot 2^t = 4^t$ terms in~\eqref{eq:gram-wins} differs from its ideal average by at most $g$; applying the triangle inequality gives $|G_{T_1, T_2} - M_{T_1, T_2}| \le 4^t g$.
+
+(2) By symmetry (\code{idealMat_symm}), assume without loss of generality there exists $a \in T_1 \setminus T_2$. Pair every subset $P_1 \subseteq T_1 \setminus \{a\}$ with $P_1 \cup \{a\}$. Since $a \notin T_2$, flipping $a$ between $(a, \top)$ and $(a, \bot)$ preserves the union cardinality $|L(T_1, P_1, T_2, P_2)| = |L(T_1, P_1 \cup \{a\}, T_2, P_2)|$ while reversing the sign $(-1)^{|T_1 \setminus P_1|}$. Every pair cancels identically, so $M_{T_1, T_2} = 0$.
+
+(3) Writing $1/(k+1) = \int_0^1 x^k\,dx$ (\code{integral_pow_zero_one}), we have $M_{T,T} = m \int_0^1 D_T(x)\,dx$, where
+\[
+  D_T(x) \;=\; \sum_{P_1 \subseteq T} \sum_{P_2 \subseteq T} (-1)^{|T \setminus P_1| + |T \setminus P_2|}\,x^{\mathrm{pairCard}(T, P_1, T, P_2)}.
+\]
+By induction on $|T|$ (\code{diagPoly_eq}), adjoining a fresh element $a \notin T$ multiplies $D_T(x)$ by the four-way factor
+\[
+  (-1)^2 x + (-1)^1 x^2 + (-1)^1 x^2 + (-1)^0 x \;=\; 2x - 2x^2 \;=\; 2x(1-x),
+\]
+according to whether $a \in P_1$ and/or $a \in P_2$ (matching choices add $1$ to $\mathrm{pairCard}$ with sign $+1$, while opposite choices add $2$ with sign $-1$). Hence $D_T(x) = \bigl(2x(1-x)\bigr)^{|T|}$, and Lemma~\ref{lem:beta} gives
+\[
+  M_{T,T} \;=\; m \cdot 2^t \int_0^1 x^t (1-x)^t\,dx \;=\; m \cdot \frac{2^t (t!)^2}{(2t+1)!} \;=\; m\,c_t. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.55cm,
+  blk/.style={draw=black!65, rounded corners=4pt, minimum height=1.05cm, align=center, font=\footnotesize, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, black!70},
+  scale=0.95, transform shape
+]
+  \node[blk, fill=blue!7, text width=2.85cm] (tbl) {\textbf{Permutation Table}\\$m$ rows on $2b{+}1$ buckets\\$g$-balanced};
+  \node[blk, fill=teal!8, text width=3.5cm, right=of tbl] (feat) {\textbf{Signed Features}\\$W \in \mathbb{R}^{N \times m},\; N{=}\binom{b}{t}$\\$w_T(i){=}\prod_{j\in T}(\mathrm{ind}_\top{-}\mathrm{ind}_\bot)$};
+  \node[blk, fill=orange!9, text width=3.55cm, right=of feat] (gram) {\textbf{Gram vs.\ Ideal}\\$G = WW^\top,\; M = m c_t I_N$\\$|G_{T_1,T_2}-M_{T_1,T_2}|\le 4^t g$};
+  \node[blk, fill=purple!8, text width=3.15cm, right=of gram] (rank) {\textbf{Rank--Frobenius}\\$(\tr G)^2 \le m \Frob{G}^2$\\$\implies g \ge \dfrac{c_t \sqrt{m}}{4 \cdot 4^t}$};
+
+  \draw[arr] (tbl) -- (feat);
+  \draw[arr] (feat) -- (gram);
+  \draw[arr] (gram) -- (rank);
+\end{tikzpicture}
+\caption{Spectrum-free Gram-matrix discrepancy pipeline for the asymptotic lower bound (Part~3).}
+\label{fig:gram}
+\end{figure}
+
+The key ingredient that avoids any spectral theorem is the following purely algebraic rank--Frobenius inequality (Figure~\ref{fig:gram}).
+
+\begin{lemma}[Spectrum-Free Gram Rank and Frobenius Bounds]
+\label{lem:rank-frob}
+Let $I$ be a finite nonempty index set with $N = |I|$.
+\begin{enumerate}
+  \item (\code{trace_sq_le_mul_frob}) For any $w : I \to \mathbb{R}^m$ with Gram matrix $G_{T_1,T_2} = \langle w_{T_1}, w_{T_2}\rangle$,
+  \[
+    (\tr G)^2 \;\le\; m\,\Frob{G}^2 \;=\; m \sum_{T_1, T_2 \in I} G_{T_1, T_2}^2.
+  \]
+  \item (\code{frob_upper_bound}) If $|G_{T,T} - d| \le \varepsilon$ for all $T \in I$ and $|G_{T_1,T_2}| \le \varepsilon$ for all $T_1 \neq T_2$ in $I$, then
+  \[
+    \Frob{G}^2 \;\le\; \frac{(\tr G)^2}{N} + N^2 \varepsilon^2.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Define the $m \times m$ dual Gram matrix $A_{i,i'} = \sum_{T \in I} w_T(i) w_T(i')$. Interchanging finite sums gives $\tr G = \tr A = \sum_i A_{i,i}$ and $\Frob{G}^2 = \Frob{A}^2 = \sum_{i,i'} A_{i,i'}^2$. Dropping off-diagonal squares of $A$ and applying Cauchy--Schwarz on $\operatorname{Fin} m$ gives
+\[
+  (\tr G)^2 \;=\; \Bigl(\sum_{i=0}^{m-1} A_{i,i}\Bigr)^2 \;\le\; m \sum_{i=0}^{m-1} A_{i,i}^2 \;\le\; m \sum_{i,i'=0}^{m-1} A_{i,i'}^2 \;=\; m\,\Frob{G}^2.
+\]
+(2) Split $\Frob{G}^2 = \sum_T G_{T,T}^2 + \sum_{T_1 \neq T_2} G_{T_1,T_2}^2$. The off-diagonal sum is at most $N(N-1)\varepsilon^2$. For the diagonal, the algebraic identity
+\[
+  \sum_{T \in I} (G_{T,T} - d)^2 \;=\; \Bigl(\sum_{T \in I} G_{T,T}^2 - \frac{(\tr G)^2}{N}\Bigr) + \frac{(\tr G - N d)^2}{N}
+\]
+implies $\sum_T G_{T,T}^2 \le (\tr G)^2 / N + N\varepsilon^2$. Adding $N(N-1)\varepsilon^2$ gives $(\tr G)^2 / N + N^2\varepsilon^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~3 (\code{hole_general_lower_bound})]
+Set $d := m c_t > 0$ (\code{c_pos}) and $\varepsilon := 4^t g \ge 0$. We must show $d / (4\sqrt{m}) \le \varepsilon$. If $d \le \varepsilon$, this is immediate since $m \ge 1 \implies 4\sqrt{m} \ge 4 > 1$. Assume therefore that $\varepsilon < d$, so $d - \varepsilon > 0$. Let $N = |I| = \binom{b}{t} \ge 2m$.
+
+By Lemma~\ref{lem:ideal}, $G$ satisfies the hypotheses of Lemma~\ref{lem:rank-frob}(2), and $\tr G = \sum_{T \in I} G_{T,T} \ge N(d - \varepsilon) > 0$. Combining Lemma~\ref{lem:rank-frob}(1) and~(2) gives
+\[
+  \frac{(\tr G)^2}{m} \;\le\; \Frob{G}^2 \;\le\; \frac{(\tr G)^2}{N} + N^2 \varepsilon^2,
+\]
+and hence $(\tr G)^2 \bigl(\frac{1}{m} - \frac{1}{N}\bigr) \le N^2 \varepsilon^2$. Since $N \ge 2m$, we have $\frac{1}{m} - \frac{1}{N} \ge \frac{1}{2m}$, so
+\[
+  \frac{N^2 (d - \varepsilon)^2}{2m} \;\le\; \frac{(\tr G)^2}{2m} \;\le\; N^2 \varepsilon^2
+  \qquad\Longrightarrow\qquad
+  (d - \varepsilon)^2 \;\le\; 2m \varepsilon^2.
+\]
+Suppose for contradiction that $\varepsilon < d / (4\sqrt{m})$. Then $\varepsilon < d/4$, so $d - \varepsilon > \frac{3}{4} d$, whence
+\[
+  \frac{9}{16} d^2 \;<\; (d - \varepsilon)^2 \;\le\; 2m\varepsilon^2 \;<\; 2m \cdot \frac{d^2}{16m} \;=\; \frac{2}{16} d^2,
+\]
+contradicting $d^2 > 0$. Therefore $\varepsilon \ge d / (4\sqrt{m})$, which rearranges to $g \ge c_t \sqrt{m} / (4 \cdot 4^t)$.
+\end{proof}
+
+\section{The $840$-Row Small-Subset Obstruction (Part~4)}
+\label{sec:part4}
+
+For $32$ buckets and $m = 840$ rows, a remarkably clean linear-algebraic obstruction forces a load gap strictly greater than~$1$ on some live subset of cardinality between~$4$ and~$7$. Notice why $m = 840$ is special: $840 = \operatorname{lcm}(4, 5, 6, 7) \cdot 2$ is divisible by every integer $k \in \{4, 5, 6, 7\}$, with exact quotients $840/4 = 210$, $840/5 = 168$, $840/6 = 140$, and $840/7 = 120$.
+
+Let $\mathcal{T} = \binom{\operatorname{Fin} 31}{3}$ be the set of all $3$-element subsets of $\operatorname{Fin} 31$; note $|\mathcal{T}| = \binom{31}{3} = 4{,}495$.
+
+\begin{lemma}[Strict Positive Definiteness via Polynomial Beta Positivity]
+\label{lem:gram-pos}
+For every nonzero vector $v : \mathcal{T} \to \mathbb{R}$,
+\[
+  \sum_{T_1 \in \mathcal{T}} \sum_{T_2 \in \mathcal{T}} \frac{v_{T_1}\,v_{T_2}}{7 - |T_1 \cap T_2|} \;>\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+We first establish the powerset binomial identity (\code{sum_powerset_pow_mul_one_sub_pow}): for any finite set $A$ and $x \in \mathbb{R}$, $\sum_{U \subseteq A} x^{|A| - |U|} (1-x)^{|U|} = 1$ (immediate by induction on $|A|$). Multiplying by $x^{6 - |A|}$ when $|A| \le 6$ yields (\code{pow_sub_card_eq_sum_powerset})
+\[
+  x^{6 - |A|} \;=\; \sum_{U \subseteq A} x^{6 - |U|} (1 - x)^{|U|}.
+\]
+Applying this to $A = T_1 \cap T_2$ (which has $|A| \le 3 \le 6$) and exchanging sums over $U \subseteq \operatorname{Fin} 31$ gives, for every $x \in [0, 1]$,
+\begin{align*}
+  \sum_{T_1, T_2 \in \mathcal{T}} v_{T_1} v_{T_2}\,x^{6 - |T_1 \cap T_2|}
+  &\;=\; \sum_{U \subseteq \operatorname{Fin} 31} x^{6 - |U|} (1 - x)^{|U|} \Bigl(\sum_{\substack{T \in \mathcal{T}\\ U \subseteq T}} v_T\Bigr)^2 \\
+  &\;\ge\; \sum_{U \in \mathcal{T}} x^{6 - 3}(1 - x)^3\,v_U^2
+  \;=\; x^3 (1 - x)^3 \sum_{T \in \mathcal{T}} v_T^2,
+\end{align*}
+where the inequality drops all nonnegative terms $U \notin \mathcal{T}$ and uses the fact that for $U \in \mathcal{T}$ the only $T \in \mathcal{T}$ containing $U$ is $T = U$ (\code{pointwise_gram_lower_bound}).
+
+Now integrate both sides over $x \in [0, 1]$. On the left, $\int_0^1 x^{6 - |T_1 \cap T_2|}\,dx = \frac{1}{7 - |T_1 \cap T_2|}$. On the right, Lemma~\ref{lem:beta} with $a = b = 3$ evaluates $\int_0^1 x^3(1-x)^3\,dx = \frac{3!\,3!}{7!} = \frac{36}{5040} = \frac{1}{140}$. Since $v \neq 0$, $\sum_{T \in \mathcal{T}} v_T^2 > 0$, whence (\code{gram_pos_of_ne_zero})
+\[
+  \sum_{T_1, T_2 \in \mathcal{T}} \frac{v_{T_1}\,v_{T_2}}{7 - |T_1 \cap T_2|} \;\ge\; \frac{1}{140} \sum_{T \in \mathcal{T}} v_T^2 \;>\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Part~4]
+Following \code{hole_840_obstruction}, suppose for contradiction that for every subset $S \subseteq \operatorname{Option}(\operatorname{Fin} 31)$ with $\mathrm{none} \in S$ and $4 \le |S| \le 7$, all $a, d \in S$ satisfy $|\wins(r, S, a) - \wins(r, S, d)| \le 1$. Because $840$ is divisible by each of $4, 5, 6, 7$, Lemma~\ref{lem:conservation}(3) forces
+\[
+  \wins(r, S, \mathrm{none}) \;=\; \frac{840}{|S|} \qquad (\mathrm{none} \in S,\; 4 \le |S| \le 7).
+\]
+For each triple $T \in \mathcal{T}$, define the indicator vector $u_T \in \mathbb{R}^{840}$ by
+\[
+  u_T(i) \;=\; \mathbf{1}\bigl[\forall x \in T,\; \mathrm{rank}(i, \mathrm{none}) < \mathrm{rank}(i, \mathrm{some}\, x)\bigr].
+\]
+Since $|\mathcal{T}| = \binom{31}{3} = 4{,}495 > 840 = \dim(\mathbb{R}^{840})$, the family $\{u_T\}_{T \in \mathcal{T}}$ is linearly dependent over $\mathbb{R}$. Choose a nonzero $v : \mathcal{T} \to \mathbb{R}$ with $\sum_{T \in \mathcal{T}} v_T u_T = 0$ in $\mathbb{R}^{840}$. Then
+\begin{equation}
+\label{eq:gram-zero}
+  0 \;=\; \sum_{i=0}^{839} \Bigl(\sum_{T \in \mathcal{T}} v_T u_T(i)\Bigr)^2
+  \;=\; \sum_{T_1, T_2 \in \mathcal{T}} v_{T_1} v_{T_2} \sum_{i=0}^{839} u_{T_1}(i) u_{T_2}(i).
+\end{equation}
+For any $T_1, T_2 \in \mathcal{T}$, let $S = \{\mathrm{none}\} \cup \mathrm{some}(T_1 \cup T_2)$. Then $\mathrm{none} \in S$ and $|S| = 1 + |T_1 \cup T_2| = 7 - |T_1 \cap T_2| \in \{4, 5, 6, 7\}$. Moreover, $u_{T_1}(i) u_{T_2}(i) = 1$ if and only if $\mathrm{none}$ beats every element of $S \setminus \{\mathrm{none}\}$ in row~$i$, so
+\[
+  \sum_{i=0}^{839} u_{T_1}(i) u_{T_2}(i) \;=\; \wins(r, S, \mathrm{none}) \;=\; \frac{840}{7 - |T_1 \cap T_2|}.
+\]
+Substituting into~\eqref{eq:gram-zero} yields $840 \sum_{T_1, T_2 \in \mathcal{T}} \frac{v_{T_1} v_{T_2}}{7 - |T_1 \cap T_2|} = 0$, directly contradicting Lemma~\ref{lem:gram-pos}.
+\end{proof}
+
+\section{Formal Verification, Independent Audit, and Transparency}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Verification and Declaration Traceability}
+
+The complete proof is formalized in \code{lean/mo-110769.lean} ($2{,}843$ lines, $136{,}720$ bytes; $77$ theorems/lemmas and $21$ definitions/abbreviations) against Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020}, importing the verbatim upstream statement file \code{lean/OMAStatements/S_mo_110769.lean}. The cryptographic SHA-256 digests of the proof and statement files are:
+\begin{center}
+  \footnotesize
+  \textbf{Proof:} \code{bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92}\\
+  \textbf{Statement:} \code{422bf50939ae82ad29874e3a9ef159544c07deb8b34009dee3990ee51abbeaa2}
+\end{center}
+The official Lean~4 kernel checker accepted \code{OMA.solution} (\code{reports/lean_check_verdict.json}, audit token \code{OMA_AUDIT_f32adec1e160e6b2d4c3fad4b2482669}) with zero errors, zero \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, or \code{unsafe}, and axiom dependencies strictly limited to Lean's three standard foundational axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. Table~\ref{tab:trace} maps the main mathematical results in this paper to their exact Lean~4 declarations and line numbers.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability map for \code{lean/mo-110769.lean} ($2{,}843$ lines).}
+\label{tab:trace}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Paper Ref. & Lean~4 Declaration (in \code{MO110769}) & Line & Role in Formal Proof \\
+\midrule
+Lemma~\ref{lem:conservation}(1) & \code{sum_wins_eq_card} & 29 & Load conservation $\sum_{a\in S}\wins(S,a)=|R|$ \\
+Lemma~\ref{lem:conservation}(2) & \code{wins_sub_avg_le} & 71 & Deviation $|\wins(S,a) - |R|/|S|| \le g$ \\
+Lemma~\ref{lem:conservation}(3) & \code{wins_eq_avg_of_gap_one_dvd} & 94 & Exact average forcing when $|S|\mid |R|$ \\
+Lemma~\ref{lem:beta} & \code{integral_pow_mul_one_sub_pow} & 132 & Beta integral $\int_0^1 x^a(1{-}x)^b\,dx = \frac{a!b!}{(a+b+1)!}$ \\
+Theorem~\ref{thm:main}(1) & \code{part1_build} & 203 & Deterministic feasibility builder \\
+Theorem~\ref{thm:main}(5) & \code{part5_opposite} & 220 & Opposite orderings achieve gap $1$ \\
+\midrule
+Lemma~\ref{lem:popoviciu} & \code{Hole1.popoviciu_bound} & 408 & Variance bound $\sum_S (\wins - 1024/|S|)^2 \le |S|$ \\
+Lemma~\ref{lem:bessel-reweight}(1) & \code{Hole1.bessel_level2} & 595 & Biased $p=2/3$ level-$2$ Bessel inequality \\
+Section~\ref{sec:part2a} & \code{Hole1.sum_mu_wins_phi} & 759 & Fourier coefficient $\frac{4}{9} y(a,A)$ \\
+Lemma~\ref{lem:bessel-reweight}(2) & \code{Hole1.reweighted_variance_le} & 1008 & Reweighted variance upper bound $\le 32$ \\
+Theorem~\ref{thm:main}(2a) & \code{hole_violation_1_2} & 1166 & Exact rational contradiction $32.2246 > 32$ \\
+\midrule
+Section~\ref{sec:part2b} & \code{Hole2.exists_unique_two_pos01} & 1457 & Unique $s(x)$ with $|\mathrm{pos}_{01}(x,s(x))|=2$ \\
+Equation~\eqref{eq:sum4} & \code{Hole2.sum_four_le_35} & 1540 & $2$-deletion bound $\le 35$ \\
+Section~\ref{sec:part2b} & \code{Hole2.contradiction_of_balanced} & 1574 & $3$-deletion contradiction $37 \le 36$ \\
+Theorem~\ref{thm:main}(2b) & \code{hole_violation_29_1} & 1687 & Gap $> 1$ within $\le 3$ deletions \\
+\midrule
+Lemma~\ref{lem:ideal}(2) & \code{Hole3.idealMat_eq_zero_of_ne} & 2023 & Off-diagonal ideal cancellation $M_{T_1,T_2}=0$ \\
+Lemma~\ref{lem:ideal}(3) & \code{Hole3.diagPoly_eq} & 2036 & Generating polynomial $D_T(x) = (2x(1{-}x))^{|T|}$ \\
+Lemma~\ref{lem:ideal}(3) & \code{Hole3.idealMat_diag} & 2128 & Diagonal evaluation $M_{T,T} = m\,c_t$ \\
+Lemma~\ref{lem:rank-frob}(1) & \code{Hole3.trace_sq_le_mul_frob} & 2169 & Spectrum-free rank bound $(\tr G)^2 \le m\Frob{G}^2$ \\
+Lemma~\ref{lem:rank-frob}(2) & \code{Hole3.frob_upper_bound} & 2240 & Perturbed Frobenius bound $(\tr G)^2/N + N^2\varepsilon^2$ \\
+Theorem~\ref{thm:main}(3) & \code{hole_general_lower_bound} & 2308 & Asymptotic bound $c_t\sqrt{m}/(4\cdot 4^t) \le g$ \\
+\midrule
+Lemma~\ref{lem:gram-pos} & \code{Hole4.pointwise_gram_lower_bound} & 2515 & Pointwise powerset sum-of-squares bound \\
+Lemma~\ref{lem:gram-pos} & \code{Hole4.gram_pos_of_ne_zero} & 2621 & Strict PD via $\int_0^1 x^3(1{-}x)^3\,dx = 1/140$ \\
+Theorem~\ref{thm:main}(4) & \code{hole_840_obstruction} & 2685 & $840$-row obstruction via $\binom{31}{3}=4{,}495 > 840$ \\
+\midrule
+Theorem~\ref{thm:main} & \code{OMA.solution} & 2835 & Top-level proof of \code{OMA.S_mo_110769.main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Python Rational Audit and Prior-Art Check}
+
+As an independent sanity and reproducibility check sharing zero code with Lean, our Python script \code{scripts/01_verify_independent.py} (using only the standard library) executes in $0.05\text{ s}$, writes \code{reports/verification_report.json}, and verifies:
+\begin{enumerate}
+  \item Static hygiene of \code{lean/mo-110769.lean}: $2{,}843$ lines, $136{,}720$ bytes, $77$ theorems/lemmas, $21$ definitions, exact SHA-256 match, and zero occurrences of forbidden tokens.
+  \item Exact \code{fractions.Fraction} verification of Part~2a: $|I| = 14{,}880$, $S_1 \le 384$, $\sum_{k=2}^5 \binom{k}{2}(1/9)^k = 1036/59049$, and exact Bessel lower bound $294{,}938{,}624/9{,}152{,}595 > 32$ (margin $2{,}055{,}584/9{,}152{,}595 \approx 0.22459$).
+  \item Exact finite arithmetic for Part~2b ($32\cdot 32 = 1024$, $31\cdot 33 + 1 = 1024$, $30\cdot 35 > 1024$, $29\cdot 36 > 1024$, and $32+2+1+1+1 = 37 > 36$), exact polynomial integration of $c_t$ for $t = 0,\dots,5$, and all $49$ Beta integrals $\int_0^1 x^a(1-x)^b\,dx = a!b!/(a+b+1)!$ for $0 \le a,b \le 6$ (including $a=b=3 \implies 1/140$) alongside $840/k \in \{210,168,140,120\}$ and $\binom{31}{3} = 4{,}495 > 840$.
+  \item Exhaustive verification of Part~5 (\code{opposite}) over all $2{,}036$ nonempty live subsets across $n = 1,\dots,10$, confirming maximum observed gap~$1$.
+\end{enumerate}
+
+A primary-source prior-art audit (\code{scripts/02_audit_prior_art.py}, \code{reports/prior_art_report.json}) queried the upstream \code{lefttosolve2/open-math-agents} Git tree (commit \code{29f946d4}), the live Left to Solve pending queue, Zenodo, arXiv, and OpenAlex, confirming that \code{statements/mo-110769.lean} is present on \code{main} while no proof had yet been merged or archived as a Zenodo/arXiv preprint at the time of verification.
+
+\paragraph{Methodology Disclosure and Acknowledgments.}
+Portions of the Lean~4 proof engineering, algebraic refactoring, and manuscript preparation were assisted by automated theorem-proving and coding agents operated by the authors; every mathematical claim in Theorem~\ref{thm:main} is mechanically certified end-to-end by the Lean~4.33.1 kernel, and all numerical checks are independently replayed in Python. We thank the MathOverflow community for Question~110769~\cite{mo110769}, \code{@strickvl} for formalizing \code{OMA.S_mo_110769.main} (PR~\#131954), and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

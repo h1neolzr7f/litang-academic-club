@@ -1,0 +1,112 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: SHA-256 digest (bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (2{,}843)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (136{,}720)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (77)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (21)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Level-2 index count 32*C(31,2) (14{,}880)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: S1 upper bound 384 (384)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Four-term 1/9 sum numerator 1036 (1036)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Four-term 1/9 sum denominator 59049 (59049)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Triples count C(31,3) (4{,}495)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Beta(4,4) denominator 140 (140)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exhaustive opposite subsets checked (2{,}036)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (25 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 4529644
+      }
+    }
+  }
+}

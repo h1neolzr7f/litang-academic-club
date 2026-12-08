@@ -1,0 +1,372 @@
+{
+  "problem_id": "mo-331407",
+  "proof_file": "lean/mo-331407.lean",
+  "statement_file": "lean/OMAStatements/S_mo_331407.lean",
+  "proof_sha256": "69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da",
+  "statement_sha256": "33d6e4d2fd7be4286a6a5f7fb0f2de2293bb9c97ce1cd8d2f50b17c4646ac5cc",
+  "decimal_precision_digits": 60,
+  "runtime_seconds": 0.944,
+  "static_hygiene": {
+    "proof_lines": 192,
+    "proof_bytes": 8712,
+    "statement_lines": 34,
+    "statement_bytes": 1218,
+    "theorem_and_lemma_count": 7,
+    "theorem_and_lemma_names": [
+      "hasDerivAt_pTerm",
+      "iteratedDeriv_pTerm",
+      "hasDerivAt_logTerm",
+      "iteratedDeriv_logTerm",
+      "hasDerivAt_denTerm",
+      "iteratedDeriv_denTerm",
+      "OMA.solution"
+    ],
+    "definition_and_structure_count": 0,
+    "definition_and_structure_names": [],
+    "instance_count": 0,
+    "statement_theorem_count": 1,
+    "statement_definition_count": 5,
+    "statement_definition_names": [
+      "f",
+      "pTerm",
+      "logTerm",
+      "denTerm",
+      "bound"
+    ],
+    "forbidden_tokens_found": {},
+    "exact_oma_solution_interface": true,
+    "imports_statement_module": true
+  },
+  "jet_and_leibniz_verification": {
+    "n_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "t_grid": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "u_grid": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "total_grid_points": 539,
+    "total_double_sum_terms_checked": 22099,
+    "max_exp_log_jet_abs_err": "1.00e-52",
+    "max_factor_deriv_rel_err": "1.30e-56",
+    "max_leibniz_identity_rel_err": "8.26e-52",
+    "all_inequalities_verified": true,
+    "all_harmonic_inner_identities_verified": true,
+    "all_sign_laws_verified": true,
+    "all_cauchy_bounds_verified": true,
+    "global_max_tightness_rho": {
+      "rho": 0.487103,
+      "at": {
+        "n": 2,
+        "t": 0.05,
+        "u": 0.05
+      }
+    },
+    "global_min_tightness_rho": {
+      "rho": 1.1244184061723852e-09,
+      "at": {
+        "n": 12,
+        "t": 0.95,
+        "u": 0.25
+      }
+    },
+    "cauchy_beats_two_stage_leibniz_count": 0,
+    "harmonic_single_stage_beats_cauchy_count": 539,
+    "per_n_summary": [
+      {
+        "n": 2,
+        "num_terms": 6,
+        "min_rho": 0.000554745133708485,
+        "median_rho": 0.1302800829765716,
+        "max_rho": 0.4871028607659799,
+        "median_rho_harmonic": 0.366038383840883,
+        "median_cauchy_over_leibniz": 3.8724471414945056
+      },
+      {
+        "n": 3,
+        "num_terms": 10,
+        "min_rho": 2.2609093607941236e-05,
+        "median_rho": 0.03716648760037499,
+        "max_rho": 0.24157058538180778,
+        "median_rho_harmonic": 0.08544390953286297,
+        "median_cauchy_over_leibniz": 4.96692648988547
+      },
+      {
+        "n": 4,
+        "num_terms": 15,
+        "min_rho": 9.903124083708778e-05,
+        "median_rho": 0.007587655099811025,
+        "max_rho": 0.11377487149156956,
+        "median_rho_harmonic": 0.051107475680396516,
+        "median_cauchy_over_leibniz": 5.85917915711398
+      },
+      {
+        "n": 5,
+        "num_terms": 21,
+        "min_rho": 4.433403871758993e-05,
+        "median_rho": 0.002977612383832849,
+        "max_rho": 0.060898838788239845,
+        "median_rho_harmonic": 0.01113230060839433,
+        "median_cauchy_over_leibniz": 6.820973636812097
+      },
+      {
+        "n": 6,
+        "num_terms": 28,
+        "min_rho": 2.4251042713244222e-05,
+        "median_rho": 0.0008656560005902993,
+        "max_rho": 0.03275387459730594,
+        "median_rho_harmonic": 0.0031958430380304216,
+        "median_cauchy_over_leibniz": 7.670200448806414
+      },
+      {
+        "n": 7,
+        "num_terms": 36,
+        "min_rho": 7.100574721500266e-06,
+        "median_rho": 0.00022377214655809933,
+        "max_rho": 0.019580705030391492,
+        "median_rho_harmonic": 0.0012470866510806192,
+        "median_cauchy_over_leibniz": 8.587495143761664
+      },
+      {
+        "n": 8,
+        "num_terms": 45,
+        "min_rho": 1.0452241369120074e-06,
+        "median_rho": 0.00022768015521615505,
+        "max_rho": 0.010937959680466356,
+        "median_rho_harmonic": 0.001429099804509542,
+        "median_cauchy_over_leibniz": 9.26965563416299
+      },
+      {
+        "n": 9,
+        "num_terms": 55,
+        "min_rho": 4.290403563661533e-08,
+        "median_rho": 7.295705936816545e-05,
+        "max_rho": 0.005731812457809673,
+        "median_rho_harmonic": 0.00046236523623656304,
+        "median_cauchy_over_leibniz": 9.91448206594103
+      },
+      {
+        "n": 10,
+        "num_terms": 66,
+        "min_rho": 4.159725772955919e-08,
+        "median_rho": 2.8968004787748947e-05,
+        "max_rho": 0.003023982282647031,
+        "median_rho_harmonic": 0.0001466787933316709,
+        "median_cauchy_over_leibniz": 10.590349516882755
+      },
+      {
+        "n": 11,
+        "num_terms": 78,
+        "min_rho": 2.565018836184318e-09,
+        "median_rho": 1.0442670271149043e-05,
+        "max_rho": 0.0018028718281231104,
+        "median_rho_harmonic": 3.7992838544427835e-05,
+        "median_cauchy_over_leibniz": 11.165027109847571
+      },
+      {
+        "n": 12,
+        "num_terms": 91,
+        "min_rho": 1.1244184061723852e-09,
+        "median_rho": 5.168691025771481e-06,
+        "max_rho": 0.0010326642273130958,
+        "median_rho_harmonic": 2.3144956839279542e-05,
+        "median_cauchy_over_leibniz": 11.712419323697228
+      }
+    ],
+    "benchmark_samples": [
+      {
+        "n": 2,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": 3.465714063107074,
+        "abs_exact_deriv_n": 3.465714063107074,
+        "leibniz_two_stage_bound": 28.641373212696333,
+        "harmonic_single_stage_bound": 7.8470888340538885,
+        "cauchy_opt_bound": 109.22170831520589,
+        "cauchy_opt_alpha": 0.4912,
+        "tightness_rho": 0.12100376743007454,
+        "tightness_rho_harmonic": 0.44165602510665725,
+        "tightness_rho_cauchy": 0.03173100033470705
+      },
+      {
+        "n": 2,
+        "t": 0.95,
+        "u": 0.05,
+        "exact_deriv_n": -3.1903886885062542,
+        "abs_exact_deriv_n": 3.1903886885062542,
+        "leibniz_two_stage_bound": 13.797684620299165,
+        "harmonic_single_stage_bound": 9.896110128960741,
+        "cauchy_opt_bound": 53.259258233697615,
+        "cauchy_opt_alpha": 0.2027,
+        "tightness_rho": 0.2312263815490138,
+        "tightness_rho_harmonic": 0.3223881552378499,
+        "tightness_rho_cauchy": 0.059902987655349405
+      },
+      {
+        "n": 3,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": 2.019471987772823,
+        "abs_exact_deriv_n": 2.019471987772823,
+        "leibniz_two_stage_bound": 320.48886464943695,
+        "harmonic_single_stage_bound": 64.73486431938642,
+        "cauchy_opt_bound": 1519.835291187858,
+        "cauchy_opt_alpha": 0.5836,
+        "tightness_rho": 0.006301223569754285,
+        "tightness_rho_harmonic": 0.03119604882168639,
+        "tightness_rho_cauchy": 0.0013287439760623428
+      },
+      {
+        "n": 4,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": -61.734226749450855,
+        "abs_exact_deriv_n": 61.734226749450855,
+        "leibniz_two_stage_bound": 4824.909119302778,
+        "harmonic_single_stage_bound": 807.7091444043381,
+        "cauchy_opt_bound": 26777.73054803226,
+        "cauchy_opt_alpha": 0.6435,
+        "tightness_rho": 0.012794899390430745,
+        "tightness_rho_harmonic": 0.07643125892177195,
+        "tightness_rho_cauchy": 0.002305431621201646
+      },
+      {
+        "n": 5,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": 189.49414823448757,
+        "abs_exact_deriv_n": 189.49414823448757,
+        "leibniz_two_stage_bound": 91567.32887647828,
+        "harmonic_single_stage_bound": 12941.237739045962,
+        "cauchy_opt_bound": 574163.7006454314,
+        "cauchy_opt_alpha": 0.6857,
+        "tightness_rho": 0.002069451523371505,
+        "tightness_rho_harmonic": 0.014642660312371113,
+        "tightness_rho_cauchy": 0.0003300350545000887
+      },
+      {
+        "n": 6,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": 1817.3275752736545,
+        "abs_exact_deriv_n": 1817.3275752736545,
+        "leibniz_two_stage_bound": 2099364.613696897,
+        "harmonic_single_stage_bound": 262569.27628337865,
+        "cauchy_opt_bound": 14538872.16341738,
+        "cauchy_opt_alpha": 0.7172,
+        "tightness_rho": 0.0008656560005902993,
+        "tightness_rho_harmonic": 0.006921326062963659,
+        "tightness_rho_cauchy": 0.00012499783716692984
+      },
+      {
+        "n": 6,
+        "t": 0.9,
+        "u": 0.9,
+        "exact_deriv_n": 66682684.80244951,
+        "abs_exact_deriv_n": 66682684.80244951,
+        "leibniz_two_stage_bound": 143244700281.3983,
+        "harmonic_single_stage_bound": 73931152065.59479,
+        "cauchy_opt_bound": 970486602924.8022,
+        "cauchy_opt_alpha": 0.6446,
+        "tightness_rho": 0.0004655158946296382,
+        "tightness_rho_harmonic": 0.0009019565222422865,
+        "tightness_rho_cauchy": 6.871056705109034e-05
+      },
+      {
+        "n": 8,
+        "t": 0.1,
+        "u": 0.9,
+        "exact_deriv_n": 68727.92649233543,
+        "abs_exact_deriv_n": 68727.92649233543,
+        "leibniz_two_stage_bound": 8517968.958857223,
+        "harmonic_single_stage_bound": 99988.68704639468,
+        "cauchy_opt_bound": 177349451.9733266,
+        "cauchy_opt_alpha": 0.9568,
+        "tightness_rho": 0.008068581468692744,
+        "tightness_rho_harmonic": 0.6873570253047299,
+        "tightness_rho_cauchy": 0.00038752827103560563
+      },
+      {
+        "n": 8,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": -7457.821892508806,
+        "abs_exact_deriv_n": 7457.821892508806,
+        "leibniz_two_stage_bound": 1742099611.2619305,
+        "harmonic_single_stage_bound": 177820610.13443434,
+        "cauchy_opt_bound": 14096569499.718588,
+        "cauchy_opt_alpha": 0.7614,
+        "tightness_rho": 4.2809388420140676e-06,
+        "tightness_rho_harmonic": 4.194014342246722e-05,
+        "tightness_rho_cauchy": 5.290522557745476e-07
+      },
+      {
+        "n": 10,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": -21142410.55874491,
+        "abs_exact_deriv_n": 21142410.55874491,
+        "leibniz_two_stage_bound": 2355753597298.585,
+        "harmonic_single_stage_bound": 205812187774.34885,
+        "cauchy_opt_bound": 21484373428449.574,
+        "cauchy_opt_alpha": 0.7913,
+        "tightness_rho": 8.97479710229014e-06,
+        "tightness_rho_harmonic": 0.00010272671792365044,
+        "tightness_rho_cauchy": 9.840831816276365e-07
+      },
+      {
+        "n": 10,
+        "t": 0.9,
+        "u": 0.1,
+        "exact_deriv_n": -3727151.8674169215,
+        "abs_exact_deriv_n": 3727151.8674169215,
+        "leibniz_two_stage_bound": 25226145274247.74,
+        "harmonic_single_stage_bound": 10180202968055.85,
+        "cauchy_opt_bound": 265072431454570.38,
+        "cauchy_opt_alpha": 0.3995,
+        "tightness_rho": 1.4774956010507902e-07,
+        "tightness_rho_harmonic": 3.661176382349388e-07,
+        "tightness_rho_cauchy": 1.4060880820251207e-08
+      },
+      {
+        "n": 12,
+        "t": 0.5,
+        "u": 0.5,
+        "exact_deriv_n": 7311884488.489656,
+        "abs_exact_deriv_n": 7311884488.489656,
+        "leibniz_two_stage_bound": 4717165723179982.0,
+        "harmonic_single_stage_bound": 363370190837612.6,
+        "cauchy_opt_bound": 4.740190656049494e+16,
+        "cauchy_opt_alpha": 0.8131,
+        "tightness_rho": 1.550058852619767e-06,
+        "tightness_rho_harmonic": 2.0122411449422613e-05,
+        "tightness_rho_cauchy": 1.5425296193852734e-07
+      }
+    ]
+  },
+  "overall_status": "PASS"
+}

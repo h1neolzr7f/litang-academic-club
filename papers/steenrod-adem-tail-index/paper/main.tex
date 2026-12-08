@@ -1,0 +1,573 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+% Balanced vertical rhythm for crisp 9-page AMS-style layout
+\linespread{0.96}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{6pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{6pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{3pt plus 1pt}%
+  \setlength\belowdisplayshortskip{4pt plus 1pt}%
+}
+\def\@listi{\leftmargin\leftmargini
+  \parsep 1.5pt plus 1pt minus 0.5pt
+  \topsep 3.5pt plus 1pt minus 1pt
+  \itemsep 1.5pt plus 1pt minus 0.5pt}
+\let\@listI\@listi
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\A}{\mathcal{A}_2}
+\newcommand{\Iadem}{\mathcal{I}_{\mathrm{Adem}}}
+\newcommand{\Walg}{\mathcal{W}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\exc}{\operatorname{exc}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Last Index of Length-Preserving Terms in the\\ Mod-Two Adem Expansion:}\\[3pt]{\large\textbf{A Formally Verified Proof}}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/steenrod-adem-tail-index}{\code{github.com/h1neolzr7f/steenrod-adem-tail-index}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+Let $\A$ denote the mod-$2$ Steenrod algebra, presented as the free associative $\F_2$-algebra on $\{\Sq^n\}_{n \ge 0}$ modulo $\Sq^0 = 1$ and the Adem relations. For any integer $n \ge 0$ and any nonempty admissible sequence $I = (i_1,\dots,i_k)$ of positive integers ($i_r \ge 2 i_{r+1}$), we prove that every length-preserving admissible monomial $\Sq^J$ with $|J| = k$ occurring with nonzero coefficient in the unique admissible-basis expansion of $\Sq^n \Sq^I$ satisfies $j_k \ge i_k$, settling MathOverflow Question~497814. Our proof cleanly separates into two self-contained algebraic parts. In Part~A, we introduce a \emph{tail-excess invariant} (\code{AllGood} for length-$k$ words and \code{AlmostGood} with at most one exceptional index for length-$(k+1)$ words) together with a linear termination weight $\wt(w) = \sum_{r} (r+1) w_r$, and show that every individual Adem rewrite step preserves the invariant while strictly decreasing weight. In Part~B, to transfer this lower bound from our constructed expansion to an \emph{arbitrary} admissible expansion modulo the two-sided Adem ideal, we formalize from scratch the representation of $\A$ on $\F_2[t_1,\dots,t_m]$, derive the Adem relations via the Bullett--Macdonald generating-function identity, and establish the Serre--Cartan linear independence of admissible monomials using target-exponent unitriangularity in reverse lexicographic order. The complete proof ($1{,}807$ lines, $66$ theorems and lemmas, $13$ definitions) is formally verified inside the Lean~4 kernel (\code{v4.33.1}, Mathlib) using only standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero \code{sorry} and zero \code{native_decide}, and is independently validated in Python across all $314$ non-admissible pairs of degree up to~$16$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Steenrod algebra; Adem relations; Admissible basis; Serre--Cartan basis; Bullett--Macdonald identity; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 55S10 (Primary); 55S05, 16S15, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+The mod-$2$ Steenrod algebra $\A$ is the graded associative $\F_2$-algebra of stable mod-$2$ cohomology operations, generated by the Steenrod squares $\Sq^n$ ($n \ge 0$) subject to $\Sq^0 = 1$ and the Adem relations~\cite{adem1952iteration}: for all integers $a, b \in \N$ with $a < 2b$,
+\begin{equation}
+\label{eq:adem}
+  \Sq^a \Sq^b \;=\; \sum_{j=0}^{\lfloor a/2 \rfloor} \binom{b - j - 1}{a - 2j} \Sq^{a+b-j} \Sq^j \pmod{2}.
+\end{equation}
+A finite sequence $I = (i_1,\dots,i_k)$ of positive integers is \emph{admissible} if $i_r \ge 2 i_{r+1}$ for all $1 \le r < k$; the empty sequence $()$ corresponds to $1 = \Sq^0$. By the classical theorem of Serre~\cite{serre1953cohomologie} and Cartan~\cite{cartan1955iteration} (see also Steenrod and Epstein~\cite{steenrod1962cohomology} and Wood~\cite{wood1998problems}), the admissible monomials $\Sq^I = \Sq^{i_1} \cdots \Sq^{i_k}$ form an $\F_2$-vector space basis of $\A$.
+
+Although the Adem relations~\eqref{eq:adem} provide an effective rewriting procedure for reducing any product $\Sq^n \Sq^I$ into its Serre--Cartan admissible basis expansion, fine structural properties of the resulting support remain delicate due to cascading non-admissible pairs and mod-$2$ cancellations. In MathOverflow Question~497814~\cite{mo497814}, the following sharp lower bound on the trailing index of length-preserving terms was asked: given an admissible sequence $I = (i_1,\dots,i_k)$ of length $k \ge 1$ and any $n \ge 0$, every admissible term $\Sq^J$ in the expansion of $\Sq^n \Sq^I$ has length either $k$ or $k+1$; must every length-$k$ term $J = (j_1,\dots,j_k)$ satisfy $j_k \ge i_k$?
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+Let $\Walg = \mathrm{FreeAlgebra}(\F_2, \N)$ be the free associative $\F_2$-algebra on $\{\Sq^m\}_{m \in \N}$, and let $\Iadem \trianglelefteq \Walg$ be the two-sided ideal generated by $\Sq^0 - 1$ together with all differences $\Sq^a \Sq^b - \sum_{j=0}^{\lfloor a/2 \rfloor} \binom{b-j-1}{a-2j} \Sq^{a+b-j}\Sq^j$ for $a < 2b$. Let $n \in \N$, let $I = (i_1,\dots,i_k)$ be a nonempty admissible sequence ($k \ge 1$), and let $S$ be any finite set of admissible sequences such that
+\[
+  \Sq^n \Sq^I - \sum_{J \in S} \Sq^J \;\in\; \Iadem.
+\]
+Then for every $J = (j_1,\dots,j_k) \in S$ of length $|J| = |I| = k$, we have
+\[
+  i_k \;\le\; j_k.
+\]
+\end{theorem}
+
+\begin{remark}[Sharpness and necessity of $|J| = |I|$]
+Both aspects of Theorem~\ref{thm:main} are sharp. First, equality $j_k = i_k$ occurs frequently (for $203$ of the $259$ length-$k$ terms across all pairs of degree $\le 16$). Second, the length-preservation hypothesis $|J| = k$ cannot be dropped: for $n = 4$ and $I = (4,2)$ (so $k = 2$, $i_2 = 2$), the admissible expansion in $\A$ is
+\[
+  \Sq^4 \Sq^4 \Sq^2 \;=\; \Sq^7 \Sq^3 \;+\; \Sq^6 \Sq^3 \Sq^1.
+\]
+The length-$2$ term $(7,3)$ indeed satisfies $j_2 = 3 \ge 2 = i_2$, whereas the length-$3$ term $(6,3,1)$ has trailing index $j_3 = 1 < 2$.
+\end{remark}
+
+\paragraph{Proof Architecture.}
+Because Theorem~\ref{thm:main} is stated directly in the quotient of the free algebra $\Walg$ by $\Iadem$---quantifying over an \emph{arbitrary} admissible support $S$ congruent to $\Sq^n \Sq^I$ modulo $\Iadem$---a complete formal proof requires \emph{two} coupled pillars, summarized in Figure~\ref{fig:arch}:
+\begin{enumerate}
+  \item \textbf{Part~A (Constructive Adem Reduction, Section~\ref{sec:partA}):} We exhibit a concrete finite set $S^*$ of admissible words congruent to $\Sq^n \Sq^I$ modulo $\Iadem$ such that every $J \in S^*$ satisfies a structural invariant \code{GoodWord} relative to $M = i_k$ and $k = |I|$. In particular, any $J \in S^*$ of length $k$ satisfies \code{AllGood}, which immediately yields $j_k \ge M = i_k$.
+  \item \textbf{Part~B (Self-Contained Serre--Cartan Independence, Section~\ref{sec:partB}):} To deduce $S = S^*$ (hence transferring \code{GoodWord} to every $J \in S$), we prove from first principles in Lean~4 that the admissible monomials are $\F_2$-linearly independent modulo $\Iadem$. We construct the polynomial action $\rho_m : \Walg \to \End_{\F_2}(\F_2[t_1,\dots,t_m])$, verify $\Iadem \subseteq \ker(\rho_m)$ via the Bullett--Macdonald generating-function identity~\cite{bullett1982adem}, and prove linear independence via unitriangular evaluation at recursively defined target exponent vectors $v(J)$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle,rounded corners=3pt,draw=blue!55!black,fill=blue!5,align=center,font=\footnotesize,inner sep=4.5pt,minimum width=3.6cm,minimum height=0.88cm},
+  boxb/.style={rectangle,rounded corners=3pt,draw=teal!60!black,fill=teal!5,align=center,font=\footnotesize,inner sep=4.5pt,minimum width=3.6cm,minimum height=0.88cm},
+  final/.style={rectangle,rounded corners=4pt,draw=violet!70!black,fill=violet!8,align=center,font=\footnotesize\bfseries,inner sep=5.5pt,minimum width=10.2cm},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.8pt,draw=black!75}
+]
+  % Part A column
+  \node[box] (a1) at (0, 2.7) {Initial word $n :: I$\\ \scriptsize $|w|=k+1$, \code{AlmostGood} ($p=0$)};
+  \node[box] (a2) at (0, 1.35) {Single Adem Step\\ \scriptsize \code{goodWord_stepWord} + $\wt\downarrow$};
+  \node[box] (a3) at (0, 0.0) {Constructed Support $S^*$\\ \scriptsize $\forall J \in S^*,\, \mathrm{GoodWord}(i_k, k, J)$};
+
+  % Part B column
+  \node[boxb] (b1) at (6.4, 2.7) {Polynomial Action on $P_m$\\ \scriptsize $\mathrm{Sq}(t_i) = t_i + X t_i^2$ (\code{totalSq})};
+  \node[boxb] (b2) at (6.4, 1.35) {Bullett--Macdonald Identity\\ \scriptsize $\Iadem \subseteq \ker(\rho_m)$ (\code{sqOp_adem_relation})};
+  \node[boxb] (b3) at (6.4, 0.0) {Serre--Cartan Independence\\ \scriptsize Target vector $v(J)$ + \code{revLexLe}};
+
+  % Merge
+  \node[final] (fin) at (3.2, -1.35) {Theorem~\ref{thm:main} (\code{OMA.solution}): $S \triangle S^* = \emptyset \implies S = S^* \implies (|J|=k \Rightarrow j_k \ge i_k)$};
+
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (a2) -- (a3);
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] (a3.south) -- (a3.south |- fin.north);
+  \draw[arr] (b3.south) -- (b3.south |- fin.north);
+
+  % Self-loop annotation on a2
+  \draw[arr,dashed,blue!60!black] (a2.165) to[out=165,in=195,min distance=7mm] node[left=1pt,font=\scriptsize,align=right] {merge ($j=0$)\\ $\Rightarrow$ \code{AllGood}} (a2.195);
+
+  % Group labels
+  \node[font=\footnotesize\bfseries,blue!60!black] at (0, 3.45) {Part~A: Constructive Adem Reduction};
+  \node[font=\footnotesize\bfseries,teal!60!black] at (6.4, 3.45) {Part~B: Representation \& Uniqueness};
+\end{tikzpicture}
+\caption{Two-pillar architecture of the Lean~4 formalization \code{mo-497814.lean}. Part~A constructs an admissible expansion $S^*$ preserving the tail-excess invariant under strict weight descent; Part~B proves that admissible monomials are linearly independent modulo $\Iadem$, forcing any admissible support $S$ to coincide with $S^*$.}
+\label{fig:arch}
+\end{figure}
+
+\section{Algebraic Preliminaries and Worked Examples}
+\label{sec:prelim}
+
+Following the Lean~4 statement \code{OMA.S_mo_497814}, we work over $\F_2 = \mathrm{ZMod}\;2$ in the free associative algebra $\Walg = \mathrm{FreeAlgebra}(\F_2, \N)$ with canonical generators $\Sq^m = \iota(m)$ ($m \in \N$). For any finite list $I = [i_0,\dots,i_{k-1}]$ of natural numbers, define the word monomial $\Sq^I = \Sq^{i_0} \cdots \Sq^{i_{k-1}} \in \Walg$ (with $\Sq^{[]} = 1$). A list $I$ is \emph{admissible} (\code{Admissible}) if every entry is strictly positive and $2 i_{r+1} \le i_r$ holds for every adjacent pair. For $a, b \in \N$, the Adem difference element is
+\[
+  \mathrm{adem}(a, b) \;=\; \Sq^a \Sq^b - \sum_{j=0}^{\lfloor a/2 \rfloor} \binom{b - j - 1}{a - 2j} \Sq^{a+b-j} \Sq^j \;\in\; \Walg,
+\]
+where subtraction in natural numbers is truncated subtraction (note that whenever $a < 2b$ and $0 \le j \le \lfloor a/2 \rfloor$, we have $j < b$, so $b - j - 1 \ge 0$ is exact, and $a - 2j \ge 0$ is exact). The two-sided ideal $\Iadem \trianglelefteq \Walg$ (\code{ademIdeal}) is generated by $\{\Sq^0 - 1\} \cup \{\mathrm{adem}(a,b) : a < 2b\}$.
+
+Because $\Walg$ is an $\F_2$-module, every element satisfies $x + x = 0$ and $x - y = x + y$, and finite sums combine via symmetric difference:
+
+\begin{lemma}[Characteristic-$2$ Symmetric-Difference Sum, \code{sum_symmDiff_zmod2}]
+\label{lem:symmdiff}
+Let $A$ be an $\F_2$-module and $f : \alpha \to A$. For any two finite sets $s, t \subseteq \alpha$,
+\[
+  \sum_{x \in s} f(x) + \sum_{x \in t} f(x) \;=\; \sum_{x \in s \triangle t} f(x),
+\]
+where $s \triangle t = (s \setminus t) \cup (t \setminus s)$ denotes the symmetric difference.
+\end{lemma}
+
+\begin{proof}
+Splitting $s = (s \setminus t) \sqcup (s \cap t)$ and $t = (t \setminus s) \sqcup (s \cap t)$, the duplicated sum over $s \cap t$ vanishes because $z + z = 0$ in characteristic~$2$.
+\end{proof}
+
+To build intuition before presenting the general proof, Table~\ref{tab:examples} records eight concrete Adem expansions computed independently by our Stage~1 Python verifier (\code{01_verify_independent.py}). These examples illustrate every qualitative regime: complete mod-$2$ cancellation, empty length-$k$ part, tight equality $j_k = i_k$, strict inequality $j_k > i_k$, multi-step length-$3$ cascades, and length-$(k+1)$ terms whose trailing index drops strictly below $i_k$.
+
+\begin{table}[ht]
+\centering
+\caption{Representative admissible basis expansions of $\Sq^n \Sq^I$ in $\A$ (verified independently by \code{01_verify_independent.py}). In every case, every length-$k$ term satisfies $j_k \ge i_k$, while length-$(k+1)$ terms may have $j_{k+1} < i_k$.}
+\label{tab:examples}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}cccccll@{}}
+\toprule
+Deg & $n$ & $I = (i_1,\dots,i_k)$ & $k$ & $i_k$ & Length-$k$ terms ($j_k \ge i_k$) & Length-$(k+1)$ terms \\
+\midrule
+$6$  & $3$ & $(2,1)$      & $2$ & $1$ & $\emptyset$ & $\emptyset$ (cancels to $0$) \\
+$10$ & $4$ & $(4,2)$      & $2$ & $2$ & $(7,3)$ \scriptsize($j_2=3>2$) & $(6,3,1)$ \scriptsize($j_3=1<2$) \\
+$11$ & $5$ & $(4,2)$      & $2$ & $2$ & $\emptyset$ & $(7,3,1)$ \scriptsize($j_3=1<2$) \\
+$11$ & $4$ & $(5,2)$      & $2$ & $2$ & $(8,3),\,(9,2)$ \scriptsize($j_2\in\{2,3\}$) & $(7,3,1)$ \scriptsize($j_3=1<2$) \\
+$13$ & $4$ & $(6,3)$      & $2$ & $3$ & $(9,4),\,(10,3)$ \scriptsize($j_2\in\{3,4\}$) & $(8,4,1)$ \scriptsize($j_3=1<3$) \\
+$14$ & $4$ & $(8,2)$      & $2$ & $2$ & $(11,3),\,(12,2)$ \scriptsize($j_2\in\{2,3\}$) & $(10,3,1)$ \scriptsize($j_3=1<2$) \\
+$15$ & $5$ & $(6,3,1)$    & $3$ & $1$ & $(11,3,1)$ \scriptsize($j_3=1=i_3$) & $\emptyset$ \\
+$21$ & $4$ & $(10,5,2)$   & $3$ & $2$ & $(12,6,3)$ \scriptsize($j_3=3>2$) & $\emptyset$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Part A: Constructive Adem Reduction and the Tail-Excess Invariant}
+\label{sec:partA}
+
+Fix integers $M \ge 1$ and $k \ge 1$. For a list $w = [w_0, w_1, \dots, w_{\ell-1}]$ of natural numbers, we index positions from $0$ to $\ell - 1$ to match Lean's \code{List} indexing, and write $\sigma_{> r}(w) = \sum_{s = r+1}^{\ell - 1} w_s$ for the suffix sum strictly to the right of position~$r$ (\code{(w.drop (r + 1)).sum}).
+
+\begin{definition}[Tail-Excess Invariant and Termination Weight]
+\label{def:goodword}
+Let $M \ge 1$ and $k \ge 1$. For a list $w = [w_0,\dots,w_{\ell-1}] \in \N^\ell$:
+\begin{enumerate}
+  \item Position $r < \ell$ is \emph{$M$-good} in $w$ if $M + \sigma_{> r}(w) \le w_r$.
+  \item $w$ satisfies $\mathrm{AllGood}(M, w)$ (\code{AllGood}) if every position $r < \ell$ is $M$-good.
+  \item $w$ satisfies $\mathrm{AlmostGood}(M, w)$ (\code{AlmostGood}) if there exists an index $p \in \N$ such that every position $r < \ell$ with $r \neq p$ is $M$-good.
+  \item $w$ satisfies $\mathrm{GoodWord}(M, k, w)$ (\code{GoodWord}) if every entry of $w$ is strictly positive and either
+  \[
+    \bigl(|w| = k \;\wedge\; \mathrm{AllGood}(M, w)\bigr)
+    \quad\text{or}\quad
+    \bigl(|w| = k + 1 \;\wedge\; \mathrm{AlmostGood}(M, w)\bigr).
+  \]
+  \item The \emph{weight} of $w$ (\code{weight}) is defined recursively by $\wt([]) = 0$ and $\wt(x :: xs) = x + \sum xs + \wt(xs)$, equivalently $\wt(w) = \sum_{r=0}^{\ell-1} (r+1) w_r$.
+\end{enumerate}
+\end{definition}
+
+Observe that if $w$ has length $k \ge 1$ and satisfies $\mathrm{AllGood}(M, w)$, then evaluating the tail-excess inequality at the final index $r = k - 1$ (where $\sigma_{> k-1}(w) = 0$) immediately yields $M \le w_{k-1}$. Moreover, admissibility enforces \code{AllGood} automatically:
+
+\begin{lemma}[Admissible Initialization, \code{allGood_of_admissible}, \code{goodWord_cons_of_admissible}]
+\label{lem:init}
+Let $I = [i_0,\dots,i_{k-1}]$ be a nonempty admissible sequence with last entry $M = i_{k-1} \ge 1$. Then $\mathrm{AllGood}(M, I)$ holds. Consequently, for every $n \ge 1$, the prepended word $n :: I$ satisfies $\mathrm{GoodWord}(M, k, n :: I)$ with unique possible bad index $p = 0$.
+\end{lemma}
+
+\begin{proof}
+We induct on $I$. For a singleton $[M]$, the unique position $r = 0$ satisfies $M + 0 \le M$. For $a :: b :: \mathrm{rest}$, the inductive hypothesis gives $\mathrm{AllGood}(M, b :: \mathrm{rest})$. In particular, position $0$ of $b :: \mathrm{rest}$ satisfies $M + \sum \mathrm{rest} \le b$. Adding $b$ to both sides and using admissibility $2b \le a$ gives
+\[
+  M + (b + \sum \mathrm{rest}) \;\le\; 2b \;\le\; a,
+\]
+establishing $M$-goodness at position~$0$ of $a :: b :: \mathrm{rest}$; all positions $r \ge 1$ inherit their inequalities directly from $b :: \mathrm{rest}$. Finally, prepending $n \ge 1$ shifts every index of $I$ right by~$1$, leaving only index $p = 0$ unchecked and yielding $\mathrm{AlmostGood}(M, n :: I)$ of length $k + 1$.
+\end{proof}
+
+Now consider a single Adem rewrite applied to an inadmissible adjacent pair $(a, b)$ inside $w = u \mathbin{+\!+} [a, b] \mathbin{+\!+} v$, where $a < 2b$. For each $j \in \{0, 1, \dots, \lfloor a/2 \rfloor\}$, define the successor word (\code{stepWord})
+\[
+  \mathrm{step}(u, a, b, v; j) \;=\;
+  \begin{cases}
+    u \mathbin{+\!+} [a + b] \mathbin{+\!+} v & \text{if } j = 0 \quad \text{(merge)}, \\[2pt]
+    u \mathbin{+\!+} [a + b - j,\, j] \mathbin{+\!+} v & \text{if } j \ge 1 \quad \text{(non-merge)}.
+  \end{cases}
+\]
+Because $\Sq^0 - 1 \in \Iadem$, replacing $\Sq^{a+b}\Sq^0$ by $\Sq^{a+b}$ introduces only a multiple of $\Sq^0 - 1$ inside $\Iadem$ (\code{sqWord_stepWord_sub_mem}), so filtering to nonzero mod-$2$ binomial coefficients yields
+\begin{equation}
+\label{eq:step-ideal}
+  \Sq^{u \mathbin{+\!+} [a,b] \mathbin{+\!+} v}
+  \;-\; \sum_{\substack{0 \le j \le \lfloor a/2 \rfloor \\ \binom{b-j-1}{a-2j} \equiv 1 \pmod 2}}
+        \Sq^{\mathrm{step}(u, a, b, v; j)} \;\in\; \Iadem
+\end{equation}
+(\code{sqWord_adem_step_mem}).
+
+\begin{lemma}[Strict Weight Descent, \code{weight_stepWord_lt}]
+\label{lem:weight}
+If $b > 0$, $a < 2b$, and $0 \le j \le \lfloor a/2 \rfloor$, then
+\[
+  \wt\bigl(\mathrm{step}(u, a, b, v; j)\bigr) \;<\; \wt\bigl(u \mathbin{+\!+} [a, b] \mathbin{+\!+} v\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Using the concatenation formula $\wt(x \mathbin{+\!+} y) = \wt(x) + |x| \sum y + \wt(y)$ (\code{weight_append}) and noting that every term preserves the suffix sum $a + b + \sum v$, the weight difference is:
+\begin{itemize}
+  \item For $j = 0$ (merge): the suffix $[a+b] \mathbin{+\!+} v$ loses $b + \sum v$ relative to $[a,b] \mathbin{+\!+} v$, so $\wt(w) - \wt(w') = b + \sum v \ge b > 0$.
+  \item For $j \ge 1$ (non-merge): comparing $[a,b] \mathbin{+\!+} v$ with $[a+b-j, j] \mathbin{+\!+} v$, the prefix and $v$ contributions match identically, while $\bigl(a + 2b\bigr) - \bigl((a+b-j) + 2j\bigr) = b - j$. Since $2j \le a < 2b$, we have $j < b$, so $\wt(w) - \wt(w') = b - j > 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+We now prove the heart of Part~A: every nonzero term in an Adem rewrite step preserves \code{GoodWord}.
+
+\begin{theorem}[Invariant Preservation Under Adem Steps, \code{goodWord_stepWord}]
+\label{thm:step-inv}
+Assume $M \ge 1$, $a < 2b$, $0 \le j \le \lfloor a/2 \rfloor$, and $\binom{b-j-1}{a-2j} \equiv 1 \pmod 2$. If $w = u \mathbin{+\!+} [a, b] \mathbin{+\!+} v$ satisfies $\mathrm{GoodWord}(M, k, w)$, then $w' = \mathrm{step}(u, a, b, v; j)$ satisfies $\mathrm{GoodWord}(M, k, w')$.
+\end{theorem}
+
+\begin{proof}
+Since $\binom{b-j-1}{a-2j} \neq 0$, we must have $a - 2j \le b - j - 1$, which rearranges to the pivotal inequality
+\begin{equation}
+\label{eq:binom-ineq}
+  a + 1 \;\le\; b + j.
+\end{equation}
+Together with $2j \le a < 2b$ and $a, b > 0$, we also have $j < b$, hence $a + b - j > a > 0$, so every entry of $w'$ is strictly positive.
+
+Let $s = |u|$ and $V = \sum v$. Notice that for any position $r < s$ (inside $u$) or $r \ge s + 2$ (inside $v$, shifted down by $1$ when $j = 0$), both the entry at $r$ and its suffix sum $\sigma_{>r}$ are \emph{identical} in $w$ and $w'$ because $(a + b - j) + j = a + b$. Thus $M$-goodness outside the active pair $\{s, s+1\}$ is automatically preserved.
+
+Next, observe a decisive structural consequence of~\eqref{eq:binom-ineq}: \emph{if position $s$ is $M$-good in $w$, then a merge ($j = 0$) is impossible.} Indeed, $M$-goodness at $s$ reads $a \ge M + b + V \ge 1 + b$, whereas $j = 0$ in~\eqref{eq:binom-ineq} would force $a + 1 \le b$, a contradiction. Thus $j \ge 1$ whenever position $s$ is $M$-good.
+
+Furthermore, whenever $j \ge 1$, the two local inequalities for the rewritten pair $(a + b - j,\, j)$ at positions $(s,\, s+1)$ are:
+\begin{align}
+  \text{Position } s \text{ good in } w' &\iff M + j + V \le a + b - j \iff M + 2j + V \le a + b, \label{eq:loc-s}\\
+  \text{Position } s+1 \text{ good in } w' &\iff M + V \le j. \label{eq:loc-s1}
+\end{align}
+Observe how each is implied by goodness of the \emph{opposite} index in $w$:
+\begin{itemize}
+  \item If position $s + 1$ is $M$-good in $w$ ($M + V \le b$), then since $2j \le a$, adding these gives $M + 2j + V \le a + b$, which is~\eqref{eq:loc-s}!
+  \item If position $s$ is $M$-good in $w$ ($M + b + V \le a$), then~\eqref{eq:binom-ineq} gives $M + b + V + 1 \le a + 1 \le b + j$, so $M + V < j$, which strongly implies~\eqref{eq:loc-s1}!
+\end{itemize}
+We now check all cases of $\mathrm{GoodWord}(M, k, w)$:
+\begin{enumerate}
+  \item \textbf{Case~A ($|w| = k$ and $\mathrm{AllGood}(M, w)$):} Both $s$ and $s+1$ are $M$-good in $w$. Hence $j \ge 1$ (no merge, so $|w'| = k$), and both~\eqref{eq:loc-s} and~\eqref{eq:loc-s1} hold. Thus $\mathrm{AllGood}(M, w')$.
+  \item \textbf{Case~B3 ($|w| = k+1$, $\mathrm{AlmostGood}(M, w)$ with bad index $p = s$):} Here position $s + 1$ is $M$-good ($M + V \le b$).
+  \begin{itemize}
+    \item If $j = 0$ (merge), then $|w'| = k$, the merged entry at position $s$ is $a + b > b \ge M + V$, and every position in $u$ and $v$ was $M$-good in $w$ (since $p = s$). Hence $\mathrm{AllGood}(M, w')$ holds!
+    \item If $j \ge 1$ (non-merge), then $|w'| = k + 1$ and~\eqref{eq:loc-s} holds, so position $s$ becomes $M$-good and the unique bad index shifts right to $p' = s + 1$, giving $\mathrm{AlmostGood}(M, w')$.
+  \end{itemize}
+  \item \textbf{Case~B2 ($|w| = k+1$, $\mathrm{AlmostGood}(M, w)$ with bad index $p = s + 1$):} Here position $s$ is $M$-good, forcing $j \ge 1$ and $|w'| = k + 1$, while~\eqref{eq:loc-s1} makes position $s + 1$ $M$-good. The unique bad index shifts left to $p' = s$, giving $\mathrm{AlmostGood}(M, w')$.
+  \item \textbf{Case~B1 ($|w| = k+1$, $\mathrm{AlmostGood}(M, w)$ with $p \notin \{s, s+1\}$):} Both $s$ and $s + 1$ are $M$-good, so $j \ge 1$, $|w'| = k + 1$, both~\eqref{eq:loc-s} and~\eqref{eq:loc-s1} hold, and $p$ remains the unique bad index.
+\end{enumerate}
+In every case $\mathrm{GoodWord}(M, k, w')$ holds.
+\end{proof}
+
+\begin{corollary}[Existence of a Good Admissible Expansion, \code{exists_good_expansion_of_Sq_mul}]
+\label{cor:partA}
+For every $n \in \N$ and every nonempty admissible sequence $I = [i_0,\dots,i_{k-1}]$ with last entry $M = i_{k-1}$, there exists a finite set $S^*$ of admissible sequences such that
+\[
+  \Sq^n \Sq^I - \sum_{J \in S^*} \Sq^J \;\in\; \Iadem
+  \qquad\text{and}\qquad
+  \forall J \in S^*,\;\mathrm{GoodWord}(M, k, J).
+\]
+\end{corollary}
+
+\begin{proof}
+If $n = 0$, take $S^* = \{I\}$: $\Sq^0 \Sq^I - \Sq^I = (\Sq^0 - 1)\Sq^I \in \Iadem$, and $\mathrm{GoodWord}(M, k, I)$ holds by Lemma~\ref{lem:init}. If $n \ge 1$, Lemma~\ref{lem:init} gives $\mathrm{GoodWord}(M, k, n :: I)$. By strong induction on $W = \wt(w)$ (\code{exists_good_admissible_expansion}), any $w$ satisfying $\mathrm{GoodWord}(M, k, w)$ is either already admissible (take $S^* = \{w\}$) or contains an inadmissible pair $(a, b)$ (\code{exists_inadmissible_pair}); applying~\eqref{eq:step-ideal}, Lemmas~\ref{lem:weight} and~\ref{lem:symmdiff}, and Theorem~\ref{thm:step-inv} combines the inductive supports of all active branches via symmetric difference into a single admissible support $S^*$ whose every element satisfies $\mathrm{GoodWord}(M, k, J)$.
+\end{proof}
+
+\section{Part B: Bullett--Macdonald Identity and Serre--Cartan Independence}
+\label{sec:partB}
+
+Corollary~\ref{cor:partA} establishes the desired bound for our constructed support $S^*$. To prove Theorem~\ref{thm:main} for an \emph{arbitrary} admissible support $S$ satisfying $\Sq^n \Sq^I - \sum_{J \in S} \Sq^J \in \Iadem$, we must show that $S = S^*$; by Lemma~\ref{lem:symmdiff}, this is equivalent to proving that no nonempty finite sum of distinct admissible monomials lies in $\Iadem$.
+
+\subsection{Polynomial Representation and the Bullett--Macdonald Identity}
+
+For any $m \in \N$, let $P_m = \F_2[t_0,\dots,t_{m-1}]$ (\code{PolyRing m}). Define the \emph{total Steenrod square} as the $\F_2$-algebra homomorphism (\code{totalSq})
+\[
+  \mathrm{Sq}_X : P_m \longrightarrow P_m[X],
+  \qquad
+  \mathrm{Sq}_X(t_i) \;=\; t_i + X t_i^2 \quad (0 \le i < m),
+\]
+and let $\Sq_m^n \in \End_{\F_2}(P_m)$ (\code{sqOp m n}) extract the coefficient of $X^n$: $\Sq_m^n(f) = [X^n]\,\mathrm{Sq}_X(f)$. Evaluating at $X = 0$ gives $\Sq_m^0 = \mathrm{id}_{P_m}$ (\code{sqOp_zero}).
+
+To verify that the operators $\Sq_m^n$ satisfy all mod-$2$ Adem relations~\eqref{eq:adem}, we formalize the generating-function argument of Bullett and Macdonald~\cite{bullett1982adem} purely within iterated polynomial rings (avoiding formal power series or localization altogether!).
+
+\begin{proposition}[Bullett--Macdonald Polynomial Identity, \code{bullett_macdonald_poly}]
+\label{prop:bm}
+For all $m, N \in \N$ and every $f \in P_m$, the following identity holds in $P_m[y]$:
+\begin{equation}
+\label{eq:bm}
+  \sum_{j=0}^{N} (1 + y)^{N-j} y^{2j}\, \Sq_m^{N-j}\bigl(\Sq_m^j(f)\bigr)
+  \;=\;
+  \sum_{k=0}^{N} y^k (1 + y)^{2(N-k)}\, \Sq_m^{k}\bigl(\Sq_m^{N-k}(f)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work in the iterated polynomial ring $A = P_m[y][x]$ (characteristic~$2$). For $u \in A$, let $\mathrm{P}_u : P_m \to A$ be the ring homomorphism sending $t_i \mapsto t_i + u t_i^2$, so $\mathrm{P}_u(g) = \mathrm{Sq}_X(g)\big|_{X=u}$. For $u, v \in A$, define the composed ring homomorphism $\Phi_{u,v} : P_m \to A$ by $\Phi_{u,v}(f) = \sum_{a,b} u^a v^b \Sq_m^a(\Sq_m^b(f))$. Evaluating $\Phi_{u,v}$ on a generator $z = t_i$ yields
+\[
+  \Phi_{u,v}(z) \;=\; \mathrm{P}_u(z + v z^2) \;=\; z + u z^2 + v(z + u z^2)^2 \;=\; z + (u + v) z^2 + (u^2 v) z^4
+\]
+using $(a + b)^2 = a^2 + b^2$ in characteristic~$2$. Now compare the two substitutions $(u, v) = (x(1+y),\, xy^2)$ and $(u', v') = (xy,\, x(1+y)^2)$ (\code{bm_commring_id}):
+\begin{align*}
+  u + v &= x(1 + y + y^2) = x\bigl(y + (1+y)^2\bigr) = u' + v', \\
+  u^2 v &= x^3 (1+y)^2 y^2 = (u')^2 v'.
+\end{align*}
+Hence $\Phi_{x(1+y),\, xy^2}(t_i) = \Phi_{xy,\, x(1+y)^2}(t_i)$ for every $i \in \mathrm{Fin}\,m$, so the two ring homomorphisms coincide on all of $P_m$. Extracting the coefficient of $x^N$ in $\Phi_{x(1+y),\, xy^2}(f) = \Phi_{xy,\, x(1+y)^2}(f)$ and reindexing $b \mapsto N - k$ on the right-hand side yields~\eqref{eq:bm}.
+\end{proof}
+
+To extract individual Adem relations from~\eqref{eq:bm} without negative exponents or Laurent series, we multiply by $(1+y)^{2^K - 2b}$ for a sufficiently large power of~$2$ and use three elementary mod-$2$ binomial identities proved by Frobenius squaring $(1 + X)^{2^K} = 1 + X^{2^K}$ in $\F_2[X]$ (\code{one_add_X_pow_two_pow_zmod2}):
+\begin{enumerate}
+  \item $\binom{2d}{d} \equiv 0 \pmod 2$ for every $d > 0$ (\code{choose_two_mul_self_zmod2});
+  \item $\binom{2^K + d}{r} \equiv \binom{d}{r} \pmod 2$ whenever $r < 2^K$ (\code{choose_two_pow_add_zmod2});
+  \item $\binom{2^K - c}{r} \equiv \binom{c + r - 1}{r} \pmod 2$ whenever $1 \le c < 2^K$ and $r < 2^K$ (\code{choose_two_pow_sub_zmod2}).
+\end{enumerate}
+
+\begin{theorem}[Adem Relations on $P_m$, \code{sqOp_adem_relation}, \code{rep_eq_zero_of_mem_ademIdeal}]
+\label{thm:rep}
+For all $m, a, b \in \N$ with $a < 2b$ and every $f \in P_m$,
+\[
+  \Sq_m^a\bigl(\Sq_m^b(f)\bigr)
+  \;=\; \sum_{j=0}^{\lfloor a/2 \rfloor} \binom{b - j - 1}{a - 2j} \Sq_m^{a+b-j}\bigl(\Sq_m^j(f)\bigr).
+\]
+Consequently, the $\F_2$-algebra homomorphism $\rho_m : \Walg \to \End_{\F_2}(P_m)$ induced by $\Sq^n \mapsto \Sq_m^n$ satisfies $\rho_m(x) = 0$ for every $x \in \Iadem$.
+\end{theorem}
+
+\begin{proof}
+Set $N = a + b$ and $K = a + 2b + 1$, so $a + 2b < 2^K$. Multiply both sides of Proposition~\ref{prop:bm} by $(1 + y)^{2^K - 2b}$ and take the coefficient of $y^a$.
+
+On the right-hand side, the $k$-th summand contributes $[y^a]\, y^k (1+y)^{2^K - 2b + 2(N - k)}$ times $\Sq_m^k(\Sq_m^{N-k}(f))$. Terms with $k > a$ vanish. For $k \le a$, the exponent of $(1+y)$ equals $2^K + 2(a - k)$, so the coefficient of $y^{a-k}$ is $\binom{2^K + 2(a-k)}{a-k} \equiv \binom{2(a-k)}{a-k} \pmod 2$. This equals $1$ when $k = a$ (isolating $\Sq_m^a \Sq_m^b(f)$) and $0$ for every $k < a$.
+
+On the left-hand side, the $j$-th summand contributes $[y^a]\, y^{2j} (1+y)^{2^K - 2b + N - j} \Sq_m^{N-j}\Sq_m^j(f)$, which vanishes for $2j > a$. For $0 \le j \le \lfloor a/2 \rfloor$:
+\begin{itemize}
+  \item If $a < b + j$, set $c = b + j - a \ge 1$; then $2^K - 2b + N - j = 2^K - c$, and by identity~(3) the coefficient of $y^{a-2j}$ is $\binom{2^K - c}{a - 2j} \equiv \binom{c + a - 2j - 1}{a - 2j} = \binom{b - j - 1}{a - 2j} \pmod 2$.
+  \item If $a \ge b + j$, then $2^K - 2b + N - j = 2^K + (a - b - j)$, and identity~(2) gives $\binom{a - b - j}{a - 2j} = 0$ (since $a - b - j < a - 2j$ from $j < b$), which matches $\binom{b - j - 1}{a - 2j} = 0$ (since $b - j - 1 < a - 2j$).
+\end{itemize}
+Hence the two sides coincide identically. Because $\rho_m(\Sq^0 - 1) = 0$ and $\rho_m(\mathrm{adem}(a, b)) = 0$ for all $a < 2b$, the two-sided ideal $\Iadem$ lies in $\ker(\rho_m)$.
+\end{proof}
+
+\subsection{Target-Exponent Unitriangularity and Linear Independence}
+
+For an exponent vector $d \in \N^m$, write $t^d = \prod_{i=0}^{m-1} t_i^{d_i} \in P_m$. Expanding $\mathrm{Sq}_X(t^d) = \prod_{i=0}^{m-1} (t_i + X t_i^2)^{d_i}$ yields the exact monomial formula (\code{coeff_sqOp_monomial}):
+\begin{equation}
+\label{eq:mon-action}
+  [t^e]\,\Sq_m^n(t^d) \;=\;
+  \begin{cases}
+    \displaystyle\prod_{i=0}^{m-1} \binom{d_i}{e_i - d_i} \pmod 2
+      & \text{if } \forall i,\, d_i \le e_i \text{ and } \sum_{i=0}^{m-1} (e_i - d_i) = n, \\[6pt]
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+In particular, $[t^e]\,\Sq_m^n(t^d) \neq 0$ implies $d_i \le e_i \le 2 d_i$ for every $i$, and by induction on word length (\code{coeff_sqWordOp_bound}), $[t^e]\,\Sq_m^J(t^d) \neq 0$ implies
+\begin{equation}
+\label{eq:pow2-bound}
+  e_i \;\le\; 2^{|J|} d_i \qquad (\forall i \in \mathrm{Fin}\,m).
+\end{equation}
+
+Recall the \emph{excess} of a sequence (\code{excess}): $\exc([]) = 0$, $\exc([a]) = a$, and $\exc(a :: b :: \mathrm{rest}) = (a - 2b) + \exc(b :: \mathrm{rest})$. For any admissible $J$ and $m \ge \exc(J)$, define the \emph{target exponent vector} $v(J) \in \N^m$ (\code{targetExp}) recursively by $v([])_i = 1$ for all $i$, and
+\[
+  v(a :: R)_i \;=\;
+  \begin{cases}
+    2\, v(R)_i & \text{if } i < \exc(a :: R), \\
+    1          & \text{if } i \ge \exc(a :: R).
+  \end{cases}
+\]
+Two immediate properties follow by induction on $J$:
+\begin{itemize}
+  \item For every $L, R$ and $i < \exc(R)$, we have $v(L \mathbin{+\!+} R)_i = 2^{|L|} v(R)_i$ (\code{targetExp_append_lt}); in particular, for any nonempty admissible $J$ and $m > 0$, $v(J)_0 = 2^{|J|}$ (\code{targetExp_zero_eq_two_pow}).
+  \item Whenever $a :: R$ is admissible and $\exc(a :: R) \le m$, we have the exact degree identity (\code{sum_targetExp_lt_excess})
+  \begin{equation}
+  \label{eq:sum-target}
+    \sum_{i < \exc(a :: R)} v(R)_i \;=\; a.
+  \end{equation}
+\end{itemize}
+
+Order finite lists of natural numbers by reverse lexicographic order (\code{revLexLe}): $L' \le_{\mathrm{revlex}} L$ iff $L' = L$ or $(L')^{\mathrm{rev}} <_{\mathrm{lex}} L^{\mathrm{rev}}$ (comparing from the last entry leftward).
+
+\begin{lemma}[Unitriangular Detection, \code{coeff_sqWordOp_targetExp}]
+\label{lem:unitri}
+Let $L, L', R$ be lists of natural numbers with $|L| = |L'| = k$, such that $L \mathbin{+\!+} R$ is admissible, $\exc(L \mathbin{+\!+} R) \le m$, and $L' \le_{\mathrm{revlex}} L$. Then in $P_m$,
+\[
+  [t^{v(L \mathbin{+\!+} R)}]\,\Sq_m^{L'}\bigl(t^{v(R)}\bigr) \;=\;
+  \begin{cases}
+    1 & \text{if } L' = L, \\
+    0 & \text{if } L' \neq L.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on $k = |L|$. The case $k = 0$ is immediate ($L = L' = []$). For $k + 1$, write $L = L_1 \mathbin{+\!+} [a]$ and $L' = L'_1 \mathbin{+\!+} [a']$, so $\Sq_m^{L'}(t^{v(R)}) = \Sq_m^{L'_1}(g)$ where $g = \Sq_m^{a'}(t^{v(R)})$. By definition of $\le_{\mathrm{revlex}}$, either $a' < a$, or $a' = a$ and $L'_1 \le_{\mathrm{revlex}} L_1$.
+
+Suppose a monomial $t^d$ in the support of $g$ contributes nontrivially to $[t^{v(L_1 \mathbin{+\!+} (a :: R))}]\,\Sq_m^{L'_1}(t^d)$. For every coordinate $i < \exc(a :: R)$, the bound~\eqref{eq:pow2-bound} gives
+\[
+  2^k \cdot 2\, v(R)_i \;=\; v(L_1 \mathbin{+\!+} (a :: R))_i \;\le\; 2^k d_i,
+\]
+so $d_i \ge 2 v(R)_i$; on the other hand, $[t^d]\,g \neq 0$ implies $d_i \le 2 v(R)_i$, forcing $d_i = 2 v(R)_i$ for all $i < \exc(a :: R)$. Summing $d_i - v(R)_i$ over all coordinates and applying~\eqref{eq:sum-target} yields
+\[
+  a \;=\; \sum_{i < \exc(a :: R)} v(R)_i \;=\; \sum_{i < \exc(a :: R)} \bigl(d_i - v(R)_i\bigr) \;\le\; \sum_{i=0}^{m-1} \bigl(d_i - v(R)_i\bigr) \;=\; a'.
+\]
+Thus if $a' < a$, no monomial $t^d$ can contribute and the coefficient is $0$. If $a' = a$, equality holds throughout, forcing $d_i - v(R)_i = 0$ for all $i \ge \exc(a :: R)$ and hence uniquely $d = v(a :: R)$. Moreover, by~\eqref{eq:mon-action} the coefficient of $t^{v(a :: R)}$ in $g$ is $\prod_{i < \exc(a::R)} \binom{v(R)_i}{v(R)_i} \cdot \prod_{i \ge \exc(a::R)} \binom{1}{0} = 1$. Therefore
+\[
+  [t^{v(L_1 \mathbin{+\!+} (a :: R))}]\,\Sq_m^{L'}\bigl(t^{v(R)}\bigr)
+  \;=\; [t^{v(L_1 \mathbin{+\!+} (a :: R))}]\,\Sq_m^{L'_1}\bigl(t^{v(a :: R)}\bigr)
+  \;=\; \delta_{L'_1, L_1}
+  \;=\; \delta_{L', L}
+\]
+by the inductive hypothesis applied to $(L_1, L'_1, a :: R)$.
+\end{proof}
+
+\begin{theorem}[Serre--Cartan Linear Independence, \code{admissible_linear_independent}]
+\label{thm:serre-cartan}
+If $T$ is a finite set of admissible sequences such that $\sum_{J \in T} \Sq^J \in \Iadem$, then $T = \emptyset$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $T \neq \emptyset$. Since the total preorder comparing $(|J|, J)$ first by length $|J|$ and then by $\le_{\mathrm{revlex}}$ is total and transitive, $T$ contains a maximum element $J$ (\code{exists_max_in_finset}). Set $m = \exc(J) + 1 \ge 1$. By Theorem~\ref{thm:rep}, $\rho_m(\sum_{J' \in T} \Sq^{J'}) = 0$, so applying this operator to $t^{v([])} = t_0 \cdots t_{m-1}$ and extracting $[t^{v(J)}]$ gives
+\[
+  \sum_{J' \in T} [t^{v(J)}]\,\Sq_m^{J'}\bigl(t^{v([])}\bigr) \;=\; 0 \quad \text{in } \F_2.
+\]
+For every $J' \in T$ with $J' \neq J$:
+\begin{itemize}
+  \item If $|J'| < |J|$, then $J \neq []$, so $v(J)_0 = 2^{|J|} > 2^{|J'|} v([])_0$; hence $[t^{v(J)}]\,\Sq_m^{J'}(t^{v([])}) = 0$ by~\eqref{eq:pow2-bound}.
+  \item If $|J'| = |J|$, then $J' \le_{\mathrm{revlex}} J$ with $J' \neq J$, so Lemma~\ref{lem:unitri} (with $R = []$) yields $[t^{v(J)}]\,\Sq_m^{J'}(t^{v([])}) = 0$.
+\end{itemize}
+Only the $J' = J$ summand survives, which equals $1$ by Lemma~\ref{lem:unitri}, yielding $1 = 0$ in $\F_2$---a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $S^*$ be the admissible support produced by Corollary~\ref{cor:partA}. Subtracting the two congruences modulo $\Iadem$ and applying Lemma~\ref{lem:symmdiff} gives
+\[
+  \sum_{K \in S^* \triangle S} \Sq^K
+  \;=\; \left(\sum_{K \in S^*} \Sq^K\right) - \left(\sum_{K \in S} \Sq^K\right) \;\in\; \Iadem.
+\]
+Every $K \in S^* \triangle S$ is admissible, so Theorem~\ref{thm:serre-cartan} forces $S^* \triangle S = \emptyset$, i.e., $S = S^*$. In particular, any $J \in S$ with $|J| = |I| = k$ lies in $S^*$ and hence satisfies $\mathrm{GoodWord}(i_k, k, J)$. Since $|J| = k \neq k + 1$, the second disjunct of Definition~\ref{def:goodword}(4) is ruled out, leaving $\mathrm{AllGood}(i_k, J)$. Evaluating at the final index $r = k - 1$ gives $i_k = i_k + 0 \le j_k$.
+\end{proof}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/mo-497814.lean}, $1{,}807$ lines, $87{,}561$ bytes) with SHA-256 digest
+\[
+  \texttt{\small 8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8},
+\]
+comprising $66$ theorems and lemmas and $13$ definitions. It was verified under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib commit \code{0df444a3} against the verbatim target declaration \code{OMA.S_mo_497814.main} via the official \code{lefttosolve2/open-math-agents} checker (\code{tools/check.sh}, verdict \texttt{\small accepted}):
+\begin{itemize}
+  \item \textbf{Foundational axioms:} Strictly within the standard Lean~4 axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+  \item \textbf{Zero shortcuts:} No \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{partial}, or external oracles.
+\end{itemize}
+Table~\ref{tab:traceability} provides direct declaration-level traceability between every result in Sections~\ref{sec:intro}--\ref{sec:partB} and the verified Lean~4 artifact.
+
+\begin{table}[ht]
+\centering
+\caption{Declaration-level traceability map from manuscript results to \code{lean/mo-497814.lean}.}
+\label{tab:traceability}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\code{OMA.P_mo_497814.*}) & Line & Sec. \\
+\midrule
+Lem.~\ref{lem:symmdiff} (Symm.-diff. sum) & \texttt{sum\_symmDiff\_zmod2} & 28 & 1 \\
+Def.~\ref{def:goodword} (Tail-excess \& weight) & \texttt{AllGood}, \texttt{AlmostGood}, \texttt{GoodWord}, \texttt{weight} & 84--97 & 2 \\
+Lem.~\ref{lem:init} (Admissible init.) & \texttt{allGood\_of\_admissible}, \texttt{goodWord\_cons\_of\_admissible} & 109, 138 & 2 \\
+Lem.~\ref{lem:weight} (Weight descent) & \texttt{weight\_stepWord\_lt} & 247 & 2 \\
+Thm.~\ref{thm:step-inv} (Step invariance) & \texttt{goodWord\_stepWord} & 277 & 2 \\
+Cor.~\ref{cor:partA} (Good expansion) & \texttt{exists\_good\_admissible\_expansion} & 491 & 2 \\
+Cor.~\ref{cor:partA} (Left-mul wrapper) & \texttt{exists\_good\_expansion\_of\_Sq\_mul} & 553 & 2 \\
+Sec.~\ref{sec:partB} (Total square) & \texttt{totalSq}, \texttt{sqOp} & 585, 589 & 3 \\
+Prop.~\ref{prop:bm} (Bullett--Macdonald) & \texttt{bm\_commring\_id}, \texttt{bullett\_macdonald\_poly} & 748, 764 & 3 \\
+Thm.~\ref{thm:rep} (Adem rep.) & \texttt{sqOp\_adem\_relation}, \texttt{rep\_eq\_zero\_of\_mem\_ademIdeal} & 935, 1058 & 3 \\
+Eqs.~\eqref{eq:mon-action}--\eqref{eq:pow2-bound} (Action) & \texttt{coeff\_sqOp\_monomial}, \texttt{coeff\_sqWordOp\_bound} & 1108, 1243 & 4 \\
+Lem.~\ref{lem:unitri} (Unitriangularity) & \texttt{targetExp}, \texttt{coeff\_sqWordOp\_targetExp} & 1293, 1447 & 4 \\
+Thm.~\ref{thm:serre-cartan} (Independence) & \texttt{admissible\_linear\_independent} & 1731 & 4 \\
+Thm.~\ref{thm:main} (Main theorem) & \texttt{OMA.solution} & 1770 & Top \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Computational Verification.}
+As an independent cross-check sharing zero code with Lean, our stdlib-only Python script (\code{scripts/01_verify_independent.py}) executes three audits in under $0.06\text{ s}$:
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} Confirms $1{,}807$ lines, $87{,}561$ bytes, the exact SHA-256 digest, $66$ theorems/lemmas, $13$ definitions, and zero forbidden tokens.
+  \item \textbf{Exhaustive Adem expansion and DAG invariant replay (degree $\le 16$):} Tests all $463$ pairs $(n, I)$ with $I$ nonempty admissible and $n + \sum I \le 16$, including all $314$ non-admissible pairs ($0 < n < 2 i_1$). Across all expansions, every one of the $259$ length-$k$ terms ($203$ tight with $j_k = i_k$ and $56$ strict with $j_k > i_k$) satisfies $j_k \ge i_k$ with $0$ counterexamples, while all $494$ individual Adem rewrite transitions preserve \code{GoodWord} and strictly decrease \code{weight}.
+  \item \textbf{Polynomial representation and Serre--Cartan matrix check:} Independently verifies $45$ instances of the Bullett--Macdonald polynomial identity~\eqref{eq:bm} across $m \in \{1,2,3,4\}$ and $N \le 8$, all $30$ Adem relations on $\F_2[t_1,t_2,t_3]$ for $a + b \le 10$, and all $37$ lower/diagonal entries of the Serre--Cartan target-exponent matrix for all admissible monomials of degree $\le 8$.
+\end{enumerate}
+
+\paragraph{Prior-Art Audit and Methodology Transparency.}
+On December~3, 2026, an automated primary-source prior-art audit (\code{scripts/02_audit_prior_art.py}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-497814.lean} exists on \code{main} while \code{proofs/mo-497814.lean} is not yet merged (our verified proof is submitted as PR~\#185735); (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing pending proof PRs); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, locating no published preprint or formalized proof settling MathOverflow Question~497814. In the interest of full methodological transparency, AI-assisted formalization and automated verification tooling were used during proof engineering and manuscript preparation; mathematical correctness rests strictly on the kernel-checked Lean~4 proof and independent Python validation. All source files, verification reports, and this manuscript are archived openly at \url{https://github.com/h1neolzr7f/steenrod-adem-tail-index}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Beyond settling MathOverflow Question~497814, the two components of our proof suggest natural extensions. First, the tail-excess invariant (\code{AllGood}/\code{AlmostGood}) generalizes directly to the odd-primary Steenrod algebra $\mathcal{A}_p$ by replacing $2b \le a$ with $pb \le a$ and tracking Bockstein operations; characterizing the exact trailing-index lower bound for length-preserving terms in $\mathcal{A}_p$ is an attractive direction for future work. Second, Part~B supplies a lightweight, completely self-contained Lean~4 + Mathlib development of the mod-$2$ Steenrod algebra action on polynomial rings, the Bullett--Macdonald generating-function identity, and the Serre--Cartan basis theorem without requiring formal power series or topological cohomology theories, offering a reusable algebraic core for future formalizations in homotopy theory and the Peterson hit problem~\cite{wood1998problems}.
+
+\section*{Acknowledgments}
+The authors thank the MathOverflow community for posing Question~497814~\cite{mo497814}, the contributors of \code{lefttosolve2/open-math-agents} for formalizing \code{OMA.S_mo_497814.main}, and the Lean~4 and Mathlib communities for the formal verification ecosystem.
+
+\begingroup
+\small
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

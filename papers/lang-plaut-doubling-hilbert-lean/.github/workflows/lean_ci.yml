@@ -1,0 +1,62 @@
+name: Lean 4.34.1 & Python Independent Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.34.1 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Fetch prebuilt Mathlib oleans via lake exe cache
+        run: lake exe cache get
+
+      - name: Build LangPlaut and Solution
+        run: lake build LangPlaut Solution
+
+      - name: Audit zero sorry / admit / native_decide / unsafe outside Challenge.lean
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          bad = []
+          files = list(Path("LangPlaut").rglob("*.lean")) + [Path("Solution.lean")]
+          if Path("LangPlaut.lean").exists():
+              files.append(Path("LangPlaut.lean"))
+          for p in files:
+              txt = p.read_text()
+              # strip block comments /- ... -/ and line comments -- ...
+              txt = re.sub(r'/-.*?-/', '', txt, flags=re.S)
+              txt = re.sub(r'--.*', '', txt)
+              for kw in ("sorry", "admit", "native_decide", "unsafe"):
+                  if re.search(rf'\b{kw}\b', txt):
+                      bad.append((str(p), kw))
+          if bad:
+              print("FORBIDDEN TOKENS FOUND:", bad)
+              sys.exit(1)
+          print(f"CLEAN: {len(files)} Lean files audited (zero sorry/admit/native_decide/unsafe)")
+          PY
+
+      - name: Verify #print axioms for all 3 flagship theorems
+        run: |
+          lake env lean --stdin <<'EOF' | tee axioms_ci.log
+          import Solution
+          #print axioms lang_plaut_l2_verbatim
+          #print axioms lang_plaut_l2_sharp
+          #print axioms lang_plaut_compact_hilbert
+          EOF
+          ! grep -iE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms_ci.log
+
+      - name: Run independent zero-dependency Python verifier
+        run: python3 scripts/probe_lang_plaut.py

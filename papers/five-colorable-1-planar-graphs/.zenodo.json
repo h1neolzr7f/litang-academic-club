@@ -1,0 +1,69 @@
+{
+  "title": "A Formally Verified Disproof of Five-Colorability for Minimum-Degree-7 1-Planar Graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We construct an explicit 48-vertex, 177-edge simple 1-planar graph G with minimum degree 7 and chromatic number 6, refuting the minimum-degree-7 five-colorability question of MathOverflow 474314 and formally disproving its Lean 4 statement OMA.S_mo_474314.main.</p><p><strong>Construction:</strong> Two disjoint copies of the 24-vertex, 84-edge, 7-regular augmented rhombicuboctahedron R^+ (18 crossed square faces each) are nested via an affine Schlegel projection and bridged across concentric triangular faces {0,1,2} and {3,4,5} by 3 uncrossed radial edges and 3 crossing trapezoid diagonal pairs. This bridge induces a K_6 clique forcing chi(G) = 6 while preserving delta(G) = 7 (42 vertices of degree 7 and 6 bridge vertices of degree 10). We note transparently that kappa(G) = 3, so the stronger 7-vertex-connected question remains open.</p><p><strong>Verification:</strong> Complete 1,422-line Lean 4.33.1 + Mathlib disproof (OMA.disproof; 59 lemmas/theorems, zero sorry, zero native_decide, standard axioms propext/Classical.choice/Quot.sound) certifying straight-line 1-planarity on integer coordinates via exact cross-product, bounding-box, and determinant predicates in balanced binary decision trees, independently re-verified via exact rational arithmetic in Python across all 8,496 vertex-edge pairs and 15,576 unordered edge pairs in 0.40 s.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "1-planar graphs",
+    "graph coloring",
+    "chromatic number",
+    "minimum degree 7",
+    "rhombicuboctahedron",
+    "straight-line drawing",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/five-colorable-1-planar-graphs",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/474314",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Statement formalized in Lean 4 by @saphitv as OMA.S_mo_474314.main in lefttosolve2/open-math-agents (disproof submitted as PR #185569). Proof SHA-256: 200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4."
+}

@@ -1,0 +1,128 @@
+{
+  "repository": "https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean",
+  "version": "1.1.0",
+  "concept_doi": "10.5281/zenodo.24831973",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "lean_file_count": 12,
+  "total_lean_lines": 6601,
+  "flagship_theorem_count": 9,
+  "flagship_theorems": [
+    "variational_flat_potential_optimal_lower_bound",
+    "variational_flat_potential_unique_extremizer",
+    "ball_extension_hilbert_to_l1_real_sharp",
+    "ball_extension_hilbert_to_l1_real_one_point",
+    "ball_extension_hilbert_to_l1_complex_grunbaum",
+    "ball_extension_hilbert_to_Lp1_real_finite_sharp",
+    "Lp1_real_markov_cotype_two_sharp",
+    "Lp1_complex_markov_cotype_two_grunbaum",
+    "Lp1_complex_markov_cotype_two_52"
+  ],
+  "additional_strengthened_theorems": [
+    "SharpBallCotype.flat_quartic_bound_8",
+    "SharpBallCotype.Lp1_real_markov_cotype_two_6_32",
+    "SharpBallCotype.geometric_half_le_2_cesaro",
+    "SharpBallCotype.linear_subadditive_exact_ratio"
+  ],
+  "dual_kernel_audit": {
+    "status": "PASS",
+    "lean_kernel": "Lean default kernel accepts the solution",
+    "nanoda_kernel": "nanoda kernel accepts the solution",
+    "verdict": "Your solution is okay!",
+    "comparator_wall_seconds": 109.16,
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "landlock_sandbox_note": "Colab container host kernel lacks Landlock ABI v1/v2; both Lean 4.34.1 and Rust nanoda_bin kernels executed in full; independent GitHub Actions CI (.github/workflows/lean_ci.yml) rebuilds and audits axioms."
+  },
+  "python_probe": "PASS",
+  "files": {
+    "Challenge.lean": {
+      "sha256": "e6476038f469217fc8b653d86bfbf7aac814a1ac584104f9eccc47fef2639af1",
+      "bytes": 7826,
+      "lines": 141
+    },
+    "SharpBallCotype.lean": {
+      "sha256": "bdfa09237f6c59f8f6811e0e3a95c699666c06a2c053795e8b639463f0f1f5ad",
+      "bytes": 303,
+      "lines": 9
+    },
+    "SharpBallCotype/Comparison.lean": {
+      "sha256": "b4182e457d7375d28828b6185e66d4980aee71e4b2f875b0a51d096588aa7438",
+      "bytes": 87880,
+      "lines": 1555
+    },
+    "SharpBallCotype/ComplexProjection.lean": {
+      "sha256": "70049249faad0d20a26392706b9a5a3004ce3829b7cc8409c7b64066b6fb76ed",
+      "bytes": 37333,
+      "lines": 632
+    },
+    "SharpBallCotype/CutCone.lean": {
+      "sha256": "1c31bac49d1fca0dd18b95b2892da4785d8db4fc43f285b1ae2d283ff31646a6",
+      "bytes": 14489,
+      "lines": 282
+    },
+    "SharpBallCotype/Cuts.lean": {
+      "sha256": "dbc2c75079b33956f20581dfa0f4c2866f22df14edb3043a49bf7db859afe501",
+      "bytes": 34916,
+      "lines": 637
+    },
+    "SharpBallCotype/Excursion.lean": {
+      "sha256": "08b1874dbcd0a1ae25aec4f09fb386e0edc69b89c6dfe727b32b0becd2cca0d5",
+      "bytes": 65240,
+      "lines": 1027
+    },
+    "SharpBallCotype/FlatPotential.lean": {
+      "sha256": "a577ad3785c56f2bb397b58048fa6c34d00adf5566e65b64e60fb1bcbfc61b25",
+      "bytes": 40523,
+      "lines": 734
+    },
+    "SharpBallCotype/LpMarkovCotype.lean": {
+      "sha256": "851a1bcef006e069d2ce44481589740b8bac05657060b5e8b54e0dc1afdfa2fa",
+      "bytes": 34045,
+      "lines": 553
+    },
+    "SharpBallCotype/Main.lean": {
+      "sha256": "90e22db5cad48c8f9c63cecc89355a2eaebb845280c39efc840704cc90565120",
+      "bytes": 48363,
+      "lines": 817
+    },
+    "SharpBallCotype/Resolvent.lean": {
+      "sha256": "8943e9c516d8082b886eb9ab68414a18dbcfcf7c6c0eee48b0face84d7b8da72",
+      "bytes": 4017,
+      "lines": 93
+    },
+    "Solution.lean": {
+      "sha256": "be491fceefa6c04be40db8bda979a3140e06e07e67ad0b6702718c4deb3b1c25",
+      "bytes": 6699,
+      "lines": 121
+    },
+    "lakefile.toml": {
+      "sha256": "0550f1695193488bcb8b8343a404473d897748d68f72a3e5d5d2dbad26a39124",
+      "bytes": 308
+    },
+    "lake-manifest.json": {
+      "sha256": "8187e9abebf6deedae734a6a57ff463d6986f3cd289a9a71c8235fc43c214442",
+      "bytes": 3521
+    },
+    "lean-toolchain": {
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "bytes": 25
+    },
+    ".github/workflows/lean_ci.yml": {
+      "sha256": "771ef98063737581475750cdb692e4e78481d8b0db936f50f6cb3b234c226209",
+      "bytes": 2011
+    },
+    "scripts/probe_sharp_ball_cotype.py": {
+      "sha256": "fabeee5b528be7f397799692861dd19964b0ac5598028a04de72ed7d43e20805",
+      "bytes": 13898
+    },
+    "paper/main.pdf": {
+      "sha256": "f58184ba0e2e378c703b9be03e6b1011571f6f8f5f2f3f91d9ac032b51315fc2",
+      "bytes": 179636
+    }
+  }
+}

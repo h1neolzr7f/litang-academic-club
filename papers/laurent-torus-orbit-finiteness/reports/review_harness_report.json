@@ -1,0 +1,147 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (530bd0b9c35e2712c5d45d8108d18c3d130f823c65a037c9852fb71723bbe9dc)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (a7f593693235ecf58b2f645f994413fb05b4c235a27b21f7e7c7783cae91dee5)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (250)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (10{,}200)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (45)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (2{,}086)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (11)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Rational full-orbit checks (60)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Independence lattice pairs (2{,}601)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Counterexample basepoints verified (101)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Unordered orbit pairs checked (5{,}050)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact classification lattice points (625)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact classification distinct orbits (49)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Self-intersection distinct orbits (40)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Distinct irreducible lines orbits (50)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Negative-exponent shifts checked (41)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (11 declarations in .lean and .tex)",
+      "pass": true,
+      "missing_in_lean": [],
+      "missing_in_tex": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits A. Gupta, Jason Starr, Laurent, Bernstein, Mordell-Lang context",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5344827
+      }
+    }
+  }
+}

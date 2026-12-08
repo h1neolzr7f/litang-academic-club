@@ -1,0 +1,647 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.76in,right=0.76in]{geometry}
+\linespread{0.98}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Aaff}{\mathbb{A}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\OO}{\mathcal{O}}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\ML}{ML}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Formally Verified Non-Liftability of Graded Subalgebras\\ of $\operatorname{gr}_D(A)$ for Locally Nilpotent Derivations}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof}{\code{github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a locally nilpotent $\C$-derivation $D : A \to A$ on a finitely generated reduced $\C$-algebra $A$, the ascending kernel filtration $A_i := \ker(D^{i+1})$ ($A_{-1} := 0$) determines an associated graded $\C$-algebra $\gr_D(A) = \bigoplus_{i \ge 0} A_i / A_{i-1}$. Every $D$-invariant subalgebra $B \subseteq A$ induces a graded subalgebra $\gr_D(B) = \bigoplus_{i \ge 0} ((B \cap A_i) + A_{i-1}) / A_{i-1} \subseteq \gr_D(A)$, prompting MathOverflow Question~124897 (posed by Isac Hed\'en in March~2013 and formalized in Lean~4 by \code{@thomasfredrickson} as \code{OMA.S_mo_124897.main}): \emph{is every graded subalgebra $C \subseteq \gr_D(A)$ equal to $\gr_D(B)$ for some $D$-invariant subalgebra $B \subseteq A$?} We present a self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) refuting \code{OMA.S_mo_124897.main} via the minimal polynomial triple $(A, D, C) = (\C[X], d/dX, \C[X^2])$, encoded through the correspondence-theorem preimage family $\code{evenSub}(i) = A_i$ for even $i$ and $A_{i-1}$ for odd $i$. Any $D$-invariant lifting $B \subseteq \C[X]$ with $\gr_D(B) = C$ forces a decomposition $X^2 = b + r$ ($b \in B \cap A_2$, $r \in A_1$) whose derivative $D(b) \in B \cap A_1$ must land in $S_1 = A_0 = \ker D$, implying $D^2(b) = 0$ and $D^2(r) = 0$, and hence the contradiction $2 = D^2(X^2) = 0$ in $\C[X]$. Our $201$-line ($8{,}533$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($8$ theorems/lemmas, $2$ definitions, $0$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) realizes Paul Levy's $\gr(D)$-invariance obstruction at the strictly minimal degree transition $2 \to 1$. We further analyze the full classification of liftable vs.\ non-liftable graded subalgebras on $(\C[X], d/dX)$---confirming in an independent exact-arithmetic Python verifier that among all $37$ distinct numerical-submonoid graded subalgebras generated in $\{1,\dots,8\}$, only $\{0\}$ and $\N$ lift while $35$ fail---and carefully situate the formal disproof relative to Hed\'en's Edit~2 refined lifting problem on $\OO(\SL_2)$ and Edit~3 non-uniqueness remark.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Locally nilpotent derivations; Associated graded algebra; Graded subalgebras; Commutative algebra; Affine algebraic geometry; Lean~4; Formal verification; Disproof.\\
+\noindent\textbf{MSC 2020:} 13N15 (Primary); 14R20, 13A02, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Locally nilpotent derivations (LNDs) occupy a central crossroads between commutative algebra and affine algebraic geometry. Over a field of characteristic zero such as $\C$, locally nilpotent $\C$-derivations $D : A \to A$ on a finitely generated reduced $\C$-algebra $A = \OO(X)$ stand in canonical bijection with algebraic actions of the additive group $\Ga = (\C, +)$ on the affine variety $X = \Spec(A)$, via the exponential map $\exp(tD) : A \to A[t]$~\cite{freudenburg2017algebraic,vandenessen2000polynomial,nowicki1994polynomial}. From Rentschler's classification of $\Ga$-actions on the affine plane $\Aaff^2$~\cite{rentschler1968operations} and Makar-Limanov's invariant distinguishing exotic affine threefolds from $\C^3$~\cite{makarlimanov1996hypersurface}, to Daigle--Freudenburg's structure theory over UFDs~\cite{daigle1998locally}, Dubouloz's work on Danielewski varieties~\cite{dubouloz2007additive}, and Chitayat--Daigle's study of graded integral domains~\cite{chitayat2024locally}, a fundamental reduction tool is the ascending \emph{degree filtration} induced by a locally nilpotent derivation:
+\[
+  0 = A_{-1} \;\subseteq\; A_0 \;\subseteq\; A_1 \;\subseteq\; A_2 \;\subseteq\; \cdots \;\subseteq\; \bigcup_{i=0}^{\infty} A_i = A,
+  \qquad A_i := \ker\bigl(D^{i+1}\bigr).
+\]
+By the Leibniz rule, this filtration is multiplicative ($A_i \cdot A_j \subseteq A_{i+j}$), so the direct sum of successive quotients
+\[
+  \gr_D(A) \;:=\; \bigoplus_{i=0}^{\infty} A_i / A_{i-1}
+\]
+carries a natural $\N$-graded $\C$-algebra structure. Whenever $B \subseteq A$ is a $D$-invariant $\C$-subalgebra (meaning $D(B) \subseteq B$), restricting the filtration to $B_i := B \cap A_i$ yields a canonical graded $\C$-subalgebra
+\[
+  \gr_D(B) \;\cong\; \bigoplus_{i=0}^{\infty} \frac{(B \cap A_i) + A_{i-1}}{A_{i-1}} \;\subseteq\; \gr_D(A).
+\]
+
+On March~18, 2013, Isac Hed\'en posted MathOverflow Question~124897~\cite{mo124897}, motivated by the classification of affine extensions of principal $\Ga$-bundles over the punctured affine plane $\Aaff^2_*$ (a program subsequently developed in Hed\'en~\cite{heden2016affine}). The title of the post asked directly:
+\begin{quote}\itshape
+  Is every graded subalgebra of $\gr(A)$ equal to $\gr(B)$ for some subalgebra $B$ of $A$?
+\end{quote}
+In the ensuing comment thread, Allen Knutson noted the necessity of restricting to graded subalgebras (prompting Edit~1 of the title), and Paul Levy pointed out an immediate structural obstruction: because $D(A_i) \subseteq A_{i-1}$, the derivation $D$ induces a degree-$(-1)$ homogeneous map $\gr(D)$ on $\gr_D(A)$, so any graded subalgebra $C = \gr_D(B)$ arising from a $D$-invariant subalgebra $B \subseteq A$ must be stable under $\gr(D)$. Hed\'en acknowledged this observation in Edit~2 and reformulated his broader inquiry around decreasing ideal chains $\mathfrak{b}_n := D^n(B_n) \subseteq B_0$ (specifically highlighting $A = \OO(\SL_2)$), while also retracting an earlier claim about uniqueness of $B$ in Edit~3. Despite these comments, MathOverflow Question~124897 remained without any formal posted answer as of December~2026.
+
+In the \code{lefttosolve2/open-math-agents} benchmark, \code{@thomasfredrickson} formalized the literal title assertion of MathOverflow~124897 in Lean~4 as \code{OMA.S_mo_124897.main}: asserting that for \emph{every} finitely generated reduced $\C$-algebra $A$, every locally nilpotent derivation $D : A \to A$, and every graded subalgebra $C \subseteq \gr_D(A)$ (encoded by its preimage family $S : \N \to \text{Submodule}\,\C\,A$), there exists a $D$-invariant subalgebra $B \subseteq A$ with $\gr_D(B) = C$. In this paper, we present a self-contained, kernel-verified Lean~4 \emph{disproof} (\code{OMA.disproof}) refuting \code{OMA.S_mo_124897.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}, together with a complete independent exact-arithmetic Python verification and a structural analysis of both the counterexample landscape and Hed\'en's Edit~2 and Edit~3 remarks.
+
+\begin{theorem}[Main Disproof Theorem, \code{OMA.disproof}]
+\label{thm:main}
+The universal lifting statement \code{OMA.S_mo_124897.main} is false: there exist a finitely generated reduced $\C$-algebra $A$, a locally nilpotent $\C$-derivation $D : A \to A$, and a graded subalgebra $C \subseteq \gr_D(A)$ such that no $D$-invariant $\C$-subalgebra $B \subseteq A$ satisfies $\gr_D(B) = C$. Explicitly, taking
+\[
+  A = \C[X], \qquad D = \frac{d}{dX} : \C[X] \to \C[X], \qquad
+  S_i = \begin{cases} A_i & \text{if $i$ is even,} \\ A_{i-1} & \text{if $i$ is odd,} \end{cases}
+\]
+we have:
+\begin{enumerate}
+  \item $A = \C[X]$ is a finitely generated reduced commutative $\C$-algebra (\code{Algebra.FiniteType} and \code{IsReduced});
+  \item $D = \code{derivDer}$ is a locally nilpotent $\C$-derivation on $\C[X]$ (\code{isLocallyNilpotent_derivDer}), with filtration $A_i = \ker(D^{i+1}) = \{f \in \C[X] \mid \deg f \le i\}$;
+  \item the preimage family $S = \code{evenSub}$ defines a valid graded subalgebra $C = \bigoplus_{k \ge 0} \gr_D(\C[X])_{2k} \cong \C[X^2] \subseteq \gr_D(\C[X])$ (\code{isGradedSubalgebra_evenSub});
+  \item if $B \subseteq \C[X]$ were any $D$-invariant $\C$-subalgebra satisfying $(B \cap A_i) + A_{i-1} = S_i$ for all $i \in \N$, then writing $X^2 = b + r$ with $b \in B \cap A_2$ and $r \in A_1$ forces $D(b) \in B \cap A_1 \subseteq S_1 = A_0 = \ker D$, whence $D^2(b) = 0$ and $D^2(r) = 0$, yielding $2 = D^2(X^2) = 0$ in $\C[X]$, a contradiction.
+\end{enumerate}
+Formally, Lean~4 verifies \code{theorem} \code{OMA.disproof} : $\neg(\code{type\_of\%}~\code{@OMA.S\_mo\_124897.main})$ using only the standard kernel axioms $\{\code{propext},\allowbreak\,\code{Classical.choice},\allowbreak\,\code{Quot.sound}\}$.
+\end{theorem}
+
+\begin{remark}[Scope Honesty and Historical Attribution]
+\label{rem:scope}
+To ensure complete scholarly transparency, we explicitly distinguish three layers of MathOverflow Question~124897~\cite{mo124897}:
+\begin{enumerate}
+  \item \textbf{Formalized literal statement (\code{OMA.S_mo_124897.main}):} Formalized by \code{@thomasfredrickson}, this asks whether \emph{every} graded subalgebra $C \subseteq \gr_D(A)$ lifts to a $D$-invariant subalgebra $B \subseteq A$. Theorem~\ref{thm:main} (\code{OMA.disproof}) gives a complete, machine-checked refutation of this statement.
+  \item \textbf{Mathematical priority of the obstruction:} The conceptual mechanism behind our counterexample---namely that $D(A_i) \subseteq A_{i-1}$ induces a degree-$(-1)$ operator $\gr(D)$ under which $\gr_D(B)$ must remain stable---was already noted informally by Paul Levy in the 2013 MathOverflow comment thread~\cite{mo124897}. Our contribution is to crystallize this obstruction into the minimal concrete witness $(\C[X], d/dX, \C[X^2])$, discharge every algebraic hypothesis inside the Lean~4 kernel with zero trusted shortcuts, and analyze its minimality among all numerical-submonoid subalgebras.
+  \item \textbf{Hed\'en's Edit~2 refined question remains distinct:} Once $\gr(D)$-stability is imposed via decreasing chains of ideals $\mathfrak{b}_n \subseteq B_0$ satisfying $\mathfrak{b}_n \mathfrak{b}_m \subseteq \mathfrak{b}_{n+m}$ (as in Hed\'en's Edit~2 and his motivating $\OO(\SL_2)$ example~\cite{mo124897,heden2016affine}), the obstruction of Theorem~\ref{thm:main} vanishes. Whether every such $\gr(D)$-stable graded subalgebra lifts to a $D$-invariant subalgebra $B \subseteq A$ lies strictly outside \code{OMA.S_mo_124897.main} and is not claimed to be resolved here; we discuss it carefully in Section~\ref{sec:landscape}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Correspondence-Theorem Encoding}
+\label{sec:statement}
+
+The upstream specification file \code{lean/OMAStatements/S_mo_124897.lean} ($59$ lines, $3{,}211$ bytes, formalized by \code{@thomasfredrickson}) encodes the lifting question for an arbitrary finitely generated reduced $\C$-algebra $A$ without constructing the quotient ring $\gr_D(A)$ explicitly as an external graded type. Instead, it uses the classical lattice correspondence theorem for submodules of quotient spaces to represent every graded component $C_i \subseteq A_i / A_{i-1}$ directly by its preimage subspace $S_i \subseteq A$ satisfying $A_{i-1} \le S_i \le A_i$.
+
+\begin{table}[t]
+\centering
+\caption{Exact correspondence between mathematical notions in MathOverflow~124897 and Lean~4 definitions in \code{lean/OMAStatements/S_mo_124897.lean} ($59$ lines, $3{,}211$ bytes).}
+\label{tab:stmt}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical Object & Lean~4 Declaration & Formal Definition (Lines) \\
+\midrule
+Local nilpotency & \tcode{IsLocallyNilpotentDer} & $\forall f : A,\; \exists n : \N,\; (\Uparrow D)^{[n]}\,f = 0$ (L26--L28) \\
+Filtration piece $A_i$ & \tcode{filt} & $\tcode{LinearMap.ker}\;((D : A \to_{\ell[\C]} A)^{i+1})$ (L30--L32) \\
+Previous piece $A_{i-1}$ & \tcode{filtPrev} & $0 \mapsto \bot;\quad (i+1) \mapsto \tcode{filt}\;D\;i$ (L34--L37) \\
+Graded subalgebra $C \subseteq \gr_D(A)$ & \tcode{IsGradedSubalgebra} & $A_{i-1} \le S_i \le A_i \land 1 \in S_0 \land S_i S_j \subseteq S_{i+j}$ (L39--L43) \\
+Preimage of $\gr_D(B)_i$ & \tcode{grOf} & $(B.\tcode{toSubmodule} \sqcap \tcode{filt}\;D\;i) \sqcup \tcode{filtPrev}\;D\;i$ (L45--L48) \\
+Universal lifting claim & \tcode{OMA.S_mo_124897.main} & $\forall A\,D\,S,\; \exists B,\; D(B)\subseteq B \land \forall i,\; \tcode{grOf}\;D\;B\;i = S_i$ (L50--L56) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:stmt} summarizes all $5$ definitions and $1$ theorem in \code{S_mo_124897.lean}. Specifically, the target theorem \code{OMA.S_mo_124897.main} has the exact type signature:
+\begin{align*}
+  &\forall (A : \texttt{Type}) \; [\texttt{CommRing}\;A] \; [\texttt{Algebra}\;\C\;A] \; [\texttt{Algebra.FiniteType}\;\C\;A] \; [\texttt{IsReduced}\;A] \\
+  &\quad (D : \texttt{Derivation}\;\C\;A\;A), \; \code{IsLocallyNilpotentDer}\;D \to \\
+  &\quad \forall S : \N \to \texttt{Submodule}\;\C\;A, \; \code{IsGradedSubalgebra}\;D\;S \to \\
+  &\quad \exists B : \texttt{Subalgebra}\;\C\;A, \; (\forall b \in B,\; D\,b \in B) \;\land\; \forall i,\; \code{grOf}\;D\;B\;i = S\,i.
+\end{align*}
+
+Let us verify that this preimage encoding is mathematically lossless and faithful to the quotient definition of $\gr_D(A)$ and $\gr_D(B)$.
+
+\begin{proposition}[Faithfulness of the Preimage Encoding]
+\label{prop:encoding}
+Let $A$ be a commutative $\C$-algebra and $D : A \to A$ a $\C$-derivation with filtration $A_i = \ker(D^{i+1})$ ($A_{-1} = 0$). Then:
+\begin{enumerate}
+  \item The map $S \mapsto \bigoplus_{i=0}^{\infty} (S_i / A_{i-1})$ establishes a bijection between families of $\C$-subspaces $S = (S_i)_{i \ge 0}$ satisfying \code{IsGradedSubalgebra}~$D$~$S$ and $\N$-graded $\C$-subalgebras $C = \bigoplus_{i=0}^{\infty} C_i \subseteq \gr_D(A)$.
+  \item For any $\C$-subalgebra $B \subseteq A$, under the canonical injection $(B \cap A_i)/(B \cap A_{i-1}) \hookrightarrow A_i / A_{i-1}$ induced by the second isomorphism theorem, the image $\gr_D(B)_i$ has exact preimage $(B \cap A_i) + A_{i-1} = \code{grOf}\;D\;B\;i$ in $A_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), by the lattice correspondence theorem for the quotient map $\pi_i : A_i \to A_i / A_{i-1}$, $\C$-subspaces $C_i \subseteq A_i / A_{i-1}$ biject with $\C$-subspaces $S_i \subseteq A$ satisfying $A_{i-1} \le S_i \le A_i$ via $C_i = S_i / A_{i-1}$ and $S_i = \pi_i^{-1}(C_i)$. Because $A_{-1} = 0$, the identity element $\overline{1} = 1 + A_{-1} \in A_0 / A_{-1}$ belongs to $C_0$ if and only if $1 \in S_0$. Finally, multiplication in $\gr_D(A)$ is defined on homogeneous components by
+\[
+  (a + A_{i-1}) \cdot (b + A_{j-1}) \;=\; ab + A_{i+j-1} \qquad (a \in A_i,\; b \in A_j),
+\]
+which is well-defined precisely because $A_i A_j \subseteq A_{i+j}$ (proved in general via the Leibniz formula in Lemma~\ref{lem:leibniz}). Hence $C_i \cdot C_j \subseteq C_{i+j}$ holds if and only if $a \in S_i$ and $b \in S_j$ imply $ab \in S_{i+j}$, matching the third clause of \code{IsGradedSubalgebra}.
+
+For~(2), the inclusion $B \cap A_i \hookrightarrow A_i$ composed with $\pi_i : A_i \to A_i / A_{i-1}$ has kernel $(B \cap A_i) \cap A_{i-1} = B \cap A_{i-1}$ (since $A_{i-1} \subseteq A_i$) and image $((B \cap A_i) + A_{i-1}) / A_{i-1}$. Its preimage under $\pi_i$ is therefore $(B \cap A_i) + A_{i-1}$, which in Lean~4's submodule lattice notation is literally $(\code{Subalgebra.toSubmodule}\;B \sqcap \code{filt}\;D\;i) \sqcup \code{filtPrev}\;D\;i = \code{grOf}\;D\;B\;i$.
+\end{proof}
+
+Observe one subtle Lean~4 detail worth highlighting: in \code{IsLocallyNilpotentDer}, iterates are written via function iteration $(\Uparrow D)^{[n]}\,f$ (\code{Function.iterate}), whereas \code{filt} defines $A_i = \ker((D : A \to_{\ell[\C]} A)^{i+1})$ using endomorphism powers in \code{Module.End} $\C$~$A$. Our formalization bridges these two representations cleanly via the inductive lemma \code{pow_apply_eq_iterate}.
+
+\section{The Counterexample Triple \texorpdfstring{$(\mathbb{C}[X],\, d/dX,\, \mathbb{C}[X^2])$}{(C[X], d/dX, C[X2])}}
+\label{sec:counterexample}
+
+To refute \code{OMA.S_mo_124897.main} in the cleanest possible setting, \code{lean/mo-124897.lean} instantiates the ambient algebra with the univariate complex polynomial ring $A = \C[X]$. In Mathlib, $\C[X]$ already carries canonical typeclass instances \code{CommRing}, \code{Algebra} $\C$ $\C[X]$, \code{Algebra.FiniteType} $\C$ $\C[X]$ (generated by the single indeterminate $X$), and \code{IsReduced} $\C[X]$ (since $\C[X]$ is an integral domain). Thus Lean synthesizes all four algebraic hypotheses on $A$ automatically without any auxiliary instance declarations ($0$ custom instances in the proof file).
+
+\subsection{The Derivation \texorpdfstring{\code{derivDer}}{derivDer}, Local Nilpotency, and Filtration Closure}
+
+We wrap Mathlib's polynomial differentiation map \code{Polynomial.derivative} as an explicit $\C$-derivation $\code{derivDer} : \texttt{Derivation}\;\C\;\C[X]\;\C[X]$ (lines~7--12 of \code{mo-124897.lean}):
+\[
+  D := \code{derivDer} = \frac{d}{dX} : \C[X] \longrightarrow \C[X],
+\]
+using \code{Polynomial.derivative_one} for $D(1) = 0$ and \code{Polynomial.derivative_mul} together with \code{ring} for the Leibniz rule $D(ab) = a \cdot D(b) + b \cdot D(a)$.
+
+\begin{lemma}[Iterate Bridge and Local Nilpotency]
+\label{lem:lnd}
+In Lean~4 (\code{pow_apply_eq_iterate}, \code{derivDer_iter_natDegree_zero}, and \code{isLocallyNilpotent_derivDer}), for every $k \in \N$ and $f \in \C[X]$:
+\begin{enumerate}
+  \item $\bigl((D : \C[X] \to_{\ell[\C]} \C[X])^k\bigr)(f) = D^{[k]}(f)$;
+  \item if $\operatorname{natDeg}(f) < k$, then $D^{[k]}(f) = 0$;
+  \item in particular, $D^{[\operatorname{natDeg}(f) + 1]}(f) = 0$, so \code{IsLocallyNilpotentDer}~\code{derivDer} holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) proceeds by induction on $k$ using \code{pow_succ'} and \code{Function.iterate_succ_apply'}. For~(2), we induct on $k$. The base case $k = 0$ is vacuous since $\operatorname{natDeg}(f) < 0$ is impossible. For $k + 1$, rewriting $D^{[k+1]}(f) = D^{[k]}(f')$ splits into two cases:
+\begin{itemize}
+  \item If $\operatorname{natDeg}(f) = 0$, then $f = C(a)$ is constant (\code{Polynomial.eq_C_of_natDegree_eq_zero}), so $f' = 0$, and an inner induction shows $D^{[k]}(0) = 0$.
+  \item If $\operatorname{natDeg}(f) > 0$, then $\operatorname{natDeg}(f') \le \operatorname{natDeg}(f) - 1 < k$ (\code{Polynomial.natDegree_derivative_le}), and the inductive hypothesis at $k$ gives $D^{[k]}(f') = 0$.
+\end{itemize}
+Setting $k = \operatorname{natDeg}(f) + 1$ immediately yields~(3).
+\end{proof}
+
+Next, to prove that our graded subalgebra is closed under multiplication, we establish the multiplicative property of the kernel filtration $A_i = \ker(D^{i+1})$ directly from the Leibniz rule, without needing characteristic-$0$ binomial coefficients.
+
+\begin{lemma}[Multiplicative Filtration Closure and Nestedness]
+\label{lem:leibniz}
+In Lean~4 (\code{deriv_pow_mul_zero}, \code{filt_mul_mem}, and \code{filtPrev_le_filt}), for $D = \code{derivDer}$ and all $k, i, j \in \N$ and $a, b \in \C[X]$:
+\begin{enumerate}
+  \item If $i + j < k$, $D^{i+1}(a) = 0$, and $D^{j+1}(b) = 0$, then $D^k(ab) = 0$.
+  \item Consequently, if $a \in A_i$ and $b \in A_j$, then $ab \in A_{i+j}$ (i.e., $A_i \cdot A_j \subseteq A_{i+j}$).
+  \item For every $i \in \N$, $A_{i-1} \le A_i$ (formally, \code{filtPrev}~\code{derivDer}~$i \le \code{filt}$~\code{derivDer}~$i$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), we induct on $k$. The case $k = 0$ is vacuous. For $k + 1$ with $i + j < k + 1$, we write
+\[
+  D^{k+1}(ab) = D^k\bigl(D(ab)\bigr) = D^k\bigl(a \cdot D(b)\bigr) + D^k\bigl(b \cdot D(a)\bigr)
+\]
+using the Leibniz rule and linearity of $D^k$. For the first summand: if $j = 0$, then $D(b) = D^1(b) = 0$ gives $D^k(a \cdot 0) = 0$; if $j = j' + 1$, then $i + j' < k$, $D^{i+1}(a) = 0$, and $D^{j'+1}(D(b)) = D^{j'+2}(b) = 0$, so the inductive hypothesis yields $D^k(a \cdot D(b)) = 0$. Symmetrically, the second summand vanishes by cases on $i$. Hence $D^{k+1}(ab) = 0 + 0 = 0$.
+
+Part~(2) is the specialization $k = i + j + 1$ of~(1). For~(3), when $i = 0$ we have $A_{-1} = \bot \le A_0$; when $i = i' + 1$, any $x \in A_{i'} = \ker(D^{i'+1})$ satisfies $D^{i'+2}(x) = D(D^{i'+1}(x)) = D(0) = 0$, so $x \in A_{i'+1}$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:leibniz} uses only the Leibniz rule and linearity of $D$; in particular, it holds verbatim for \emph{any} derivation on any commutative algebra, though in \code{mo-124897.lean} it is stated concisely for \code{derivDer}. Over $\C[X]$ in characteristic $0$, since $D^i(X^i) = i! \neq 0$ and $D^{i+1}(X^i) = 0$, the filtration coincides exactly with the polynomial degree filtration:
+\[
+  A_i \;=\; \ker\bigl(D^{i+1}\bigr) \;=\; \operatorname{span}_{\C}\{1, X, X^2, \dots, X^i\},
+  \qquad \dim_{\C}(A_i / A_{i-1}) = 1 \quad (\forall i \ge 0).
+\]
+Thus $\gr_D(\C[X]) \cong \C[X]$ as an $\N$-graded $\C$-algebra, with degree-$i$ component spanned by the coset $\overline{X^i} = X^i + A_{i-1}$.
+
+\subsection{The Even-Degree Graded Subalgebra \texorpdfstring{\code{evenSub}}{evenSub}}
+
+Inside $\gr_D(\C[X]) \cong \C[X]$, consider the subalgebra of even-degree polynomials $C = \C[X^2] = \bigoplus_{k=0}^{\infty} \C\,\overline{X^{2k}}$. Under the correspondence theorem (Proposition~\ref{prop:encoding}), its preimage family $\code{evenSub} : \N \to \texttt{Submodule}\;\C\;\C[X]$ is defined on lines~98--99 of \code{mo-124897.lean} by:
+\[
+  S_i \;:=\; \code{evenSub}(i) \;=\;
+  \begin{cases}
+    \code{filt}\;\code{derivDer}\;i = A_i & \text{if $i$ is even,} \\[2pt]
+    \code{filtPrev}\;\code{derivDer}\;i = A_{i-1} & \text{if $i$ is odd.}
+  \end{cases}
+\]
+Thus $C_i = S_i / A_{i-1}$ has dimension $1$ (spanned by $\overline{X^i}$) when $i$ is even, and dimension $0$ (trivial subspace) when $i$ is odd.
+
+\begin{proposition}[Graded Subalgebra Validity, \code{isGradedSubalgebra_evenSub}]
+\label{prop:evensub}
+The family $S = \code{evenSub}$ satisfies \code{IsGradedSubalgebra}~\code{derivDer}~\code{evenSub}.
+\end{proposition}
+
+\begin{proof}
+We check the three conditions of \code{IsGradedSubalgebra} directly:
+\begin{enumerate}
+  \item \emph{Nestedness ($A_{i-1} \le S_i \le A_i$):} If $i$ is even, $S_i = A_i$, so the bounds reduce to $A_{i-1} \le A_i$ (Lemma~\ref{lem:leibniz}(3)) and $A_i \le A_i$. If $i$ is odd, $S_i = A_{i-1}$, so the bounds reduce to $A_{i-1} \le A_{i-1}$ and $A_{i-1} \le A_i$.
+  \item \emph{Unit membership ($1 \in S_0$):} Since $0$ is even, $S_0 = A_0 = \ker D$, and $D(1) = 0$ by \code{Polynomial.derivative_one}.
+  \item \emph{Multiplicative closure ($a \in S_i \land b \in S_j \implies ab \in S_{i+j}$):} We split on the parities of $i$ and $j$ (mirroring lines~112--151 of \code{mo-124897.lean}):
+  \begin{itemize}
+    \item \emph{$i$ even, $j$ even:} Then $i + j$ is even, $a \in A_i$, $b \in A_j$, and Lemma~\ref{lem:leibniz}(2) gives $ab \in A_{i+j} = S_{i+j}$.
+    \item \emph{$i$ even, $j$ odd:} Then $i + j$ is odd and $j = j' + 1$ for some $j' \in \N$. We have $a \in A_i$ and $b \in S_j = A_{j'}$, so Lemma~\ref{lem:leibniz}(2) gives $ab \in A_{i + j'} = A_{(i+j)-1} = S_{i+j}$.
+    \item \emph{$i$ odd, $j$ arbitrary:} Writing $i = i' + 1$, we have $a \in S_i = A_{i'}$ and $b \in S_j \le A_j$ (by nestedness). Lemma~\ref{lem:leibniz}(2) gives $ab \in A_{i' + j} = A_{(i+j)-1} \le S_{i+j}$, regardless of the parity of $j$.
+  \end{itemize}
+\end{enumerate}
+Hence $S = \code{evenSub}$ defines a valid graded subalgebra of $\gr_D(\C[X])$.
+\end{proof}
+
+Table~\ref{tab:evensub} displays the exact filtration and quotient dimensions for $0 \le i \le 6$ alongside the parity multiplication table of $S_i \cdot S_j \subseteq S_{i+j}$. Figure~\ref{fig:tower} visualizes the filtration tower, the alternating even-degree graded slices of $C = \C[X^2]$, and the degree-$(-1)$ action of $D$ and $\gr(D)$ colliding with the empty odd slot $C_1 = 0$.
+
+\begin{table}[t]
+\centering
+\caption{Filtration and graded dimensions of $S = \code{evenSub}$ in $(\C[X], d/dX)$ for $0 \le i \le 6$ (left) and the parity multiplication closure table verified in Proposition~\ref{prop:evensub} (right).}
+\label{tab:evensub}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$i$ & $\dim A_{i-1}$ & $\dim S_i$ & $\dim A_i$ & $\dim C_i$ & $C_i = S_i / A_{i-1}$ \\
+\midrule
+$0$ & $0$ & $1$ & $1$ & $1$ & $\C \cdot \overline{1}$ \\
+$1$ & $1$ & $1$ & $2$ & $0$ & $0$ \\
+$2$ & $2$ & $3$ & $3$ & $1$ & $\C \cdot \overline{X^2}$ \\
+$3$ & $3$ & $3$ & $4$ & $0$ & $0$ \\
+$4$ & $4$ & $5$ & $5$ & $1$ & $\C \cdot \overline{X^4}$ \\
+$5$ & $5$ & $5$ & $6$ & $0$ & $0$ \\
+$6$ & $6$ & $7$ & $7$ & $1$ & $\C \cdot \overline{X^6}$ \\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(i, j)$ parity & $a \in S_i,\; b \in S_j$ & Product bound & Target $S_{i+j}$ \\
+\midrule
+$(\text{even}, \text{even})$ & $A_i \times A_j$ & $ab \in A_{i+j}$ & $A_{i+j}$ (even) \\
+$(\text{even}, \text{odd})$ & $A_i \times A_{j-1}$ & $ab \in A_{i+j-1}$ & $A_{i+j-1}$ (odd) \\
+$(\text{odd}, \text{even})$ & $A_{i-1} \times A_j$ & $ab \in A_{i+j-1}$ & $A_{i+j-1}$ (odd) \\
+$(\text{odd}, \text{odd})$ & $A_{i-1} \times A_{j-1}$ & $ab \in A_{i+j-2} \le A_{i+j}$ & $A_{i+j}$ (even) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=0.45cm,
+  fbox/.style={draw=black!75, rounded corners=2pt, minimum width=2.45cm, minimum height=0.58cm, align=center, font=\scriptsize},
+  evenbox/.style={fbox, draw=teal!75!black, fill=teal!10},
+  oddbox/.style={fbox, draw=gray!65, fill=gray!8, dashed},
+  gbox/.style={draw=black!75, rounded corners=2pt, minimum width=2.25cm, minimum height=0.58cm, align=center, font=\scriptsize},
+  geven/.style={gbox, draw=teal!80!black, fill=teal!16, font=\scriptsize\bfseries},
+  godd/.style={gbox, draw=red!70!black, fill=red!8, dashed},
+]
+  % Column titles
+  \node[font=\footnotesize\bfseries] (h1) at (0, 3.45) {Filtration $A_i = \ker D^{i+1}$};
+  \node[font=\footnotesize\bfseries] (h2) at (3.95, 3.45) {Preimage $S_i = \tcode{evenSub}(i)$};
+  \node[font=\footnotesize\bfseries] (h3) at (7.95, 3.45) {Graded slice $C_i = S_i / A_{i-1}$};
+
+  % Rows i = 4 down to 0
+  \node[evenbox] (A4) at (0, 2.70) {$A_4 = \operatorname{span}\{1,\dots,X^4\}$};
+  \node[oddbox]  (A3) at (0, 1.90) {$A_3 = \operatorname{span}\{1,\dots,X^3\}$};
+  \node[evenbox] (A2) at (0, 1.10) {$A_2 = \operatorname{span}\{1, X, X^2\}$};
+  \node[oddbox]  (A1) at (0, 0.30) {$A_1 = \operatorname{span}\{1, X\}$};
+  \node[evenbox] (A0) at (0, -0.50) {$A_0 = \C = \ker D$};
+
+  \node[evenbox] (S4) at (3.95, 2.70) {$S_4 = A_4$ (even)};
+  \node[oddbox]  (S3) at (3.95, 1.90) {$S_3 = A_2$ (odd)};
+  \node[evenbox] (S2) at (3.95, 1.10) {$S_2 = A_2$ (even)};
+  \node[oddbox]  (S1) at (3.95, 0.30) {$S_1 = A_0$ (odd)};
+  \node[evenbox] (S0) at (3.95, -0.50) {$S_0 = A_0$ (even)};
+
+  \node[geven] (C4) at (7.95, 2.70) {$C_4 = \C\cdot\overline{X^4}$};
+  \node[godd]  (C3) at (7.95, 1.90) {$C_3 = 0$};
+  \node[geven] (C2) at (7.95, 1.10) {$C_2 = \C\cdot\overline{X^2}$};
+  \node[godd]  (C1) at (7.95, 0.30) {$C_1 = 0$ (empty!)};
+  \node[geven] (C0) at (7.95, -0.50) {$C_0 = \C\cdot\overline{1}$};
+
+  % Vertical D arrows on left
+  \draw[->, blue!70!black, thick] (A4) -- node[left, font=\scriptsize] {$D$} (A3);
+  \draw[->, blue!70!black, thick] (A3) -- node[left, font=\scriptsize] {$D$} (A2);
+  \draw[->, blue!70!black, thick] (A2) -- node[left, font=\scriptsize] {$D$} (A1);
+  \draw[->, blue!70!black, thick] (A1) -- node[left, font=\scriptsize] {$D$} (A0);
+
+  % Horizontal projections
+  \foreach \k in {0,1,2,3,4}{
+    \draw[->, black!50] (A\k.east) -- (S\k.west);
+    \draw[->, black!50] (S\k.east) -- node[above, font=\tiny] {$\pi_{\k}$} (C\k.west);
+  }
+
+  % Obstruction arrows on right with clean spacing
+  \draw[->, red!80!black, very thick] (C2.east) to[out=0, in=0, looseness=1.45] node[right=4pt, font=\scriptsize\bfseries, align=left] {$\gr(D)(\overline{X^2}) = 2\overline{X} \neq 0$\\[1pt]$\notin C_1 = 0$} (C1.east);
+  \draw[->, red!65!black, thick, dashed] (C4.east) to[out=0, in=0, looseness=1.45] node[right=4pt, font=\scriptsize, align=left] {$\gr(D)(\overline{X^4}) = 4\overline{X^3} \notin C_3$} (C3.east);
+\end{tikzpicture}
+\caption{Filtration tower $A_i = \ker(D^{i+1})$, preimage subspaces $S_i = \code{evenSub}(i)$, and graded slices $C_i = S_i/A_{i-1}$ for $(\C[X], d/dX, \C[X^2])$. Because $D$ drops filtration degree by $1$, the induced degree-$(-1)$ operator $\gr(D)$ sends $\overline{X^2} \in C_2$ to $2\overline{X} \neq 0$, escaping the empty degree-$1$ slot $C_1 = 0$ and obstructing any $D$-invariant lifting $B \subseteq \C[X]$.}
+\label{fig:tower}
+\end{figure}
+
+\section{The Non-Liftability Proof and the \texorpdfstring{$\operatorname{gr}(D)$}{gr(D)}-Invariance Obstruction}
+\label{sec:disproof}
+
+We now present the exact proof of Theorem~\ref{thm:main} (\code{OMA.disproof}, lines~155--201 of \code{lean/mo-124897.lean}) and then extract its underlying general mechanism for arbitrary locally nilpotent derivations.
+
+\subsection{Step-by-Step Refutation of \texorpdfstring{\code{OMA.S_mo_124897.main}}{OMA.S\_mo\_124897.main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.disproof})]
+Suppose for the sake of contradiction that \code{hmain} : \code{OMA.S_mo_124897.main} holds. Instantiating \code{hmain} with $A = \C[X]$, $D = \code{derivDer}$, \code{isLocallyNilpotent_derivDer} (Lemma~\ref{lem:lnd}), $S = \code{evenSub}$, and \code{isGradedSubalgebra_evenSub} (Proposition~\ref{prop:evensub}) produces a $\C$-subalgebra $B \subseteq \C[X]$ satisfying:
+\begin{align}
+  \forall b \in B,\quad D(b) \in B, \label{eq:Binv} \\
+  \forall i \in \N,\quad (B \cap A_i) + A_{i-1} = S_i. \label{eq:grB}
+\end{align}
+We now trace the element $X^2 \in \C[X]$ through degrees $2 \to 1 \to 0$:
+\begin{enumerate}
+  \item \emph{Membership of $X^2$ in $S_2$ (\code{hX2_mem}, \code{hX2_gr}):} Since $\operatorname{natDeg}(X^2) = 2 < 3$, Lemma~\ref{lem:lnd}(1)--(2) implies $D^3(X^2) = D^{[3]}(X^2) = 0$, so $X^2 \in A_2$. Because $2$ is even, $S_2 = A_2$, and hence by~\eqref{eq:grB} at $i = 2$,
+  \[
+    X^2 \in S_2 = (B \cap A_2) + A_1.
+  \]
+  \item \emph{Decomposition $X^2 = b + r$:} By definition of submodule supremum (\code{Submodule.mem_sup}), there exist $b \in B \cap A_2$ and $r \in A_1$ such that
+  \begin{equation}
+    b + r = X^2. \label{eq:decomp}
+  \end{equation}
+  \item \emph{Action of $D$ on $b$ (\code{hDb_B}, \code{hDb_F1}, \code{hDb_S1}):} By $D$-invariance~\eqref{eq:Binv}, $b \in B$ implies $D(b) \in B$. Moreover, since $b \in A_2 = \ker(D^3)$,
+  \[
+    D^2\bigl(D(b)\bigr) = D^3(b) = 0,
+  \]
+  so $D(b) \in A_1 = \ker(D^2)$. Combining these two memberships with~\eqref{eq:grB} at $i = 1$ gives
+  \[
+    D(b) \in B \cap A_1 \;\subseteq\; (B \cap A_1) + A_0 \;=\; S_1.
+  \]
+  \item \emph{Forced vanishing of $D^2(b)$ (\code{hD2b_zero}):} Because $1$ is odd, $S_1 = \code{evenSub}(1) = A_0 = \ker(D^1)$. Hence $D(b) \in \ker(D^1)$, which means
+  \[
+    D^2(b) = D^1\bigl(D(b)\bigr) = 0.
+  \]
+  \item \emph{Vanishing of $D^2(r)$ (\code{hD2r_zero}):} Since $r \in A_1 = \ker(D^2)$ directly, we also have $D^2(r) = 0$.
+  \item \emph{Contradiction $2 = 0$ (\code{hD2X2_zero}, \code{hD2X2_two}):} Applying the $\C$-linear endomorphism $D^2$ to~\eqref{eq:decomp} yields
+  \[
+    D^2(X^2) = D^2(b + r) = D^2(b) + D^2(r) = 0 + 0 = 0.
+  \]
+  On the other hand, direct polynomial differentiation gives $D(X^2) = 2X$ and $D^2(X^2) = D(2X) = 2$ in $\C[X]$. Therefore $2 = 0$ in $\C[X]$, contradicting \code{two_ne_zero} (since $\operatorname{char}(\C[X]) = 0$).
+\end{enumerate}
+This contradiction completes the disproof of \code{OMA.S_mo_124897.main}.
+\end{proof}
+
+Notice how remarkably compact and self-contained this argument is: the entire proof of \code{OMA.disproof} takes only $47$ lines of Lean~4 (lines~155--201), requires zero classical case splits inside the contradiction step, and does not even use the ring multiplication of $B$---it refutes even the existence of a $D$-invariant $\C$-\emph{vector subspace} $B \subseteq \C[X]$ with $\gr_D(B) = C$! Figure~\ref{fig:flow} depicts the exact logical dependency flow of the disproof.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=black!75, rounded corners=3pt, align=center, font=\scriptsize, inner sep=4pt},
+  hyp/.style={box, draw=blue!70!black, fill=blue!7},
+  pstep/.style={box, draw=teal!75!black, fill=teal!8},
+  zero/.style={box, draw=orange!80!black, fill=orange!10},
+  boom/.style={box, draw=red!80!black, fill=red!12, font=\scriptsize\bfseries},
+]
+  \node[hyp] (H) at (0, 2.55) {Assume $B \subseteq \C[X]$ with\\$D(B) \subseteq B$ and $\gr_D(B) = \tcode{evenSub}$};
+
+  \node[pstep] (D) at (0, 1.35) {$X^2 \in A_2 = S_2 = (B \cap A_2) + A_1$\\$\implies X^2 = b + r\quad (b \in B \cap A_2,\; r \in A_1)$};
+
+  \node[pstep] (L1) at (-3.55, 0.05) {$b \in B \xrightarrow{D\text{-inv.}} D(b) \in B$\\$b \in A_2 \implies D^2(D(b)) = D^3(b) = 0$\\$\implies D(b) \in B \cap A_1$};
+
+  \node[zero] (L2) at (-3.55, -1.35) {$D(b) \in (B \cap A_1) + A_0 = S_1 = A_0 = \ker D$\\$\implies D^2(b) = 0$ \quad (\tcode{hD2b_zero})};
+
+  \node[zero] (R1) at (3.55, -0.65) {$r \in A_1 = \ker D^2$\\$\implies D^2(r) = 0$ \quad (\tcode{hD2r_zero})};
+
+  \node[boom] (M) at (0, -2.55) {$D^2(X^2) = D^2(b) + D^2(r) = 0$ (\tcode{hD2X2_zero}) \quad vs.\quad $D^2(X^2) = 2$ (\tcode{hD2X2_two})\\$\implies 2 = 0$ in $\C[X]$, contradicting \tcode{two_ne_zero}};
+
+  \draw[->, thick] (H) -- (D);
+  \draw[->, teal!75!black, thick] (D.west) -| (L1.north);
+  \draw[->, orange!80!black, thick] (D.east) -| (R1.north);
+  \draw[->, teal!75!black, thick] (L1) -- (L2);
+  \draw[->, red!75!black, thick] (L2.south) -- (L2.south |- M.north);
+  \draw[->, red!75!black, thick] (R1.south) -- (R1.south |- M.north);
+\end{tikzpicture}
+\caption{Logical architecture of the Lean~4 disproof \code{OMA.disproof} (lines~155--201 of \code{lean/mo-124897.lean}), showing how $D$-invariance of $B$ and odd-degree vanishing $S_1 = A_0$ combine with $r \in A_1 = \ker D^2$ to derive $2 = D^2(X^2) = 0$.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{The General \texorpdfstring{$\operatorname{gr}(D)$}{gr(D)}-Invariance Obstruction}
+
+Although \code{mo-124897.lean} derives the contradiction directly on $X^2 \in \C[X]$ without building the quotient ring $\gr_D(A)$, the same argument illuminates a clean general structural law valid for \emph{every} locally nilpotent derivation (confirming Paul Levy's comment on MathOverflow~124897~\cite{mo124897} and strengthening it with injectivity).
+
+\begin{proposition}[Injectivity of $\gr(D)$ and Necessary Conditions for Liftability]
+\label{prop:grd}
+Let $A$ be any commutative $\C$-algebra and $D : A \to A$ a locally nilpotent $\C$-derivation with filtration $A_i = \ker(D^{i+1})$ ($A_{-1} = 0$). Then:
+\begin{enumerate}
+  \item For every $i \ge 0$, $D(A_i) \subseteq A_{i-1}$, so $D$ induces a well-defined $\C$-linear map
+  \[
+    \overline{D}_i : A_i / A_{i-1} \longrightarrow A_{i-1} / A_{i-2} \quad (i \ge 1), \qquad \overline{D}_0 = 0,
+  \]
+  which assembles into a degree-$(-1)$ locally nilpotent $\C$-derivation $\gr(D) : \gr_D(A) \to \gr_D(A)$.
+  \item For every $i \ge 1$, the homogeneous component $\overline{D}_i : A_i / A_{i-1} \to A_{i-1} / A_{i-2}$ is \emph{injective}.
+  \item If $C = \bigoplus_{i \ge 0} C_i \subseteq \gr_D(A)$ equals $\gr_D(B)$ for some $D$-invariant subalgebra $B \subseteq A$, then $C$ is $\gr(D)$-invariant: $\overline{D}_i(C_i) \subseteq C_{i-1}$ for all $i \ge 1$.
+  \item In particular, whenever $\dim_{\C}(A_i/A_{i-1}) < \infty$ (for instance on $\C[X]$), any liftable graded subalgebra $C = \gr_D(B)$ must have \emph{non-increasing} graded dimensions:
+  \[
+    \dim_{\C} C_0 \;\ge\; \dim_{\C} C_1 \;\ge\; \dim_{\C} C_2 \;\ge\; \cdots.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), if $a \in A_i = \ker(D^{i+1})$, then $D^i(D(a)) = D^{i+1}(a) = 0$, so $D(a) \in A_{i-1}$ (for $i = 0$, $D(a) = 0 \in A_{-1}$). Thus $D(A_{i-1}) \subseteq A_{i-2}$, making $\overline{D}_i(a + A_{i-1}) := D(a) + A_{i-2}$ well-defined. The Leibniz rule passes to $\gr_D(A)$ directly because for $a \in A_i$ and $b \in A_j$, $D(ab) = a D(b) + b D(a)$ modulo $A_{i+j-2}$ gives $\gr(D)(\bar{a}\bar{b}) = \bar{a}\,\gr(D)(\bar{b}) + \bar{b}\,\gr(D)(\bar{a})$.
+
+For~(2), suppose $i \ge 1$ and $a \in A_i$ satisfies $\overline{D}_i(a + A_{i-1}) = 0$ in $A_{i-1} / A_{i-2}$. Then $D(a) \in A_{i-2} = \ker(D^{i-1})$ (using $A_{-1} = 0$ when $i = 1$), so $D^i(a) = D^{i-1}(D(a)) = 0$, which says precisely that $a \in \ker(D^i) = A_{i-1}$, i.e., $a + A_{i-1} = 0$ in $A_i / A_{i-1}$. Thus $\ker(\overline{D}_i) = 0$.
+
+For~(3), if $c \in C_i = ((B \cap A_i) + A_{i-1}) / A_{i-1}$, choose a representative $b \in B \cap A_i$. Then $D(b) \in B$ (by $D$-invariance) and $D(b) \in A_{i-1}$, so $\overline{D}_i(c) = D(b) + A_{i-2} \in ((B \cap A_{i-1}) + A_{i-2}) / A_{i-2} = C_{i-1}$. Part~(4) follows immediately from~(2) and~(3) since $\overline{D}_i|_{C_i} : C_i \hookrightarrow C_{i-1}$ is an injective $\C$-linear map for every $i \ge 1$.
+\end{proof}
+
+Proposition~\ref{prop:grd}(4) makes the failure of $C = \C[X^2]$ visually transparent: its Hilbert sequence is $(1, 0, 1, 0, 1, \dots)$, which violates monotonicity $\dim C_i \le \dim C_{i-1}$ at the very first possible positive index $i = 2$, where $\dim C_2 = 1 > 0 = \dim C_1$!
+
+\section{Classification Landscape on \texorpdfstring{$(\mathbb{C}[X], d/dX)$}{(C[X], d/dX)} and Hed\'en's Edit~2 / Edit~3 Context}
+\label{sec:landscape}
+
+To place our Lean~4 counterexample in complete mathematical context, we now classify all $D$-invariant subalgebras and all graded subalgebras of $\gr_D(\C[X])$ for $(\C[X], d/dX)$, and examine the two follow-up remarks in Hed\'en's MathOverflow post~\cite{mo124897}.
+
+\subsection{Complete Classification for \texorpdfstring{$(\C[X], d/dX)$}{(C[X], d/dX)} and Minimality of \texorpdfstring{\code{evenSub}}{evenSub}}
+
+\begin{proposition}[{Complete Classification of Liftable Graded Subalgebras on $(\C[X], d/dX)$}]
+\label{prop:classify}
+Consider $A = \C[X]$ with $D = d/dX$.
+\begin{enumerate}
+  \item The \emph{only} $D$-invariant $\C$-subalgebras of $\C[X]$ are the two trivial ones: $B = \C$ and $B = \C[X]$.
+  \item Every graded $\C$-subalgebra of $\gr_D(\C[X]) \cong \C[X]$ has the exact form
+  \[
+    C_M \;=\; \bigoplus_{m \in M} \C \cdot \overline{X^m},
+  \]
+  where $M \subseteq \N$ is an additive submonoid ($0 \in M$ and $M + M \subseteq M$).
+  \item A graded subalgebra $C_M \subseteq \gr_D(\C[X])$ is equal to $\gr_D(B)$ for some $D$-invariant subalgebra $B \subseteq \C[X]$ if and only if $M \in \{\{0\},\, \N\}$ (equivalently, $C_M$ is $\gr(D)$-invariant).
+  \item For every non-liftable submonoid $M \notin \{\{0\}, \N\}$, letting $m_{\min} := \min(M \setminus \{0\}) \ge 2$, the minimal obstruction occurs at degree transition $m_{\min} \to m_{\min} - 1$ with contradiction constant $D^{m_{\min}}(X^{m_{\min}}) = m_{\min}! \neq 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), let $B \subseteq \C[X]$ be a $D$-invariant $\C$-subalgebra with $B \neq \C$. Pick any non-constant polynomial $f = \sum_{k=0}^{d} a_k X^k \in B$ of degree $d \ge 1$ ($a_d \neq 0$). By $D$-invariance,
+\[
+  D^{d-1}(f) \;=\; d!\,a_d\, X \;+\; (d-1)!\,a_{d-1} \;\in\; B.
+\]
+Because $\C \subseteq B$ and $d!\,a_d \neq 0$ in characteristic $0$, solving for $X$ yields $X \in B$, hence $B = \C[X]$.
+
+For~(2), each graded piece $\gr_D(\C[X])_i = \C\,\overline{X^i}$ is $1$-dimensional, so any graded subspace $C = \bigoplus C_i$ is determined uniquely by its support set $M := \{i \in \N \mid C_i \neq 0\}$. Unit membership $\overline{1} \in C_0$ says $0 \in M$, and multiplicative closure $C_i C_j \subseteq C_{i+j}$ says $M + M \subseteq M$ (since $\overline{X^i}\cdot\overline{X^j} = \overline{X^{i+j}} \neq 0$).
+
+For~(3), by~(1) the only liftable graded subalgebras are $\gr_D(\C) = C_{\{0\}}$ and $\gr_D(\C[X]) = C_{\N}$. Equivalently, $\gr(D)$-invariance requires $i \in M \setminus \{0\} \implies i - 1 \in M$, which forces $M = \{0\}$ or $M = \N$. For~(4), if $M \notin \{\{0\}, \N\}$, then $1 \notin M$, so $m_{\min} = \min(M \setminus \{0\}) \ge 2$ satisfies $m_{\min} \in M$ and $m_{\min} - 1 \notin M$; repeating the exact proof of Theorem~\ref{thm:main} on $X^{m_{\min}} = b + r$ ($b \in B \cap A_{m_{\min}}$, $r \in A_{m_{\min}-1}$) yields $D(b) \in B \cap A_{m_{\min}-1} \subseteq S_{m_{\min}-1} = A_{m_{\min}-2} = \ker(D^{m_{\min}-1})$, hence $D^{m_{\min}}(b) = 0$ and $D^{m_{\min}}(r) = 0$, contradicting $D^{m_{\min}}(X^{m_{\min}}) = m_{\min}! \neq 0$.
+\end{proof}
+
+Our independent Python verifier exhaustively enumerates all additive submonoids $M \subseteq \N$ generated by subsets of $\{1, 2, \dots, 8\}$ (uniquely identified up to degree $64$, safely above the maximal Frobenius number $7\cdot 8 - 7 - 8 = 41$). Out of all $2^8 = 256$ generator subsets, there are exactly $37$ distinct submonoids: exactly $2$ are liftable ($\{0\}$ and $\N$), and $35$ are non-liftable, with obstruction degree distribution reported in Table~\ref{tab:landscape}. The strictly minimal obstruction degree is $m_{\min} = 2$ (attained by $4$ submonoids: $\langle 2\rangle = 2\N$, $\langle 2, 3\rangle = \N\setminus\{1\}$, $\langle 2, 5\rangle = \N\setminus\{1,3\}$, and $\langle 2, 7\rangle = \N\setminus\{1,3,5\}$), with minimal factorial constant $2! = 2$. Among these four, the cyclic even submonoid $M = 2\N$ (\code{evenSub}) admits the simplest global parity predicate in Lean~4 (\texttt{\small if Even i then filt derivDer i else filtPrev derivDer i}).
+
+\begin{table}[t]
+\centering
+\caption{Landscape of all $37$ distinct additive submonoids $M \subseteq \N$ generated by subsets of $\{1,\dots,8\}$ (left) and cyclic submonoids $m\N$ for $2 \le m \le 6$ (right), independently verified by \code{scripts/01_verify_artifact.py}.}
+\label{tab:landscape}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Obstruction deg.\ $m_{\min}$ & Count & Representative $M$ & $D^{m_{\min}}(X^{m_{\min}})$ \\
+\midrule
+None (liftable) & $2$ & $\{0\},\; \N$ & --- \\
+$2$ (minimal) & $4$ & $2\N$ (\tcode{evenSub}), $\langle 2,3\rangle$ & $2! = 2$ \\
+$3$ & $8$ & $3\N$, $\langle 3,4\rangle$, $\langle 3,4,5\rangle$ & $3! = 6$ \\
+$4$ & $8$ & $4\N$, $\langle 4,5\rangle$ & $4! = 24$ \\
+$5$ & $8$ & $5\N$, $\langle 5,6\rangle$ & $5! = 120$ \\
+$6$ & $4$ & $6\N$, $\langle 6,7\rangle$ & $6! = 720$ \\
+$7$ & $2$ & $7\N$, $\langle 7,8\rangle$ & $7! = 5{,}040$ \\
+$8$ & $1$ & $8\N$ & $8! = 40{,}320$ \\
+\midrule
+\textbf{Total} & $\mathbf{37}$ & $2$ liftable, $35$ non-liftable & min $= 2$ \\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Cyclic $M = m\N$ & Transition & Contradiction \\
+\midrule
+$2\N$ (\tcode{evenSub}) & $2 \to 1$ & $D^2(X^2) = 2$ \\
+$3\N$ & $3 \to 2$ & $D^3(X^3) = 6$ \\
+$4\N$ & $4 \to 3$ & $D^4(X^4) = 24$ \\
+$5\N$ & $5 \to 4$ & $D^5(X^5) = 120$ \\
+$6\N$ & $6 \to 5$ & $D^6(X^6) = 720$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hed\'en's Edit~3 (Non-Uniqueness of Liftings) and Edit~2 (The \texorpdfstring{$\OO(\SL_2)$}{O(SL2)} Question)}
+
+In the original post~\cite{mo124897}, Hed\'en initially claimed that a $D$-invariant subalgebra $B \subseteq A$ is uniquely determined by $\gr_D(B)$, and later added Edit~3 retracting that claim. In fact, once the kernel $A_0 = \ker D$ is strictly larger than $\C$ (which begins in Krull dimension~$2$), non-uniqueness occurs immediately via translation by a non-constant kernel element:
+
+\begin{proposition}[Non-Uniqueness of $D$-Invariant Liftings---Hed\'en's Edit~3]
+\label{prop:edit3}
+Let $A = \C[x, y]$ with locally nilpotent derivation $D = \partial/\partial y$ (so $A_0 = \C[x]$ and $A_i = \bigoplus_{k=0}^{i} \C[x]\,y^k$). Consider the two $\C$-subalgebras
+\[
+  B_1 := \C[y], \qquad B_2 := \C[y + x].
+\]
+Then $B_1$ and $B_2$ are distinct $D$-invariant $\C$-subalgebras of $A$ ($y + x \in B_2 \setminus B_1$), yet $\gr_D(B_1) = \gr_D(B_2)$ as graded subalgebras of $\gr_D(\C[x,y]) \cong \C[x][s]$.
+\end{proposition}
+
+\begin{proof}
+Since $D(y) = 1 \in B_1$ and $D(y + x) = 1 \in B_2$, both $B_1$ and $B_2$ are $D$-invariant (by the Leibniz rule, $D(p(y)) = p'(y) \in B_1$ and $D(p(y+x)) = p'(y+x) \in B_2$). Clearly $y + x \notin \C[y]$, so $B_1 \neq B_2$. For every $n \ge 0$, the binomial expansion gives
+\[
+  (y + x)^n - y^n \;=\; \sum_{k=0}^{n-1} \binom{n}{k} x^{n-k} y^k \;\in\; A_{n-1} = \ker(D^n).
+\]
+Consequently, $B_1 \cap A_n = \operatorname{span}_{\C}\{1, y, \dots, y^n\}$ and $B_2 \cap A_n = \operatorname{span}_{\C}\{1, y+x, \dots, (y+x)^n\}$ have the exact same sum with $A_{n-1}$:
+\[
+  (B_1 \cap A_n) + A_{n-1} \;=\; \C\,y^n + A_{n-1} \;=\; \C\,(y+x)^n + A_{n-1} \;=\; (B_2 \cap A_n) + A_{n-1}.
+\]
+Hence $\gr_D(B_1) = \gr_D(B_2) = \C \oplus \bigoplus_{n=1}^{\infty} \C\,\overline{y^n}$ inside $\gr_D(\C[x,y])$.
+\end{proof}
+
+Finally, in Edit~2 of~\cite{mo124897}, Hed\'en observed that for any $D$-invariant subalgebra $B \subseteq A$ with $B_n = B \cap A_n$, the subspaces $\mathfrak{b}_n := D^n(B_n) \subseteq B_0$ form a decreasing chain of ideals of $B_0$ satisfying $\mathfrak{b}_n \mathfrak{b}_m \subseteq \mathfrak{b}_{n+m}$, and the map $b + B_{n-1} \mapsto \frac{D^n(b)}{n!} s^n$ embeds $\gr_D(B)$ into the polynomial ring $B_0[s]$ as
+\[
+  \gr_D(B) \;\cong\; B_0 \;\oplus\; \bigoplus_{n=1}^{\infty} \mathfrak{b}_n s^n \;\hookrightarrow\; B_0[s].
+\]
+In this normalization, $\gr(D)$ acts as $\frac{d}{ds}$ on $B_0[s]$, so the decreasing condition $\mathfrak{b}_{n+1} \subseteq \mathfrak{b}_n$ is \emph{precisely} $\gr(D)$-invariance! Hed\'en's primary motivating example is the coordinate ring of $\SL_2$,
+\[
+  A \;=\; \OO(\SL_2) \;=\; \C[x, y, u, v]/(xv - yu - 1),
+\]
+equipped with the locally nilpotent derivation $D(x) = D(y) = 0$, $D(u) = x$, $D(v) = y$. Because $D(xv - yu - 1) = xy - yx = 0$, $D$ descends cleanly to $\OO(\SL_2)$ (geometric translation along the $\Ga$-fibers of the principal bundle $\SL_2 \to \Aaff^2_*$), and for every $a + b = n$ we have $D^n(u^a v^b) = n!\,x^a y^b \in A_0 = \C[x,y]$, producing the Rees-type associated graded algebra $\gr_D(\OO(\SL_2)) \cong \C[x,y] \oplus \bigoplus_{n=1}^{\infty} (x,y)^n s^n$. Notice how sharply this separates the two questions: on $(\C[X], d/dX)$, every $\gr(D)$-stable graded subalgebra \emph{does} lift (Proposition~\ref{prop:classify}(3)), whereas for non-trivial $\Ga$-bundles such as $\OO(\SL_2)$, characterizing which $\gr(D)$-stable ideal chains $\mathfrak{b}_n \subseteq (x,y)^n$ lift to $D$-invariant subalgebras $B \subseteq \OO(\SL_2)$ (and hence to affine extensions of $\SL_2 \to \Aaff^2_*$~\cite{heden2016affine}) remains a genuinely subtle geometric problem outside the scope of \code{OMA.S_mo_124897.main}.
+
+\section{Declaration Traceability, Independent Verification, and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Lean~4 Declaration Traceability and Kernel Hygiene}
+
+Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical definition, lemma, and theorem of Sections~\ref{sec:counterexample}--\ref{sec:disproof} to its exact Lean~4 declaration and line span in \code{lean/mo-124897.lean}. The two verified Lean~4 source files have the following exact metrics and cryptographic SHA-256 checksums:
+\begin{itemize}
+  \item \code{lean/mo-124897.lean}: $201$ lines, $8{,}533$ bytes, $8$ theorems/lemmas ($7$ lemmas + $1$ theorem), $2$ definitions, $0$ instances;\\
+        SHA-256: \tcode{e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51}.
+  \item \code{lean/OMAStatements/S_mo_124897.lean}: $59$ lines, $3{,}211$ bytes, $1$ theorem, $5$ definitions;\\
+        SHA-256: \tcode{d2542b6e21a1d5a284e236b8a1da39032f48e6df9c00d5140208f06f9d15933c}.
+\end{itemize}
+Static hygiene verification confirms zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}) and exact type-level negation against \code{OMA.S_mo_124897.main} via \code{type_of\%}. Upstream Lean~\code{v4.33.1} kernel checking (\code{lefttosolve2/open-math-agents} \code{tools/check.sh}) recorded verdict \code{accepted} with standard axioms $\{\code{propext},\allowbreak\,\code{Classical.choice},\allowbreak\,\code{Quot.sound}\}$ only.
+
+\begin{table}[t]
+\centering
+\caption{Complete Lean~4 declaration traceability table mapping every mathematical component to its exact declaration and line range in \code{lean/mo-124897.lean} ($201$ lines, $10$ total declarations).}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Mathematical Component & Lean~4 Declaration & Kind & Line(s) \\
+\midrule
+Derivation $D = d/dX$ on $\C[X]$ & \tcode{derivDer} & \tcode{def} & L7--L12 \\
+Endomorphism power vs.\ iterate bridge & \tcode{pow_apply_eq_iterate} & \tcode{lemma} & L14--L19 \\
+Degree-descent annihilation $D^{[k]}(f) = 0$ & \tcode{derivDer_iter_natDegree_zero} & \tcode{lemma} & L21--L42 \\
+Local nilpotency of $D = d/dX$ & \tcode{isLocallyNilpotent_derivDer} & \tcode{lemma} & L44--L45 \\
+Leibniz induction $D^k(ab) = 0$ ($i+j < k$) & \tcode{deriv_pow_mul_zero} & \tcode{lemma} & L47--L82 \\
+Multiplicative filtration $A_i \cdot A_j \subseteq A_{i+j}$ & \tcode{filt_mul_mem} & \tcode{lemma} & L84--L88 \\
+Filtration monotonicity $A_{i-1} \le A_i$ & \tcode{filtPrev_le_filt} & \tcode{lemma} & L90--L96 \\
+Even-degree preimage family $S_i$ & \tcode{evenSub} & \tcode{def} & L98--L99 \\
+Graded subalgebra validity of $\C[X^2]$ & \tcode{isGradedSubalgebra_evenSub} & \tcode{lemma} & L101--L151 \\
+Main disproof ($2 = D^2(X^2) = 0$) & \tcode{OMA.disproof} & \tcode{theorem} & L155--L201 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Exact-Arithmetic Python Verification}
+
+To provide dual verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} implements standalone univariate and multivariate exact rational polynomial arithmetic using Python~3's \code{fractions.Fraction} standard library, completing all checks in under $1\text{ s}$ (results archived in \code{reports/verification_report.json}):
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} exact SHA-256 digests, line/byte/declaration counts ($201$ lines, $8{,}533$ bytes, $8$ theorems/lemmas, $2$ definitions, $0$ instances), zero forbidden tokens, and exact \code{OMA.disproof} signature.
+  \item \textbf{Derivation and filtration invariants:} exact $\Q$-linearity ($662$ checks) and Leibniz rule $D(fg) = f D(g) + g D(f)$ across all $6{,}561$ ordered pairs from $81$ polynomials ($\deg \le 3$, coefficients in $\{-1,0,1\}$); sharp local nilpotency index $\deg(f)+1$ across all $81$ polynomials; exact factorial identities $D^i(X^i) = i!$ and filtration boundaries $A_{i-1} \subsetneq A_i$ up to degree $12$; and multiplicative closure $A_i \cdot A_j \subseteq A_{i+j}$ across $2{,}025$ monomial pairs.
+  \item \textbf{Even-degree graded subalgebra and obstruction:} nestedness and quotient dimensions $\dim(S_i/A_{i-1}) \in \{0,1\}$ through degree $10$; multiplicative closure $S_i \cdot S_j \subseteq S_{i+j}$ across $3{,}481$ polynomial pairs spanning all four parity combinations ($1{,}225$ even-even, $840$ even-odd, $840$ odd-even, $576$ odd-odd); and direct obstruction verification across $121$ rational decompositions $X^2 = b + r$ ($r = c_0 + c_1 X$ with $c_0, c_1 \in \{-5/2,\dots,5/2\}$), confirming $D(b) \in A_1 \setminus A_0$, $D^2(b) = 2$, $D^2(r) = 0$, and $D^2(X^2) = 2 \neq 0$.
+  \item \textbf{Landscape and Hed\'en remarks:} exhaustive classification of all $37$ distinct submonoids generated in $\{1,\dots,8\}$ ($2$ liftable, $35$ non-liftable, minimal obstruction degree $2$); exact bivariate verification of Proposition~\ref{prop:edit3} ($B_1 = \Q[y]$ vs.\ $B_2 = \Q[y+x]$) through degree $6$; and exact $4$-variable verification of Hed\'en's $\OO(\SL_2)$ derivation ($D(xv - yu - 1) = 0$ and $D^n(u^a v^b) = n!\,x^a y^b$ across all $10$ monomials of degree $0 \le n \le 3$).
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+Before publication, \code{scripts/02_prior_art_audit.py} directly queried six primary APIs and repositories (archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} on commit \code{29f946d4efca}, \code{statements/mo-124897.lean} is present, \code{proofs/mo-124897.lean} is absent, and the live pending-PR queue reports zero competing submissions.
+  \item \textbf{MathOverflow primary API:} confirmed Question~124897 was posted by Isac Hed\'en on 2013-03-18 and had $0$ posted answers as of December~2026 (only comments by Allen Knutson, Paul Levy, Binai, and Isac Hed\'en).
+  \item \textbf{Scholarly databases:} Zenodo and arXiv queries returned zero existing formal proofs or preprints addressing \code{mo-124897}; OpenAlex and Crossref independently verified all $9$ DOI-bearing references in our bibliography~\cite{heden2016affine,freudenburg2017algebraic,vandenessen2000polynomial,makarlimanov1996hypersurface,daigle1998locally,dubouloz2007additive,chitayat2024locally,moura2021lean4,mathlib2020lean}, alongside classical works of Rentschler~\cite{rentschler1968operations} and Nowicki~\cite{nowicki1994polynomial}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 disproof \code{lean/mo-124897.lean} and the companion verification, prior-art audit, and typesetting pipeline were developed with AI-assisted formalization and auditing workflows. Mathematical soundness does not depend on any heuristic or language model: every logical step of Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical and algebraic claim in this manuscript is independently cross-checked by deterministic Python arithmetic (\code{scripts/01_verify_artifact.py}) and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank Isac Hed\'en for posing MathOverflow Question~124897~\cite{mo124897} and illuminating the geometry of principal $\Ga$-bundles~\cite{heden2016affine}, Allen Knutson and Paul Levy for their insightful comments on the original MathOverflow thread, \code{@thomasfredrickson} for formalizing \code{OMA.S_mo_124897.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for maintaining the \code{Derivation} and \code{Polynomial} libraries.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

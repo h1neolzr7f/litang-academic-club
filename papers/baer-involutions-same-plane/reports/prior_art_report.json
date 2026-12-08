@@ -1,0 +1,157 @@
+{
+  "generated_at_utc": "2026-12-03T07:00:10Z",
+  "problem_id": "mo-433260",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"Baer involutions\" \"Hall plane\"",
+      "doi": "10.5281/zenodo.23319576",
+      "title": "QuantumFluids: a machine-checked Lean 4 library of quantum-fluid structure, applied to published neutron-scattering work",
+      "publication_date": "2026-10-12",
+      "creators": [
+        "Callens, Xavier"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-433260",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Baer subplanes",
+      "year": 2003,
+      "doi": "https://doi.org/10.1215/ijm/1258488168",
+      "authors": [
+        "Helmut Salzmann"
+      ]
+    },
+    {
+      "title": "Baer Subplanes in Finite Projective and Affine Planes",
+      "year": 1972,
+      "doi": "https://doi.org/10.4153/cjm-1972-011-4",
+      "authors": [
+        "Judita Cofman"
+      ]
+    },
+    {
+      "title": "On Finite Line Transitive Affine Planes Whose Collineation Groups Contain no Baer Involutions",
+      "year": 1975,
+      "doi": "https://doi.org/10.4153/cjm-1975-027-0",
+      "authors": [
+        "Terry Czerwinski"
+      ]
+    },
+    {
+      "title": "A characterization of the Hall planes of odd order",
+      "year": 1972,
+      "doi": "https://doi.org/10.1017/s000497270004466x",
+      "authors": [
+        "P. B. Kirkpatrick"
+      ]
+    },
+    {
+      "title": "Subplanes of order 3 and maximal arcs in projective planes of order 12",
+      "year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23609618",
+      "authors": [
+        "Tejasvi Singh Tomar"
+      ]
+    },
+    {
+      "title": "The Hall plane of order 9-revisited",
+      "year": 2008,
+      "doi": "https://doi.org/10.1285/i15900932v28n1p105",
+      "authors": [
+        "Mauro Biliotti",
+        "Vikram Jha",
+        "Johnson, Norman L.",
+        "Alessandro Montinaro"
+      ]
+    }
+  ]
+}

@@ -26,8 +26,8 @@
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `e6476038f469217fc8b653d86bfbf7aac814a1ac584104f9eccc47fef2639af1`)
 - Scope Audit: Theorem 1.1 proves exact optimality (K=8) and zero-regularity pointwise uniqueness of φ₂ (matching lower bound on Fin 2, zero continuity/measurability assumptions). Global Ball extension (2√2, 8√2/π) and continuous L₁(Ω,μ) Markov cotype 2 (6× anchor weight at C²≤32 real; 512/π²+ε and 52 complex) are improved explicit upper bounds complementary to Assaf Naor (arXiv:2609.07564) and OpenAI Math (Oct 2026). Remark 1.4 transparently notes trivial nearest-neighbor gives 2 < 4/√3 for k=1 alone, so (16/3)L² matters strictly for simultaneous multi-point (k≥2) extension. Verified by Lean 4.34.1 + Rust nanoda_bin (109.16s) and independent GitHub Actions CI.
 - Proof Technique: 3-line SOS proof of K=8 for piecewise-quadratic φ₂ + square-root-free finite telescoping proof of zero-regularity lower bound K≥8 and pointwise uniqueness φ≡φ₂ on [0,1]; boundary-potential recycling in Ball's excursion martingale (anchor weight 1→3) and Markov resolvent sum (anchor weight 1→6 at C²=32); inverse-geometric upper-window averaging (G(2/(t+2)) ≤ 2W_t); and Grünbaum–Rutovitz M-gon complex tight frames achieving asymptotic 4/π distortion.
-- DOI: https://doi.org/10.5281/zenodo.24833486 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24833486 | PDF Mirror: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/releases/download/v1.1.0/sharp-ball-l1-cotype-lean-v1.1.0.pdf
-- GitHub: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean | Independent Lean CI: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24833486 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24833486 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/sharp-ball-l1-cotype-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/sharp-ball-l1-cotype-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/sharp-ball-l1-cotype-lean/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem variational_flat_potential_optimal_lower_bound ...
@@ -47,8 +47,8 @@ theorem Lp1_complex_markov_cotype_two_52 ...
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `dd1e3fdd80137c1bac58db83b21d55cc0a0a25d387665c7997f6f0733e55f274`)
 - Scope Audit: All 5 headline theorems are 100% unconditional in pure Mathlib (zero custom TCB defs, zero sorry, zero native_decide, standard axioms only), verified by both Lean 4.34.1 and Rust nanoda_bin in 293.7s.
 - Proof Technique: Zero-overhead finite-depth arbitrary-graph Lieb–Robinson bound (eliminating time-ordered exponentials and redundant e^{W|t|}), original contour-free real-Gaussian Hastings clustering via odd commutator + real Fubini Gaussian-sinc duality, quantitative LSM/Affleck–Lieb via Casimir XY bound, and end-to-end AKLT ground-state uniqueness (dim ker = 1) + exponential clustering.
-- DOI: https://doi.org/10.5281/zenodo.24827264 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24827264 | PDF Mirror: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/releases/download/v1.0.0/main.pdf
-- GitHub: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean | Independent Lean CI: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24827264 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24827264 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/quantum-mass-gap-locality-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/quantum-mass-gap-locality-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/quantum-mass-gap-locality-lean/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem general_lieb_robinson_bound_pure ...
@@ -64,8 +64,8 @@ theorem aklt_periodic_unique_ground_state_and_exponential_clustering_pure ...
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `544b20cee777c393256bf840bbcf3b16fd5fbbdcebb0ef1d6580be13f213dd8b`)
 - Scope Audit: Theorems 1–4 (periodic AKLT gap >= 1/6, Knabe m=3, finite-dim Trotter spatial transfer positivity, Heisenberg energy bounds) are 100% unconditional; Theorem 5 (Haldane bootstrap gamma_L > 0.0057 for even L >= 60) assumes only the explicit two-point initialization S(60, 105/4) >= 7/8, T(120, 105/4) >= 7/8 (11.9x sharper, eliminating Appendix B). Verified by Lean 4.34.1 + Rust nanoda_bin in 155.2s.
 - Proof Technique: Pure-kernel 4-site open AKLT gap >= 4/9 via Klein-four spin parity + spatial reversal + small-integer Cholesky SOS certificates (zero native_decide), Cartesian Pauli VBS ground state, finite-dimensional Lie-Trotter space-time swap eliminating infinite-dim measure spaces, and asymmetric coupled tail invariant cutting quadratic constant from C=5 to K=2.11.
-- DOI: https://doi.org/10.5281/zenodo.24818007 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24818007 | PDF Mirror: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/releases/download/v1.0.0/main.pdf
-- GitHub: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean | Independent Lean CI: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24818007 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24818007 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/haldane-aklt-spectral-gap-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/haldane-aklt-spectral-gap-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/haldane-aklt-spectral-gap-lean/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem aklt_periodic_uniform_spectral_gap_pure ...
@@ -81,8 +81,8 @@ theorem pure_spin1_heisenberg_haldane_gap_sharpened_pure ...
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `24413816dcff3f5afd0429a6784778aa66f356e265cafbb99808a5593b5a2f06`)
 - Scope Audit: All 5 theorems in Challenge.lean import only Mathlib (0 custom defs, 0 sorry, 0 native_decide), holding for arbitrary real inner product spaces H (even non-separable) and arbitrary measure spaces (Omega, mu). Dual-kernel verified in 96.0s.
 - Proof Technique: Direct Neumann excursion-martingale + exact Hilbert Dirichlet minimization + finite-dimensional Hahn-Banach + Tychonoff compactness; reusable HasCutDecomp E abstraction covering discrete lp 1 and continuous MeasureTheory.Lp 1 mu.
-- DOI: https://doi.org/10.5281/zenodo.24815209 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24815209 | PDF Mirror: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/releases/download/v1.0.0/main.pdf
-- GitHub: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean | Independent Lean CI: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24815209 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24815209 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hilbert-l1-lipschitz-extension-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/hilbert-l1-lipschitz-extension-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hilbert-l1-lipschitz-extension-lean/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem ball_extension_hilbert_to_l1_real ...
@@ -98,8 +98,8 @@ theorem Lp1_complex_markov_cotype_two ...
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `81df47ef43ab5391f24c3c46b738ea6861e07dc30598065eee56909ac5f2b6be`)
 - Scope Audit: All 3 headline theorems are 100% unconditional in pure Mathlib (0 custom defs, 0 sorry, 0 Dvoretzky axioms); compact obstruction holds in every infinite-dimensional real Hilbert space H with doubling constant <= 2,484^2 = 6,170,256. Dual-kernel verified in 113.2s.
 - Proof Technique: Completely replaces 2D Rademacher/Lebesgue differentiation and Fubini slicing with exact continuous-edge rectangle slopes and fine finite-grid telescoping, scale ratio 64 with 6x6 base cells (doubling 2,484), and Gram-Schmidt isometric cluster assembly with Tychonoff compactness.
-- DOI: https://doi.org/10.5281/zenodo.24813579 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24813579 | PDF Mirror: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/releases/download/v1.0.0/lang-plaut-doubling-hilbert-lean-v1.0.0.pdf
-- GitHub: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean | Independent Lean CI: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/lang-plaut-doubling-hilbert-lean/blob/main/reports/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24813579 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24813579 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/lang-plaut-doubling-hilbert-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/lang-plaut-doubling-hilbert-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/lang-plaut-doubling-hilbert-lean/reports/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem lang_plaut_l2_verbatim ...
@@ -113,8 +113,8 @@ theorem lang_plaut_compact_hilbert ...
 - Pure-Mathlib TCB: `Challenge.lean` (SHA-256: `fdfc1ccb2223d178eab2c49243a4a45dd10443180fa9f519419df2d29cb9f320`)
 - Scope Audit: All 4 theorems in Challenge.lean import only Mathlib (0 custom defs, 0 sorry, 0 native_decide), certifying both verbatim constants (3024 / 6048) and sharpened constants (1944 / 3888) for arbitrary index type iota and arbitrary non-reversible stationary Markov chains. Dual-kernel verified in 62.6s.
 - Proof Technique: Sharpened zero-integral quartic flat potential bound (81 vs 108), sharper geometric-to-Cesaro comparison (24*W vs 28*W), finite cut decomposition on lp (fun _ : iota => R) 1, and measure-free algebraic martingale telescoping with coordinatewise expected 3-sample median.
-- DOI: https://doi.org/10.5281/zenodo.24811658 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24811658 | PDF Mirror: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/releases/download/v1.0.0/l1-markov-cotype-two-lean-v1.0.0.pdf
-- GitHub: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean | Independent Lean CI: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/actions/workflows/lean_ci.yml | Palomar Audit: https://github.com/h1neolzr7f/l1-markov-cotype-two-lean/blob/main/palomar_audit.json
+- DOI: https://doi.org/10.5281/zenodo.24811658 | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/24811658 | PDF Mirror: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/l1-markov-cotype-two-lean/paper/main.pdf
+- GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/l1-markov-cotype-two-lean | Monorepo CI: https://github.com/h1neolzr7f/litang-academic-club/actions/workflows/verify-catalog.yml | Palomar Audit: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/l1-markov-cotype-two-lean/palomar_audit.json
 - Headline Declarations:
 ```lean
 theorem theorem_1_2_l1_real ...
@@ -131,8 +131,8 @@ theorem metric_markov_cotype_two_l1_complex_sharp ...
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_514640.lean` by @joce
 - Scope / Deviations Audit: Exact match to MathOverflow #514640. Establishes both dim <= 10 (explicit 10-word distance-3 resolving set) and dim >= 10 (275 canonical acyclic profiles / 7,066-token certificate).
 - Proof Technique: Explicit 10-word resolving set certified via a balanced BST; lower bound via base-5 fiber linearization, a special-fiber acyclicity theorem, S_4 x S_9 canonicalization to 275 profiles, and a 7,066-token kernel-checked refutation tree.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/hamming-h46-metric-dimension/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/hamming-h46-metric-dimension/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24770116 | GitHub: https://github.com/h1neolzr7f/hamming-h46-metric-dimension | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186434
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hamming-h46-metric-dimension/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hamming-h46-metric-dimension/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24770116 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/hamming-h46-metric-dimension | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186434
 - Proof SHA-256: `aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee` | Frozen Statement SHA-256: `76ce9816f97752e117f78bbd55e347c74b4f751522e112770233a99454e02082`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -146,8 +146,8 @@ theorem main : IsLeast {k : ℕ | ∃ S : Finset Word, S.card = k ∧ Resolves S
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_474314.lean` by @saphitv
 - Scope / Deviations Audit: Refutes the formalized disjunction (SevenConnected G \/ G.minDegree = 7 -> G.Colorable 5) via the minDegree = 7 branch using a 48-vertex, 177-edge straight-line 1-planar graph with chi(G) = 6 and kappa(G) = 3; the stronger 7-vertex-connected question remains open.
 - Proof Technique: Bridges two nested copies of the 24-vertex 7-regular augmented rhombicuboctahedron with a K_6 clique on exact integer coordinates, verified 1-planar and non-5-colorable inside Lean 4.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24770135 | GitHub: https://github.com/h1neolzr7f/five-colorable-1-planar-graphs | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185569
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/five-colorable-1-planar-graphs/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/five-colorable-1-planar-graphs/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24770135 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/five-colorable-1-planar-graphs | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185569
 - Proof SHA-256: `200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4` | Frozen Statement SHA-256: `a7f1edb1e01cabfd167c93be07492c7e04d5842c4462076ab2982f79cd80af24`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -162,8 +162,8 @@ theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_497814.lean` by lefttosolve2/open-math-agents benchmark
 - Scope / Deviations Audit: Exact match to MathOverflow #497814 for all n >= 0 and nonempty admissible sequences I in the mod-2 Steenrod algebra.
 - Proof Technique: Formalizes mod-2 Adem relations, Bullett-Macdonald generating-function identities, and Serre-Cartan admissible basis linear independence from scratch in Lean 4.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/steenrod-adem-tail-index/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/steenrod-adem-tail-index/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24770151 | GitHub: https://github.com/h1neolzr7f/steenrod-adem-tail-index | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185735
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/steenrod-adem-tail-index/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/steenrod-adem-tail-index/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24770151 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/steenrod-adem-tail-index | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185735
 - Proof SHA-256: `8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8` | Frozen Statement SHA-256: `4306357898b156bbceeae4ded47978db92afc915b5ae22bba3a81aa43d954b46`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -181,8 +181,8 @@ theorem main : ∀ (n : ℕ) (I : List ℕ) (support : Finset (List ℕ)),
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_499500.lean` by @AndrewG179
 - Scope / Deviations Audit: Exact match to the commutativity-forcing half (set A) of MathOverflow #499500; the dual question for set B is outside OMA.S_mo_499500.main and remains open.
 - Proof Technique: Constructs noncommutative prime-characteristic rings via free associative algebras F_p<a,b> with shortlex leading-term transcendence and 1-pebble bisimulation against Z/pZ.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24772986 | GitHub: https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185312
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/ring-commutativity-one-variable-sentence/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/ring-commutativity-one-variable-sentence/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24772986 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/ring-commutativity-one-variable-sentence | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185312
 - Proof SHA-256: `02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d` | Frozen Statement SHA-256: `ea047eb23a658de46fce5a40b58fbfda8cc3465977f6ff75301f70c932edf1df`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -199,8 +199,8 @@ theorem main :
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_156682.lean` by @huddster2000
 - Scope / Deviations Audit: Exact match to MathOverflow #156682 for finite simple groups.
 - Proof Technique: Proves simplicity of SL_5(F_17) = PSL_5(F_17) from scratch and exhibits diagonal order-8 element diag(2,2,8,9,16) realizing the asymmetric 7-class fusion pattern.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24772427 | GitHub: https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185363
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/cyclic-order8-fusion-pattern/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/cyclic-order8-fusion-pattern/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24772427 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/cyclic-order8-fusion-pattern | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185363
 - Proof SHA-256: `845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0` | Frozen Statement SHA-256: `d12aad5d35ba2c172fc5330024de1f36456c8f5b02a98c6ab10b28c36151f8e0`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -217,8 +217,8 @@ theorem main :
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_110769.lean` by @strickvl
 - Scope / Deviations Audit: Matches the 5-part formalized benchmark specification OMA.S_mo_110769.main (combining finite-bucket obstructions at n=32, m=840/1024 with a general asymptotic lower bound in m and t). Does not claim a single universal closed-form optimal constant for all (n,m) beyond those 5 formalized clauses.
 - Proof Technique: Combines biased Boolean Fourier analysis, Gram-matrix positive-semidefinite obstructions, and modular arithmetic (840-item obstruction) in 2,843 lines of Lean 4.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/balanced-bucket-permutations/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/balanced-bucket-permutations/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24770129 | GitHub: https://github.com/h1neolzr7f/balanced-bucket-permutations | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186381
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/balanced-bucket-permutations/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/balanced-bucket-permutations/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24770129 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/balanced-bucket-permutations | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186381
 - Proof SHA-256: `bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92` | Frozen Statement SHA-256: `422bf50939ae82ad29874e3a9ef159544c07deb8b34009dee3990ee51abbeaa2`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -244,8 +244,8 @@ theorem main :
 - Third-Party Frozen Statement: `lean/OMAStatements/S_oeis_a205532.lean` by @rantech-za
 - Scope / Deviations Audit: Exact match to Hasler's shift conjecture A205532(n) = A102295(n+1) for all n > 4 (0-indexed k >= 4).
 - Proof Technique: Proves Frobenius collapse in quadratic quotient rings F_p[x]/(x^2 +- yx + 1) and classifies least quadratic nonresidues via Jacobi symbols, with finite verification up to p = 1009.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/oeis-a205532-prime-records/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/oeis-a205532-prime-records/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24771318 | GitHub: https://github.com/h1neolzr7f/oeis-a205532-prime-records | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185689
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/oeis-a205532-prime-records/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/oeis-a205532-prime-records/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24771318 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/oeis-a205532-prime-records | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185689
 - Proof SHA-256: `9d47ab0fab86b1cd52095c6586121c401e5b8102fcd064f6230d66e547475d44` | Frozen Statement SHA-256: `36bf8f8262325286ba5aff956058b587946ff8af35a30afa90fea034128ee5eb`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -259,8 +259,8 @@ theorem main : ∀ k : ℕ, 4 ≤ k → Nat.nth IsRecord k = Nat.nth IsA102295 (
 - Third-Party Frozen Statement: `lean/OMAStatements/S_oeis_a172470.lean` by @hulkholden
 - Scope / Deviations Audit: Exact match to Crowley's three-gap conjecture for A172468/A172470 using the OEIS floor and half-integer rounding conventions.
 - Proof Technique: Establishes monotone step bounds on Im W_n(-ln(2)/2) combined with unimodular Farey approximation of 1/ln(2) to lock all gaps into {9, 52, 61}.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/oeis-a172470-three-gaps/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/oeis-a172470-three-gaps/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24772525 | GitHub: https://github.com/h1neolzr7f/oeis-a172470-three-gaps | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185470
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/oeis-a172470-three-gaps/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/oeis-a172470-three-gaps/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24772525 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/oeis-a172470-three-gaps | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/185470
 - Proof SHA-256: `cbf887dab8e21c5c226ef3a2cb13d11c87b4b932fe1c0da90b8a6b6aa9a5bed4` | Frozen Statement SHA-256: `177c4e82a8126282b2c21af97c1de3f2c74d14f55993d325fa58ac68e0db78fc`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -277,8 +277,8 @@ theorem main : ∀ n : ℕ, 1 ≤ n →
 - Third-Party Frozen Statement: `lean/OMAStatements/S_mo_375886.lean` by Sudharsan Rajendiran
 - Scope / Deviations Audit: Exact match to MathOverflow #375886 (convergence of z_n to a limit L with Re(L) = 1/2). Largest Lean 4 proof in the archive (5,234 lines).
 - Proof Technique: Self-contained complex interval arithmetic, certified Euler-Maclaurin remainder bounds, argument-principle isolation of the first zeta zero rho_1, and dominant-singularity asymptotics.
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/riemann-zeta-aitken-limit/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24770165 | GitHub: https://github.com/h1neolzr7f/riemann-zeta-aitken-limit | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186443
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/riemann-zeta-aitken-limit/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/riemann-zeta-aitken-limit/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24770165 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/riemann-zeta-aitken-limit | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/186443
 - Proof SHA-256: `6b051700a5ee7de359d9e5517b6a2be3155f536c3e228355905f656b9b3681d7` | Frozen Statement SHA-256: `ad54f5fe06ffdc63913b714957b6495cd49c79a78882b6d0fded91796edb06f7`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -293,8 +293,8 @@ theorem main :
 - Third-Party Frozen Statement: `lean/OMAStatements/S_oeis_a035319.lean` by lefttosolve2/open-math-agents benchmark
 - Scope / Deviations Audit: Exact match to OEIS A035319 for all genus n >= 0.
 - Proof Technique: Purely combinatorial mechanization of the iterated Chapuy 3-cycle slicing/gluing bijection with well-founded loops and explicit two-sided inverses (3,344 lines, 116 lemmas).
-- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/actions/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier/blob/main/DEVIATIONS.md
-- DOI: https://doi.org/10.5281/zenodo.24771374 | GitHub: https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/184754
+- Live Lean 4 Kernel CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/one-face-orientable-maps-harer-zagier/.github/workflows/lean-verify.yml | DEVIATIONS.md: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/one-face-orientable-maps-harer-zagier/DEVIATIONS.md
+- DOI: https://doi.org/10.5281/zenodo.24771374 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/one-face-orientable-maps-harer-zagier | Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/184754
 - Proof SHA-256: `8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9` | Frozen Statement SHA-256: `7aa0790d39ee04d70c2c3033312900bf36fbf84a79a343dcc5da88ddacd031ca`
 - Frozen Lean 4 Main Theorem:
 ```lean
@@ -310,99 +310,99 @@ theorem main :
 1. [mo-430056] (proof, 2042L Lean, 10p) A Formally Verified Elementary Proof of Jordan-Curve Separation for Complements of Open Disk Unions on the 2-Sphere
    - Source Status: MathOverflow topology question (elementary mechanization avoiding algebraic topology) | Author: Sudharsan Rajendiran
    - Scope Audit: Exact match to MathOverflow #430056 for finite unions of closed topological disks on S^2.
-   - DOI: https://doi.org/10.5281/zenodo.24770666 | GitHub: https://github.com/h1neolzr7f/sphere-disk-complement-jordan | CI: https://github.com/h1neolzr7f/sphere-disk-complement-jordan/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24770666 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/sphere-disk-complement-jordan | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/sphere-disk-complement-jordan/.github/workflows/lean-verify.yml
 2. [mo-297137] (proof, 1621L Lean, 9p) Extremal Minimum Angles in Planar Point Sets and Regular Polygon Uniqueness: A Formally Verified Lean 4 Proof
    - Source Status: Classical discrete geometry result (MO #297137 Q1; 2D case well-known) | Author: @max-otc
    - Scope Audit: Exact match to Q1 (planar n-point sets) of MathOverflow #297137; higher-dimensional Q2 is outside scope.
-   - DOI: https://doi.org/10.5281/zenodo.24770708 | GitHub: https://github.com/h1neolzr7f/planar-point-sets-minimum-angle | CI: https://github.com/h1neolzr7f/planar-point-sets-minimum-angle/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24770708 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/planar-point-sets-minimum-angle | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/planar-point-sets-minimum-angle/.github/workflows/lean-verify.yml
 3. [mo-339700] (proof, 1532L Lean, 11p) Continuum Many Pairwise Non-Isomorphic Interval-Isomorphic Lattices on omega: A Formally Verified Lean 4 Proof via Priestley Duality
    - Source Status: MathOverflow answered; complete Zorn-free Lean 4 mechanization | Author: Sudharsan Rajendiran
    - Scope Audit: Exact match to MathOverflow #339700, proving the stronger bounded distributive lattice version.
-   - DOI: https://doi.org/10.5281/zenodo.24771352 | GitHub: https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices | CI: https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24771352 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/interval-isomorphic-countable-lattices | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/interval-isomorphic-countable-lattices/.github/workflows/lean-verify.yml
 4. [mo-467022] (proof, 1200L Lean, 10p) An Elementary, Formally Verified Anti-Concentration Inequality for Polynomials on the Unit Sphere
    - Source Status: MathOverflow answered (Carbery-Wright / spherical Remez literature) | Author: Sudharsan Rajendiran
    - Scope Audit: Exact match to MathOverflow #467022 with explicit dimension-free exponent c = 1/(10 max(d,1)).
-   - DOI: https://doi.org/10.5281/zenodo.24770660 | GitHub: https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration | CI: https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24770660 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/sphere-polynomial-anticoncentration | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/sphere-polynomial-anticoncentration/.github/workflows/lean-verify.yml
 5. [mo-173212] (proof, 1109L Lean, 11p) Joint Asymptotics of an Alternating Circular Multiple Integral: A Formally Verified Lean 4 Proof
    - Source Status: MathOverflow comment sketch (fedja); fully rigorous Lean 4 proof | Author: Sudharsan Rajendiran
    - Scope Audit: Exact match to MathOverflow #173212 for even m >= 4 as (a,b) -> (0,-1).
-   - DOI: https://doi.org/10.5281/zenodo.24771324 | GitHub: https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics | CI: https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24771324 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/circular-multiple-integral-asymptotics | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/circular-multiple-integral-asymptotics/.github/workflows/lean-verify.yml
 6. [mo-131310] (proof, 1107L Lean, 10p) Formally Verified Asymptotic Local Edge Connectivity of Two Fixed Vertices in Erdős–Rényi Random Graphs
    - Source Status: MathOverflow answered; non-asymptotic Lean 4 mechanization | Author: @strickvl
    - Scope Audit: Exact match to OMA.S_mo_131310.main for Erdos-Renyi G(n,p) local edge connectivity.
-   - DOI: https://doi.org/10.5281/zenodo.24770554 | GitHub: https://github.com/h1neolzr7f/random-graph-local-edge-connectivity | CI: https://github.com/h1neolzr7f/random-graph-local-edge-connectivity/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24770554 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/random-graph-local-edge-connectivity | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/random-graph-local-edge-connectivity/.github/workflows/lean-verify.yml
 7. [mo-443843] (disproof, 996L Lean, 11p) A Formally Verified Disproof of the Direct Summand Conjecture for Restrictions to Maximal Unipotent Lie Subalgebras
    - Source Status: MathOverflow negative answer noted in comments (Qixian Zhao); complete formal disproof | Author: @Aryan-Poonacha
    - Scope Audit: Exact match to MathOverflow #443843.
-   - DOI: https://doi.org/10.5281/zenodo.24771425 | GitHub: https://github.com/h1neolzr7f/unipotent-restriction-direct-summands | CI: https://github.com/h1neolzr7f/unipotent-restriction-direct-summands/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24771425 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/unipotent-restriction-direct-summands | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/unipotent-restriction-direct-summands/.github/workflows/lean-verify.yml
 8. [mo-423475] (proof, 740L Lean, 11p) Every Positive-Dimensional Smooth Manifold Admits a Map to R^2 with Nowhere-Vanishing Differential: A Sard-Free Pigeonhole Proof in Lean 4
    - Source Status: Classical consequence of Thom transversality; Sard-free elementary Lean 4 proof | Author: Sudharsan Rajendiran
    - Scope Audit: Exact match to MathOverflow #423475 for positive-dimensional smooth manifolds without boundary.
-   - DOI: https://doi.org/10.5281/zenodo.24772477 | GitHub: https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2 | CI: https://github.com/h1neolzr7f/manifold-nonvanishing-differential-r2/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24772477 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/manifold-nonvanishing-differential-r2 | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/manifold-nonvanishing-differential-r2/.github/workflows/lean-verify.yml
 9. [mo-433260] (proof, 664L Lean, 11p) Distinct Baer Involutions Fixing the Same Subplane: A Formally Verified Construction via the Hall Plane of Order 9
    - Source Status: Known finite projective geometry construction (Hall plane of order 9); explicit Lean 4 mechanization | Author: @Aryan-Poonacha
    - Scope Audit: Exact match to MathOverflow #433260.
-   - DOI: https://doi.org/10.5281/zenodo.24772468 | GitHub: https://github.com/h1neolzr7f/baer-involutions-same-plane | CI: https://github.com/h1neolzr7f/baer-involutions-same-plane/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24772468 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/baer-involutions-same-plane | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/baer-involutions-same-plane/.github/workflows/lean-verify.yml
 10. [mo-281713] (proof, 390L Lean, 11p) Two-Sided Multiplicative Loewner-Order Comparison for Truncated Matrix Neumann Series
    - Source Status: MathOverflow unanswered with comment heuristic (RaphaelB4); rigorous formalization | Author: @marcusbuffett
    - Scope Audit: Exact match to OMA.S_mo_281713.main for PSD matrices with ||A||_2, ||B||_2 < 1.
-   - DOI: https://doi.org/10.5281/zenodo.24773003 | GitHub: https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner | CI: https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773003 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/matrix-neumann-partial-sum-loewner | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/matrix-neumann-partial-sum-loewner/.github/workflows/lean-verify.yml
 11. [mo-447546] (disproof, 378L Lean, 11p) A Formally Verified Counterexample to Local Fiber Weak Homotopy Equivalence for Proper Maps Between Locally Weakly Contractible Spaces
    - Source Status: MathOverflow topology counterexample formalized in Lean 4 | Author: @AndrewG179
    - Scope Audit: Exact match to OMA.S_mo_447546.main.
-   - DOI: https://doi.org/10.5281/zenodo.24772992 | GitHub: https://github.com/h1neolzr7f/locally-weakly-contractible-disproof | CI: https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24772992 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/locally-weakly-contractible-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/locally-weakly-contractible-disproof/.github/workflows/lean-verify.yml
 12. [mo-143065] (proof, 361L Lean, 10p) Formally Verified Non-Optimality of Minimal-Remainder Euclidean Division in Z[(1+sqrt(-11))/2]
    - Source Status: Known algebraic number theory phenomenon in Z[(1+sqrt(-11))/2]; formal Lean 4 verification | Author: formalized by @fabiengrilleau
    - Scope Audit: Exact match to OMA.S_mo_143065.main (fixed witness pair A = -3+4w, B = -5+2w); broader Motzkin question noted in Scope.
-   - DOI: https://doi.org/10.5281/zenodo.24773040 | GitHub: https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal | CI: https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773040 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/euclidean-algorithm-minimal-remainder-nonoptimal | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/euclidean-algorithm-minimal-remainder-nonoptimal/.github/workflows/lean-verify.yml
 13. [mo-415983] (proof, 325L Lean, 11p) A Formally Verified Vertex Upper Bound for Diagonal Sections of the Hypercube
    - Source Status: Combinatorial polytope upper bound formalized in Lean 4 | Author: lefttosolve2/open-math-agents benchmark
    - Scope Audit: Exact match to OMA.S_mo_415983.main.
-   - DOI: https://doi.org/10.5281/zenodo.24772868 | GitHub: https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices | CI: https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24772868 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/hypercube-diagonal-section-vertices | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hypercube-diagonal-section-vertices/.github/workflows/lean-verify.yml
 14. [mo-484164] (proof, 250L Lean, 11p) Formally Verified Orbit Transitivity and Non-Finiteness for Laurent Polynomial Zeros Under Torus Scaling
    - Source Status: MathOverflow unanswered elementary algebra question; formal Lean 4 proof | Author: lefttosolve2/open-math-agents benchmark
    - Scope Audit: Exact match to OMA.S_mo_484164.main for bivariate Laurent polynomials.
-   - DOI: https://doi.org/10.5281/zenodo.24773607 | GitHub: https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness | CI: https://github.com/h1neolzr7f/laurent-torus-orbit-finiteness/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773607 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/laurent-torus-orbit-finiteness | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/laurent-torus-orbit-finiteness/.github/workflows/lean-verify.yml
 
 ## Tier 3: Literal-Statement Disproofs, Textbook Errata & Technical Notes (13 Papers)
 HONESTY NOTICE: These entries refute literal benchmark formalizations (some differing from original forum intent, explicitly marked SCOPE CAVEAT), document textbook errata, or verify narrow algorithmic/conditional lemmas.
 
 1. [mo-138495] (disproof, 1247L Lean, 11p) A Formally Verified Disproof of the Disjoint Formalization of Monsky's Question on Trace-Zero Mod-Two Power Series (OMA.S_mo_138495)
    - Scope Audit: SCOPE CAVEAT: Refutes OMA.S_mo_138495.main (which enforces disjoint C+ and C- without 0 mod N) at N=3 via g = G_3 F^2; does NOT refute Paul Monsky's inclusive convention.
-   - DOI: https://doi.org/10.5281/zenodo.24772407 | GitHub: https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series | CI: https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24772407 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/monsky-trace-zero-mod2-power-series | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/monsky-trace-zero-mod2-power-series/.github/workflows/lean-verify.yml
 2. [mo-261580] (disproof, 304L Lean, 11p) Marginals and Strict Ordering Do Not Determine the Difference Law of Hypoexponential Random Variables: A Formally Verified Lean 4 Disproof
    - Scope Audit: Exact match to OMA.S_mo_261580.main; refutes uniqueness of difference law from marginals and Y < X.
-   - DOI: https://doi.org/10.5281/zenodo.24773559 | GitHub: https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof | CI: https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773559 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/hypoexponential-difference-law-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/hypoexponential-difference-law-disproof/.github/workflows/lean-verify.yml
 3. [mo-182129] (disproof, 279L Lean, 11p) Formally Verified Counterexample to Detecting Real-Analyticity of Differential Forms by Low-Dimensional Pullbacks
    - Scope Audit: Exact match to OMA.S_mo_182129.main.
-   - DOI: https://doi.org/10.5281/zenodo.24773567 | GitHub: https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof | CI: https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773567 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/differential-form-smoothness-pullbacks-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/differential-form-smoothness-pullbacks-disproof/.github/workflows/lean-verify.yml
 4. [mo-124897] (disproof, 201L Lean, 11p) Formally Verified Non-Liftability of Graded Subalgebras of gr_D(A) for Locally Nilpotent Derivations
    - Scope Audit: Refutes the literal universal lifting statement in OMA.S_mo_124897.main via C[X^2] in C[X].
-   - DOI: https://doi.org/10.5281/zenodo.24773488 | GitHub: https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof | CI: https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773488 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/graded-subalgebra-lnd-lifting-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/graded-subalgebra-lnd-lifting-disproof/.github/workflows/lean-verify.yml
 5. [mo-331407] (proof, 192L Lean, 11p) Formally Verified Explicit Two-Stage Leibniz-Rule Bound for Higher Derivatives of (1-u)^n ln(1-u)/(1-ut)^{n+1}
    - Scope Audit: Exact match to OMA.S_mo_331407.main (explicit Leibniz-rule upper bound).
-   - DOI: https://doi.org/10.5281/zenodo.24773498 | GitHub: https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound | CI: https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24773498 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/iterated-leibniz-log-rational-bound | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/iterated-leibniz-log-rational-bound/.github/workflows/lean-verify.yml
 6. [mo-271194] (proof, 166L Lean, 11p) Formally Verified Finiteness of Non-Degenerate Projective Zero-Divisor Points of Algebraic Linear Recurrences
    - Scope Audit: SCOPE CAVEAT: Assumes the Skolem-Mahler-Lech covering theorem as an input hypothesis in OMA.S_mo_271194.main and formalizes the Vandermonde elimination step.
-   - DOI: https://doi.org/10.5281/zenodo.24774180 | GitHub: https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective | CI: https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774180 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/skolem-mahler-lech-nondegenerate-projective | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/skolem-mahler-lech-nondegenerate-projective/.github/workflows/lean-verify.yml
 7. [mo-441514] (disproof, 157L Lean, 11p) Formally Verified Non-Free Polynomial Monad with a Nontrivial Quine Transformation
    - Scope Audit: Refutes the literal natural-section freeness statement OMA.S_mo_441514.main using a Boolean-OR writer monad.
-   - DOI: https://doi.org/10.5281/zenodo.24774307 | GitHub: https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof | CI: https://github.com/h1neolzr7f/polynomial-functor-free-monad-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774307 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/polynomial-functor-free-monad-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/polynomial-functor-free-monad-disproof/.github/workflows/lean-verify.yml
 8. [mo-92533] (disproof, 127L Lean, 11p) Nowhere-Vanishing Fourier Transform Is Not Necessary for L1 Translate-Approximation of Radial Averages: A Formally Verified Disproof in Lean 4
    - Scope Audit: SCOPE CAVEAT: Refutes OMA.S_mo_92533.main at n = 1 using indicator 1_{[0,1]} where SO(1) is trivial (higher-dimensional ball indicators also refute it).
-   - DOI: https://doi.org/10.5281/zenodo.24774195 | GitHub: https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof | CI: https://github.com/h1neolzr7f/radial-average-l1-fourier-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774195 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/radial-average-l1-fourier-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/radial-average-l1-fourier-disproof/.github/workflows/lean-verify.yml
 9. [mo-480706] (proof, 126L Lean, 11p) Exact Enumeration and Structure of Corner-to-Corner Grid Hamiltonian Paths: A Formally Verified Recursive Equivalence in Lean 4
    - Scope Audit: SCOPE CAVEAT: Proves equivalence between corner-to-corner grid Hamiltonian paths and the recursive continuation count; closed-form/asymptotic constant remains open.
-   - DOI: https://doi.org/10.5281/zenodo.24774118 | GitHub: https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths | CI: https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774118 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/grid-hamiltonian-corner-paths | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/grid-hamiltonian-corner-paths/.github/workflows/lean-verify.yml
 10. [mo-499696] (disproof, 124L Lean, 11p) Formally Verified Disproof of Global Constructibility in General Quasi-Compact Spaces (Görtz–Wedhorn Exercise 10.28(a))
    - Scope Audit: Refutes OMA.S_mo_499696.main using (0,1] inside compact [0,1] (missing Noetherian/spectral hypothesis).
-   - DOI: https://doi.org/10.5281/zenodo.24774373 | GitHub: https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof | CI: https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774373 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/constructible-vs-globally-constructible-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/constructible-vs-globally-constructible-disproof/.github/workflows/lean-verify.yml
 11. [mo-26365] (disproof, 110L Lean, 11p) Globally Convergent Jacobi Iteration Can Diverge Under Orthant Projection: A Formally Verified Disproof
    - Scope Audit: SCOPE CAVEAT: Refutes OMA.S_mo_26365.main (Projected Jacobi without symmetry/PD assumptions) via a 3x3 nilpotent matrix; differs from the original MO Projected Gauss-Seidel context.
-   - DOI: https://doi.org/10.5281/zenodo.24774645 | GitHub: https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence | CI: https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774645 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/projected-jacobi-iteration-divergence | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/projected-jacobi-iteration-divergence/.github/workflows/lean-verify.yml
 12. [mo-460923] (disproof, 105L Lean, 11p) The Identity Does Not Minimize SL_n(R) Symmetric-Space Displacement: A Formally Verified Disproof in Lean 4
    - Scope Audit: Exact match to OMA.S_mo_460923.main.
-   - DOI: https://doi.org/10.5281/zenodo.24774524 | GitHub: https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof | CI: https://github.com/h1neolzr7f/symmetric-space-sl-displacement-disproof/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774524 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/symmetric-space-sl-displacement-disproof | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/symmetric-space-sl-displacement-disproof/.github/workflows/lean-verify.yml
 13. [mo-368779] (proof, 82L Lean, 11p) Formally Verified Directed-Graph Reachability and Maximum Interaction Count Under Asymmetric Separation
    - Scope Audit: Verifies soundness and optimality of the finite search procedure in OMA.S_mo_368779.main.
-   - DOI: https://doi.org/10.5281/zenodo.24774528 | GitHub: https://github.com/h1neolzr7f/directed-graph-reachability-interactions | CI: https://github.com/h1neolzr7f/directed-graph-reachability-interactions/actions/workflows/lean-verify.yml
+   - DOI: https://doi.org/10.5281/zenodo.24774528 | GitHub: https://github.com/h1neolzr7f/litang-academic-club/tree/main/papers/directed-graph-reachability-interactions | CI: https://github.com/h1neolzr7f/litang-academic-club/blob/main/papers/directed-graph-reachability-interactions/.github/workflows/lean-verify.yml

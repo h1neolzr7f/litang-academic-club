@@ -1,0 +1,146 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (279)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (12{,}109)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (33)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}130)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (5)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (6)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Abbrev count (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total declaration count (13)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Rational homogeneity checks (2{,}541)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Direction pairs tested (2{,}304)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Non-additive direction pairs (2{,}036)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Optimal Lipschitz squared (27/16)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Gradient grid samples (120{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Curves verified (26)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact series order (12)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (13 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Bunke, @romechenko, Boman, Kriegl-Michor, Kurdyka, Bierstone-Milman, and WithTop ENat diagnostic",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5219782
+      }
+    }
+  }
+}

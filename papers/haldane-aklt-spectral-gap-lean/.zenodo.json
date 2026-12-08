@@ -1,0 +1,78 @@
+{
+  "title": "Dual-Kernel Verified Spectral Gaps of Periodic Spin-1 Quantum Chains: Unconditional AKLT Gap (>= 1/6), Finite-Dimensional Trotter Spatial Transfer, and a 12x Sharper Asymmetric Haldane Purity Bootstrap",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-04",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present three original, self-contained, dual-kernel formally verified Lean 4.34.1 + Mathlib breakthroughs on uniform spectral gaps (quantum many-body mass gaps) of one-dimensional periodic spin-1 quantum spin chains, verified end-to-end by both Lean 4.34.1 and the independent Rust <code>nanoda_bin</code> kernel with zero <code>sorry</code>, zero <code>native_decide</code>, and standard axioms only:</p><p><strong>(1) World's first unconditional, dual-kernel verified uniform spectral gap of the periodic spin-1 AKLT chain (<code>gamma_L &gt;= 1/6</code> for ALL <code>L &gt;= 4</code>):</strong> We formalize Knabe's (1988) general <code>m = 3</code> periodic projection gap theorem (<code>H_L^2 &gt;= ((3*gamma_3 - 1)/2) H_L</code>), prove the exact 4-site open AKLT gap <code>gamma_3 &gt;= 4/9</code> in the pure Lean kernel via Klein-four parity decomposition, spatial reversal splitting, 1D VBS kernel elimination, and small-integer Cholesky + diagonal-dominance SOS certificates (max entry &lt;= 56,008), and construct the exact Cartesian Pauli VBS/MPS ground state <code>psi_L(x) = Tr(sigma_{x_0} ... sigma_{x_{L-1}})</code> with <code>psi_L != 0</code> and <code>H_L^AKLT psi_L = 0</code> for all <code>L &gt;= 2</code>.</p><p><strong>(2) 100% original finite-dimensional Trotterization proof of spatial transfer positivity for ALL real-factorizable spin chains:</strong> Completely eliminating infinite-dimensional path-space measure theory (<code>L^2(Omega_b, mu)</code>), Hilbert-Schmidt integral operators, and trace-class spectral theory, we prove the exact finite-dimensional algebraic space-time swap <code>Tr((K_even(r, eps) K_odd(r, eps))^M) = Tr((T_M T_M^T)^r) = sum_i mu_i(M)^r</code> (<code>mu_i(M) &gt;= 0</code>) for ANY nearest-neighbor spin chain <code>-h = sum_{alpha=1}^d A_alpha tensor A_alpha</code> (<code>A_alpha in M_q(R)</code>), and pass <code>M -&gt; infinity</code> via self-contained finite-dimensional Lie-Trotter convergence to establish all four spatial-moment purity and Holder interpolation inequalities unconditionally—instantiated directly for the exact periodic spin-1 Heisenberg chain <code>H_L = sum S_j . S_{j+1}</code>.</p><p><strong>(3) 11.9x sharper Asymmetric Double-Purity Haldane Bootstrap (eliminating Appendix B):</strong> Combining a factor-of-2 sharper purity-to-gap inequality <code>w_1/w_0 &lt;= (1-T)/(2 T^2)</code> with an original asymmetric coupled tail invariant <code>(p_k &lt;= U_k, q_k &lt;= (1/20) U_k)</code> that cuts the asymptotic quadratic constant from <code>C = 5</code> to <code>K = 2.11</code>, we prove strictly unique ground state and uniform spectral gap <code>gamma_L &gt; 57/10000 = 0.0057</code> for EVERY even <code>L &gt;= 60</code> from the single first initialization <code>S(60, 105/4) &gt;= 7/8, T(120, 105/4) &gt;= 7/8</code> alone—11.90x sharper than the September 2026 preprint's <code>L &gt;= 60</code> bound (<code>0.000479</code>) and 49.2% sharper than its asymptotic <code>L &gt;= 2304</code> bound (<code>0.003821</code>), completely eliminating its Appendix B <code>3^12</code> matrix-exponential table. We also formalize Lemma 2.2's uniform spin-1 Heisenberg energy bounds <code>-(3L/2) I &lt;= H_L &lt;= L I</code> for all <code>L &gt;= 4</code>.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Haldane gap",
+    "AKLT model",
+    "Knabe method",
+    "spectral gap",
+    "quantum spin chains",
+    "Trotterization",
+    "spatial transfer matrix",
+    "matrix product states",
+    "Lean 4",
+    "formal verification",
+    "dual-kernel verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Built with AI assistance and verified end-to-end by both Lean 4.34.1 and the independent Rust nanoda_bin kernel via comparator."
+}

@@ -1,0 +1,219 @@
+{
+  "generated_at_utc": "2026-12-03T06:10:16Z",
+  "problem_id": "mo-443843",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.19580703",
+      "title": "Global Semisimple Quantum Monodromy from Coordinate-Free Renormalized Tail Orbits:\\ Universal-Cover Closure, Braid-Group Descent, and Finite-Cover Recovery",
+      "publication_date": "2026-04-14",
+      "creators": [
+        "Mohammad Abu-Ghuwaleh"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.24771080",
+      "title": "Sun's Determinant Problem Admits Odd–Even Submatrices With Large Permanents and Identity Summands: OEIS A071524: An identity summand in a large-permanent submatrix",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "Yu, Yi"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.19580701",
+      "title": "Local Semisimple Givental--Teleman Reconstruction from Coordinate-Free Renormalized Tail Orbits:\\ Isomonodromic Tau Functions, Quantized \\(R\\)-Matrices, and Finite-Window Descendant Recovery",
+      "publication_date": "2026-04-14",
+      "creators": [
+        "Mohammad Abu-Ghuwaleh"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.23957573",
+      "title": "A negative answer to Question 31 (section 2.2.5, page 24, arXiv:2610.22248v1): special linear obstructions for evolution algebras",
+      "publication_date": "2026-11-04",
+      "creators": [
+        "Ma, Haobo",
+        "Zhang, Wenlin"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.19580707",
+      "title": "Non-Semisimple Quantum Continuation from Coordinate-Free Renormalized Tail Orbits:\\ Logarithmic TEP Closure, Nilpotent Wall-Crossing, and Finite-Chamber Recovery",
+      "publication_date": "2026-04-14",
+      "creators": [
+        "Mohammad Abu-Ghuwaleh"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.18765043",
+      "title": "Spectral Depth from Type A Decomposition Matrices: Adjugate Constraints, Period Sheaves, and the IndCoh Bridge",
+      "publication_date": "2026-02-25",
+      "creators": [
+        "Eltgroth, Matthew"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.18870251",
+      "title": "The Quasi-Koszul Endomorphism Complex and Non-Semisimple Enhancement of Modular Spectral Langlands",
+      "publication_date": "2026-03-05",
+      "creators": [
+        "Eltgroth, Matthew"
+      ]
+    },
+    {
+      "query": "\"maximal unipotent\" \"direct summand\" \"semisimple\"",
+      "doi": "10.5281/zenodo.18907236",
+      "title": "Non-Semisimple Arithmetic TQFT: A Cobordism Functor from Arithmetic Topology to Defect-Sector Quantum Invariants",
+      "publication_date": "2026-03-08",
+      "creators": [
+        "Eltgroth, Matthew"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-443843",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Centralizers of unipotent elements in semisimple algebraic groups",
+      "year": 1972,
+      "doi": "https://doi.org/10.1016/0021-8693(72)90052-x",
+      "authors": [
+        "Gordon Bradley Elkington"
+      ]
+    },
+    {
+      "title": "The Jacobson-Morozov theorem and complete reducibility of Lie subalgebras",
+      "year": 2017,
+      "doi": "https://doi.org/10.1112/plms.12067",
+      "authors": [
+        "David I. Stewart",
+        "Adam R. Thomas"
+      ]
+    },
+    {
+      "title": "SEMISIMPLE CYCLIC ELEMENTS IN SEMISIMPLE LIE ALGEBRAS",
+      "year": 2020,
+      "doi": "https://doi.org/10.1007/s00031-020-09568-2",
+      "authors": [
+        "A. G. Élashvili",
+        "Mamuka Jibladze",
+        "Victor Gershevich Kac"
+      ]
+    },
+    {
+      "title": "Classification of the maximal subalgebras of exceptional Lie algebras over fields of good characteristic",
+      "year": 2019,
+      "doi": "https://doi.org/10.1090/jams/926",
+      "authors": [
+        "Alexander A. Premet",
+        "David I. Stewart"
+      ]
+    },
+    {
+      "title": "Decomposition Varieties in Semisimple Lie Algebras",
+      "year": 1998,
+      "doi": "https://doi.org/10.4153/cjm-1998-048-6",
+      "authors": [
+        "Abraham Broer"
+      ]
+    },
+    {
+      "title": "The classification of the semisimple differential algebraic groups and the linear semisimple differential algebraic Lie algebras",
+      "year": 1989,
+      "doi": "https://doi.org/10.1016/0021-8693(89)90092-6",
+      "authors": [
+        "Phyllis Joan Cassidy"
+      ]
+    }
+  ]
+}

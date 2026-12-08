@@ -1,0 +1,380 @@
+{
+  "generated_at_utc": "2026-12-03T06:10:07Z",
+  "problem_id": "mo-173212",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.5281/zenodo.20034395",
+      "title": "SciLib Mathlib Knowledge Graph (asserted-only RDF dump)",
+      "publication_date": "2026-05-05",
+      "creators": [
+        "Khalov, Andrey P.",
+        "Ataeva, Olga M.",
+        "Tuchkova, Natalia P."
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.1038/scientificamerican04041885-7711asupp",
+      "title": "Simple Methods of Calculating Stresses in Girders",
+      "publication_date": "1885-04-04",
+      "creators": [
+        "Lean, Charles"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.1038/041060b0",
+      "title": "A Brilliant Meteor",
+      "publication_date": "1889-11-21",
+      "creators": [
+        "Lean, W.-M. Scarnell"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.1080/14786441808652031",
+      "title": "XXX. On the temperature of the mines in Cornwall",
+      "publication_date": "1818-09-01",
+      "creators": [
+        "Lean, Thomas"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" \"Lean\"",
+      "doi": "10.5281/zenodo.6259840",
+      "title": "COVRIN WP2 SARS-CoV-2 Characterisation Deliverable D2.3.2 Report on pathology per species and investigative toolboxes",
+      "publication_date": "2022-02-24",
+      "creators": [
+        "Lean, Fabian"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.23448804",
+      "title": "Supporting Numerical Data and Reproducibility Files for a Caputo Reaction–Diffusion Epidemic System",
+      "publication_date": "2026-10-18",
+      "creators": [
+        "Atil, Abdelmadjid"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.23682719",
+      "title": "SECOND-ORDER RENEWAL ASYMPTOTICS FOR HEAVY-TAILED LIFETIME DISTRIBUTIONS: A LAPLACE-TAUBERIAN APPROACH",
+      "publication_date": "2026-08-31",
+      "creators": [
+        "Zayniddinova, Dinara"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.24717338",
+      "title": "Sharp Mesoscopic Edge Asymptotics for the Cumulative Farey Large-Sieve Matrix",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Daniyarov, Alan"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.8036497",
+      "title": "dprodanov/sirnumer: Asymptotics added",
+      "publication_date": "2023-06-14",
+      "creators": [
+        "Dimiter Prodanov"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.24346389",
+      "title": "Bernstein positivity degrees: interior expansions and endpoint transitions",
+      "publication_date": "2026-11-18",
+      "creators": [
+        "Xu, Zihuan"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.4716362",
+      "title": "zmoitier/Asymptotic_metacavity: Initial release",
+      "publication_date": "2021-04-23",
+      "creators": [
+        "Carvalho Camille",
+        "Zoïs Moitier"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.17903647",
+      "title": "A Numerical Analytic Resolution of a Hidden Asymptotic Branch in an Oscillatory Integral",
+      "publication_date": "2025-12-11",
+      "creators": [
+        "Ziad, T. A."
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.12811612",
+      "title": "Replication package for: \"Sparse network asymptotics for logistic regression under possible misspecification\"",
+      "publication_date": "2024-07-24",
+      "creators": [
+        "Graham, Bryan"
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.1080/03605309108820765",
+      "title": "On long time asymptotics of the vlasov—poisson—boltzmann equation",
+      "publication_date": "1991-01-01",
+      "creators": [
+        "Desvillettes, L.",
+        "Dolbeault, J."
+      ]
+    },
+    {
+      "query": "\"circular multiple integral\" asymptotics",
+      "doi": "10.5281/zenodo.56783",
+      "title": "Intermediate Asymptotics in L1 for General Nonlinear Diffusion Equations",
+      "publication_date": "2002-01-01",
+      "creators": [
+        "Biler, P.",
+        "Dolbeault, J.",
+        "Esteban, M. J."
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.16486113",
+      "title": "An unusual agglutinating foraminifer from the Upper Cretaceous of England",
+      "publication_date": "1973",
+      "creators": [
+        "Adams, C. G. (Charles Geoffrey)",
+        "Knight, R H",
+        "Hodgkinson, R L"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    },
+    {
+      "query": "mo-173212",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Asymptotic analysis of multiple integrals : beyond the classical beta-ensembles",
+      "year": 2024,
+      "doi": "https://doi.org/10.70675/34942196zf3d8z4c08z9b4czd19bb583ea73",
+      "authors": [
+        "Charlie Dworaczek Guera"
+      ]
+    },
+    {
+      "title": "Asymptotic Error Analysis of a Quadrature Method for Integral Equations with Green's Function Kernels",
+      "year": 2000,
+      "doi": "https://doi.org/10.1216/jiea/1020282235",
+      "authors": [
+        "William F. Ford",
+        "James A. Pennline",
+        "Yuesheng Xu",
+        "Yunhe Zhao"
+      ]
+    },
+    {
+      "title": "Asymptotic enumeration via singularity analysis",
+      "year": 2003,
+      "doi": null,
+      "authors": [
+        "Manuel E. Lladser"
+      ]
+    },
+    {
+      "title": "Asymptotics for a Determinant with a Confluent Hypergeometric Kernel",
+      "year": 2010,
+      "doi": "https://doi.org/10.1093/imrn/rnq150",
+      "authors": [
+        "Percy A. Deift",
+        "Igor V. Krasovsky",
+        "J. Vasilevska"
+      ]
+    },
+    {
+      "title": "On integral equations of the first kind with logarithmic kernels",
+      "year": 1988,
+      "doi": "https://doi.org/10.1216/jie-1988-1-4-549",
+      "authors": [
+        "Yi Yan",
+        "Ian H. Sloan"
+      ]
+    },
+    {
+      "title": "Numerical-asymptotic boundary integral methods in high-frequency acoustic scattering",
+      "year": 2012,
+      "doi": "https://doi.org/10.1017/s0962492912000037",
+      "authors": [
+        "Simon N. Chandler‐Wilde",
+        "Ivan G. Graham",
+        "Stephen Herbert Langdon",
+        "Euan A. Spence"
+      ]
+    },
+    {
+      "title": "Uniform Asymptotics of Toeplitz Determinants with Fisher–Hartwig Singularities",
+      "year": 2021,
+      "doi": "https://doi.org/10.1007/s00220-021-03943-0",
+      "authors": [
+        "Benjamin Fahs"
+      ]
+    },
+    {
+      "title": "The Three‐Dimensional Neumann Green's Function for General Surfaces: Singular Asymptotics and Boundary Integral Methods",
+      "year": 2026,
+      "doi": "https://doi.org/10.1111/sapm.70338",
+      "authors": [
+        "Alan E. Lindsay",
+        "Andrew J. Bernoff",
+        "Tristan Goodwill",
+        "Jeremy G. Hoskins"
+      ]
+    }
+  ]
+}

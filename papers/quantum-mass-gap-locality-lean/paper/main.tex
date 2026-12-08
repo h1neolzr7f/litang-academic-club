@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.84in,bottom=0.84in,left=0.98in,right=0.98in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Unconditional Dual-Kernel Verified Quantum Many-Body Locality,\\ Mass-Gap Exponential Clustering, and the\\ Haldane--Lieb--Schultz--Mattis Dichotomy in Lean~4}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean}{\code{github.com/h1neolzr7f/quantum-mass-gap-locality-lean}}
+}
+
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a $100\%$ unconditional, self-contained, dual-kernel formally verified Lean~4.34.1 + Mathlib framework establishing the foundational locality, mass-gap exponential clustering, and half-integer spin gaplessness theorems of quantum many-body physics, with all five pure-Mathlib headline theorems independently checked by both the Lean~4.34.1 kernel and the independent Rust \code{nanoda\_bin} kernel (zero external hypotheses, zero \code{sorry}, zero \code{native\_decide}, standard axioms only).
+First, via a self-contained first-order unitary-derivation norm integral inequality (eliminating time-ordered exponentials), we prove a \emph{zero-overhead finite-depth graph Lieb--Robinson bound} for any finite-dimensional Hermitian Hamiltonian $H = \sum_{j \in J} h_j$ on an arbitrary finite commutation graph $(J, N)$ in any spatial dimension: commuting observables at graph distance $R$ satisfy $\|[\tau_t(A), B]\|_\op \le 2\|A\|_\op \|B\|_\op (W_A/W) (W|t|)^{R+1}/(R+1)!$, completely removing the redundant $e^{W|t|}$ factor of standard textbook expansions and sharpening the light-cone velocity to $v_{\mathrm{LR}} = e^\mu W$.
+Second, we introduce a \emph{contour-free real-Gaussian proof of Hastings' Exponential Clustering Theorem} ($\text{Mass Gap } \gamma > 0 \implies \text{Exponential Decay of Ground-State Correlations}$), replacing complex contour integrals, poles, principal values, and distributions with the odd commutator $f(t)-f(-t) = -2i\sum_k (c_k+d_k)\sin(\omega_k t)$, disjoint commutation $\Cov_\Omega(A,B) = \frac{1}{2}\sum_k (c_k+d_k)$, real Fubini Gaussian-sinc duality, and the two-line tail bound $\xi^2 \ge \omega^2 + (\xi-\omega)^2$, yielding an explicit closed-form inverse correlation length $\xi^{-1} = \mu\gamma/(2e^\mu W + \gamma)$.
+Third, we formalize the quantitative \emph{Lieb--Schultz--Mattis} (1961) and \emph{Affleck--Lieb} (1986) half-integer spin gaplessness theorems without any a priori ground-state symmetry hypothesis: for every half-integer spin $S = m + \tfrac{1}{2}$ (even local dimension $q = 2m+2$), every even ring length $L \ge 2$, and every XXZ anisotropy $\Delta \in \R$, $E_1(L) - E_0(L) \le L\big(S(S+1)-\tfrac{1}{4}\big)(1-\cos(2\pi/L)) \le 2\pi^2\big(S(S+1)-\tfrac{1}{4}\big)/L$, specializing at $S = \tfrac{1}{2}$ to $E_1(L) - E_0(L) \le \pi^2/L$.
+Fourth, we prove exact $1$-dimensionality ($\dim \ker H_L^{\mathrm{AKLT}} = 1$) of the periodic spin-$1$ AKLT ground state for all $L \ge 4$ via Pauli-matrix VBS induction and couple it with our dual-kernel verified uniform gap $\gamma_L \ge 1/6$~\cite{LitangAKLT2026} to establish $100\%$ unconditional exponential clustering of all connected ground-state correlations of the periodic spin-$1$ AKLT chain—formally certifying both halves of Haldane's 1983 Nobel-prize dichotomy inside a single pure-Mathlib library.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lieb--Robinson bound; Hastings exponential clustering; Lieb--Schultz--Mattis theorem; Affleck--Lieb theorem; Haldane conjecture; AKLT model; Quantum many-body mass gap; Lean~4; Dual-kernel verification.\\
+\noindent\textbf{MSC 2020:} 82B10 (Primary); 81P15, 47A75, 46L60, 68V15 (Secondary).
+
+\section{Introduction and Five Unconditional Headline Theorems}
+\label{sec:intro}
+
+The relation between a strictly positive spectral gap (mass gap), relativistic or emergent locality, and exponential decay of ground-state correlations lies at the mathematical core of both constructive quantum field theory—most notably the Clay Millennium Prize Problem on Yang--Mills existence and mass gap~\cite{JaffeWitten2000}—and quantum many-body physics. On quantum lattices of arbitrary dimension, three cornerstone theorems govern this architecture:
+\begin{enumerate}
+  \item \textbf{Emergent Microcausality (Lieb--Robinson 1972~\cite{LiebRobinson1972}):} Local unitary dynamics $\tau_t(A) = e^{itH} A e^{-itH}$ of any short-range quantum Hamiltonian propagates information inside an effective linear light cone with finite group velocity $v_{\mathrm{LR}}$ independent of total system volume.
+  \item \textbf{Mass Gap $\implies$ Exponential Clustering (Hastings 2004~\cite{Hastings2004}, Hastings--Koma 2006~\cite{HastingsKoma2006}, Nachtergaele--Sims 2006~\cite{NachtergaeleSims2006}):} Whenever a local Hamiltonian has a unique ground state $|\Omega\rangle$ separated by a uniform spectral gap $\gamma > 0$, every connected correlation function $|\langle \Omega, AB \Omega\rangle - \langle \Omega, A\Omega\rangle\langle\Omega, B\Omega\rangle|$ of commuting observables decays exponentially in their graph separation.
+  \item \textbf{Topological Gap Obstruction (Lieb--Schultz--Mattis 1961~\cite{LiebSchultzMattis1961}, Affleck--Lieb 1986~\cite{AffleckLieb1986}):} In sharp contrast to integer-spin gapped phases (Haldane 1983~\cite{Haldane1983}, AKLT 1987~\cite{AKLT1987,AKLT1988}), every periodic half-integer spin-$S$ XXZ/Heisenberg antiferromagnetic chain of even length $L$ cannot support a unique gapped ground state, obeying $E_1(L) - E_0(L) = O(1/L)$.
+\end{enumerate}
+
+Despite their foundational status, no complete, pure-Mathlib, dual-kernel verified formalization of this entire trilogy—and its direct synthesis with the unconditional periodic spin-$1$ AKLT gap~\cite{LitangAKLT2026}—existed prior to this work. In this paper we supply five $100\%$ unconditional, zero-hypothesis, zero-\code{sorry}, zero-\code{native\_decide} theorems stated directly in pure Mathlib (\code{Challenge.lean}) and certified in a single pass by both Lean~4.34.1 and the independent Rust \code{nanoda\_bin} kernel.
+
+\begin{theorem}[Zero-Overhead Graph Lieb--Robinson Bound]\label{thm:lr}
+\mbox{}\\\textup{(Lean: \code{general\_lieb\_robinson\_bound\_pure}.)}
+Let $\iota, J$ be finite types, let $\mathcal{H} = \ell^2(\iota; \C)$, and let $H = \sum_{j \in J} h_j \in \mathcal{B}(\mathcal{H})$ be a sum of self-adjoint operators with commutation neighborhoods $N : J \to 2^J$ ($k \notin N(j) \implies [h_k, h_j] = 0$) and weighted degree $W > 0$ satisfying $\sum_{k \in N(j)} 2\|h_k\|_\op \le W$ for all $j \in J$. Suppose $A, B \in \mathcal{B}(\mathcal{H})$ satisfy $[A, B] = 0$, $[h_j, A] = 0$ for $j \notin S_A$, $[h_j, B] = 0$ for $j \notin S_B$, and there is a $1$-Lipschitz distance potential $\mathrm{dist} : J \to \N$ with $\mathrm{dist}(j) = 0$ on $S_B$, $\mathrm{dist}(j) \le \mathrm{dist}(k) + 1$ for $k \in N(j)$, and $\mathrm{dist}(j) \ge R$ on $S_A$. Setting $\tau_t(A) = e^{itH} A e^{-itH}$ and $W_A = \sum_{j \in S_A} 2\|h_j\|_\op$, for every $t \in \R$ and every $\mu \in \R$:
+\begin{align}
+  \big\|[\tau_t(A), B]\big\|_\op
+  &\;\le\; 2 \|A\|_\op \|B\|_\op \frac{W_A}{W} \frac{(W |t|)^{R+1}}{(R+1)!}, \label{eq:lr-fac}\\
+  \big\|[\tau_t(A), B]\big\|_\op
+  &\;\le\; 2 \|A\|_\op \|B\|_\op \frac{W_A}{W} \exp\!\big(e^\mu W |t| - \mu (R + 1)\big). \label{eq:lr-exp}
+\end{align}
+\end{theorem}
+
+\begin{theorem}[Contour-Free Hastings Exponential Clustering]\label{thm:hastings}
+\mbox{}\\\textup{(Lean: \code{hastings\_exponential\_clustering\_pure}.)}
+Under the hypotheses of Theorem~\ref{thm:lr}, suppose in addition that $\Omega \in \mathcal{H}$ satisfies $\|\Omega\| = 1$, $H\Omega = E_0 \Omega$, and there is a spectral gap $\gamma > 0$ such that $\operatorname{Re}\langle v, Hv\rangle \ge (E_0 + \gamma)\|v\|^2$ for every $v \perp \Omega$. Then for every $\mu > 0$:
+\begin{equation}\label{eq:hastings}
+\begin{aligned}
+  \big|\langle \Omega, A B \Omega\rangle - \langle \Omega, A \Omega\rangle \langle \Omega, B \Omega\rangle\big|
+  &\;\le\; \|A\|_\op \|B\|_\op \!\left(1 + \frac{2 W_A}{\pi W (R + 1)} + \frac{2e^\mu W + \gamma}{\pi \mu \gamma (R + 1)}\right)\\
+  &\qquad\times \exp\!\left(-\frac{\mu \gamma}{2e^\mu W + \gamma}(R + 1)\right).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Quantitative Lieb--Schultz--Mattis Spin-$1/2$ XXZ Theorem]\label{thm:lsm}
+\mbox{}\\\textup{(Lean: \code{lieb\_schultz\_mattis\_spin\_half\_xxz\_pure}.)}
+For every even ring length $L \ge 2$ and every anisotropy $\Delta \in \R$, let $H_L^{\mathrm{XXZ}}(\Delta) = \sum_{j=0}^{L-1}(S_j^x S_{j+1}^x + S_j^y S_{j+1}^y + \Delta S_j^z S_{j+1}^z)$ on $(\C^2)^{\otimes L}$ with periodic boundary conditions. Without any a priori symmetry hypothesis on the ground state, its two lowest eigenvalues satisfy
+\begin{equation}\label{eq:lsm}
+  E_1(L) - E_0(L) \;\le\; \frac{L}{2}\!\left(1 - \cos\frac{2\pi}{L}\right) \;\le\; \frac{\pi^2}{L}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Quantitative Affleck--Lieb Theorem for All Half-Integer Spins]\label{thm:al}
+\mbox{}\\\textup{(Lean: \code{affleck\_lieb\_half\_integer\_spin\_gapless\_pure}.)}
+For every integer $m \ge 0$ (even local dimension $q = 2m + 2$, half-integer spin $S = m + \tfrac{1}{2}$), every even $L \ge 2$, and every $\Delta \in \R$, the periodic spin-$S$ XXZ Hamiltonian $H_L^{(S)}(\Delta)$ on $(\C^q)^{\otimes L}$ satisfies
+\begin{equation}\label{eq:al}
+  E_1(L) - E_0(L) \;\le\; L\!\left(S(S+1) - \frac{1}{4}\right)\!\left(1 - \cos\frac{2\pi}{L}\right) \;\le\; \frac{2\pi^2\big(S(S+1) - \tfrac{1}{4}\big)}{L}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Unconditional Periodic Spin-$1$ AKLT Uniqueness \& Exponential Clustering]\label{thm:aklt-clust}
+\mbox{}\\\textup{(Lean: \code{aklt\_periodic\_unique\_ground\_state\_and\_exponential\_clustering\_pure}.)}
+For every periodic ring length $L \ge 4$, let $H_L^{\mathrm{AKLT}} = \sum_{j=0}^{L-1} P_{j, j+1}^{(2)}$ on $\mathcal{H}_L = \ell^2(\{0,1,2\}^L; \C)$. There exists a unit vector $\Omega_L \in \mathcal{H}_L$ (the normalized Cartesian Pauli VBS state $\psi_L(x) = \Tr(\sigma_{x_0}\cdots\sigma_{x_{L-1}})$) such that:
+\begin{enumerate}
+  \item $H_L^{\mathrm{AKLT}}\Omega_L = 0$ and $\ker(H_L^{\mathrm{AKLT}}) = \C \cdot \Omega_L$ (strict uniqueness, $\dim\ker = 1$);
+  \item $\operatorname{Re}\langle v, H_L^{\mathrm{AKLT}} v\rangle \ge \frac{1}{6}\|v\|^2$ for every $v \perp \Omega_L$ (uniform spectral gap $\gamma_L \ge 1/6$);
+  \item For every commuting pair $[A, B] = 0$ commuting with all bond projections outside $S_A, S_B \subseteq \Z/L\Z$ separated by ring-bond distance $R$, and every $\mu > 0$:
+  \begin{equation}\label{eq:aklt-clust}
+  \begin{aligned}
+    \big|\langle \Omega_L, A B \Omega_L\rangle - \langle \Omega_L, A\Omega_L\rangle\langle \Omega_L, B\Omega_L\rangle\big|
+    &\;\le\; \|A\|_\op \|B\|_\op \!\left(1 + \frac{|S_A|}{\pi(R+1)} + \frac{48e^\mu + 1}{\pi \mu (R+1)}\right)\\
+    &\qquad\times \exp\!\left(-\frac{\mu}{48e^\mu + 1}(R + 1)\right).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Model / Law} & \textbf{Spin / Dim.} & \textbf{Certified Spectral / Correlation Law} & \textbf{Status} \\
+\midrule
+Graph Lieb--Robinson & Any finite graph & $\|[\tau_t(A), B]\| \le 2\|A\|\|B\|(W_A/W)\frac{(W|t|)^{R+1}}{(R+1)!}$ & Uncond. \\
+Hastings Clustering & Any finite graph & $|\Cov_\Omega(A,B)| \le C(\mu,\gamma,W,S_A) e^{-\frac{\mu\gamma}{2e^\mu W + \gamma}(R+1)}$ & Uncond. \\
+Spin-$1/2$ XXZ / Heis. & $S = 1/2$, even $L \ge 2$ & $E_1(L) - E_0(L) \le \frac{L}{2}(1-\cos\frac{2\pi}{L}) \le \pi^2/L$ & Uncond. \\
+Half-integer XXZ & $S = m+\tfrac{1}{2}$, even $L \ge 2$ & $E_1(L) - E_0(L) \le 2\pi^2(S(S+1)-\tfrac{1}{4})/L$ & Uncond. \\
+Periodic Spin-$1$ AKLT & $S = 1$, all $L \ge 4$ & $\dim\ker = 1$, $\gamma_L \ge 1/6$, $|\Cov_{\Omega_L}(A,B)| \le C e^{-\frac{\mu(R+1)}{48e^\mu+1}}$ & Uncond. \\
+\bottomrule
+\end{tabular}
+\caption{Summary of all five $100\%$ unconditional, dual-kernel verified headline theorems.}
+\label{tab:summary}
+\end{table}
+
+\section{Zero-Overhead Finite-Depth Graph Lieb--Robinson Bound}
+\label{sec:lr}
+
+Standard presentations of Lieb--Robinson bounds~\cite{NachtergaeleSims2006,HastingsKoma2006} construct a time-ordered interaction-picture propagator $V(t)$ solving $V'(t) = -i D(t) V(t)$ and iterate an infinite Dyson series $\sum_{k \ge R+1} (W|t|)^k / k!$, picking up an extra factor $e^{W|t|}$ (or requiring Dyson series convergence). We eliminate \emph{both} time-ordered exponentials and the redundant $e^{W|t|}$ factor via two elementary observations.
+
+\begin{lemma}[Unitary-Derivation Norm Integral Inequality]\label{lem:unitary-deriv}
+Let $X, M, R : \R \to \mathcal{B}(\mathcal{H})$ satisfy $M(s)^* = M(s)$ for all $s \in \R$, $R$ continuous, and $X'(s) = i[M(s), X(s)] + R(s)$ for all $s \in \R$. Then for every $t \ge 0$,
+\[
+  \|X(t)\|_\op \;\le\; \|X(0)\|_\op + \int_0^t \|R(s)\|_\op \, ds.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\varepsilon > 0$ and define the continuous scalar function $\varphi(s) = \|X(s)\|_\op - \int_0^s \|R(u)\|_\op\,du - \varepsilon s$. Suppose for contradiction that $\varphi(t) > \varphi(0)$, and set $s_0 = \sup\{s \in [0, t] : \varphi(s) \le \varphi(0)\}$. By continuity, $0 \le s_0 < t$, $\varphi(s_0) = \varphi(0)$, and $\varphi(s) > \varphi(0)$ on $(s_0, t]$. Define $g(\delta) = e^{-i\delta M(s_0)} X(s_0 + \delta) e^{i\delta M(s_0)}$. Because $M(s_0)$ is self-adjoint, $e^{\pm i\delta M(s_0)}$ is unitary and $\|g(\delta)\|_\op = \|X(s_0 + \delta)\|_\op$. Differentiating at $\delta = 0$ cancels $i[M(s_0), X(s_0)]$ identically, yielding $g'(0) = R(s_0)$, so $\|X(s_0+\delta)\|_\op = \|g(\delta)\|_\op \le \|X(s_0)\|_\op + \delta\|R(s_0)\|_\op + (\varepsilon/3)\delta$ for all sufficiently small $\delta > 0$. Combining with $\int_{s_0}^{s_0+\delta}\|R(u)\|_\op\,du \ge \delta\|R(s_0)\|_\op - (\varepsilon/3)\delta$ gives $\varphi(s_0+\delta) < \varphi(s_0) = \varphi(0)$, contradiction. Letting $\varepsilon \to 0^+$ completes the proof.
+\end{proof}
+
+Applying the Jacobi identity to $X(s) = [\tau_s(A), B]$ with $H_{S_A} = \sum_{j \in S_A} h_j$ gives
+\[
+  X'(s) = i\big[\tau_s(H_{S_A}), X(s)\big] - i \sum_{j \in S_A} \big[\tau_s(A), [\tau_s(h_j), B]\big],
+\]
+so Lemma~\ref{lem:unitary-deriv} immediately yields for all $t \ge 0$:
+\begin{equation}\label{eq:lr-rec}
+  \big\|[\tau_t(A), B]\big\|_\op \;\le\; \|[A, B]\|_\op + 2\|A\|_\op \sum_{j \in S_A} \int_0^t \big\|[\tau_s(h_j), B]\big\|_\op \, ds.
+\end{equation}
+Now induct directly on the graph distance $r \ge 0$ to $S_B$ (\code{DistAtLeast}): at $r = 0$, the global norm bound $\|[\tau_s(h_j), B]\|_\op \le 2\|h_j\|_\op \|B\|_\op$ holds uniformly for all $s \ge 0$ \emph{without} any exponential factor. For $r + 1$, since $j \notin S_B$ implies $[h_j, B] = 0$ and every $k \in N(j)$ has distance $\ge r$ to $S_B$, integrating the inductive bound in~\eqref{eq:lr-rec} yields
+\[
+  \big\|[\tau_t(h_j), B]\big\|_\op \;\le\; 2\|h_j\|_\op \|B\|_\op \frac{(W t)^r}{r!} \qquad (\forall\, r \ge 0,\, t \ge 0).
+\]
+One final integration over $j \in S_A$ (and sign flip $H \mapsto -H$ for $t < 0$) yields~\eqref{eq:lr-fac}, and the elementary cone inequality $x^n/n! \le e^{e^\mu x - \mu n}$ yields~\eqref{eq:lr-exp} with light-cone velocity $v_{\mathrm{LR}} = e^\mu W$ (strictly sharper than $(e^\mu + 1)W$).
+
+\section{Contour-Free Real-Gaussian Hastings Exponential Clustering}
+\label{sec:hastings}
+
+Let $A_0 = A - \langle \Omega, A\Omega\rangle I$ and $\Cov_\Omega(A, B) = \langle\Omega, A_0 B\Omega\rangle$. Because $[A, B] = 0$ implies $[A_0, B] = 0$, we have $\langle\Omega, A_0 B\Omega\rangle = \langle\Omega, B A_0\Omega\rangle = \Cov_\Omega(A, B)$. Expanding in an orthonormal eigenbasis $\{b_k\}$ of $H$ with real eigenvalues $\{E_k\}$, set $c_k = \langle\Omega, A_0 b_k\rangle\langle b_k, B\Omega\rangle$, $d_k = \langle\Omega, B b_k\rangle\langle b_k, A_0\Omega\rangle$, and $\omega_k = E_k - E_0$. Every mode $k$ satisfies a clean spectral dichotomy:
+\begin{itemize}
+  \item if $E_k = E_0$, then $b_k - \langle\Omega, b_k\rangle\Omega \perp \Omega$ is a zero-gap vector, hence vanishes by the gap hypothesis, forcing $b_k \parallel \Omega$ and therefore $c_k = d_k = 0$;
+  \item if $E_k \ne E_0$, self-adjointness forces $b_k \perp \Omega$, hence $\omega_k = E_k - E_0 \ge \gamma > 0$.
+\end{itemize}
+Moreover, $\sum_k c_k = \sum_k d_k = \Cov_\Omega(A, B)$, while Pythagoras ($\|A_0\Omega\|, \|A_0^*\Omega\| \le \|A\|_\op$) and Cauchy--Schwarz give $\sum_k |c_k| \le \|A\|_\op\|B\|_\op$ and $\sum_k |d_k| \le \|A\|_\op\|B\|_\op$.
+
+Now define $f(t) = \langle\Omega, [\tau_t(A), B]\Omega\rangle = \langle\Omega, [\tau_t(A_0), B]\Omega\rangle = \sum_k (c_k e^{-i\omega_k t} - d_k e^{i\omega_k t})$. Taking the odd part isolates $\sin(\omega_k t)$ with the \emph{symmetric} coefficient $c_k + d_k$:
+\begin{equation}\label{eq:f-odd}
+  f(t) - f(-t) \;=\; -2i \sum_k (c_k + d_k) \sin(\omega_k t).
+\end{equation}
+For any $\alpha > 0$ and $\omega > 0$, Fubini's theorem on $(0, \omega) \times (0, \infty)$ paired with $\int_0^\infty e^{-(\alpha/2)t^2}\cos(\xi t)\,dt = \sqrt{\frac{\pi}{2\alpha}}\,e^{-\xi^2/(2\alpha)}$ yields
+\[
+  1 - \frac{2}{\pi}\int_0^\infty e^{-(\alpha/2)t^2}\frac{\sin(\omega t)}{t}\,dt
+  \;=\; \sqrt{\frac{2}{\pi\alpha}} \int_\omega^\infty e^{-\xi^2/(2\alpha)}\,d\xi
+  \;\in\; \big[0,\, e^{-\omega^2/(2\alpha)}\big],
+\]
+where the upper bound needs no special functions: for $\xi > \omega > 0$, $\xi^2 = \omega^2 + 2\omega(\xi-\omega) + (\xi-\omega)^2 \ge \omega^2 + (\xi-\omega)^2$, so factoring out $e^{-\omega^2/(2\alpha)}$ leaves a translated half-Gaussian integral equal to $1$. Multiplying~\eqref{eq:f-odd} by $\frac{i}{2\pi} t^{-1} e^{-(\alpha/2)t^2}$ and integrating over $(0, \infty)$ gives the spectral error
+\[
+  \left|\Cov_\Omega(A, B) - \frac{i}{2\pi}\int_0^\infty e^{-(\alpha/2)t^2}\frac{f(t)-f(-t)}{t}\,dt\right|
+  \;\le\; \|A\|_\op\|B\|_\op\, e^{-\gamma^2/(2\alpha)}.
+\]
+Splitting $(0, \infty) = (0, T] \cup (T, \infty)$:
+\begin{itemize}
+  \item On $(0, T]$, the zero-overhead Lieb--Robinson bound~\eqref{eq:lr-fac} supplies a $t^{R+1}$ factor that cancels $1/t$ at $t=0$ cleanly, integrating to
+  \[\frac{2}{\pi}\|A\|_\op\|B\|_\op \frac{W_A}{W(R+1)}\frac{(WT)^{R+1}}{(R+1)!} \;\le\; \frac{2}{\pi}\|A\|_\op\|B\|_\op \frac{W_A}{W(R+1)} e^{e^\mu W T - \mu(R+1)}.\]
+  \item On $(T, \infty)$, $|f(t)-f(-t)| \le 4\|A\|_\op\|B\|_\op$ and $\int_T^\infty t^{-1} e^{-(\alpha/2)t^2}\,dt \le \int_T^\infty \frac{t}{T^2} e^{-(\alpha/2)t^2}\,dt = \frac{1}{\alpha T^2} e^{-(\alpha/2)T^2}$, yielding $\frac{2}{\pi\alpha T^2}\|A\|_\op\|B\|_\op e^{-(\alpha/2)T^2}$.
+\end{itemize}
+Setting $T = \frac{\mu(R+1)}{e^\mu W + \gamma/2}$ and $\alpha = \gamma/T$ equalizes all three exponents to $\frac{\gamma^2}{2\alpha} = \frac{\alpha T^2}{2} = \mu(R+1) - e^\mu W T = \frac{\mu\gamma}{2e^\mu W + \gamma}(R+1)$, proving Theorem~\ref{thm:hastings} without a single contour integral.
+
+\section{Quantitative Lieb--Schultz--Mattis and Affleck--Lieb Theorems}
+\label{sec:lsm}
+
+For any even local dimension $q = 2m + 2$ ($S = m + \tfrac{1}{2}$, $m_a = a - S \in \Z + \tfrac{1}{2}$) and any even ring length $L \ge 2$, the periodic XXZ Hamiltonian $H_L(\Delta) = H_L^{XY} + \Delta H_L^{ZZ}$ is real symmetric and commutes with: (i) $1$-site cyclic translation $T$, (ii) global spin flip $F : a \mapsto q-1-a$ (which negates $S^z_{\mathrm{tot}}$), and (iii) total magnetization $S^z_{\mathrm{tot}} = \sum_{j=0}^{L-1} S_j^z$.
+
+If the ground state is degenerate, $E_1(L) - E_0(L) = 0$ holds trivially. Otherwise, uniqueness of the ground state $\psi_0$ forces $\psi_0$ to be a simultaneous eigenstate of $T$, $F$, and $S^z_{\mathrm{tot}}$; since $F S^z_{\mathrm{tot}} F^\dagger = -S^z_{\mathrm{tot}}$, we automatically obtain $S^z_{\mathrm{tot}}\psi_0 = 0$ with \emph{zero} a priori symmetry hypotheses. Consider the pair of diagonal unitary twist operators
+\[
+  (U_\pm \psi)(x) \;=\; \exp\!\left(\pm i\frac{2\pi}{L}\sum_{j=0}^{L-1} j\, m_{x(j)}\right) \psi(x).
+\]
+Under cyclic translation, re-indexing $k = (j+1) \bmod L$ picks up a phase $\exp(\pm 2\pi i m_{x(0)}) = -1$ on the $S^z_{\mathrm{tot}} = 0$ sector since $m_{x(0)} \in \Z + \tfrac{1}{2}$. Hence $T U_\pm T^\dagger = -U_\pm$ and $\langle\psi_0, U_\pm\psi_0\rangle = 0$. Averaging the two variational energies cancels $\Delta H_L^{ZZ}$ and the linear $\sin(2\pi/L)$ term identically:
+\begin{equation}\label{eq:lsm-sym}
+  \langle U_+\psi_0, H_L(\Delta) U_+\psi_0\rangle + \langle U_-\psi_0, H_L(\Delta) U_-\psi_0\rangle - 2E_0(L)
+  = 2\bigl(\cos(2\pi/L) - 1\bigr)\langle\psi_0, H_L^{XY}\psi_0\rangle.
+\end{equation}
+For each bond, applying AM--GM symmetrically to $c(a) c(b)|\psi(a+1,b)||\psi(a,b+1)| \le \tfrac{1}{4}(c(a)^2+c(b)^2)(|\psi(a+1,b)|^2+|\psi(a,b+1)|^2)$ and using $c(r-1)^2 + c(r)^2 = 2(S(S+1) - m_r^2) \le 2(S(S+1) - \tfrac{1}{4})$ (since $|m_r| \ge \tfrac{1}{2}$ for half-integer $S$) gives $|\langle\psi_0, h_{j,j+1}^{XY}\psi_0\rangle| \le S(S+1) - \tfrac{1}{4}$ (exact value $\tfrac{1}{2}$ at $S = \tfrac{1}{2}$). Combining with~\eqref{eq:lsm-sym} and $1-\cos(2\pi/L) = 2\sin^2(\pi/L) \le 2\pi^2/L^2$ proves Theorems~\ref{thm:lsm} and~\ref{thm:al}.
+
+\section{Periodic AKLT Uniqueness and Exponential Clustering}
+\label{sec:aklt}
+
+For the periodic spin-$1$ AKLT chain $H_L^{\mathrm{AKLT}} = \sum_{j=0}^{L-1} P_{j,j+1}^{(2)}$ ($L \ge 4$), we first characterize the open-chain zero-energy kernel $\bigcap_{j=0}^{L-2}\ker P_{j,j+1}^{(2)}$ by induction on $L \ge 2$:
+\begin{itemize}
+  \item At $L = 2$, $P_{0,1}^{(2)}\psi = 0$ means $\psi(0,0)=\psi(1,1)=\psi(2,2)$ and $\psi(a,b)=-\psi(b,a)$ for $a \ne b$, matching $\psi(a,b) = \Tr(M\sigma_a\sigma_b)$ for an explicit $M \in M_2(\C)$.
+  \item For $L \to L+1$ ($L \ge 2$), slicing at $x_0 = a$ gives $\psi(a, x) = \Tr(M_a \prod_{k=1}^L \sigma_{x_k})$. Imposing $P_{0,1}^{(2)}\psi = 0$ and setting $N = \frac{1}{3}\sum_d M_d\sigma_d$ yields $M_a\sigma_a - N = \mu_a I_2$ (with $\sum_a \mu_a = 0$), and the off-diagonal condition $a \ne b$ forces $(\mu_a - \mu_b)\Tr(\sigma_a\sigma_b\sigma_c) = 0 \implies \mu_0 = \mu_1 = \mu_2 = 0$, hence $M_a = N\sigma_a$.
+  \item Finally, on the periodic ring ($L \ge 4$, so $L - 2 \ge 2$), imposing the wrap-around bond $P_{L-1,0}^{(2)}\psi_N = 0$ and using injectivity of $A \mapsto \Tr(A\sigma_{y_0}\cdots\sigma_{y_{L-3}})$ gives $\sigma_0 N \sigma_0 = \sigma_1 N \sigma_1 = \sigma_2 N \sigma_2$, which forces $N_{01} = N_{10} = 0$ and $N_{00} = N_{11}$, i.e., $N = c I_2$ and $\psi = c\,\psi_L$.
+\end{itemize}
+Coupling $\dim\ker(H_L^{\mathrm{AKLT}}) = 1$ with the Knabe uniform gap $(H_L^{\mathrm{AKLT}})^2 \ge \frac{1}{6}H_L^{\mathrm{AKLT}}$~\cite{LitangAKLT2026} immediately shows $\operatorname{Re}\langle v, H_L^{\mathrm{AKLT}} v\rangle \ge \frac{1}{6}\|v\|^2$ for all $v \perp \Omega_L$. Since each bond projection satisfies $\|P_{j,j+1}^{(2)}\|_\op \le 1$ and has at most $2$ non-commuting neighbors on the ring, we have $W = 4$ and $\gamma = 1/6$; instantiating Theorem~\ref{thm:hastings} yields Theorem~\ref{thm:aklt-clust} unconditionally.
+
+\section{Dual-Kernel Verification and Reproducibility}
+\label{sec:verification}
+
+The standalone Lean~4.34.1 + Mathlib repository is completely self-contained (zero external repository dependencies), comprising $7{,}358$ lines across eleven Lean files: eight modular libraries (\code{LiebRobinson}, \code{HastingsClustering}, \code{LSM}, \code{AKLTClustering}, \code{Main}, plus the self-contained pure-kernel periodic AKLT gap core \code{SpinAlgebra}, \code{AKLTCert}, \code{KnabeAKLT}), the root package entry point, \code{Challenge.lean}, and \code{Solution.lean}. \code{Challenge.lean} imports \emph{only} \code{Mathlib} and states all five theorems inline with zero custom definitions. \code{Solution.lean} proves them by delegation and is verified in a single pass ($293.7\,\mathrm{s}$) by \code{comparator} + \code{lean4export} against both the Lean~4.34.1 default kernel and the independent Rust \code{nanoda\_bin} kernel, using strictly the three standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}, with zero \code{sorry} (outside \code{Challenge.lean}) and zero \code{native\_decide}. An independent zero-dependency Python verifier (\code{scripts/probe\_quantum\_mass\_gap.py}) cross-checks all five pillars numerically.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

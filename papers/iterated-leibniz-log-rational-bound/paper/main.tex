@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.80in,right=0.80in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+\DeclareMathOperator{\pTerm}{pTerm}
+\DeclareMathOperator{\logTerm}{logTerm}
+\DeclareMathOperator{\denTerm}{denTerm}
+\DeclareMathOperator{\bound}{bound}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{{\Large\bfseries Formally Verified Explicit Two-Stage Leibniz-Rule Bound\\ for Higher Derivatives of $(1-u)^n \ln(1-u)/(1-ut)^{n+1}$}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound}{\code{github.com/h1neolzr7f/iterated-leibniz-log-rational-bound}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Estimating high-order derivatives of parametric logarithmic-rational functions arises frequently in singularity analysis, integral transforms, and approximation theory, where both exact symbolic expansions and explicit real-variable bounds are needed. Addressing MathOverflow Question~331407 (posed by \code{mamiladi} in May~2019 and formalized in Lean~4 as \code{OMA.S_mo_331407.main} in \code{lefttosolve2/open-math-agents}), we present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) establishing an explicit closed-form upper bound on the $n$-th derivative of
+\[
+  f(n, t, u) \;=\; \frac{(1 - u)^n \ln(1 - u)}{(1 - u t)^{n+1}}
+\]
+with respect to $u$ for every integer $n \ge 2$ and real parameters $t, u \in (0, 1)$. Our $192$-line ($8{,}712$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($7$ theorems/lemmas, $0$ definitions, $0$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}; standard kernel axioms only) factors $f(n, t, \cdot)$ locally on the open set $\{v \in \R \mid v t < 1\}$ into $p(v) = (1-v)^n$, $g(v) = \ln(1-v)$, and $h(v) = (1-vt)^{-(n+1)}$; proves exact closed-form $k$-th derivatives for all three factors via \code{HasDerivAt} induction and filter-local congruence; certifies $C^n$ regularity (\code{ContDiffAt}); applies Mathlib's \code{iteratedDeriv_mul} twice to derive the exact double Leibniz expansion; and concludes by two applications of \code{Finset.abs_sum_le_sum_abs}. Beyond formal certification, we establish the exact alternating sign law $\sgn(T_n(i, j; t, u)) = (-1)^{j+1}$ for every summand, prove an exact harmonic-number inner collapse $(p \cdot g)^{(i)}(u) = (-1)^i (n)_i (1-u)^{n-i}(\ln(1-u) + H_n - H_{n-i})$ yielding a strictly tighter single-stage bound, and compare against an explicit optimized Cauchy integral circle bound on $|z - u| = r < 1 - u$. An independent pure-Python verifier using $60$-digit \code{Decimal} Taylor-series jet arithmetic cross-checks all factor derivatives (max relative error $1.30 \times 10^{-56}$), the exact Leibniz identity (max relative error $8.26 \times 10^{-52}$), and all inequalities across $539$ parameter triples ($n \in \{2,\dots,12\}$, $22{,}099$ Leibniz summands) in $0.944\text{ s}$, demonstrating that Lean's elementary two-stage Leibniz bound strictly beats the optimized Cauchy circle bound on all $539/539$ tested points ($3.87\times$ to $11.71\times$ median advantage).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Leibniz rule; Higher derivatives; Logarithmic-rational functions; Cauchy integral estimate; Harmonic numbers; Automatic differentiation; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 26A24 (Primary); 30E20, 05A10, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Bounding the $n$-th derivative $|f^{(n)}(u)|$ of a smooth real-analytic function explicitly in terms of the differentiation order $n$ and auxiliary parameters is a recurring task in classical analysis, special functions, and analytic combinatorics~\cite{comtet1974advanced,flajolet2009analytic}. In May~2019, the user \code{mamiladi} posed MathOverflow Question~331407~\cite{mo331407} (titled ``A bound using Cauchy formula''), asking for an explicit upper bound in terms of $(n_0, t_0, u_0)$ on the $n_0$-th derivative with respect to $u$ of the logarithmic-rational family
+\begin{equation}
+\label{eq:f-def}
+  f(n, t, u) \;=\; \frac{(1 - u)^n \ln(1 - u)}{(1 - u t)^{n+1}},
+  \qquad n \in \N,\; n \ge 2,\quad 0 < t < 1,\quad 0 < u < 1.
+\end{equation}
+In the original post, \code{mamiladi} conjectured that Cauchy's integral formula~\cite{ahlfors1979complex} on a well-chosen complex circle $|z - u| = r$ would yield a good explicit bound, but asked for help carrying out the estimate. As of December~2026, MathOverflow Question~331407 remained without any posted answer (\code{answer_count}~$= 0$).
+
+The problem was subsequently formalized in Lean~4 as \code{OMA.S_mo_331407.main} in the \code{lefttosolve2/open-math-agents} benchmark repository (\code{statements/mo-331407.lean}), replacing Cauchy's contour estimate with an elementary real-variable upper bound constructed from two nested applications of the general Leibniz product rule~\cite{comtet1974advanced}. In this paper, we present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) of \code{OMA.S_mo_331407.main} inside Lean~\code{v4.33.1} + Mathlib~\cite{moura2021lean4,mathlib2020lean}, together with an exact structural analysis of the Leibniz expansion, an independent $60$-digit Taylor-series automatic differentiation verifier~\cite{griewank2008evaluating}, and a direct quantitative comparison against the Cauchy circle estimate that originally motivated the question.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{OMA.S_mo_331407.main}]
+\label{thm:main}
+For every integer $n \ge 2$ and all real numbers $t, u \in (0, 1)$, let $f(n, t, u)$ be defined by~\eqref{eq:f-def}, and define the three factor-derivative expressions
+\begin{align}
+  \pTerm(n, k, u) &\;:=\; (-1)^k (n)_k (1 - u)^{n-k}, \label{eq:pterm} \\
+  \logTerm(k, u) &\;:=\;
+    \begin{cases}
+      \ln(1 - u), & k = 0, \\
+      (-1)^k (-1)^{k-1} (k-1)!\, (1 - u)^{-k}, & k \ge 1,
+    \end{cases} \label{eq:logterm} \\
+  \denTerm(n, k, t, u) &\;:=\; t^k (-1)^k \left(\prod_{j=0}^{k-1} \bigl(-(n+1) - j\bigr)\right) (1 - u t)^{-(n+1)-k}, \label{eq:denterm}
+\end{align}
+where $(n)_k = n(n-1)\cdots(n-k+1)$ denotes the falling factorial (\code{Nat.descFactorial}). Then the $n$-th iterated derivative of $u \mapsto f(n, t, u)$ satisfies the explicit two-stage Leibniz bound
+\begin{equation}
+\label{eq:main-bound}
+\begin{aligned}
+  \bigl|f^{(n)}(n, t, u)\bigr|
+  &\;\le\; \bound(n, t, u) \\
+  &\;:=\; \sum_{i=0}^{n} \sum_{j=0}^{i}
+  \left|\binom{n}{i}\left(\binom{i}{j}\,\pTerm(n, j, u)\,\logTerm(i - j, u)\right)\denTerm(n, n - i, t, u)\right|.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Scope, Formalization Fidelity, and Analytic Findings]
+\label{rem:scope}
+Three aspects of Theorem~\ref{thm:main} merit clarification up front:
+\begin{enumerate}
+  \item \textbf{Formalization target vs.\ Cauchy heuristic:} Although MathOverflow Question~331407~\cite{mo331407} suggested using Cauchy's integral formula, the formal target \code{OMA.S_mo_331407.main} explicitly certifies the closed-form double-Leibniz bound~\eqref{eq:main-bound}. Remarkably, our quantitative comparison in Section~\ref{sec:analysis} shows that this real-variable Leibniz bound is not merely simpler to formalize---it \emph{strictly outperforms} the optimized explicit Cauchy circle bound $B_{\mathrm{Cauchy}}^\star(n, t, u)$ on all $539/539$ grid points tested ($n \in \{2,\dots,12\}$), by a median factor ranging from $3.87\times$ ($n=2$) to $11.71\times$ ($n=12$).
+  \item \textbf{Exact inner collapse and tightness:} Because $\sgn(\pTerm \cdot \logTerm \cdot \denTerm) = (-1)^{j+1}$ for every summand (Proposition~\ref{prop:sign}), taking absolute values inside the $j$-sum discards systematic alternating-sign cancellation. In Proposition~\ref{prop:harmonic}, we show that collapsing the inner $j$-sum analytically via harmonic numbers $H_m = \sum_{r=1}^m 1/r$ yields a strictly sharper single-stage bound $\bound_H(n, t, u) \le \bound(n, t, u)$ with $O(n)$ summands rather than $\binom{n+2}{2}$.
+  \item \textbf{Zero-assumption kernel certification:} In Lean~4, \code{OMA.solution} proves~\eqref{eq:main-bound} directly using Mathlib's \code{iteratedDeriv}, \code{HasDerivAt}, \code{ContDiffAt}, and \code{iteratedDeriv_mul}, depending solely on the three standard axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Statement and Three-Factor Proof Architecture}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_331407.main}}{OMA.S\_mo\_331407.main}}
+
+The upstream specification \code{lean/OMAStatements/S_mo_331407.lean} ($34$ lines, $1{,}218$ bytes) declares five \code{noncomputable} real-valued definitions---namely \code{f}, \code{pTerm}, \code{logTerm}, \code{denTerm}, and \code{bound}---inside the namespace \code{OMA.S_mo_331407}, followed by the theorem statement
+\begin{align*}
+  &\forall (n : \N)\,(t\,u : \R),\quad
+  2 \le n \to 0 < t \to t < 1 \to 0 < u \to u < 1 \to \\
+  &\qquad\bigl|\texttt{iteratedDeriv}\;n\;(\code{f}\;n\;t)\;u\bigr| \le \code{bound}\;n\;t\;u.
+\end{align*}
+Two subtle syntactic details of \code{S_mo_331407.lean} govern how the proof must be engineered in Lean~4:
+\begin{enumerate}
+  \item \textbf{Preserved unsimplified sign factors:} In~\eqref{eq:logterm}, the $k \ge 1$ branch is written literally as
+    \[
+      (-1)^{m+1} \cdot \bigl((-1)^m \cdot m! \cdot (1 - u)^{-1 - m}\bigr) \qquad (k = m + 1),
+    \]
+    where $(-1)^{m+1}(-1)^m = -1$ is left unreduced. Similarly, in~\eqref{eq:denterm}, the product
+    \[
+      \prod_{j=0}^{k-1} \bigl(-(n+1) - j\bigr) = (-1)^k \frac{(n+k)!}{n!}
+    \]
+    leaves $(-1)^k$ inside the product alongside the explicit outer factor $(-1)^k$. Rather than normalizing these signs into simpler closed forms and rewriting back, our proof proves the exact derivative recurrences directly against \code{logTerm} and \code{denTerm} using \code{ring} and \code{push_cast}.
+  \item \textbf{Integer-exponent coercion (\code{zpow} vs.\ \code{npow}):} In \code{f}, the denominator appears as a division by a natural-number power $(1 - u t)^{n+1}$, whereas \code{denTerm} uses integer exponentiation $(1 - u t)^{-(n+1) - k}$ (\code{zpow}). Bridging these two representations cleanly on an open neighborhood of $u$ is essential both for applying Mathlib's \code{hasDerivAt_zpow} and for certifying \code{ContDiffAt} smoothness without fighting integer-power differentiability side conditions.
+\end{enumerate}
+
+\subsection{Three-Factor Local Decomposition and Regularity Strategy}
+
+Fix $n \ge 2$ and $t, u \in (0, 1)$. Since $0 < t < 1$ and $0 < u < 1$, we have $u t < 1$ (discharged in Lean in one line by \code{nlinarith}), hence $1 - u > 0$ and $1 - u t > 0$. Define the open neighborhood
+\begin{equation}
+\label{eq:open-set}
+  U_t \;:=\; \{v \in \R \mid v t < 1\},
+\end{equation}
+which is open in $\R$ because $v \mapsto v t$ is continuous (\code{isOpen_lt}) and contains $u$. On $\R$, define the three factor functions
+\begin{equation}
+\label{eq:factors}
+  p(v) := (1 - v)^n, \qquad
+  g(v) := \ln(1 - v), \qquad
+  h(v) := (1 - v t)^{-(n+1)}.
+\end{equation}
+For every $v \in U_t$, the identity $(n : \Z) + 1 = ((n + 1 : \N) : \Z)$ together with $a^{-(n+1)} = (a^{n+1})^{-1}$ (\code{zpow_neg}, \code{zpow_natCast}, \code{div_eq_mul_inv}) yields the local filter equality
+\begin{equation}
+\label{eq:hf-eq}
+  f(n, t, \cdot) \;=_{\mathcal{N}(u)}\; (p \cdot g) \cdot h
+  \qquad \text{(formalized as \code{hf_eq} via \code{Filter.EventuallyEq})}.
+\end{equation}
+Because Mathlib's \code{iteratedDeriv} depends only on the germ of a function in the neighborhood filter $\mathcal{N}(u)$ (\code{Filter.EventuallyEq.iteratedDeriv_eq}), equation~\eqref{eq:hf-eq} reduces $\code{iteratedDeriv}\;n\;(\code{f}\;n\;t)\;u$ directly to $\code{iteratedDeriv}\;n\;((p \cdot g) \cdot h)\;u$. Figure~\ref{fig:arch} illustrates the full dependency graph of our Lean~4 proof \code{lean/mo-331407.lean}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw, rounded corners=2.5pt, font=\scriptsize, inner sep=4pt, align=center},
+  fac/.style={box, draw=blue!65!black, fill=blue!6, minimum width=3.7cm},
+  ind/.style={box, draw=teal!70!black, fill=teal!7, minimum width=3.7cm},
+  reg/.style={box, draw=violet!70!black, fill=violet!7, minimum width=3.7cm},
+  core/.style={box, draw=orange!80!black, fill=orange!9, minimum width=12.4cm},
+  fin/.style={box, draw=green!55!black, fill=green!10, font=\scriptsize\bfseries, minimum width=12.4cm},
+]
+  % Row 1: Three factor step lemmas
+  \node[fac] (P1) {\textbf{Factor $p(v)=(1-v)^n$}\\ \tcode{hasDerivAt_pTerm} (L8--L24)\\ global on $\R$ ($k < n$)};
+  \node[fac, right=0.55cm of P1] (G1) {\textbf{Factor $g(v)=\ln(1-v)$}\\ \tcode{hasDerivAt_logTerm} (L37--L71)\\ local on $I_{<1} = (-\infty, 1)$};
+  \node[fac, right=0.55cm of G1] (H1) {\textbf{Factor $h(v)=(1-vt)^{-(n+1)}$}\\ \tcode{hasDerivAt_denTerm} (L84--L113)\\ local on $U_t = \{v \mid vt < 1\}$};
+
+  % Row 2: Inductive iteratedDeriv lemmas
+  \node[ind, below=0.52cm of P1] (P2) {\tcode{iteratedDeriv_pTerm} (L26--L35)\\ induction on $k \le n$ (\tcode{funext})};
+  \node[ind, below=0.52cm of G1] (G2) {\tcode{iteratedDeriv_logTerm} (L73--L82)\\ induction + \tcode{isOpen_Iio.mem_nhds}};
+  \node[ind, below=0.52cm of H1] (H2) {\tcode{iteratedDeriv_denTerm} (L115--L128)\\ induction + \tcode{isOpen_lt} filter germ};
+
+  % Row 3: Smoothness certificates
+  \node[reg, below=0.52cm of P2] (P3) {\tcode{hp_cd} : \tcode{ContDiffAt} $\R\,n\,p\,u$\\ polynomial composition (L146--L147)};
+  \node[reg, below=0.52cm of G2] (G3) {\tcode{hg_cd} : \tcode{ContDiffAt} $\R\,n\,g\,u$\\ $1 - u \neq 0$ via $u < 1$ (L148--L149)};
+  \node[reg, below=0.52cm of H2] (H3) {\tcode{hh_cd} : \tcode{ContDiffAt} $\R\,n\,h\,u$\\ \tcode{pow.inv} + \tcode{congr_of_eventuallyEq}};
+
+  % Row 4: Two-stage Leibniz identity
+  \node[core, below=0.68cm of G3] (L1) {\textbf{Local Germ \& Two-Stage Leibniz Expansion} (\tcode{hf_eq}, \tcode{hstep1}, L141--L179)\\
+    \tcode{iteratedDeriv_mul} (\tcode{hpg_cd}, \tcode{hh_cd}; outer $i=0\dots n$) $\;\longrightarrow\;$ \tcode{iteratedDeriv_mul} (\tcode{hp_i}, \tcode{hg_i}; inner $j=0\dots i$)};
+
+  % Row 5: Double triangle inequality
+  \node[fin, below=0.50cm of L1] (L2) {\textbf{Final Theorem \tcode{OMA.solution}} (L132--L192): Double \tcode{Finset.abs_sum_le_sum_abs} $\implies |f^{(n)}(u)| \le \bound(n, t, u)$};
+
+  % Arrows
+  \draw[->, blue!65!black, thick] (P1) -- (P2);
+  \draw[->, blue!65!black, thick] (G1) -- (G2);
+  \draw[->, blue!65!black, thick] (H1) -- (H2);
+  \draw[->, teal!70!black, thick] (P2.west) -- ++(-0.22,0) |- ($(L1.west)+(0,0.12)$);
+  \draw[->, teal!70!black, thick] ($(G2.south east)+(-0.18,0)$) -- ++(0,-0.16) -- ++(0.32,0) |- ($(L1.north)+(2.12,0.18)$) -- ($(L1.north)+(2.12,0)$);
+  \draw[->, teal!70!black, thick] (H2.east) -- ++(0.22,0) |- ($(L1.east)+(0,0.12)$);
+  \draw[->, violet!70!black, thick] (P3.south) -- (P3.south |- L1.north);
+  \draw[->, violet!70!black, thick] (G3.south) -- (L1.north);
+  \draw[->, violet!70!black, thick] (H3.south) -- (H3.south |- L1.north);
+  \draw[->, orange!80!black, thick] (L1) -- (L2);
+\end{tikzpicture}
+\caption{Architecture of the $192$-line Lean~4 proof \code{lean/mo-331407.lean}. Three parallel factor-derivative tracks (\code{pTerm}, \code{logTerm}, \code{denTerm}) and three $C^n$ regularity certificates (\code{hp_cd}, \code{hg_cd}, \code{hh_cd}) converge into two nested applications of Mathlib's \code{iteratedDeriv_mul} (\code{hstep1}), followed by a two-step triangle inequality.}
+\label{fig:arch}
+\end{figure}
+
+\section{Closed-Form Higher Derivatives of the Three Factors}
+\label{sec:factors}
+
+Inside namespace \code{MO331407Proof} (lines~6--130 of \code{lean/mo-331407.lean}), each factor's $k$-th derivative is proved by a two-lemma pattern: first a pointwise first-derivative step \code{HasDerivAt}, then an induction on $k$ using \code{iteratedDeriv_succ}. The three tracks differ subtly in their domain of validity: $p$ is globally polynomial, $g$ requires the open half-line $I_{<1} = (-\infty, 1)$, and $h$ requires the parameter-dependent open half-line $U_t = \{v \in \R \mid v t < 1\}$.
+
+\begin{lemma}[Polynomial Factor Derivatives, \code{hasDerivAt_pTerm}, \code{iteratedDeriv_pTerm}]
+\label{lem:pterm}
+For all $n, k \in \N$:
+\begin{enumerate}
+  \item If $k < n$, then for every $u \in \R$,
+    \[
+      \frac{d}{du}\bigl(\pTerm(n, k, u)\bigr) \;=\; \pTerm(n, k + 1, u).
+    \]
+  \item For every $k \le n$ and every $u \in \R$,
+    \[
+      \frac{d^k}{du^k}\bigl((1 - u)^n\bigr) \;=\; \pTerm(n, k, u) \;=\; (-1)^k (n)_k (1 - u)^{n-k}.
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), the affine map $v \mapsto 1 - v$ has derivative $-1$ at $u$ (\code{const_sub}). Applying the power rule (\code{HasDerivAt.pow}) and scaling by the constant $(-1)^k (n)_k$ (\code{const_mul}) yields the derivative
+\[
+  (-1)^k (n)_k \cdot \bigl((n - k)(1 - u)^{n - k - 1} \cdot (-1)\bigr).
+\]
+Using the falling-factorial recurrence $(n)_{k+1} = (n)_k (n - k)$ (\code{Nat.descFactorial_succ}, see~\cite{graham1994concrete}) and the definitional natural subtraction equality $n - (k + 1) = n - k - 1$, ring arithmetic (\code{push_cast} and \code{ring}) identifies this expression with $\pTerm(n, k + 1, u)$.
+
+For~(2), we induct on $k \le n$. The base case $k = 0$ is immediate from $(n)_0 = 1$ and $(-1)^0 = 1$ (\code{simp} unfolding \code{pTerm}). For the step $k + 1 \le n$, because the induction hypothesis holds for \emph{all} $v \in \R$, functional extensionality (\code{funext}) yields the global equality $\code{iteratedDeriv}\;k\;p = \code{pTerm}\;n\;k$. Rewriting via \code{iteratedDeriv_succ} and applying~(1) with $k < n$ completes the induction.
+\end{proof}
+
+\begin{lemma}[Logarithmic Factor Derivatives, \code{hasDerivAt_logTerm}, \code{iteratedDeriv_logTerm}]
+\label{lem:logterm}
+For every $k \in \N$ and every $u < 1$:
+\begin{enumerate}
+  \item $\displaystyle\frac{d}{du}\bigl(\logTerm(k, u)\bigr) \;=\; \logTerm(k + 1, u)$;
+  \item $\displaystyle\frac{d^k}{du^k}\bigl(\ln(1 - u)\bigr) \;=\; \logTerm(k, u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $u < 1$, we have $1 - u \neq 0$ (via \code{sub_ne_zero} and \code{ne_of_gt}). For~(1), we split on $k$:
+\begin{itemize}
+  \item \textbf{Case $k = 0$:} By the logarithmic chain rule (\code{HasDerivAt.log}), $v \mapsto \ln(1 - v)$ has derivative $-1 / (1 - u) = (-1)^1 (-1)^0 \cdot 0!\, (1 - u)^{-1} = \logTerm(1, u)$.
+  \item \textbf{Case $k = m + 1$:} Composing \code{hasDerivAt_zpow} at exponent $-1 - m \in \Z$ (valid since $1 - u \neq 0$) with $v \mapsto 1 - v$ and scaling by $c_m := (-1)^{m+1}((-1)^m m!)$ gives the derivative
+    \[
+      c_m \cdot (-1 - m)(1 - u)^{(-1 - m) - 1} \cdot (-1).
+    \]
+    Since $(-1 - (m+1)) = (-1 - m) - 1$ in $\Z$ (\code{omega}), $(m+1)! = (m+1)m!$ (\code{Nat.factorial_succ}), and $(-1)^{m+1}(-1)^m (-1 - m)(-1) = (-1)^{m+2}(-1)^{m+1}(m+1)$, \code{push_cast} and \code{ring} match $\logTerm(m + 2, u)$ verbatim.
+\end{itemize}
+
+For~(2), unlike Lemma~\ref{lem:pterm}, the induction hypothesis holds only on the open half-line $I_{<1} = (-\infty, 1)$, so global \code{funext} is unavailable. Instead, for $k + 1$ at $u < 1$, the set $I_{<1}$ belongs to the neighborhood filter $\mathcal{N}(u)$ (\code{isOpen_Iio.mem_nhds}), whence the induction hypothesis yields the germ equality
+\[
+  \code{iteratedDeriv}\;k\;g \;=_{\mathcal{N}(u)}\; \code{logTerm}\;k.
+\]
+Applying \code{Filter.EventuallyEq.deriv_eq} transfers the derivative at $u$ to $\code{logTerm}\;k$, and~(1) closes the goal.
+\end{proof}
+
+\begin{lemma}[Rational Denominator Derivatives, \code{hasDerivAt_denTerm}, \code{iteratedDeriv_denTerm}]
+\label{lem:denterm}
+Fix $n \in \N$ and $t \in \R$. For every $k \in \N$ and every $u \in \R$ satisfying $u t < 1$:
+\begin{enumerate}
+  \item $\displaystyle\frac{d}{du}\bigl(\denTerm(n, k, t, u)\bigr) \;=\; \denTerm(n, k + 1, t, u)$;
+  \item $\displaystyle\frac{d^k}{du^k}\bigl((1 - u t)^{-(n+1)}\bigr) \;=\; \denTerm(n, k, t, u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $u t < 1$, we have $1 - u t \neq 0$. Put $m := -(n + 1) - k \in \Z$ and $C_{n,k,t} := t^k (-1)^k \prod_{j=0}^{k-1}(-(n+1) - j)$. The affine function $v \mapsto 1 - v t$ has derivative $-t$ at $u$, so composing \code{hasDerivAt_zpow} at exponent $m$ with $v \mapsto 1 - v t$ and scaling by $C_{n,k,t}$ produces the derivative
+\[
+  C_{n,k,t} \cdot m (1 - u t)^{m - 1} (-t).
+\]
+Rewriting $\prod_{j=0}^{k}(-(n+1)-j) = \bigl(\prod_{j=0}^{k-1}(-(n+1)-j)\bigr)\cdot(-(n+1)-k)$ via \code{Finset.prod_range_succ} and checking $-(n+1)-(k+1) = m - 1$ by \code{omega}, ring arithmetic identifies this derivative with $\denTerm(n, k + 1, t, u)$, proving~(1).
+
+For~(2), we again induct on $k$. The base case $k = 0$ holds by \code{simp} unfolding \code{denTerm} (empty product equals $1$). For the step $k + 1$ at $u$ with $u t < 1$, openness of $U_t = \{v \in \R \mid v t < 1\}$ (\code{isOpen_lt}) places $U_t \in \mathcal{N}(u)$, giving the local germ equality $\code{iteratedDeriv}\;k\;h =_{\mathcal{N}(u)} \code{denTerm}\;n\;k\;t$. Rewriting via \code{hev.deriv_eq} and applying~(1) completes the proof.
+\end{proof}
+
+\section{Two-Stage Leibniz Expansion, Smoothness, and Final Proof}
+\label{sec:leibniz}
+
+With all three factor-derivative families certified in Lemmas~\ref{lem:pterm}--\ref{lem:denterm}, the main theorem \code{OMA.solution} (lines~132--192 of \code{lean/mo-331407.lean}) executes in three crisp stages: $C^n$ regularity certification, nested Leibniz expansion, and double triangle inequality.
+
+\subsection{\texorpdfstring{$C^n$ Regularity Certificates (\code{ContDiffAt})}{Cn Regularity Certificates (ContDiffAt)}}
+
+Mathlib's general Leibniz rule \code{iteratedDeriv_mul} requires that both multiplicands be $n$-times continuously differentiable at $u$ (\code{ContDiffAt} of order $n$ over $\R$). We certify all three factors at $u \in (0, 1)$:
+\begin{itemize}
+  \item \textbf{Polynomial factor (\code{hp_cd}):} $v \mapsto (1 - v)^n$ is $C^n$ at $u$ by composing \code{contDiffAt_const}, \code{contDiffAt_id}, subtraction, and \code{ContDiffAt.pow}.
+  \item \textbf{Logarithmic factor (\code{hg_cd}):} Since $u < 1$ implies $1 - u \neq 0$, $v \mapsto \ln(1 - v)$ is $C^n$ at $u$ by \code{ContDiffAt.log}.
+  \item \textbf{Rational factor (\code{hh_cd}):} Rather than invoking a direct \code{zpow} smoothness lemma, our Lean proof establishes \code{ContDiffAt} of order $n$ for the natural-power reciprocal $v \mapsto ((1 - v t)^{n+1})^{-1}$ via \code{ContDiffAt.pow}, \code{ContDiffAt.inv}, and \code{pow_ne_zero} (using $1 - u t \neq 0$), and then transfers regularity to $h(v) = (1 - v t)^{-(n+1)}$ via \code{congr_of_eventuallyEq} on the open neighborhood $U_t \in \mathcal{N}(u)$.
+  \item \textbf{Product factor (\code{hpg_cd}):} Applying \code{ContDiffAt.mul} to \code{hp_cd} and \code{hg_cd} immediately yields $C^n$ regularity of $p \cdot g$ at $u$.
+\end{itemize}
+This trick of routing \code{hh_cd} through \code{pow} and \code{inv} plus \code{congr_of_eventuallyEq} avoids all integer-exponent side-condition friction in Mathlib while reusing the exact same \code{zpow_neg}/\code{zpow_natCast} identity already proved for \code{hf_eq}.
+
+\subsection{Nested Application of Leibniz's Rule and Double Triangle Inequality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Using the local germ equality \code{hf_eq}~\eqref{eq:hf-eq}, we rewrite
+\[
+  f^{(n)}(n, t, u) \;=\; \bigl((p \cdot g) \cdot h\bigr)^{(n)}(u).
+\]
+\textbf{Stage 1 (Outer Leibniz expansion):} Applying \code{iteratedDeriv_mul} to \code{hpg_cd} and \code{hh_cd} yields
+\begin{equation}
+\label{eq:outer-leibniz}
+  \bigl((p \cdot g) \cdot h\bigr)^{(n)}(u)
+  \;=\;
+  \sum_{i=0}^{n} \binom{n}{i}\, (p \cdot g)^{(i)}(u)\, h^{(n-i)}(u).
+\end{equation}
+\textbf{Stage 2 (Inner Leibniz expansion, \code{hstep1}):} For each index $i \in \{0, \dots, n\}$, we have $i \le n$, so \code{ContDiffAt.of_le} downgrades \code{hp_cd} and \code{hg_cd} to order-$i$ smoothness certificates \code{hp_i} and \code{hg_i}. Applying \code{iteratedDeriv_mul} to \code{hp_i} and \code{hg_i} on $(p \cdot g)^{(i)}(u)$ and substituting Lemma~\ref{lem:denterm} for $h^{(n-i)}(u)$ gives
+\[
+  \binom{n}{i}\, (p \cdot g)^{(i)}(u)\, h^{(n-i)}(u)
+  \;=\;
+  \binom{n}{i} \left(\sum_{j=0}^{i} \binom{i}{j}\, p^{(j)}(u)\, g^{(i-j)}(u)\right) \denTerm(n, n - i, t, u).
+\]
+Distributing the left scalar $\binom{n}{i}$ (\code{Finset.mul_sum}) and the right factor $\denTerm(n, n - i, t, u)$ (\code{Finset.sum_mul}) inside the inner sum, and substituting Lemmas~\ref{lem:pterm} (using $j \le i \le n$) and~\ref{lem:logterm} (using $u < 1$), produces the exact two-stage Leibniz identity (\code{hstep1}, lines~163--179):
+\begin{equation}
+\label{eq:exact-double}
+  f^{(n)}(n, t, u)
+  \;=\;
+  \sum_{i=0}^{n} \sum_{j=0}^{i} T_n(i, j; t, u),
+\end{equation}
+where each summand is
+\begin{equation}
+\label{eq:summand}
+  T_n(i, j; t, u) \;:=\; \binom{n}{i}\left(\binom{i}{j}\,\pTerm(n, j, u)\,\logTerm(i - j, u)\right)\denTerm(n, n - i, t, u).
+\end{equation}
+\textbf{Stage 3 (Double triangle inequality):} Unfolding \code{bound} and applying \code{Finset.abs_sum_le_sum_abs} twice---first to the outer sum over $i \in \{0,\dots,n\}$, then termwise to each inner sum over $j \in \{0,\dots,i\}$ via \code{Finset.sum_le_sum}---yields
+\begin{align*}
+  \bigl|f^{(n)}(n, t, u)\bigr|
+  &\;=\; \left|\sum_{i=0}^{n} \sum_{j=0}^{i} T_n(i, j; t, u)\right|
+  \;\le\; \sum_{i=0}^{n} \left|\sum_{j=0}^{i} T_n(i, j; t, u)\right| \\
+  &\;\le\; \sum_{i=0}^{n} \sum_{j=0}^{i} \bigl|T_n(i, j; t, u)\bigr|
+  \;=\; \bound(n, t, u). \qedhere
+\end{align*}
+\end{proof}
+
+\section{Sign Structure, Harmonic Inner Collapse, and Comparison with Cauchy's Integral Formula}
+\label{sec:analysis}
+
+Having established the formally verified bound~\eqref{eq:main-bound}, we now analyze its internal structure and answer the broader analytic questions raised by MathOverflow Question~331407~\cite{mo331407}: how tight is $\bound(n, t, u)$, how much cancellation does the inner triangle inequality lose, and how does $\bound(n, t, u)$ compare against the Cauchy integral estimate proposed by \code{mamiladi}?
+
+\subsection{Exact Alternating Sign Law and Harmonic-Number Inner Collapse}
+
+\begin{proposition}[Exact Alternating Sign Law]
+\label{prop:sign}
+For all integers $n \ge 2$, all real parameters $t, u \in (0, 1)$, and all indices $0 \le j \le i \le n$, the summand $T_n(i, j; t, u)$ in~\eqref{eq:summand} is strictly nonzero and satisfies
+\begin{equation}
+\label{eq:sign-law}
+  \sgn\bigl(T_n(i, j; t, u)\bigr) \;=\; (-1)^{j+1}.
+\end{equation}
+In particular, $\sgn(T_n(i, j; t, u))$ depends solely on the parity of $j$ and is independent of $i, n, t, u$.
+\end{proposition}
+
+\begin{proof}
+Since $0 < u < 1$ and $0 < t < 1$, we have $1 - u \in (0, 1)$ and $1 - u t \in (0, 1)$. Inspecting the three factors in~\eqref{eq:pterm}--\eqref{eq:denterm}:
+\begin{enumerate}
+  \item $\pTerm(n, j, u) = (-1)^j (n)_j (1 - u)^{n-j}$ has strict sign $(-1)^j$ because $(n)_j \ge 1$ and $(1 - u)^{n-j} > 0$.
+  \item $\logTerm(k, u)$ is \emph{strictly negative} for every $k \ge 0$: for $k = 0$, $\ln(1 - u) < 0$ because $1 - u \in (0, 1)$; for $k = m + 1 \ge 1$, $(-1)^{m+1}(-1)^m = -1$, so $\logTerm(m + 1, u) = -m!\,(1 - u)^{-(m+1)} < 0$.
+  \item $\denTerm(n, k, t, u)$ is \emph{strictly positive} for every $k \ge 0$: every factor in $\prod_{r=0}^{k-1}(-(n+1)-r)$ is negative, so the product equals $(-1)^k (n+k)!/n!$, and multiplying by $(-1)^k$ cancels the sign:
+    \begin{equation}
+    \label{eq:denterm-pos}
+      \denTerm(n, k, t, u) \;=\; t^k\,\frac{(n + k)!}{n!}\,(1 - u t)^{-(n+1+k)} \;>\; 0.
+    \end{equation}
+\end{enumerate}
+Since $\binom{n}{i}\binom{i}{j} \ge 1$, the product of signs is $(-1)^j \cdot (-1) \cdot (+1) = (-1)^{j+1}$.
+\end{proof}
+
+Because consecutive terms $j$ and $j+1$ inside every inner sum ($i \ge 1$) have opposite signs, the double triangle inequality in~\eqref{eq:main-bound} discards substantial cancellation. Remarkably, the entire inner sum over $j$ collapses in closed form via harmonic numbers $H_m := \sum_{r=1}^{m} 1/r$ (with $H_0 = 0$).
+
+\begin{proposition}[Exact Harmonic-Number Inner Collapse]
+\label{prop:harmonic}
+For all $n \in \N$, $0 \le i \le n$, and $u < 1$,
+\begin{equation}
+\label{eq:harmonic-collapse}
+  (p \cdot g)^{(i)}(u)
+  \;=\;
+  \sum_{j=0}^{i} \binom{i}{j}\,\pTerm(n, j, u)\,\logTerm(i - j, u)
+  \;=\;
+  (-1)^i (n)_i (1 - u)^{n-i}\bigl(\ln(1 - u) + H_n - H_{n-i}\bigr).
+\end{equation}
+Consequently, applying the triangle inequality only to the outer sum~\eqref{eq:outer-leibniz} yields the $O(n)$-term single-stage bound
+\begin{equation}
+\label{eq:bound-h}
+\begin{aligned}
+  \bigl|f^{(n)}(n, t, u)\bigr|
+  &\;\le\; \bound_H(n, t, u) \\
+  &\;:=\; \sum_{i=0}^{n} \binom{n}{i} (n)_i (1 - u)^{n-i}\bigl|\ln(1 - u) + H_n - H_{n-i}\bigr|\,\denTerm(n, n - i, t, u) \\
+  &\;\le\; \bound(n, t, u).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Setting $x = 1 - u > 0$, the chain rule gives $(p \cdot g)^{(i)}(u) = (-1)^i \frac{d^i}{dx^i}(x^n \ln x)$. We verify $\frac{d^i}{dx^i}(x^n \ln x) = (n)_i x^{n-i}(\ln x + H_n - H_{n-i})$ by induction on $i \le n$. For $i = 0$, $(n)_0 = 1$ and $H_n - H_n = 0$. Assuming the identity for $i < n$, differentiating with respect to $x$ gives
+\begin{align*}
+  \frac{d^{i+1}}{dx^{i+1}}(x^n \ln x)
+  &= (n)_i \left[(n - i) x^{n-i-1}(\ln x + H_n - H_{n-i}) + x^{n-i}\cdot \frac{1}{x}\right] \\
+  &= (n)_{i+1} x^{n-(i+1)}\!\left(\ln x + H_n - H_{n-i} + \frac{1}{n - i}\right)
+   = (n)_{i+1} x^{n-(i+1)}(\ln x + H_n - H_{n-i-1}),
+\end{align*}
+since $H_{n-i} - \frac{1}{n-i} = H_{n-i-1}$. Multiplying by $(-1)^i$ gives~\eqref{eq:harmonic-collapse}. Finally, the chain of inequalities~\eqref{eq:bound-h} follows immediately from the intermediate step of the two-step triangle inequality in the proof of Theorem~\ref{thm:main}:
+\[
+  \left|\sum_{i=0}^{n} \sum_{j=0}^{i} T_n(i, j)\right|
+  \;\le\;
+  \sum_{i=0}^{n} \left|\sum_{j=0}^{i} T_n(i, j)\right|
+  \;=\;
+  \bound_H(n, t, u)
+  \;\le\;
+  \sum_{i=0}^{n} \sum_{j=0}^{i} |T_n(i, j)|
+  \;=\;
+  \bound(n, t, u). \qedhere
+\]
+\end{proof}
+
+Equation~\eqref{eq:harmonic-collapse} explains the exact combinatorial gap between $\bound_H$ and $\bound$. Separating the $j = i$ logarithmic term from the $0 \le j \le i - 1$ rational terms, the signed sum of $j < i$ coefficients cancels via alternating signs to the logarithmic factor $H_n - H_{n-i}$:
+\[
+  \sum_{j=0}^{i-1} (-1)^{j+1} \binom{i}{j} (n)_j (i - j - 1)! \;=\; (-1)^i (n)_i (H_n - H_{n-i}),
+\]
+whereas taking absolute values inside the $j$-sum turns this alternating sum into the strictly positive sum $i! \sum_{j=0}^{i-1} \frac{1}{i - j}\binom{n}{j}$, which inflates the $i$-th summand by an exponential factor in $i$ (e.g., at $i = n$, $H_n = O(\ln n)$ versus $\sum_{j=0}^{n-1} \frac{1}{n-j}\binom{n}{j} = \Theta(2^n / n)$).
+
+\subsection{Explicit Cauchy Integral Circle Estimate}
+
+To directly address \code{mamiladi}'s original question on MathOverflow~331407~\cite{mo331407} (``by Cauchy formula, and choosing the good radius''), consider the holomorphic extension of $f(n, t, z)$ to the slit complex plane $\C \setminus ([1, \infty) \cup \{1/t\})$ with the principal branch of $\ln(1 - z)$.
+
+\begin{proposition}[Explicit Cauchy Circle Estimate]
+\label{prop:cauchy}
+Fix $n \ge 2$ and $t, u \in (0, 1)$. The closest singularity of $z \mapsto f(n, t, z)$ to $u$ in $\C$ is always the logarithmic branch point $z = 1$ at distance $1 - u$, whereas the pole $z = 1/t$ lies strictly farther away at distance $1/t - u > 1 - u$. For every radius $r = \alpha(1 - u)$ with $\alpha \in (0, 1)$, Cauchy's derivative inequality on $|z - u| = r$ yields
+\begin{equation}
+\label{eq:cauchy-bound}
+\begin{aligned}
+  \bigl|f^{(n)}(n, t, u)\bigr|
+  &\;\le\; B_{\mathrm{Cauchy}}(n, t, u; \alpha) \\
+  &\;:=\; \frac{n!\,(1 + \alpha)^n}{\alpha^n \bigl(1 - (u + \alpha(1 - u))t\bigr)^{n+1}}
+  \sqrt{M_\alpha(u)^2 + \arcsin^2(\alpha)},
+\end{aligned}
+\end{equation}
+where $M_\alpha(u) := \max\bigl(|\ln((1 - \alpha)(1 - u))|,\,|\ln((1 + \alpha)(1 - u))|\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Since $0 < t < 1$, we have $1/t > 1$, so $1/t - u > 1 - u > r > 0$. Thus $f(n, t, z)$ is holomorphic on an open neighborhood of the closed disk $\overline{D}(u, r)$. On the boundary circle $z = u + r e^{i\theta}$:
+\begin{itemize}
+  \item $|1 - z| = |(1 - u) - r e^{i\theta}| \in [1 - u - r,\, 1 - u + r] = [(1 - \alpha)(1 - u),\, (1 + \alpha)(1 - u)]$, whence $|1 - z|^n \le (1 + \alpha)^n (1 - u)^n$ and $|\operatorname{Re}\ln(1 - z)| = |\ln|1 - z|| \le \max(|\ln((1-\alpha)(1-u))|, |\ln((1+\alpha)(1-u))|)$.
+  \item The disk $|w - (1 - u)| \le r$ subtends half-angle $\arcsin(r / (1 - u)) = \arcsin(\alpha)$ from the origin, so $|\arg(1 - z)| \le \arcsin(\alpha)$, giving $|\ln(1 - z)| = \sqrt{(\ln|1-z|)^2 + (\arg(1-z))^2}$.
+  \item $|1 - z t| \ge 1 - |z| t \ge 1 - (u + r) t = 1 - (u + \alpha(1 - u))t > 0$.
+\end{itemize}
+Substituting these three uniform bounds on the circle $|z - u| = r$ into Cauchy's derivative estimate $|f^{(n)}(u)| \le (n!/r^n) \max_{|z-u|=r} |f(z)|$~\cite{ahlfors1979complex} and canceling $(1 - u)^n$ between numerator and denominator gives~\eqref{eq:cauchy-bound}.
+\end{proof}
+
+Let $B_{\mathrm{Cauchy}}^\star(n, t, u) := \inf_{\alpha \in (0, 1)} B_{\mathrm{Cauchy}}(n, t, u; \alpha)$ denote the radius-optimized Cauchy circle bound. Notice that the prefactor $\bigl((1 + \alpha)/\alpha\bigr)^n = (1 + 1/\alpha)^n > 2^n$ grows at least exponentially with $n$, while the denominator shrinks from $(1 - u t)^{n+1}$ to $(1 - (u + \alpha(1 - u))t)^{n+1}$ as the circle pushes toward the pole $1/t$.
+
+\subsection{Quantitative Four-Way Comparison Across \texorpdfstring{$539$}{539} Grid Points}
+
+Using our independent $60$-digit \code{Decimal} Taylor-series jet verifier (Section~\ref{sec:verification}), we evaluate all four quantities---exact $|f^{(n)}(u)|$, harmonic-collapsed single-stage bound $\bound_H(n, t, u)$, Lean's certified two-stage Leibniz bound $\bound(n, t, u)$, and the radius-optimized Cauchy circle bound $B_{\mathrm{Cauchy}}^\star(n, t, u)$---across the full $11 \times 7 \times 7 = 539$-point Cartesian grid
+\[
+  n \in \{2, 3, \dots, 12\}, \qquad
+  t, u \in \{0.05,\, 0.10,\, 0.25,\, 0.50,\, 0.75,\, 0.90,\, 0.95\},
+\]
+encompassing $22{,}099$ individual double-Leibniz summands. Define the tightness ratios
+\[
+  \rho(n, t, u) \;:=\; \frac{|f^{(n)}(n, t, u)|}{\bound(n, t, u)} \in [0, 1],
+  \qquad
+  \rho_H(n, t, u) \;:=\; \frac{|f^{(n)}(n, t, u)|}{\bound_H(n, t, u)} \in [\rho, 1].
+\]
+Table~\ref{tab:per-n} summarizes per-$n$ statistics across the $49$ parameter pairs $(t, u)$ at each differentiation order, Table~\ref{tab:benchmarks} reports $12$ concrete benchmark triples, and Figure~\ref{fig:curves} plots both the four-way magnitude hierarchy at $(t, u) = (0.5, 0.5)$ and the tightness-ratio decay across $n = 2, \dots, 12$.
+
+\begin{table}[t]
+\centering
+\caption{Per-$n$ summary across all $49$ parameter pairs $(t, u) \in \{0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95\}^2$ ($539$ grid points total, $22{,}099$ double-Leibniz summands). Columns report the summand count $\binom{n+2}{2}$, min/median/max tightness ratio $\rho = |f^{(n)}|/\bound$, median harmonic-collapsed tightness $\rho_H = |f^{(n)}|/\bound_H$, and median Cauchy-to-Leibniz ratio $B_{\mathrm{Cauchy}}^\star / \bound$.}
+\label{tab:per-n}
+\scriptsize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Terms & $\min \rho$ & $\operatorname{med} \rho$ & $\max \rho$ & $\operatorname{med} \rho_H$ & $\operatorname{med}(B_{\mathrm{Cauchy}}^\star / \bound)$ \\
+\midrule
+$2$  & $6$  & $5.55 \times 10^{-4}$ & $1.30 \times 10^{-1}$ & $4.87 \times 10^{-1}$ & $3.66 \times 10^{-1}$ & $3.87\times$ \\
+$3$  & $10$ & $2.26 \times 10^{-5}$ & $3.72 \times 10^{-2}$ & $2.42 \times 10^{-1}$ & $8.54 \times 10^{-2}$ & $4.97\times$ \\
+$4$  & $15$ & $9.90 \times 10^{-5}$ & $7.59 \times 10^{-3}$ & $1.14 \times 10^{-1}$ & $5.11 \times 10^{-2}$ & $5.86\times$ \\
+$5$  & $21$ & $4.43 \times 10^{-5}$ & $2.98 \times 10^{-3}$ & $6.09 \times 10^{-2}$ & $1.11 \times 10^{-2}$ & $6.82\times$ \\
+$6$  & $28$ & $2.43 \times 10^{-5}$ & $8.66 \times 10^{-4}$ & $3.28 \times 10^{-2}$ & $3.20 \times 10^{-3}$ & $7.67\times$ \\
+$7$  & $36$ & $7.10 \times 10^{-6}$ & $2.24 \times 10^{-4}$ & $1.96 \times 10^{-2}$ & $1.25 \times 10^{-3}$ & $8.59\times$ \\
+$8$  & $45$ & $1.05 \times 10^{-6}$ & $2.28 \times 10^{-4}$ & $1.09 \times 10^{-2}$ & $1.43 \times 10^{-3}$ & $9.27\times$ \\
+$9$  & $55$ & $4.29 \times 10^{-8}$ & $7.30 \times 10^{-5}$ & $5.73 \times 10^{-3}$ & $4.62 \times 10^{-4}$ & $9.91\times$ \\
+$10$ & $66$ & $4.16 \times 10^{-8}$ & $2.90 \times 10^{-5}$ & $3.02 \times 10^{-3}$ & $1.47 \times 10^{-4}$ & $10.59\times$ \\
+$11$ & $78$ & $2.57 \times 10^{-9}$ & $1.04 \times 10^{-5}$ & $1.80 \times 10^{-3}$ & $3.80 \times 10^{-5}$ & $11.17\times$ \\
+$12$ & $91$ & $1.12 \times 10^{-9}$ & $5.17 \times 10^{-6}$ & $1.03 \times 10^{-3}$ & $2.31 \times 10^{-5}$ & $11.71\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Selected benchmark comparisons of exact $|f^{(n)}(n, t, u)|$, harmonic-collapsed single-stage bound $\bound_H$, Lean's certified two-stage Leibniz bound $\bound$, and radius-optimized Cauchy circle bound $B_{\mathrm{Cauchy}}^\star$ (with optimal relative radius $\alpha^\star = r^\star/(1 - u)$). At every tested point, $|f^{(n)}| \le \bound_H \le \bound < B_{\mathrm{Cauchy}}^\star$.}
+\label{tab:benchmarks}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$(n, t, u)$ & $|f^{(n)}(u)|$ & $\bound_H$ & $\bound$ (Lean) & $B_{\mathrm{Cauchy}}^\star$ & $\alpha^\star$ & $\rho$ & $\rho_H$ \\
+\midrule
+$(2, 0.50, 0.50)$  & $3.47 \times 10^{0}$  & $7.85 \times 10^{0}$   & $2.86 \times 10^{1}$   & $1.09 \times 10^{2}$   & $0.491$ & $1.21 \times 10^{-1}$ & $4.42 \times 10^{-1}$ \\
+$(2, 0.95, 0.05)$  & $3.19 \times 10^{0}$  & $9.90 \times 10^{0}$   & $1.38 \times 10^{1}$   & $5.33 \times 10^{1}$   & $0.203$ & $2.31 \times 10^{-1}$ & $3.22 \times 10^{-1}$ \\
+$(3, 0.50, 0.50)$  & $2.02 \times 10^{0}$  & $6.47 \times 10^{1}$   & $3.20 \times 10^{2}$   & $1.52 \times 10^{3}$   & $0.584$ & $6.30 \times 10^{-3}$ & $3.12 \times 10^{-2}$ \\
+$(4, 0.50, 0.50)$  & $6.17 \times 10^{1}$  & $8.08 \times 10^{2}$   & $4.82 \times 10^{3}$   & $2.68 \times 10^{4}$   & $0.644$ & $1.28 \times 10^{-2}$ & $7.64 \times 10^{-2}$ \\
+$(5, 0.50, 0.50)$  & $1.89 \times 10^{2}$  & $1.29 \times 10^{4}$   & $9.16 \times 10^{4}$   & $5.74 \times 10^{5}$   & $0.686$ & $2.07 \times 10^{-3}$ & $1.46 \times 10^{-2}$ \\
+$(6, 0.50, 0.50)$  & $1.82 \times 10^{3}$  & $2.63 \times 10^{5}$   & $2.10 \times 10^{6}$   & $1.45 \times 10^{7}$   & $0.717$ & $8.66 \times 10^{-4}$ & $6.92 \times 10^{-3}$ \\
+$(6, 0.90, 0.90)$  & $6.67 \times 10^{7}$  & $7.39 \times 10^{10}$  & $1.43 \times 10^{11}$  & $9.70 \times 10^{11}$  & $0.645$ & $4.66 \times 10^{-4}$ & $9.02 \times 10^{-4}$ \\
+$(8, 0.10, 0.90)$  & $6.87 \times 10^{4}$  & $1.00 \times 10^{5}$   & $8.52 \times 10^{6}$   & $1.77 \times 10^{8}$   & $0.957$ & $8.07 \times 10^{-3}$ & $6.87 \times 10^{-1}$ \\
+$(8, 0.50, 0.50)$  & $7.46 \times 10^{3}$  & $1.78 \times 10^{8}$   & $1.74 \times 10^{9}$   & $1.41 \times 10^{10}$  & $0.761$ & $4.28 \times 10^{-6}$ & $4.19 \times 10^{-5}$ \\
+$(10, 0.50, 0.50)$ & $2.11 \times 10^{7}$  & $2.06 \times 10^{11}$  & $2.36 \times 10^{12}$  & $2.15 \times 10^{13}$  & $0.791$ & $8.97 \times 10^{-6}$ & $1.03 \times 10^{-4}$ \\
+$(10, 0.90, 0.10)$ & $3.73 \times 10^{6}$  & $1.02 \times 10^{13}$  & $2.52 \times 10^{13}$  & $2.65 \times 10^{14}$  & $0.400$ & $1.48 \times 10^{-7}$ & $3.66 \times 10^{-7}$ \\
+$(12, 0.50, 0.50)$ & $7.31 \times 10^{9}$  & $3.63 \times 10^{14}$  & $4.72 \times 10^{15}$  & $4.74 \times 10^{16}$  & $0.813$ & $1.55 \times 10^{-6}$ & $2.01 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.80]
+  % Left panel: log10 magnitude hierarchy at (t=0.5, u=0.5), n=2..12
+  % x-coord: (n - 2) * 0.62 in [0, 6.2]
+  % y-coord: log10(val) * 0.27 in [0, 4.7]
+  \begin{scope}[xshift=0cm]
+    \draw[gray!25, very thin] (0,0) grid[xstep=0.62, ystep=0.81] (6.2, 4.86);
+    \draw[->, thick] (0,0) -- (6.55,0) node[right, font=\scriptsize] {$n$};
+    \draw[->, thick] (0,0) -- (0,5.05) node[above, font=\scriptsize] {$\log_{10}(\text{value})$};
+    \foreach \n in {2,4,6,8,10,12}{
+      \pgfmathsetmacro{\xx}{(\n - 2)*0.62}
+      \draw (\xx, 0) -- (\xx, -0.09) node[below, font=\scriptsize] {$\n$};
+    }
+    \foreach \yv in {0,3,6,9,12,15,18}{
+      \pgfmathsetmacro{\yy}{\yv*0.27}
+      \draw (0, \yy) -- (-0.09, \yy) node[left, font=\scriptsize] {$\yv$};
+    }
+    % B_Cauchy* (red dashed)
+    \draw[red!75!black, thick, densely dashed]
+      (0.00, 0.550) -- (0.62, 0.859) -- (1.24, 1.196) -- (1.86, 1.555) -- (2.48, 1.934) --
+      (3.10, 2.330) -- (3.72, 2.740) -- (4.34, 3.164) -- (4.96, 3.600) -- (5.58, 4.046) -- (6.20, 4.503);
+    \foreach \x/\y in {0.00/0.550, 0.62/0.859, 1.24/1.196, 1.86/1.555, 2.48/1.934, 3.10/2.330, 3.72/2.740, 4.34/3.164, 4.96/3.600, 5.58/4.046, 6.20/4.503}{
+      \fill[red!75!black] (\x,\y) circle (1.4pt);
+    }
+    % Lean bound (blue solid)
+    \draw[blue!75!black, very thick]
+      (0.00, 0.393) -- (0.62, 0.677) -- (1.24, 0.994) -- (1.86, 1.340) -- (2.48, 1.707) --
+      (3.10, 2.093) -- (3.72, 2.495) -- (4.34, 2.911) -- (4.96, 3.340) -- (5.58, 3.781) -- (6.20, 4.232);
+    \foreach \x/\y in {0.00/0.393, 0.62/0.677, 1.24/0.994, 1.86/1.340, 2.48/1.707, 3.10/2.093, 3.72/2.495, 4.34/2.911, 4.96/3.340, 5.58/3.781, 6.20/4.232}{
+      \fill[blue!75!black] (\x,\y) circle (1.5pt);
+    }
+    % Harmonic bound_H (teal solid)
+    \draw[teal!70!black, thick]
+      (0.00, 0.242) -- (0.62, 0.489) -- (1.24, 0.785) -- (1.86, 1.110) -- (2.48, 1.463) --
+      (3.10, 1.836) -- (3.72, 2.228) -- (4.34, 2.634) -- (4.96, 3.055) -- (5.58, 3.487) -- (6.20, 3.931);
+    \foreach \x/\y in {0.00/0.242, 0.62/0.489, 1.24/0.785, 1.86/1.110, 2.48/1.463, 3.10/1.836, 3.72/2.228, 4.34/2.634, 4.96/3.055, 5.58/3.487, 6.20/3.931}{
+      \fill[teal!70!black] (\x,\y) circle (1.4pt);
+    }
+    % Exact |f^(n)| (black solid with dip at n=8)
+    \draw[black, thick]
+      (0.00, 0.146) -- (0.62, 0.082) -- (1.24, 0.484) -- (1.86, 0.615) -- (2.48, 0.880) --
+      (3.10, 1.176) -- (3.72, 1.046) -- (4.34, 1.733) -- (4.96, 1.978) -- (5.58, 2.277) -- (6.20, 2.663);
+    \foreach \x/\y in {0.00/0.146, 0.62/0.082, 1.24/0.484, 1.86/0.615, 2.48/0.880, 3.10/1.176, 3.72/1.046, 4.34/1.733, 4.96/1.978, 5.58/2.277, 6.20/2.663}{
+      \fill[black] (\x,\y) circle (1.5pt);
+    }
+    % Legend box
+    \node[draw=gray!50, fill=white, rounded corners=2pt, font=\tiny, anchor=north west, align=left, inner sep=2.5pt] at (0.12, 4.78) {
+      \textcolor{red!75!black}{\textbf{-- --}} $B_{\mathrm{Cauchy}}^\star$ (Cauchy circle)\\
+      \textcolor{blue!75!black}{\textbf{---}} $\bound$ (Lean~4 certified)\\
+      \textcolor{teal!70!black}{\textbf{---}} $\bound_H$ (harmonic collapse)\\
+      \textcolor{black}{\textbf{---}} $|f^{(n)}(0.5)|$ (exact jet)
+    };
+    \node[font=\scriptsize\bfseries] at (3.1, -0.88) {(a) Magnitude hierarchy at $(t, u) = (0.5, 0.5)$};
+  \end{scope}
+
+  % Right panel: log10 tightness ratios across 49 (t,u) pairs, n=2..12
+  % x-coord: (n - 2) * 0.62 in [0, 6.2]
+  % y-coord: (log10(rho) + 6) * 0.81 in [0, 4.86] (maps [-6, 0] to [0, 4.86])
+  \begin{scope}[xshift=8.35cm]
+    \draw[gray!25, very thin] (0,0) grid[xstep=0.62, ystep=0.81] (6.2, 4.86);
+    \draw[->, thick] (0,0) -- (6.55,0) node[right, font=\scriptsize] {$n$};
+    \draw[->, thick] (0,0) -- (0,5.05) node[above, font=\scriptsize] {$\log_{10}(\text{tightness})$};
+    \foreach \n in {2,4,6,8,10,12}{
+      \pgfmathsetmacro{\xx}{(\n - 2)*0.62}
+      \draw (\xx, 0) -- (\xx, -0.09) node[below, font=\scriptsize] {$\n$};
+    }
+    \foreach \yv in {-6,-5,-4,-3,-2,-1,0}{
+      \pgfmathsetmacro{\yy}{(\yv + 6)*0.81}
+      \draw (0, \yy) -- (-0.09, \yy) node[left, font=\scriptsize] {$\yv$};
+    }
+    % max rho (orange dashed)
+    \draw[orange!80!black, thick, densely dotted]
+      (0.00, 4.607) -- (0.62, 4.360) -- (1.24, 4.095) -- (1.86, 3.876) -- (2.48, 3.657) --
+      (3.10, 3.477) -- (3.72, 3.272) -- (4.34, 3.044) -- (4.96, 2.820) -- (5.58, 2.637) -- (6.20, 2.441);
+    \foreach \x/\y in {0.00/4.607, 0.62/4.360, 1.24/4.095, 1.86/3.876, 2.48/3.657, 3.10/3.477, 3.72/3.272, 4.34/3.044, 4.96/2.820, 5.58/2.637, 6.20/2.441}{
+      \fill[orange!80!black] (\x,\y) circle (1.4pt);
+    }
+    % median rho_H (teal solid)
+    \draw[teal!70!black, thick]
+      (0.00, 4.507) -- (0.62, 3.995) -- (1.24, 3.813) -- (1.86, 3.278) -- (2.48, 2.839) --
+      (3.10, 2.508) -- (3.72, 2.556) -- (4.34, 2.159) -- (4.96, 1.754) -- (5.58, 1.280) -- (6.20, 1.105);
+    \foreach \x/\y in {0.00/4.507, 0.62/3.995, 1.24/3.813, 1.86/3.278, 2.48/2.839, 3.10/2.508, 3.72/2.556, 4.34/2.159, 4.96/1.754, 5.58/1.280, 6.20/1.105}{
+      \fill[teal!70!black] (\x,\y) circle (1.4pt);
+    }
+    % median rho (blue solid)
+    \draw[blue!75!black, very thick]
+      (0.00, 4.143) -- (0.62, 3.702) -- (1.24, 3.143) -- (1.86, 2.814) -- (2.48, 2.379) --
+      (3.10, 1.904) -- (3.72, 1.909) -- (4.34, 1.509) -- (4.96, 1.184) -- (5.58, 0.825) -- (6.20, 0.578);
+    \foreach \x/\y in {0.00/4.143, 0.62/3.702, 1.24/3.143, 1.86/2.814, 2.48/2.379, 3.10/1.904, 3.72/1.909, 4.34/1.509, 4.96/1.184, 5.58/0.825, 6.20/0.578}{
+      \fill[blue!75!black] (\x,\y) circle (1.5pt);
+    }
+    % Legend box
+    \node[draw=gray!50, fill=white, rounded corners=2pt, font=\tiny, anchor=south west, align=left, inner sep=2.5pt] at (0.12, 0.12) {
+      \textcolor{orange!80!black}{\textbf{$\cdots$}} $\max_{(t,u)} \rho$ (two-stage)\\
+      \textcolor{teal!70!black}{\textbf{---}} $\operatorname{med}_{(t,u)} \rho_H$ (harmonic)\\
+      \textcolor{blue!75!black}{\textbf{---}} $\operatorname{med}_{(t,u)} \rho$ (two-stage)
+    };
+    \node[font=\scriptsize\bfseries] at (3.1, -0.88) {(b) Tightness ratios across $49$ $(t,u)$ pairs};
+  \end{scope}
+\end{tikzpicture}
+\caption{Quantitative comparison from the $60$-digit Python jet verifier (\code{reports/verification_report.json}). \textbf{(a)}~Log-scale growth of exact $|f^{(n)}(0.5)|$ versus $\bound_H$, Lean's certified $\bound$, and $B_{\mathrm{Cauchy}}^\star$ at $t = u = 0.5$; note the near-zero cancellation dip of $|f^{(8)}(0.5)|$ while all three bounds remain strictly ordered. \textbf{(b)}~Decay of max and median tightness ratios $\rho = |f^{(n)}|/\bound$ and $\rho_H = |f^{(n)}|/\bound_H$ across the $49$-point $(t, u)$ grid for each $n \in \{2,\dots,12\}$.}
+\label{fig:curves}
+\end{figure}
+
+Three clear quantitative conclusions emerge from Tables~\ref{tab:per-n}--\ref{tab:benchmarks} and Figure~\ref{fig:curves}:
+\begin{enumerate}
+  \item \textbf{Universal dominance over the Cauchy circle bound:} Across all $539$ parameter triples tested, the optimized Cauchy circle bound $B_{\mathrm{Cauchy}}^\star$ beats Lean's two-stage Leibniz bound \emph{zero times} ($0/539$). Its median overestimation factor $B_{\mathrm{Cauchy}}^\star / \bound$ grows steadily from $3.87\times$ at $n = 2$ to $11.71\times$ at $n = 12$, because evaluating directly at the real point $u$ avoids pushing $|1 - z t|$ closer to the pole $1/t$ or inflating $|1 - z|^n$ to $(1 + \alpha)^n (1 - u)^n$.
+  \item \textbf{Extremal tightness regimes:} Globally on the $539$-point grid, Lean's bound is tightest at $(n, t, u) = (2, 0.05, 0.05)$ where $\rho = 0.487103$, and loosest at $(n, t, u) = (12, 0.95, 0.25)$ where $\rho = 1.124 \times 10^{-9}$ (a combination of exponential alternating-sign cancellation and proximity to a real zero of $f^{(12)}$).
+  \item \textbf{Gain from harmonic inner collapse:} Collapsing the inner $j$-sum analytically via Proposition~\ref{prop:harmonic} improves the bound on every point ($539/539$), with especially dramatic gains when $t$ is small and $u$ is close to $1$ (e.g., at $(n, t, u) = (8, 0.1, 0.9)$, $\rho_H = 0.687$ versus $\rho = 0.00807$, an $85\times$ sharpening, while $B_{\mathrm{Cauchy}}^\star$ is $1{,}774\times$ looser than $\bound_H$).
+\end{enumerate}
+
+\section{Declaration Traceability, Dual Verification, and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Lean~4 Declaration Traceability}
+
+Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical component of Sections~\ref{sec:statement}--\ref{sec:leibniz} to its exact Lean~4 declaration and line range. The two verified Lean~4 source files have the following exact metrics and cryptographic digests:
+\begin{itemize}
+  \item \code{lean/mo-331407.lean}: $192$ lines, $8{,}712$ bytes, $7$ theorems/lemmas, $0$ definitions, $0$ instances;\\
+        SHA-256: \tcode{69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da}.
+  \item \code{lean/OMAStatements/S_mo_331407.lean}: $34$ lines, $1{,}218$ bytes, $1$ theorem, $5$ definitions;\\
+        SHA-256: \tcode{33d6e4d2fd7be4286a6a5f7fb0f2de2293bb9c97ce1cd8d2f50b17c4646ac5cc}.
+\end{itemize}
+Static hygiene verification confirms zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, or \code{extern}), exact import of \code{OMAStatements.S_mo_331407}, exact signature matching via \code{type_of\%} against \code{OMA.S_mo_331407.main}, and official kernel acceptance under the three standard axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\} only.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table mapping every mathematical component to exact definitions, lemmas, and line ranges in \code{lean/OMAStatements/S_mo_331407.lean} and \code{lean/mo-331407.lean}.}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Mathematical Component & Source File & Lean~4 Declaration(s) & Line(s) \\
+\midrule
+Target function \& factor terms & \tcode{S_mo_331407.lean} & \tcode{f}, \tcode{pTerm}, \tcode{logTerm}, \tcode{denTerm} & L7--L24 \\
+Two-stage Leibniz bound \& target & \tcode{S_mo_331407.lean} & \tcode{bound}, \tcode{main} & L26--L34 \\
+\midrule
+Polynomial factor step (Lem.~\ref{lem:pterm}) & \tcode{mo-331407.lean} & \tcode{hasDerivAt_pTerm} & L8--L24 \\
+Polynomial $k$-th derivative (Lem.~\ref{lem:pterm}) & \tcode{mo-331407.lean} & \tcode{iteratedDeriv_pTerm} & L26--L35 \\
+Logarithmic factor step (Lem.~\ref{lem:logterm}) & \tcode{mo-331407.lean} & \tcode{hasDerivAt_logTerm} & L37--L71 \\
+Logarithmic $k$-th derivative (Lem.~\ref{lem:logterm}) & \tcode{mo-331407.lean} & \tcode{iteratedDeriv_logTerm} & L73--L82 \\
+Denominator factor step (Lem.~\ref{lem:denterm}) & \tcode{mo-331407.lean} & \tcode{hasDerivAt_denTerm} & L84--L113 \\
+Denominator $k$-th derivative (Lem.~\ref{lem:denterm}) & \tcode{mo-331407.lean} & \tcode{iteratedDeriv_denTerm} & L115--L128 \\
+Local germ \tcode{hf_eq} \& $C^n$ proofs & \tcode{mo-331407.lean} & \tcode{OMA.solution} (\tcode{hp_cd}, \tcode{hg_cd}, \tcode{hh_cd}) & L132--L161 \\
+Two-stage Leibniz identity & \tcode{mo-331407.lean} & \tcode{OMA.solution} (\tcode{hstep1}) & L162--L179 \\
+Double triangle inequality & \tcode{mo-331407.lean} & \tcode{OMA.solution} (\tcode{Finset.abs_sum_le_sum_abs}) & L180--L192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent High-Precision Taylor-Jet Cross-Verification}
+
+To provide independent numerical and structural verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} (pure Python~3 standard library, \code{decimal.Decimal} at $60$-digit precision) executes in $0.944\text{ s}$ and performs Taylor-series automatic differentiation (truncated polynomial jet arithmetic~\cite{griewank2008evaluating}) around $v = u + \varepsilon$ modulo $\varepsilon^{n+1}$:
+\begin{enumerate}
+  \item \textbf{Jet construction without Leibniz's rule:} Computes the Taylor jet of $p(u + \varepsilon) = ((1-u) - \varepsilon)^n$ by repeated polynomial multiplication, the jet of $g(u + \varepsilon) = \ln(1 - u) - \sum_{k=1}^{n} \varepsilon^k/(k(1-u)^k)$ directly from the Maclaurin series (independently checked by jet exponentiation $\exp(g(u+\varepsilon)) = (1-u)-\varepsilon$ to max absolute error $1.00 \times 10^{-52}$), and the jet of $h(u + \varepsilon) = 1 / ((1 - ut) - t\varepsilon)^{n+1}$ via polynomial series inversion. Multiplying the three jets yields $f^{(n)}(u) = n!\,[\varepsilon^n]f(u+\varepsilon)$ independently of any closed-form derivative formula.
+  \item \textbf{Exact identity cross-checks:} Across all $539$ grid points ($22{,}099$ Leibniz summands), verifies every factor derivative (\code{pTerm}, \code{logTerm}, \code{denTerm}) to max relative error $1.30 \times 10^{-56}$, the exact signed two-stage Leibniz identity (\code{hstep1}) to max relative error $8.26 \times 10^{-52}$, the harmonic inner-sum identity~\eqref{eq:harmonic-collapse} to $< 10^{-50}$, and the alternating sign law~\eqref{eq:sign-law} on $100\%$ of summands.
+  \item \textbf{Inequality \& bound hierarchy:} Confirms $|f^{(n)}(u)| \le \bound_H(n, t, u) \le \bound(n, t, u) < B_{\mathrm{Cauchy}}^\star(n, t, u)$ on all $539/539$ grid points, recording all metrics in \code{reports/verification_report.json}.
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+Before publication, \code{scripts/02_prior_art_audit.py} queried five primary sources directly (archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} On commit \code{29f946d4efca}, \code{statements/mo-331407.lean} is present, \code{proofs/mo-331407.lean} is absent, and the live pending-PR queue reports zero competing submissions.
+  \item \textbf{MathOverflow \& scholarly databases:} The StackExchange API confirms MathOverflow Question~331407 (\code{mamiladi}, posted 2019-05-13) has \code{answer_count}~$= 0$; Zenodo and arXiv queries returned zero existing formal proofs or preprints addressing \code{mo-331407}; OpenAlex and Crossref independently verified all DOI-bearing references cited in this paper~\cite{comtet1974advanced,flajolet2009analytic,griewank2008evaluating,moura2021lean4,mathlib2020lean}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 proof \code{lean/mo-331407.lean} and the companion verification and typesetting pipeline were developed with AI-assisted formalization and auditing workflows. Mathematical soundness does not rely on any heuristic or language model: every logical inference of Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical, algebraic, and bibliographic claim in this manuscript is independently re-verified by deterministic Python scripts and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank \code{mamiladi} for posing MathOverflow Question~331407~\cite{mo331407}, the contributors to \code{lefttosolve2/open-math-agents} for formalizing \code{OMA.S_mo_331407.main}, and the Lean~4 and Mathlib communities for developing the calculus and \code{iteratedDeriv} libraries.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

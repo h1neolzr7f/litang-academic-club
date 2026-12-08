@@ -1,0 +1,802 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.80in,right=0.80in]{geometry}
+\linespread{1.04}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Erlang}{\operatorname{Erlang}}
+\newcommand{\Hypo}{\operatorname{Hypoexp}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Marginals and Strict Ordering Do Not Determine\\ the Difference Law of Hypoexponential Variables:\\ A Formally Verified Lean~4 Disproof}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof}{\code{github.com/h1neolzr7f/hypoexponential-difference-law-disproof}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given two hypoexponential random variables $X \sim \Hypo(\alpha)$ and $Y \sim \Hypo(\beta)$ with rate vectors $\alpha \in (0, \infty)^n$ and $\beta \in (0, \infty)^m$ ($0 < m < n$) defined on a common probability space $(\Omega, \mu)$ and satisfying the pointwise strict ordering $Y(\omega) < X(\omega)$ for all $\omega \in \Omega$, does this marginal and ordering information uniquely determine the probability distribution of the difference $X - Y$? Addressing MathOverflow Question~261580 (posed by Muriel in February~2017 and formalized in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_261580.main} in \code{lefttosolve2/open-math-agents}), we present a self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) demonstrating that the answer is strictly negative. Instantiating the minimal nontrivial rate lists $a = [1, 1]$ ($\Erlang(2, 1)$) and $b = [1]$ ($\Exp(1)$) on the canonical product space $(\R \times \R, \Exp(1) \otimes \Exp(1))$, we construct two explicit measurable couplings that share identical marginals and satisfy $Y(p) < X(p)$ and $Y'(p) < X'(p)$ at \emph{every} point $p \in \R \times \R$ (using a strictly positive almost-everywhere identity clamp $\pos(x)$). Coupling~1 is the independent-increment coupling $X = \pos(p_1) + \pos(p_2)$, $Y = \pos(p_1)$, yielding $D_1 = X - Y \sim \Exp(1)$ with $F_{D_1}(1) = 1 - e^{-1} \approx 0.632121$ and $\Var(D_1) = 1$. Coupling~2 is the exact comonotonic (Fr\'echet--Hoeffding upper-bound) quantile coupling $X' = X$, $Y' = f(X')$ via $f(x) = x - \ln(1+x)$, yielding $D_2 = X' - Y' = \ln(1 + X')$ with closed-form CDF $F_{D_2}(t) = 1 - e^{t + 1 - e^t}$, $F_{D_2}(1) = 1 - e^{2-e} \approx 0.512411$, and $\Var(D_2) \approx 0.192695$---a $5.19\times$ variance reduction despite equal means $\EE[D_1] = \EE[D_2] = 1$. Evaluating the two difference laws on $(-\infty, 1]$ reduces equality to $e^{-1} = e^{2-e}$, contradicting $e < 3$. Beyond the $304$-line ($14{,}137$-byte) Lean~\code{v4.33.1} + Mathlib disproof ($14$ theorems/lemmas, $2$ definitions; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}), we analyze the geometry and distributional structure of $D_2$ (golden-ratio mode $2\ln\varphi \approx 0.962424$, unique CDF crossing $e^{t_c} = 2t_c + 1$ at $t_c \approx 1.256431$, Kolmogorov--Smirnov distance $d_{\mathrm{KS}} \approx 0.255962$, convex-order domination $D_2 \preceq_{\mathrm{cx}} D_1$, and an uncountable mixture continuum of strictly ordered couplings) and independently cross-verify all claims in $0.388\text{ s}$ with a pure-stdlib Python verifier and $200{,}000$-sample Monte Carlo audit.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hypoexponential distribution; Erlang distribution; Probabilistic coupling; Comonotonic coupling; Fr\'echet--Hoeffding bounds; Stochastic ordering; Convex order; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 60E05 (Primary); 60E15, 62H05, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A \emph{hypoexponential} (or generalized Erlang) distribution with positive rate parameters $\alpha = (\alpha_1, \dots, \alpha_n) \in (0, \infty)^n$ is the probability law of a finite sum $Z_1 + \dots + Z_n$ of independent exponential random variables $Z_i \sim \Exp(\alpha_i)$. Hypoexponential laws arise pervasively in queueing theory, reliability engineering, Markovian phase-type modeling, and waiting-time analysis, and explicit convolution formulas for their densities and distribution functions are classical (see, e.g., Akkouchi~\cite{akkouchi2008convolution} for general distinct and repeated rates).
+
+In February~2017, Muriel posed MathOverflow Question~261580~\cite{mo261580} (\emph{``Difference of hypoexponential distributions''}): given two random variables $X \sim \Hypo(\alpha_1, \dots, \alpha_n)$ and $Y \sim \Hypo(\beta_1, \dots, \beta_m)$ defined on a common sample space $\Omega$ with $n > m$ and satisfying $X(\omega) > Y(\omega)$ for every $\omega \in \Omega$, how can one derive the distribution of the difference $X - Y$? In the subsequent MathOverflow discussion (October~2017), Mateusz Kwa\'snicki observed two essential measure-theoretic points: first, the marginal laws alone do not always permit an ordered coupling $X > Y$ a.s.\ (by Strassen's theorem~\cite{strassen1965existence}, strict first-order stochastic dominance $F_X(t) < F_Y(t)$ on $(0, \infty)$ is necessary); and second, even when such couplings exist, the distribution of $X - Y$ depends crucially on the \emph{joint} distribution (coupling) of $(X, Y)$ rather than merely on the marginals and the ordering constraint $Y < X$.
+
+This observation connects directly to a classical chapter of probability theory originating with Kolmogorov's problem on the distribution of sums and differences of random variables with fixed marginals: Makarov~\cite{makarov1982estimates}, R\"uschendorf~\cite{ruschendorf1982random}, and Frank, Nelsen, and Schweizer~\cite{frank1987best} derived sharp pointwise bounds on the CDF of $X + Y$ (equivalently $X - Y$) across all couplings with given marginals, while copula and stochastic-order theory~\cite{nelsen2006introduction,shaked2007stochastic} clarifies how extremal couplings---specifically the comonotonic (Fr\'echet--Hoeffding upper-bound) coupling---extremize dependence, covariance, and dispersion.
+
+In December~2026, \code{@AndrewG179} formalized the underlying uniqueness question in Lean~4 as \code{OMA.S_mo_261580.main} in \code{lefttosolve2/open-math-agents}, asking whether for all positive rate lists $a, b$ with $0 < |b| < |a|$, any two measurable couplings $(X, Y)$ and $(X', Y')$ on a common probability space $(\Omega, \mu)$ with marginals $\Hypo(a)$ and $\Hypo(b)$ and \emph{everywhere-strict} orderings $Y(\omega) < X(\omega)$ and $Y'(\omega) < X'(\omega)$ must induce the same law for $X - Y$ and $X' - Y'$. In this paper, we present a completely self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) checked by the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}, together with an exact distributional analysis and an independent Python cross-verification.
+
+\begin{theorem}[Main Disproof Theorem, \code{OMA.disproof}]
+\label{thm:main}
+The universal statement \code{OMA.S_mo_261580.main} is false: marginal hypoexponential laws together with an everywhere-strict ordering $Y(\omega) < X(\omega)$ do \emph{not} uniquely determine the distribution of $X - Y$. Explicitly, taking the minimal nontrivial rate lists $a = [1, 1]$ and $b = [1]$ (so $\Hypo(a) = \Erlang(2, 1)$ and $\Hypo(b) = \Exp(1)$) on the product probability space $\Omega = \R \times \R$ equipped with $\mu = \Exp(1) \otimes \Exp(1)$, define the strictly positive clamp $\pos(x) := x$ if $x > 0$ and $1$ if $x \le 0$, and the quantile transport $f(x) := x - \ln(1 + x)$. Then the measurable pairs
+\begin{align*}
+  (X, Y)(p_1, p_2) &:= \bigl(\pos(p_1) + \pos(p_2),\; \pos(p_1)\bigr), \\
+  (X', Y')(p_1, p_2) &:= \bigl(\pos(p_1) + \pos(p_2),\; f(\pos(p_1) + \pos(p_2))\bigr)
+\end{align*}
+satisfy all hypotheses of \code{OMA.S_mo_261580.main}:
+\begin{enumerate}
+  \item $\mu \circ X^{-1} = \mu \circ (X')^{-1} = \Hypo([1, 1])$ and $\mu \circ Y^{-1} = \mu \circ (Y')^{-1} = \Hypo([1])$;
+  \item $Y(p) < X(p)$ and $Y'(p) < X'(p)$ for \emph{every} $p \in \R \times \R$;
+  \item yet the pushforward laws of the differences disagree on the ray $(-\infty, 1]$:
+  \[
+    \mu\bigl((X - Y)^{-1}((-\infty, 1])\bigr) = 1 - e^{-1} \;\neq\; 1 - e^{2 - e} = \mu\bigl((X' - Y')^{-1}((-\infty, 1])\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope, Mathematical Priority, and Formal Contributions]
+\label{rem:scope}
+Two points of scholarly scope deserve explicit clarity:
+\begin{enumerate}
+  \item \textbf{Conceptual priority vs.\ formal refutation:} That fixed marginals and stochastic ordering do not pin down the law of $X - Y$ is well understood in coupling and copula theory~\cite{makarov1982estimates,ruschendorf1982random,nelsen2006introduction,shaked2007stochastic} and was already flagged qualitatively by Mateusz Kwa\'snicki in the comments to MathOverflow Question~261580~\cite{mo261580}. Our contribution does not claim priority for the general phenomenon of non-unique couplings.
+  \item \textbf{Concrete formal and analytical contributions:} Rather, we provide (a)~a compact, zero-axiom, elementary Lean~4 disproof (\code{OMA.disproof}, $304$ lines) resolving the exact formal statement \code{OMA.S_mo_261580.main} directly from Mathlib's \code{expMeasure}, without invoking abstract Strassen or optimal-transport theorems, while carefully handling the \emph{everywhere} pointwise strict inequality via the $\mu$-a.e.\ identity clamp \code{pos}; (b)~an exact closed-form analysis of the comonotonic difference law $D_2 = \ln(1 + X')$, uncovering its golden-ratio mode $2\ln\varphi$, its unique CDF crossing $e^{t_c} = 2t_c + 1$, its $5.19\times$ variance collapse, and its strict convex-order domination $D_2 \preceq_{\mathrm{cx}} D_1$; and (c)~an uncountable mixture continuum of strictly ordered couplings together with an independent dual verification suite.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Statement and Measure-Theoretic Preliminaries}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_261580.main}}{OMA.S\_mo\_261580.main}}
+
+In \code{OMAStatements/S_mo_261580.lean} ($26$ lines, $1{,}036$ bytes, formalized by \code{@AndrewG179}), the hypoexponential law of a list of real rate parameters is defined recursively as a Mathlib $\code{Measure}\;\R$ built from \code{ProbabilityTheory.expMeasure}:
+\begin{equation}
+\label{eq:hypoexp-def}
+  \code{hypoexp}\;L \;=\;
+  \begin{cases}
+    \delta_0 & \text{if } L = [], \\
+    \code{expMeasure}\;r & \text{if } L = [r], \\
+    \bigl((\code{expMeasure}\;r) \otimes \code{hypoexp}\;(s :: rs)\bigr)_{\#}(z \mapsto z.1 + z.2) & \text{if } L = r :: s :: rs.
+  \end{cases}
+\end{equation}
+Here $\mu_{\#} T$ denotes the pushforward measure \code{Measure.map}\;$T$\;$\mu$. The conjectured uniqueness theorem \code{OMA.S_mo_261580.main} asserts:
+\begin{quote}
+  For all rate lists $a, b : \texttt{List}\;\R$ satisfying $0 < b.\code{length} < a.\code{length}$, $\forall r \in a,\, 0 < r$, and $\forall r \in b,\, 0 < r$; for every measurable space $(\Omega, \mathcal{F})$ and probability measure $\mu$ on $\Omega$; and for all measurable maps $X, Y, X', Y' : \Omega \to \R$ satisfying
+  \[
+    \mu_{\#} X = \code{hypoexp}\;a, \quad
+    \mu_{\#} Y = \code{hypoexp}\;b, \quad
+    \mu_{\#} X' = \code{hypoexp}\;a, \quad
+    \mu_{\#} Y' = \code{hypoexp}\;b,
+  \]
+  and the \emph{everywhere-strict} inequalities $\forall \omega \in \Omega,\, Y(\omega) < X(\omega)$ and $\forall \omega \in \Omega,\, Y'(\omega) < X'(\omega)$, one necessarily has
+  \[
+    \mu_{\#}(\omega \mapsto X(\omega) - Y(\omega)) \;=\; \mu_{\#}(\omega \mapsto X'(\omega) - Y'(\omega)).
+  \]
+\end{quote}
+To disprove \code{OMA.S_mo_261580.main}, our Lean~4 theorem \code{OMA.disproof} proves its logical negation,
+\[
+  \neg\bigl(\texttt{type\_of\%}\;\code{@OMA.S_mo_261580.main}\bigr),
+\]
+by specializing the universal quantifiers to a single concrete counterexample with $a = [1, 1]$ and $b = [1]$ (note $0 < 1 < 2$ and every rate equals $1 > 0$). Under~\eqref{eq:hypoexp-def}, these minimal rate lists simplify directly to
+\[
+  \code{hypoexp}\;[1] = \code{expMeasure}\;1, \qquad
+  \code{hypoexp}\;[1, 1] = \bigl((\code{expMeasure}\;1) \otimes (\code{expMeasure}\;1)\bigr)_{\#}(z \mapsto z.1 + z.2),
+\]
+i.e., the standard exponential law $\Exp(1)$ and the two-stage Erlang law $\Erlang(2, 1) = \operatorname{Gamma}(2, 1)$.
+
+\subsection{Handling Everywhere-Strict Inequalities via the Clamp \texorpdfstring{\code{pos}}{pos}}
+\label{sec:pos-clamp}
+
+A subtle technical distinction between informal probability and formal measure theory arises immediately when instantiating $\Omega = \R \times \R$ with $\mu = (\code{expMeasure}\;1) \otimes (\code{expMeasure}\;1)$. Although $\code{expMeasure}\;1$ assigns full probability mass to $(0, \infty)$, its ambient sample space in Mathlib is the entire real line $\R$, not the subtype $(0, \infty)$. Consequently, the naive coordinate maps $X_{\mathrm{naive}}(p_1, p_2) = p_1 + p_2$ and $Y_{\mathrm{naive}}(p_1, p_2) = p_1$ fail the pointwise hypothesis $\forall p \in \R \times \R,\, Y(p) < X(p)$ whenever $p_2 \le 0$! Likewise, $f(p_1 + p_2) = p_1 + p_2 - \ln(1 + p_1 + p_2)$ would fail to satisfy $Y'(p) < X'(p)$ whenever $p_1 + p_2 \le 0$.
+
+Rather than constructing a custom subtype measurable space $(0, \infty)^2$ and transporting product-measure lemmas onto subtypes, \code{mo-261580.lean} resolves this cleanly in $10$ lines via an elementary piecewise-identity measurable clamp:
+\begin{equation}
+\label{eq:pos-def}
+  \pos(x) \;:=\; \begin{cases} x & \text{if } x > 0, \\ 1 & \text{if } x \le 0. \end{cases}
+\end{equation}
+
+\begin{lemma}[Properties of \code{pos}: \code{pos_pos}, \code{measurable_pos}, \code{expMeasure_Iic}, \code{pos_ae_eq_id}]
+\label{lem:pos}
+The function $\pos : \R \to \R$ defined in~\eqref{eq:pos-def} satisfies:
+\begin{enumerate}
+  \item $\pos(x) > 0$ for every $x \in \R$ (\code{pos_pos});
+  \item $\pos$ is Borel measurable (\code{measurable_pos});
+  \item for every $x \in \R$, $(\code{expMeasure}\;1)((-\infty, x]) = \operatorname{ofReal}(\ind_{x \ge 0}(1 - e^{-x}))$ (\code{expMeasure_Iic}), and in particular $(\code{expMeasure}\;1)((-\infty, 0]) = 0$ (\code{expMeasure_Iic_zero});
+  \item $\pos = \id$ $(\code{expMeasure}\;1)$-almost everywhere (\code{pos_ae_eq_id}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Positivity holds by case split on $0 < x$ (yielding $x > 0$ or $1 > 0$). Measurability follows from \code{Measurable.ite} applied to the measurable open ray $(0, \infty)$ (\code{measurableSet_Ioi}), the identity map, and the constant $1$. Item~(3) follows immediately from Mathlib's closed-form exponential CDF \code{cdf_expMeasure_eq} and \code{ofReal_cdf}; specializing to $x = 0$ gives $1 - e^0 = 0$. Finally, $\{x \in \R : \pos(x) \neq x\} \subseteq (-\infty, 0]$, so monotonicity of measure (\code{measure_mono_null}) yields $\pos = \id$ a.e.\ with respect to $\code{expMeasure}\;1$.
+\end{proof}
+
+Because the coordinate projections $\pi_1, \pi_2 : \R \times \R \to \R$ are quasi-measure-preserving for the product measure $\mu = (\code{expMeasure}\;1) \otimes (\code{expMeasure}\;1)$ (\code{Measure.quasiMeasurePreserving_fst/snd}), composing Lemma~\ref{lem:pos}(4) with $\pi_1$ and $\pi_2$ gives
+\begin{align*}
+  (p \mapsto \pos(p.1)) &=_{\mu\text{-a.e.}} \pi_1, \qquad
+  (p \mapsto \pos(p.2)) =_{\mu\text{-a.e.}} \pi_2, \\
+  (p \mapsto \pos(p.1) + \pos(p.2)) &=_{\mu\text{-a.e.}} (p \mapsto p.1 + p.2).
+\end{align*}
+Hence \code{Measure.map_congr} guarantees that clamping coordinates with $\pos$ leaves every marginal and pushforward distribution completely unchanged while upgrading almost-sure strict inequalities to \emph{everywhere} strict inequalities across all of $\R \times \R$.
+
+\subsection{Closed-Form CDF of \texorpdfstring{\code{hypoexp}\;$[1, 1]$}{hypoexp [1, 1]}}
+\label{sec:erlang-cdf}
+
+To compute pushforwards of $\code{hypoexp}\;[1, 1]$ cleanly in Lean~4 without importing specialized Gamma-distribution machinery, \code{mo-261580.lean} derives the exact $\Erlang(2, 1)$ cumulative distribution function from first principles via Tonelli's theorem and the Fundamental Theorem of Calculus.
+
+\begin{proposition}[{Erlang$(2, 1)$ CDF and Support on $(0, \infty)$, \code{hypoexp_two_Iic}}]
+\label{prop:erlang-cdf}
+For every $x \in \R$,
+\begin{equation}
+\label{eq:erlang-cdf}
+  \code{hypoexp}\;[1, 1]\bigl((-\infty, x]\bigr) \;=\; \operatorname{ofReal}\Bigl(\ind_{x \ge 0}\bigl(1 - (1 + x)e^{-x}\bigr)\Bigr).
+\end{equation}
+In particular, $\code{hypoexp}\;[1, 1]((-\infty, 0]) = 0$ (\code{hypoexp_two_Iic_zero}), and therefore for every set $S \subseteq \R$ (\code{hypoexp_two_eq_inter_Ioi}),
+\begin{equation}
+\label{eq:inter-Ioi}
+  \code{hypoexp}\;[1, 1](S) \;=\; \code{hypoexp}\;[1, 1]\bigl(S \cap (0, \infty)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By definition of $\code{hypoexp}\;[1, 1]$ and \code{Measure.map_apply} followed by Tonelli's theorem for product measures (\code{Measure.prod_apply}),
+\[
+  \code{hypoexp}\;[1, 1]\bigl((-\infty, x]\bigr)
+  = \int_{\R}^{-} (\code{expMeasure}\;1)\bigl((-\infty, x - u]\bigr)\,d(\code{expMeasure}\;1)(u).
+\]
+Expanding $\code{expMeasure}\;1 = \mathrm{vol}.\code{withDensity}(\code{exponentialPDF}\;1)$ via \code{lintegral_withDensity_eq_lintegral_mul_non_measurable} and substituting Lemma~\ref{lem:pos}(3) produces the Lebesgue integral
+\[
+  \int_{\R}^{-} \code{exponentialPDF}\;1(u) \cdot \operatorname{ofReal}\Bigl(\ind_{u \le x}\bigl(1 - e^{-(x - u)}\bigr)\Bigr)\,du.
+\]
+If $x < 0$, then for every $u \in \R$ either $u < 0$ (where $\code{exponentialPDF}\;1(u) = 0$) or $u \ge 0 > x$ (where the second factor vanishes), so the integral is $0$. If $x \ge 0$, the integrand is identically $\ind_{[0, x]}(u)\,\operatorname{ofReal}(e^{-u} - e^{-x})$, because on $[0, x]$ we have $e^{-u}(1 - e^{-(x-u)}) = e^{-u} - e^{-x} \ge 0$. Restricting from $[0, x]$ to $(0, x]$ (equal up to the singleton $\{0\}$ via \code{Ioc_ae_eq_Icc}) and converting from \code{lintegral} to the Bochner interval integral (\code{ofReal_integral_eq_lintegral_ofReal}), the antiderivative $G(t) = -e^{-t} - t e^{-x}$ satisfies $G'(u) = e^{-u} - e^{-x}$ everywhere on $[0, x]$, yielding
+\[
+  \int_0^x \bigl(e^{-u} - e^{-x}\bigr)\,du = G(x) - G(0) = \bigl(-e^{-x} - x e^{-x}\bigr) - (-1) = 1 - (1 + x)e^{-x}.
+\]
+Setting $x = 0$ gives $\code{hypoexp}\;[1, 1]((-\infty, 0]) = \operatorname{ofReal}(1 - 1 \cdot e^0) = 0$. Finally,~\eqref{eq:inter-Ioi} follows from subadditivity and monotonicity via $S \subseteq (S \cap (0, \infty)) \cup (-\infty, 0]$.
+\end{proof}
+
+Notice how~\eqref{eq:inter-Ioi} plays a clean recurring role in the formal proof: it lets us intersect any preimage set $S$ with $(0, \infty)$ before identifying $S \cap (0, \infty)$ with a ray $(-\infty, c] \cap (0, \infty)$, ensuring that logarithms and strictly monotone equivalences are always evaluated strictly inside $(0, \infty)$.
+
+\section{The Two Strictly Ordered Couplings and Comonotonic Transport}
+\label{sec:couplings}
+
+We now construct the two couplings $(X, Y)$ and $(X', Y')$ on the common product probability space $(\Omega, \mu) = (\R \times \R,\; \Exp(1) \otimes \Exp(1))$ and carry out the complete separation proof matching \code{lean/mo-261580.lean}.
+
+\subsection{Coupling~1: The Independent-Increment Coupling \texorpdfstring{$(X, Y)$}{(X, Y)}}
+\label{sec:coupling1}
+
+Define measurable functions $X, Y : \R \times \R \to \R$ by
+\[
+  X(p_1, p_2) \;:=\; \pos(p_1) + \pos(p_2), \qquad Y(p_1, p_2) \;:=\; \pos(p_1).
+\]
+By Lemma~\ref{lem:pos} and \code{Measure.map_congr}:
+\begin{itemize}
+  \item $\mu_{\#} X = \mu_{\#}(p \mapsto p_1 + p_2) = \code{hypoexp}\;[1, 1]$ (\code{hX_law});
+  \item $\mu_{\#} Y = \mu_{\#} \pi_1 = \code{expMeasure}\;1 = \code{hypoexp}\;[1]$ (\code{hY_law});
+  \item for every $p = (p_1, p_2) \in \R \times \R$, $X(p) - Y(p) = \pos(p_2) > 0$, so $Y(p) < X(p)$ everywhere (\code{hYX});
+  \item the difference $D_1 := X - Y = \pos \circ \pi_2$ satisfies $\mu_{\#} D_1 = \mu_{\#} \pi_2 = \code{expMeasure}\;1$ (\code{h_lhs}), i.e., $D_1 \sim \Exp(1)$ with CDF
+  \begin{equation}
+  \label{eq:cdf-d1}
+    F_{D_1}(t) \;=\; \mu\bigl(D_1^{-1}((-\infty, t])\bigr) \;=\; 1 - e^{-t} \qquad (t \ge 0).
+  \end{equation}
+\end{itemize}
+Geometrically, $(X, Y)$ is supported on the entire open two-dimensional wedge $\{(x, y) \in \R^2 : 0 < y < x\}$ with joint density $p_1(x, y) = e^{-x}\ind_{0 < y < x}$, since $Y \sim \Exp(1)$ and $X - Y \sim \Exp(1)$ are independent!
+
+\subsection{The Comonotonic Quantile Transport \texorpdfstring{$f(x) = x - \ln(1 + x)$}{f(x) = x - ln(1 + x)}}
+\label{sec:transport}
+
+To build a maximally dependent coupling $(X', Y')$ with the exact same marginals $X' \sim \Erlang(2, 1)$ and $Y' \sim \Exp(1)$, recall the Fr\'echet--Hoeffding upper bound (comonotonic coupling)~\cite{nelsen2006introduction,shaked2007stochastic}: if $X'$ has continuous CDF $F_X$ and $Y'$ has continuous invertible CDF $F_Y$, setting $Y' = F_Y^{-1}(F_X(X'))$ couples $X'$ and $Y'$ monotonically on a one-dimensional curve. Matching survival functions $\bar{F}_Y(y) = \bar{F}_X(x)$ for $x, y \ge 0$ gives
+\[
+  e^{-y} \;=\; (1 + x)e^{-x} \;=\; e^{-(x - \ln(1 + x))} \quad\Longleftrightarrow\quad y \;=\; x - \ln(1 + x).
+\]
+Remarkably, while $F_{\Erlang(2,1)}^{-1}$ requires the Lambert $W$ function, the forward transport $f = F_{\Exp(1)}^{-1} \circ F_{\Erlang(2,1)}$ is completely elementary! Define
+\begin{equation}
+\label{eq:f-def}
+  f(x) \;:=\; x - \ln(1 + x).
+\end{equation}
+Notice that $f(x) < x$ for every $x > 0$ immediately from $\ln(1 + x) > 0$, so setting $Y' = f(X')$ automatically enforces $Y' < X'$ everywhere!
+
+\begin{lemma}[Analytic Properties of $f$: \code{measurable_f}, \code{f_nonneg}, \code{strictMonoOn_f}, \code{f_surj_nonneg}]
+\label{lem:f-props}
+The function $f : \R \to \R$ defined in~\eqref{eq:f-def} satisfies:
+\begin{enumerate}
+  \item $f$ is Borel measurable (\code{measurable_f});
+  \item $f(x) \ge 0$ for every $x \ge 0$ (\code{f_nonneg});
+  \item $f$ is strictly increasing on $[0, \infty)$ (\code{strictMonoOn_f});
+  \item $f([0, \infty)) = [0, \infty)$: for every $y \ge 0$, there exists $x \in [0, 2y + 1]$ such that $f(x) = y$ (\code{f_surj_nonneg}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Measurability follows from measurability of $\ln$ and affine functions. For $x \ge 0$, the elementary inequality $\ln(1 + x) \le (1 + x) - 1 = x$ (\code{Real.log_le_sub_one_of_pos}) yields $f(x) = x - \ln(1 + x) \ge 0$.
+
+For strict monotonicity on $[0, \infty)$, let $0 \le a < b$. Note that \code{mo-261580.lean} proves this purely algebraically from $\ln u \le u - 1$, without invoking derivatives:
+\begin{itemize}
+  \item If $a = 0 < b$, then $1 + b > 1$, so strictness $\ln(1 + b) < b$ (\code{Real.log_lt_sub_one_of_pos}) gives $f(0) = 0 < b - \ln(1 + b) = f(b)$.
+  \item If $0 < a < b$, then $1 + a > 1$ and $(1 + b)/(1 + a) > 1$, hence
+  \[
+    \ln(1 + b) - \ln(1 + a) = \ln\!\left(\frac{1 + b}{1 + a}\right) \le \frac{1 + b}{1 + a} - 1 = \frac{b - a}{1 + a} < b - a,
+  \]
+  where the final strict inequality holds because $a > 0$ and $b - a > 0$ imply $b - a < (b - a)(1 + a)$. Rearranging yields $a - \ln(1 + a) < b - \ln(1 + b)$, i.e., $f(a) < f(b)$.
+\end{itemize}
+
+For surjectivity onto $[0, \infty)$, fix $y \ge 0$ and consider the compact interval $[0, 2y + 1]$. On this interval $1 + x \ge 1 > 0$, so $f$ is continuous on $[0, 2y + 1]$. Moreover $f(0) = 0 \le y$, and at the upper endpoint $x = 2y + 1$ we factor $1 + (2y + 1) = 2(y + 1)$ to obtain
+\[
+  \ln\bigl(1 + (2y + 1)\bigr) = \ln(y + 1) + \ln 2 \le y + (2 - 1) = y + 1,
+\]
+whence $f(2y + 1) = (2y + 1) - \ln(2(y+1)) \ge (2y + 1) - (y + 1) = y$. By the Intermediate Value Theorem (\code{intermediate_value_Icc}), there exists $x \in [0, 2y + 1]$ with $f(x) = y$.
+\end{proof}
+
+\begin{proposition}[Pushforward Identity, \code{map_f_hypoexp_two}]
+\label{prop:pushforward}
+The pushforward of $\Erlang(2, 1)$ under $f(x) = x - \ln(1 + x)$ is $\Exp(1)$:
+\[
+  \bigl(\code{hypoexp}\;[1, 1]\bigr)_{\#} f \;=\; \code{expMeasure}\;1.
+\]
+\end{proposition}
+
+\begin{proof}
+Both sides are probability measures on $\R$, so by Mathlib's CDF uniqueness theorem (\code{Measure.eq_of_cdf}), it suffices to verify equality on every closed ray $(-\infty, y]$ for $y \in \R$.
+\begin{itemize}
+  \item If $y < 0$, then for every $t > 0$ we have $f(t) \ge 0 > y$ by Lemma~\ref{lem:f-props}(2), so $f^{-1}((-\infty, y]) \cap (0, \infty) = \emptyset$. By~\eqref{eq:inter-Ioi}, both measures assign mass $0$ to $(-\infty, y]$.
+  \item If $y \ge 0$, Lemma~\ref{lem:f-props}(4) yields $x \ge 0$ with $f(x) = y$. By strict monotonicity on $[0, \infty)$ (Lemma~\ref{lem:f-props}(3)), for all $t > 0$ we have $f(t) \le y = f(x) \iff t \le x$, and hence
+  \[
+    f^{-1}\bigl((-\infty, y]\bigr) \cap (0, \infty) \;=\; (-\infty, x] \cap (0, \infty).
+  \]
+  Applying~\eqref{eq:inter-Ioi} twice and substituting Proposition~\ref{prop:erlang-cdf} gives
+  \[
+    \bigl((\code{hypoexp}\;[1, 1])_{\#} f\bigr)\bigl((-\infty, y]\bigr)
+    = \code{hypoexp}\;[1, 1]\bigl((-\infty, x]\bigr)
+    = \operatorname{ofReal}\bigl(1 - (1 + x)e^{-x}\bigr).
+  \]
+  Since $-y = \ln(1 + x) - x$, we have $e^{-y} = e^{\ln(1 + x)} e^{-x} = (1 + x)e^{-x}$, matching $(\code{expMeasure}\;1)((-\infty, y]) = \operatorname{ofReal}(1 - e^{-y})$ from Lemma~\ref{lem:pos}(3). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Coupling~2 and Exact Separation at \texorpdfstring{$t = 1$}{t = 1}}
+\label{sec:coupling2}
+
+Define the second measurable pair $(X', Y')$ on the same space $(\Omega, \mu)$ by
+\[
+  X'(p_1, p_2) \;:=\; \pos(p_1) + \pos(p_2) \;=\; X(p_1, p_2), \qquad
+  Y'(p_1, p_2) \;:=\; f\bigl(X'(p_1, p_2)\bigr).
+\]
+Then $\mu_{\#} X' = \code{hypoexp}\;[1, 1]$, and by Proposition~\ref{prop:pushforward} and functoriality of pushforward (\code{Measure.map_map}),
+\[
+  \mu_{\#} Y' \;=\; \mu_{\#}(f \circ X) \;=\; (\mu_{\#} X)_{\#} f \;=\; (\code{hypoexp}\;[1, 1])_{\#} f \;=\; \code{expMeasure}\;1 \;=\; \code{hypoexp}\;[1].
+\]
+For every $p \in \R \times \R$, Lemma~\ref{lem:pos}(1) implies $X'(p) = \pos(p_1) + \pos(p_2) > 0$, hence $1 + X'(p) > 1$ and $\ln(1 + X'(p)) > 0$, giving the everywhere-strict ordering
+\[
+  Y'(p) \;=\; X'(p) - \ln\bigl(1 + X'(p)\bigr) \;<\; X'(p) \qquad (\forall p \in \R \times \R).
+\]
+Moreover, the difference $D_2 := X' - Y'$ simplifies identically to
+\begin{equation}
+\label{eq:d2-def}
+  D_2(p) \;=\; X'(p) - Y'(p) \;=\; \ln\bigl(1 + X'(p)\bigr), \qquad
+  \mu_{\#} D_2 \;=\; (\code{hypoexp}\;[1, 1])_{\#}\bigl(x \mapsto \ln(1 + x)\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.disproof})]
+Assume for contradiction that \code{OMA.S_mo_261580.main} holds. Instantiating it with $a = [1, 1]$, $b = [1]$, $(\Omega, \mu) = (\R \times \R, \Exp(1) \otimes \Exp(1))$, and $(X, Y, X', Y')$ yields $\mu_{\#} D_1 = \mu_{\#} D_2$ (\code{h_diff}). Evaluating both measures on the closed ray $(-\infty, 1]$ gives:
+\begin{itemize}
+  \item Left-hand side (\code{h_lhs} + \code{expMeasure_Iic}):
+  \[
+    (\mu_{\#} D_1)\bigl((-\infty, 1]\bigr) \;=\; (\code{expMeasure}\;1)\bigl((-\infty, 1]\bigr) \;=\; \operatorname{ofReal}\bigl(1 - e^{-1}\bigr).
+  \]
+  \item Right-hand side (\code{h_rhs} + \code{hypoexp_two_eq_inter_Ioi} + \code{hypoexp_two_Iic}): for $x > 0$, $\ln(1 + x) \le 1 \iff 1 + x \le e \iff x \le e - 1$, so
+  \[
+    \bigl\{x > 0 : \ln(1 + x) \le 1\bigr\} \;=\; (-\infty, e - 1] \cap (0, \infty).
+  \]
+  Since $e - 1 \ge 0$, Proposition~\ref{prop:erlang-cdf} gives
+  \[
+    (\mu_{\#} D_2)\bigl((-\infty, 1]\bigr)
+    = \operatorname{ofReal}\bigl(1 - (1 + (e - 1))e^{-(e - 1)}\bigr)
+    = \operatorname{ofReal}\bigl(1 - e \cdot e^{1 - e}\bigr)
+    = \operatorname{ofReal}\bigl(1 - e^{2 - e}\bigr).
+  \]
+\end{itemize}
+Since $1 - e^{-1} \ge 0$ and $1 - e^{2 - e} \ge 0$ (using $e > 2$ from \code{Real.exp_one_gt_d9}), injectivity of \code{ENNReal.ofReal} on $[0, \infty)$ forces
+\[
+  1 - e^{-1} = 1 - e^{2 - e} \;\implies\; e^{-1} = e^{2 - e} \;\implies\; -1 = 2 - e \;\implies\; e = 3,
+\]
+using \code{Real.exp_injective}, which directly contradicts Mathlib's certified upper bound $e < 2.7182818286$ (\code{Real.exp_one_lt_d9}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % ==================== PANEL A: Coupling Support in (x, y) ====================
+  \begin{scope}[xshift=0cm]
+    \begin{scope}[scale=1.02]
+      % Shaded support of Coupling 1: 0 < y < x
+      \fill[blue!10] (0,0) -- (5.5,0) -- (5.5,5.5) -- cycle;
+      % Diagonal y = x
+      \draw[dashed, gray!80!black, thick] (0,0) -- (5.5,5.5)
+        node[pos=0.76, sloped, above, font=\scriptsize, gray!70!black] {$y = x$ (forbidden boundary)};
+      % Constant difference contours x - y = 1, 2
+      \draw[dotted, blue!60!black, semithick] (1,0) -- (5.5,4.5);
+      \node[font=\tiny, blue!65!black, rotate=45, fill=blue!10, inner sep=1pt] at (4.45,3.70) {$x - y = 1$};
+      \draw[dotted, blue!60!black, semithick] (2,0) -- (5.5,3.5);
+      \node[font=\tiny, blue!65!black, rotate=45, fill=blue!10, inner sep=1pt] at (3.25,1.02) {$x - y = 2$};
+      % Comonotonic curve y = f(x) = x - ln(1+x)
+      \draw[red!75!black, very thick] plot[smooth] coordinates {
+        (0.0000,0.0000) (0.2500,0.0269) (0.5000,0.0945) (0.7500,0.1904)
+        (1.0000,0.3069) (1.2500,0.4391) (1.5000,0.5837) (1.7500,0.7384)
+        (2.0000,0.9014) (2.2500,1.0713) (2.5000,1.2472) (2.7500,1.4282)
+        (3.0000,1.6137) (3.2500,1.8031) (3.5000,1.9959) (3.7500,2.1919)
+        (4.0000,2.3906) (4.2500,2.5918) (4.5000,2.7953) (4.7500,3.0008)
+        (5.0000,3.2082) (5.2500,3.4174) (5.5000,3.6282)
+      };
+      % Witness point (e-1, e-2) on intersection of y=f(x) and x-y=1
+      \fill[red!75!black] (1.7183,0.7183) circle (2.2pt);
+      \draw[red!75!black, thin, ->] (2.85,0.48) -- (1.82,0.69);
+      \node[font=\scriptsize, red!75!black, right, align=left] at (2.88,0.46) {$(e{-}1,\,e{-}2)$\\[-1pt] $D_2 = 1$};
+      % Labels for regions (placed cleanly in upper-left white region)
+      \node[font=\scriptsize, blue!70!black, align=center] at (1.50,4.55) {Coupling~1 support\\[-1pt]$\{0 < y < x\}$, $p_1 = e^{-x}$};
+      \draw[->, blue!70!black, thin] (1.80,4.10) -- (2.65,2.35);
+      \node[font=\scriptsize, red!75!black, rotate=38, fill=blue!10, inner sep=1pt] at (4.35,2.22) {$y = x - \ln(1+x)$};
+      % Axes
+      \draw[->, thick] (-0.15,0) -- (5.85,0) node[right, font=\small] {$x$};
+      \draw[->, thick] (0,-0.15) -- (0,5.85) node[above, font=\small] {$y$};
+      \foreach \v in {1,2,3,4,5} {
+        \draw (\v,0.08) -- (\v,-0.08) node[below, font=\scriptsize] {$\v$};
+        \draw (0.08,\v) -- (-0.08,\v) node[left, font=\scriptsize] {$\v$};
+      }
+      \node[font=\small\bfseries] at (2.75,-0.88) {(a) Coupling supports inside $\{0 < y < x\}$};
+    \end{scope}
+  \end{scope}
+
+  % ==================== PANEL B: Survival Function Quantile Transport ====================
+  \begin{scope}[xshift=7.55cm]
+    \begin{scope}[xscale=1.14, yscale=5.2]
+      % Grid lines
+      \draw[gray!25, very thin] (0,0.2) -- (5.0,0.2) (0,0.4) -- (5.0,0.4)
+        (0,0.6) -- (5.0,0.6) (0,0.8) -- (5.0,0.8) (0,1.0) -- (5.0,1.0);
+      % Survival curve S_X(x) = (1+x) e^{-x}
+      \draw[teal!75!black, very thick] plot[smooth] coordinates {
+        (0.0000,1.0000) (0.2000,0.9825) (0.4000,0.9384) (0.6000,0.8781)
+        (0.8000,0.8088) (1.0000,0.7358) (1.2000,0.6626) (1.4000,0.5918)
+        (1.6000,0.5249) (1.8000,0.4628) (2.0000,0.4060) (2.2000,0.3546)
+        (2.4000,0.3084) (2.6000,0.2674) (2.8000,0.2311) (3.0000,0.1991)
+        (3.2000,0.1712) (3.4000,0.1468) (3.6000,0.1257) (3.8000,0.1074)
+        (4.0000,0.0916) (4.2000,0.0780) (4.4000,0.0663) (4.6000,0.0563)
+        (4.8000,0.0477) (5.0000,0.0404)
+      };
+      % Survival curve S_Y(y) = e^{-y}
+      \draw[blue!75!black, very thick, densely dashed] plot[smooth] coordinates {
+        (0.0000,1.0000) (0.2000,0.8187) (0.4000,0.6703) (0.6000,0.5488)
+        (0.8000,0.4493) (1.0000,0.3679) (1.2000,0.3012) (1.4000,0.2466)
+        (1.6000,0.2019) (1.8000,0.1653) (2.0000,0.1353) (2.2000,0.1108)
+        (2.4000,0.0907) (2.6000,0.0743) (2.8000,0.0608) (3.0000,0.0498)
+        (3.2000,0.0408) (3.4000,0.0334) (3.6000,0.0273) (3.8000,0.0224)
+        (4.0000,0.0183) (4.2000,0.0150) (4.4000,0.0123) (4.6000,0.0101)
+        (4.8000,0.0082) (5.0000,0.0067)
+      };
+      % Horizontal transport arrow at S = e^{2-e} = 0.4876 from x=e-1 to y=e-2
+      \draw[red!75!black, thick, -{Latex[length=5pt]}] (1.7183,0.4876) -- (0.7183,0.4876);
+      \draw[red!75!black, densely dotted] (1.7183,0) -- (1.7183,0.4876) (0.7183,0) -- (0.7183,0.4876);
+      \fill[teal!75!black] (1.7183,0.4876) circle[x radius=1.8pt/1.14, y radius=1.8pt/5.2];
+      \fill[blue!75!black] (0.7183,0.4876) circle[x radius=1.8pt/1.14, y radius=1.8pt/5.2];
+      \node[font=\scriptsize, red!75!black, fill=white, inner sep=1pt] at (1.22,0.545) {$D_2 = 1$};
+      \node[font=\tiny, red!75!black, fill=white, inner sep=0.5pt] at (0.72,0.075) {$e{-}2$};
+      \node[font=\tiny, red!75!black, fill=white, inner sep=0.5pt] at (1.72,0.075) {$e{-}1$};
+      \node[font=\scriptsize, red!75!black, right] at (1.84,0.495) {$\bar{F} = e^{2-e}$};
+      % Curve legend labels
+      \node[font=\scriptsize, teal!75!black, right] at (2.25,0.84) {$\bar{F}_X(x) = (1+x)e^{-x}$};
+      \draw[teal!75!black, thin, ->] (2.25,0.82) -- (1.35,0.63);
+      \node[font=\scriptsize, blue!75!black, right] at (2.45,0.68) {$\bar{F}_Y(y) = e^{-y}$};
+      \draw[blue!75!black, thin, ->] (2.45,0.66) -- (1.15,0.34);
+      % Axes
+      \draw[->, thick] (-0.12,0) -- (5.3,0) node[right, font=\small] {$x, y$};
+      \draw[->, thick] (0,-0.025) -- (0,1.08) node[above, font=\small] {$\bar{F}$};
+      \foreach \v in {1,2,3,4,5} {
+        \draw (\v,0.015) -- (\v,-0.015) node[below=2pt, font=\scriptsize] {$\v$};
+      }
+      \foreach \y in {0.2,0.4,0.6,0.8,1.0} {
+        \draw (0.06,\y) -- (-0.06,\y) node[left, font=\scriptsize] {$\y$};
+      }
+      \node[font=\small\bfseries] at (2.5,-0.172) {(b) Survival matching $\bar{F}_Y(f(x)) = \bar{F}_X(x)$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric structure of the two strictly ordered couplings in \code{lean/mo-261580.lean}. \textbf{(a)}~In the $(x, y)$-plane, Coupling~1 fills the entire open wedge $\{0 < y < x\}$ with joint density $e^{-x}$, whereas Coupling~2 concentrates all probability mass on the one-dimensional comonotonic curve $y = f(x) = x - \ln(1+x)$, which lies strictly below $y = x$ for all $x > 0$ and intersects the contour $x - y = 1$ at the witness point $(e - 1,\, e - 2)$. \textbf{(b)}~Equivalently, $f$ matches survival probabilities horizontally from $\Erlang(2,1)$ to $\Exp(1)$, mapping $x = e - 1 \approx 1.7183$ to $y = e - 2 \approx 0.7183$ at survival level $e^{2-e} \approx 0.4876$.}
+\label{fig:couplings}
+\end{figure}
+
+Figure~\ref{fig:couplings} illustrates the sharp geometric contrast between the two couplings: Coupling~1 distributes mass across the full open half-quadrant $\{0 < y < x\}$, whereas Coupling~2 collapses the entire joint law onto the strictly increasing curve $y = x - \ln(1+x)$ inside $\{0 < y < x\}$.
+
+\section{Quantitative Distributional Analysis, Convex Order, and Coupling Continuum}
+\label{sec:analysis}
+
+While the Lean~4 disproof \code{OMA.disproof} requires only the single CDF inequality $F_{D_1}(1) \neq F_{D_2}(1)$, the closed-form comonotonic difference law $D_2 = \ln(1 + X')$ exhibits rich analytical structure that illuminates \emph{how dramatically} two strictly ordered couplings with identical hypoexponential marginals can diverge.
+
+\subsection{Exact CDF, Density, Golden-Ratio Mode, and Unique Crossing}
+\label{sec:d2-exact}
+
+\begin{proposition}[Closed-Form Law of $D_2 = \ln(1 + X')$]
+\label{prop:d2-law}
+For every $t \ge 0$, the cumulative distribution function and probability density function of $D_2 = X' - Y' = \ln(1 + X')$ are given by
+\begin{equation}
+\label{eq:d2-cdf-pdf}
+  F_{D_2}(t) \;=\; 1 - e^{t + 1 - e^t}, \qquad
+  f_{D_2}(t) \;=\; (e^t - 1)\,e^{t + 1 - e^t}.
+\end{equation}
+Furthermore:
+\begin{enumerate}
+  \item \textbf{Unimodality and golden-ratio mode:} $f_{D_2}(0) = 0$, $f_{D_2}$ increases strictly on $(0, t_{\mathrm{mode}})$ and decreases strictly on $(t_{\mathrm{mode}}, \infty)$, attaining its unique global maximum at
+  \[
+    t_{\mathrm{mode}} \;=\; \ln\!\left(\frac{3 + \sqrt{5}}{2}\right) \;=\; 2\ln\varphi \;\approx\; 0.962424,
+  \]
+  where $\varphi = (1 + \sqrt{5})/2$ is the golden ratio, with peak density $f_{D_2}(t_{\mathrm{mode}}) \approx 0.839962$.
+  \item \textbf{Unique positive CDF crossing:} For $t > 0$, $F_{D_1}(t) = F_{D_2}(t)$ if and only if $e^t = 2t + 1$, which admits a unique positive root $t_c \approx 1.256431$ (at $F_{D_1}(t_c) = F_{D_2}(t_c) \approx 0.715332$). Moreover,
+  \[
+    F_{D_1}(t) > F_{D_2}(t) \quad \forall t \in (0, t_c), \qquad
+    F_{D_1}(t) < F_{D_2}(t) \quad \forall t \in (t_c, \infty).
+  \]
+  \item \textbf{Super-exponential right tail:} Unlike $D_1 \sim \Exp(1)$ ($\PP(D_1 > t) = e^{-t}$), $D_2$ exhibits a doubly-exponential (Gompertz-type) tail $\PP(D_2 > t) = \exp(t + 1 - e^t)$, decaying super-exponentially as $t \to \infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $t \ge 0$, $\PP(D_2 \le t) = \PP(X' \le e^t - 1) = 1 - (1 + e^t - 1)e^{-(e^t - 1)} = 1 - e^{t + 1 - e^t}$ by Proposition~\ref{prop:erlang-cdf}. Differentiating with respect to $t$ yields $f_{D_2}(t) = -e^{t + 1 - e^t}(1 - e^t) = (e^t - 1)e^{t + 1 - e^t}$. Differentiating once more gives
+\[
+  f'_{D_2}(t) \;=\; e^{t + 1 - e^t}\Bigl(e^t + (e^t - 1)(1 - e^t)\Bigr) \;=\; -\,e^{t + 1 - e^t}\bigl(e^{2t} - 3e^t + 1\bigr).
+\]
+Setting $u = e^t \ge 1$, the quadratic $u^2 - 3u + 1 = 0$ has a unique root $u > 1$, namely $u = \frac{3 + \sqrt{5}}{2} = \varphi^2$. Hence $f'_{D_2}(t) > 0$ for $0 < t < 2\ln\varphi$ and $f'_{D_2}(t) < 0$ for $t > 2\ln\varphi$.
+
+For the CDF comparison, $F_{D_1}(t) - F_{D_2}(t) = e^{t + 1 - e^t} - e^{-t}$ has the same sign as $(t + 1 - e^t) - (-t) = 2t + 1 - e^t$. Set $h(t) := 2t + 1 - e^t$. Then $h(0) = 0$, $h'(t) = 2 - e^t$ is positive on $(0, \ln 2)$ and negative on $(\ln 2, \infty)$, and $\lim_{t \to \infty} h(t) = -\infty$. Hence $h$ is strictly positive on $(0, t_c)$, vanishes at a unique $t_c > \ln 2$, and is strictly negative on $(t_c, \infty)$.
+\end{proof}
+
+Observe how cleanly Proposition~\ref{prop:d2-law}(2) explains why Lean's evaluation point $t = 1$ works so effortlessly: since $1 < t_c \approx 1.256431$, the point $t = 1$ lies squarely inside $(0, t_c)$ where $F_{D_1}(1) - F_{D_2}(1) = e^{2-e} - e^{-1} \approx 0.119710 > 0$, while keeping the algebra $e^1 - 1 = e - 1$ maximally simple. Computing the global extrema of $F_{D_1}(t) - F_{D_2}(t)$ (which occur at the two density intersections $f_{D_1}(t) = f_{D_2}(t)$) yields the exact Kolmogorov--Smirnov distance
+\[
+  d_{\mathrm{KS}}(D_1, D_2) \;=\; \sup_{t \ge 0} \bigl|F_{D_1}(t) - F_{D_2}(t)\bigr| \;\approx\; 0.255962,
+\]
+attained at $t^* \approx 0.528952$ (with a secondary negative peak $F_{D_2}(t) - F_{D_1}(t) \approx 0.127344$ at $t \approx 1.855985$).
+
+\subsection{Equal Means, \texorpdfstring{$5.19\times$}{5.19x} Variance Collapse, and Convex-Order Domination}
+\label{sec:convex-order}
+
+By linearity of expectation, \emph{every} coupling of $X \sim \Erlang(2, 1)$ and $Y \sim \Exp(1)$ has the same expected difference:
+\[
+  \EE[X - Y] \;=\; \EE[X] - \EE[Y] \;=\; 2 - 1 \;=\; 1.
+\]
+The second-order dispersion, however, varies dramatically across couplings via the variance identity
+\begin{equation}
+\label{eq:var-decomp}
+  \Var(X - Y) \;=\; \Var(X) + \Var(Y) - 2\Cov(X, Y) \;=\; 2 + 1 - 2\Cov(X, Y) \;=\; 3 - 2\Cov(X, Y).
+\end{equation}
+In Coupling~1, $X = Y + D_1$ with $D_1 \perp Y$, so $\Cov(X, Y) = \Var(Y) = 1$, Pearson correlation $\rho(X, Y) = 1/\sqrt{2} \approx 0.707107$, and $\Var(D_1) = 1$. In Coupling~2, $(X', Y')$ is comonotonic: by Hoeffding's covariance identity and the Fr\'echet--Hoeffding upper bound~\cite{nelsen2006introduction,shaked2007stochastic}, a comonotonic coupling simultaneously \emph{maximizes} $\Cov(X, Y)$ and \emph{minimizes} $\Var(X - Y) = \EE[(X - Y)^2] - 1$ over \emph{all} couplings of $\Erlang(2, 1)$ and $\Exp(1)$! High-precision quadrature (cross-checked directly against $\Cov(X', Y') = \EE[X'(X' - \ln(1 + X'))] - 2$ to discrepancy $5.87 \times 10^{-13}$) yields:
+\[
+  \Cov(X', Y') \approx 1.403653, \qquad
+  \rho(X', Y') \approx 0.992532, \qquad
+  \Var(D_2) \approx 0.192695,
+\]
+a \textbf{$5.19\times$ variance collapse} ($\Var(D_1)/\Var(D_2) \approx 5.189556$) driven by near-unit positive correlation!
+
+Even stronger than the variance inequality $\Var(D_2) < \Var(D_1)$, the two difference laws are strictly comparable in the \emph{convex order} ($\preceq_{\mathrm{cx}}$; see Shaked and Shanthikumar~\cite[Chapter~3]{shaked2007stochastic}):
+
+\begin{proposition}[Strict Convex-Order Domination $D_2 \preceq_{\mathrm{cx}} D_1$]
+\label{prop:convex-order}
+For every convex function $\phi : \R \to \R$ for which the expectations exist,
+\[
+  \EE[\phi(D_2)] \;\le\; \EE[\phi(D_1)],
+\]
+and the inequality is strict whenever $\phi$ is strictly convex. Equivalently, for every $t > 0$,
+\[
+  \int_t^{\infty} \PP(D_2 > u)\,du \;<\; \int_t^{\infty} \PP(D_1 > u)\,du.
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\EE[D_1] = \EE[D_2] = 1$, and by Proposition~\ref{prop:d2-law}(2) the difference of CDFs $F_{D_1}(t) - F_{D_2}(t)$ changes sign exactly once on $(0, \infty)$, from strictly positive on $(0, t_c)$ to strictly negative on $(t_c, \infty)$. Since $\int_0^\infty (F_{D_1}(u) - F_{D_2}(u))\,du = \EE[D_2] - \EE[D_1] = 0$, the cumulative integral $\Phi(t) := \int_0^t (F_{D_1}(u) - F_{D_2}(u))\,du = \int_t^\infty (\PP(D_1 > u) - \PP(D_2 > u))\,du$ increases strictly on $(0, t_c)$ from $\Phi(0) = 0$ and decreases strictly on $(t_c, \infty)$ back to $\lim_{t\to\infty}\Phi(t) = 0$; hence $\Phi(t) > 0$ for every $t > 0$. By the Karlin--Novikoff cut criterion and the Hardy--Littlewood--P\'olya characterization of convex order~\cite[Theorem~3.A.1 and Theorem~3.A.44]{shaked2007stochastic}, $D_2 \preceq_{\mathrm{cx}} D_1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % ==================== PANEL A: CDFs F_{D1}(t) vs F_{D2}(t) ====================
+  \begin{scope}[xshift=0cm]
+    \begin{scope}[xscale=1.95, yscale=5.0]
+      \draw[gray!25, very thin] (0,0.2) -- (3.0,0.2) (0,0.4) -- (3.0,0.4)
+        (0,0.6) -- (3.0,0.6) (0,0.8) -- (3.0,0.8) (0,1.0) -- (3.0,1.0);
+      % CDF D1
+      \draw[blue!75!black, very thick] plot[smooth] coordinates {
+        (0.0000,0.0000) (0.1000,0.0952) (0.2000,0.1813) (0.3000,0.2592)
+        (0.4000,0.3297) (0.5000,0.3935) (0.6000,0.4512) (0.7000,0.5034)
+        (0.8000,0.5507) (0.9000,0.5934) (1.0000,0.6321) (1.1000,0.6671)
+        (1.2000,0.6988) (1.3000,0.7275) (1.4000,0.7534) (1.5000,0.7769)
+        (1.6000,0.7981) (1.7000,0.8173) (1.8000,0.8347) (1.9000,0.8504)
+        (2.0000,0.8647) (2.1000,0.8775) (2.2000,0.8892) (2.3000,0.8997)
+        (2.4000,0.9093) (2.5000,0.9179) (2.6000,0.9257) (2.7000,0.9328)
+        (2.8000,0.9392) (2.9000,0.9450) (3.0000,0.9502)
+      };
+      % CDF D2
+      \draw[red!75!black, very thick] plot[smooth] coordinates {
+        (0.0000,0.0000) (0.1000,0.0052) (0.2000,0.0212) (0.3000,0.0486)
+        (0.4000,0.0877) (0.5000,0.1382) (0.6000,0.1992) (0.7000,0.2693)
+        (0.8000,0.3466) (0.9000,0.4286) (1.0000,0.5124) (1.1000,0.5951)
+        (1.2000,0.6738) (1.3000,0.7457) (1.4000,0.8089) (1.5000,0.8622)
+        (1.6000,0.9049) (1.7000,0.9376) (1.8000,0.9612) (1.9000,0.9773)
+        (2.0000,0.9876) (2.1000,0.9937) (2.2000,0.9970) (2.3000,0.9987)
+        (2.4000,0.9995) (2.5000,0.9998) (2.6000,0.9999) (2.7000,1.0000)
+        (2.8000,1.0000) (2.9000,1.0000) (3.0000,1.0000)
+      };
+      % Highlight KS gap at t* = 0.5290
+      \draw[teal!70!black, thick, <->] (0.5290,0.1549) -- (0.5290,0.4108);
+      \node[font=\tiny, teal!70!black, right, align=left] at (0.07,0.76) {$d_{\mathrm{KS}}\!\approx\!0.256$\\[-1pt]($t^*\!\approx\!0.529$)};
+      \draw[teal!70!black, thin, ->] (0.36,0.68) -- (0.51,0.34);
+      % Highlight Lean witness gap at t = 1
+      \draw[orange!85!black, very thick, <->] (1.0000,0.5124) -- (1.0000,0.6321);
+      \draw[orange!85!black, densely dotted] (1.0000,0) -- (1.0000,0.5124);
+      \fill[blue!75!black] (1.0000,0.6321) circle[x radius=1.8pt/1.95, y radius=1.8pt/5.0];
+      \fill[red!75!black] (1.0000,0.5124) circle[x radius=1.8pt/1.95, y radius=1.8pt/5.0];
+      \node[font=\tiny, orange!75!black, right, align=left] at (1.22,0.42) {Lean witness $t=1$\\[-1pt]$\Delta(1)\!\approx\!0.1197$};
+      \draw[orange!75!black, thin, ->] (1.22,0.46) -- (1.02,0.56);
+      % Unique crossing t_c = 1.2564
+      \fill[black] (1.2564,0.7153) circle[x radius=1.8pt/1.95, y radius=1.8pt/5.0];
+      \draw[black, thin, ->] (1.72,0.64) -- (1.30,0.708);
+      \node[font=\tiny, right] at (1.72,0.63) {Crossing $t_c\!\approx\!1.256$};
+      % Legend
+      \draw[blue!75!black, very thick] (1.55,0.24) -- (1.85,0.24);
+      \node[font=\scriptsize, right] at (1.87,0.24) {$F_{D_1}(t)=1-e^{-t}$};
+      \draw[red!75!black, very thick] (1.55,0.13) -- (1.85,0.13);
+      \node[font=\scriptsize, right] at (1.87,0.13) {$F_{D_2}(t)=1-e^{t+1-e^t}$};
+      % Axes
+      \draw[->, thick] (-0.08,0) -- (3.18,0) node[right, font=\small] {$t$};
+      \draw[->, thick] (0,-0.025) -- (0,1.08) node[above, font=\small] {$F(t)$};
+      \foreach \v in {0.5,1.0,1.5,2.0,2.5,3.0} {
+        \draw (\v,0.015) -- (\v,-0.015) node[below=2pt, font=\scriptsize] {$\v$};
+      }
+      \foreach \y in {0.2,0.4,0.6,0.8,1.0} {
+        \draw (0.04,\y) -- (-0.04,\y) node[left, font=\scriptsize] {$\y$};
+      }
+      \node[font=\small\bfseries] at (1.5,-0.175) {(a) CDFs $F_{D_1}(t)$ vs.\ $F_{D_2}(t)$};
+    \end{scope}
+  \end{scope}
+
+  % ==================== PANEL B: PDFs f_{D1}(t) vs f_{D2}(t) ====================
+  \begin{scope}[xshift=7.95cm]
+    \begin{scope}[xscale=1.95, yscale=5.0]
+      \draw[gray!25, very thin] (0,0.2) -- (3.0,0.2) (0,0.4) -- (3.0,0.4)
+        (0,0.6) -- (3.0,0.6) (0,0.8) -- (3.0,0.8) (0,1.0) -- (3.0,1.0);
+      % Shaded area under f_D2
+      \fill[red!12] (0,0) -- plot[smooth] coordinates {
+        (0.0000,0.0000) (0.1000,0.1046) (0.2000,0.2167) (0.3000,0.3328)
+        (0.4000,0.4487) (0.5000,0.5591) (0.6000,0.6584) (0.7000,0.7407)
+        (0.8000,0.8008) (0.9000,0.8341) (1.0000,0.8378) (1.1000,0.8114)
+        (1.2000,0.7569) (1.3000,0.6788) (1.4000,0.5837) (1.5000,0.4799)
+        (1.6000,0.3759) (1.7000,0.2792) (1.8000,0.1959) (1.9000,0.1290)
+        (2.0000,0.0793) (2.1000,0.0452) (2.2000,0.0237) (2.3000,0.0113)
+        (2.4000,0.0049) (2.5000,0.0019) (2.6000,0.0006) (2.7000,0.0002)
+        (2.8000,0.0000) (2.9000,0.0000) (3.0000,0.0000)
+      } -- (3.0,0) -- cycle;
+      % PDF D1
+      \draw[blue!75!black, very thick, densely dashed] plot[smooth] coordinates {
+        (0.0000,1.0000) (0.1000,0.9048) (0.2000,0.8187) (0.3000,0.7408)
+        (0.4000,0.6703) (0.5000,0.6065) (0.6000,0.5488) (0.7000,0.4966)
+        (0.8000,0.4493) (0.9000,0.4066) (1.0000,0.3679) (1.1000,0.3329)
+        (1.2000,0.3012) (1.3000,0.2725) (1.4000,0.2466) (1.5000,0.2231)
+        (1.6000,0.2019) (1.7000,0.1827) (1.8000,0.1653) (1.9000,0.1496)
+        (2.0000,0.1353) (2.1000,0.1225) (2.2000,0.1108) (2.3000,0.1003)
+        (2.4000,0.0907) (2.5000,0.0821) (2.6000,0.0743) (2.7000,0.0672)
+        (2.8000,0.0608) (2.9000,0.0550) (3.0000,0.0498)
+      };
+      % PDF D2
+      \draw[red!75!black, very thick] plot[smooth] coordinates {
+        (0.0000,0.0000) (0.1000,0.1046) (0.2000,0.2167) (0.3000,0.3328)
+        (0.4000,0.4487) (0.5000,0.5591) (0.6000,0.6584) (0.7000,0.7407)
+        (0.8000,0.8008) (0.9000,0.8341) (1.0000,0.8378) (1.1000,0.8114)
+        (1.2000,0.7569) (1.3000,0.6788) (1.4000,0.5837) (1.5000,0.4799)
+        (1.6000,0.3759) (1.7000,0.2792) (1.8000,0.1959) (1.9000,0.1290)
+        (2.0000,0.0793) (2.1000,0.0452) (2.2000,0.0237) (2.3000,0.0113)
+        (2.4000,0.0049) (2.5000,0.0019) (2.6000,0.0006) (2.7000,0.0002)
+        (2.8000,0.0000) (2.9000,0.0000) (3.0000,0.0000)
+      };
+      % Golden ratio mode
+      \draw[red!75!black, densely dotted] (0.9624,0) -- (0.9624,0.8400);
+      \fill[red!75!black] (0.9624,0.8400) circle[x radius=1.8pt/1.95, y radius=1.8pt/5.0];
+      \node[font=\tiny, red!75!black, right, align=left] at (1.22,0.93) {Mode $2\ln\varphi\!\approx\!0.9624$\\[-1pt]$f_{D_2}\!\approx\!0.8400$};
+      \draw[red!75!black, thin, ->] (1.22,0.91) -- (1.01,0.848);
+      % Legend
+      \draw[blue!75!black, very thick, densely dashed] (1.58,0.68) -- (1.88,0.68);
+      \node[font=\scriptsize, right] at (1.90,0.68) {$f_{D_1}(t)=e^{-t}$};
+      \draw[red!75!black, very thick] (1.58,0.57) -- (1.88,0.57);
+      \node[font=\scriptsize, right] at (1.90,0.57) {$f_{D_2}(t)$ ($\Var\approx 0.193$)};
+      % Axes
+      \draw[->, thick] (-0.08,0) -- (3.18,0) node[right, font=\small] {$t$};
+      \draw[->, thick] (0,-0.025) -- (0,1.08) node[above, font=\small] {$f(t)$};
+      \foreach \v in {0.5,1.0,1.5,2.0,2.5,3.0} {
+        \draw (\v,0.015) -- (\v,-0.015) node[below=2pt, font=\scriptsize] {$\v$};
+      }
+      \foreach \y in {0.2,0.4,0.6,0.8,1.0} {
+        \draw (0.04,\y) -- (-0.04,\y) node[left, font=\scriptsize] {$\y$};
+      }
+      \node[font=\small\bfseries] at (1.5,-0.175) {(b) PDFs ($5.19\times$ variance collapse)};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{Quantitative comparison of the two difference laws $D_1 = X - Y \sim \Exp(1)$ (Coupling~1) and $D_2 = X' - Y' = \ln(1 + X')$ (Coupling~2), both having mean $1$. \textbf{(a)}~CDFs cross uniquely at $t_c \approx 1.2564$ ($e^{t_c} = 2t_c + 1$), giving $D_2 \preceq_{\mathrm{cx}} D_1$; Lean's witness evaluation at $t = 1$ captures $\Delta(1) = e^{2-e} - e^{-1} \approx 0.1197$, while the Kolmogorov--Smirnov distance $d_{\mathrm{KS}} \approx 0.2560$ occurs at $t^* \approx 0.5290$. \textbf{(b)}~PDFs contrast the monotone exponential decay of $D_1$ ($\Var = 1$) against the tightly concentrated unimodal density of $D_2$ ($\Var \approx 0.1927$) peaking at the golden-ratio mode $2\ln\varphi \approx 0.9624$.}
+\label{fig:distributions}
+\end{figure}
+
+Figure~\ref{fig:distributions} visualizes both CDFs and PDFs side by side, and Table~\ref{tab:comparison} summarizes all exact formulas, high-precision quadrature values, and deterministic $N = 200{,}000$ Monte Carlo cross-check estimates.
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison of the difference laws $D_1 = X - Y$ (independent-increment coupling) and $D_2 = X' - Y'$ (comonotonic coupling), cross-checked against $N = 200{,}000$ deterministic Monte Carlo samples (seed \code{261580}).}
+\label{tab:comparison}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Quantity & $D_1$ (Analytic) & $D_1$ (MC) & $D_2$ (Analytic) & $D_2$ (MC) \\
+\midrule
+CDF at witness $t = 1$ & $1 - e^{-1} = 0.632121$ & $0.633260$ & $1 - e^{2-e} = 0.512411$ & $0.513560$ \\
+Mean $\EE[D]$ & $1.000000$ & $0.998858$ & $1.000000$ & $0.999679$ \\
+Variance $\Var(D)$ & $1.000000$ & $1.006143$ & $0.192695$ & $0.192485$ \\
+Median $\operatorname{med}(D)$ & $\ln 2 = 0.693147$ & --- & $0.985200$ & --- \\
+Mode $t_{\mathrm{mode}}$ & $0.000000$ & --- & $2\ln\varphi = 0.962424$ & --- \\
+Coupling covariance $\Cov(X, Y)$ & $1.000000$ & --- & $1.403653$ & --- \\
+Pearson correlation $\rho(X, Y)$ & $1/\sqrt{2} = 0.707107$ & --- & $0.992532$ & --- \\
+Strict ordering rate $\PP(Y < X)$ & $1.000000$ & $1.000000$ & $1.000000$ & $1.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An Uncountable Continuum of Strictly Ordered Couplings and General Rates}
+\label{sec:continuum}
+
+The non-uniqueness established in Theorem~\ref{thm:main} is not merely a two-point pathology: the set of strictly ordered couplings with marginals $\Erlang(2, 1)$ and $\Exp(1)$ is convex and generates an uncountable continuum of pairwise distinct difference laws.
+
+\begin{proposition}[Continuum of Distinct Difference Laws]
+\label{prop:continuum}
+Let $\pi_1 = \mu_{\#}(X, Y)$ and $\pi_2 = \mu_{\#}(X', Y')$ be the joint probability measures on $\R^2$ induced by Couplings~1 and~2. For every $\theta \in [0, 1]$, the convex mixture $\pi_\theta := (1 - \theta)\pi_1 + \theta\pi_2$ is a probability measure on $\R^2$ satisfying:
+\begin{enumerate}
+  \item marginals $(\pi_\theta)_{\#}\pi_1^{\mathrm{proj}} = \Erlang(2, 1)$ and $(\pi_\theta)_{\#}\pi_2^{\mathrm{proj}} = \Exp(1)$;
+  \item strict support inside the open wedge $\{(x, y) \in \R^2 : 0 < y < x\}$ (so on the canonical coordinate space $\Omega = \{(x, y) : 0 < y < x\}$, $Y(\omega) < X(\omega)$ holds everywhere);
+  \item difference law $D_\theta$ with $F_{D_\theta}(1) = (1 - \theta)(1 - e^{-1}) + \theta(1 - e^{2-e})$ and variance
+  \[
+    \Var(D_\theta) \;=\; (1 - \theta)\Var(D_1) + \theta\Var(D_2) \;\approx\; 1 - 0.807305\,\theta.
+  \]
+\end{enumerate}
+In particular, $\theta \mapsto \mathcal{L}(D_\theta)$ is injective on $[0, 1]$, exhibiting a continuum of distinct difference laws sharing identical hypoexponential marginals, identical mean $1$, and everywhere-strict ordering $Y < X$.
+\end{proposition}
+
+\begin{proof}
+Linearity of pushforward preserves both marginals and support on $\{0 < y < x\}$. Because $\EE[D_1] = \EE[D_2] = 1$, the mixture second moment equals $(1-\theta)\EE[D_1^2] + \theta\EE[D_2^2]$, so the variance interpolates linearly between $\Var(D_1) = 1$ and $\Var(D_2) \approx 0.192695$. Since $F_{D_1}(1) \neq F_{D_2}(1)$, the affine map $\theta \mapsto F_{D_\theta}(1)$ is strictly decreasing, hence injective on $[0, 1]$.
+\end{proof}
+
+\begin{remark}[Scaling, Higher Stages, and Strassen's Existence Criterion]
+\label{rem:strassen}
+Two broader observations place Theorem~\ref{thm:main} in its full probabilistic context:
+\begin{enumerate}
+  \item \textbf{Arbitrary rate scaling and stage counts:} Rescaling $(X, Y) \mapsto (\lambda^{-1} X, \lambda^{-1} Y)$ immediately transfers Theorem~\ref{thm:main} to $a = [\lambda, \lambda]$ and $b = [\lambda]$ for every $\lambda > 0$, with $F_{D_1}(\lambda^{-1}) = 1 - e^{-1} \neq 1 - e^{2-e} = F_{D_2}(\lambda^{-1})$. More generally, for any $n > m \ge 1$ and common rate $\lambda > 0$, the independent-increment coupling $X = Y + Z$ ($Z \sim \Erlang(n - m, \lambda)$) and the comonotonic coupling $Y' = F_{\Erlang(m, \lambda)}^{-1}(F_{\Erlang(n, \lambda)}(X'))$ both satisfy $Y < X$ everywhere while inducing strictly distinct difference laws (the comonotonic coupling strictly minimizes $\Var(X - Y)$).
+  \item \textbf{Existence vs.\ uniqueness under $0 < |b| < |a|$:} As Mateusz Kwa\'snicki noted on MathOverflow~\cite{mo261580}, the hypothesis $0 < |b| < |a|$ alone does \emph{not} even guarantee that a strictly ordered coupling exists! By Strassen's theorem~\cite{strassen1965existence}, a coupling with $Y \le X$ a.s.\ exists if and only if $X$ stochastically dominates $Y$ ($F_X(t) \le F_Y(t)$ for all $t \ge 0$). If $a = [10, 10]$ ($\EE[X] = 0.2$) and $b = [1]$ ($\EE[Y] = 1$), then $\EE[X] < \EE[Y]$ immediately precludes any coupling with $Y < X$ a.s., making \code{OMA.S_mo_261580.main} vacuously true for those specific rate lists while false for rate lists where stochastic dominance holds (such as $a = [1, 1]$, $b = [1]$).
+\end{enumerate}
+\end{remark}
+
+\section{Lean~4 Formalization, Traceability, and Verification}
+\label{sec:verification}
+
+\subsection{Cryptographic Digests and \texorpdfstring{\code{leanblueprint}}{leanblueprint} Declaration Traceability}
+
+The self-contained Lean~4 formalization is archived verbatim in this companion repository alongside the upstream problem statement extracted from \code{lefttosolve2/open-math-agents} (commit \code{29f946d4efca}):
+\begin{itemize}
+  \item \code{lean/mo-261580.lean}: $304$ lines, $14{,}137$ bytes, $14$ theorems/lemmas, $2$ definitions, $0$ instances;\\
+        SHA-256: \tcode{53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843}.
+  \item \code{lean/OMAStatements/S_mo_261580.lean}: $26$ lines, $1{,}036$ bytes, $1$ theorem, $1$ definition;\\
+        SHA-256: \tcode{a75e51b0bb8dc3d672a12e3880c43b5bc656752caff2b4283eac9e68dbb7c010}.
+\end{itemize}
+Static inspection verifies zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, or \code{partial}) and an exact negation signature matching \code{OMA.S_mo_261580.main} via \code{type_of\%} in \code{OMA.disproof}. Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical component of Sections~\ref{sec:statement}--\ref{sec:couplings} to its exact Lean~4 declaration and line range.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table mapping mathematical components to exact definitions and lemmas in \code{lean/mo-261580.lean} ($304$ lines, $16$ declarations total).}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical Component & Lean~4 Declaration(s) & Line(s) \\
+\midrule
+Strictly positive clamp & \tcode{pos}, \tcode{pos_pos}, \tcode{measurable_pos} & L7--L16 \\
+Quantile transport map $f$ & \tcode{f}, \tcode{measurable_f} & L18--L21 \\
+Exponential CDF \& a.e.\ identity & \tcode{expMeasure_Iic}, \tcode{expMeasure_Iic_zero}, \tcode{pos_ae_eq_id} & L23--L43 \\
+Erlang$(2,1)$ convolution CDF & \tcode{hypoexp_two_Iic} & L45--L116 \\
+Nullity of $(-\infty, 0]$ & \tcode{hypoexp_two_Iic_zero}, \tcode{hypoexp_two_eq_inter_Ioi} & L118--L135 \\
+Nonnegativity \& strict monotonicity & \tcode{f_nonneg}, \tcode{strictMonoOn_f} & L137--L162 \\
+IVT surjectivity on $[0, 2y+1]$ & \tcode{f_surj_nonneg} & L164--L182 \\
+Pushforward $(\Erlang(2,1))_{\#} f = \Exp(1)$ & \tcode{map_f_hypoexp_two} & L184--L219 \\
+Main disproof (couplings \& $t=1$ gap) & \tcode{OMA.disproof} & L223--L304 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Python Cross-Verification}
+
+To provide dual verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} (pure Python~3 standard library) executes in $0.388\text{ s}$ and archives all metrics in \code{reports/verification_report.json}:
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} exact SHA-256 digests, line/byte/declaration counts ($304$ lines, $14{,}137$ bytes, $14$ theorems/lemmas, $2$ definitions), zero forbidden tokens, and exact \code{OMA.disproof} signature.
+  \item \textbf{Analytic and quadrature verification:} composite Simpson quadrature ($n = 4{,}000$) verifies the $\Erlang(2, 1)$ convolution integral across $100$ points $x \in (0, 15]$ with max error $1.10 \times 10^{-12}$; Newton inversion across $201$ points $y \in [0, 10]$ verifies the comonotonic pushforward identity $F_X(f^{-1}(y)) = F_{\Exp(1)}(y)$ to machine precision ($1.11 \times 10^{-16}$) and Lean's IVT bracket $f(2y+1) \ge y$; everywhere-strict ordering $Y < X$ and $Y' < X'$ is confirmed across a $100$-pair grid spanning negative, zero, and positive coordinates.
+  \item \textbf{Distributional invariants:} independent quadrature confirms $\EE[D_2] = 1.000000$ (discrepancy $< 1.2 \times 10^{-15}$), $\Var(D_2) = 0.192695$, $\Cov(X', Y') = 1.403653$ (cross-checked via direct integration to discrepancy $5.87 \times 10^{-13}$), golden-ratio mode $2\ln\varphi = 0.962424$, unique crossing $t_c = 1.256431$, KS distance $d_{\mathrm{KS}} = 0.255962$ at $t^* = 0.528952$, strictly positive integrated CDF gap $\Phi(t) > 0$ across $50$ test points, and the $5$-point mixture continuum sample $\theta \in \{0, 0.25, 0.5, 0.75, 1\}$.
+  \item \textbf{Deterministic Monte Carlo check:} $N = 200{,}000$ independent pairs $(p_1, p_2) \sim \Exp(1) \otimes \Exp(1)$ (seed \code{261580}) achieve $100.0\%$ strict ordering for both couplings and match all theoretical CDFs, means, and variances (Table~\ref{tab:comparison}).
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+Before publication, \code{scripts/02_prior_art_audit.py} queried six primary sources directly (results archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} on commit \code{29f946d4efca}, \code{statements/mo-261580.lean} is present, \code{proofs/mo-261580.lean} is absent, and the live pending-PR queue reports zero competing submissions.
+  \item \textbf{MathOverflow and scholarly APIs:} the StackExchange API confirms Question~261580 (\emph{``Difference of hypoexponential distributions''}, Muriel, 2017-02-07, with Mateusz Kwa\'snicki's coupling comments); Zenodo and arXiv queries returned zero existing formal proofs or preprints addressing \code{mo-261580}; and Crossref independently verified all $8$ DOI-bearing references in our bibliography~\cite{strassen1965existence,makarov1982estimates,ruschendorf1982random,frank1987best,nelsen2006introduction,shaked2007stochastic,moura2021lean4,mathlib2020lean} alongside Akkouchi~\cite{akkouchi2008convolution}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 disproof \code{lean/mo-261580.lean} and the companion verification/typesetting pipeline were developed with AI-assisted formalization and auditing workflows. Mathematical soundness does not rely on any heuristic or language model: every logical inference of Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical, distributional, and bibliographic claim in this manuscript is independently re-verified by deterministic Python code and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank Muriel for posing MathOverflow Question~261580~\cite{mo261580}, Mateusz Kwa\'snicki for his illuminating comments on coupling dependence and stochastic dominance, \code{@AndrewG179} for formalizing \code{OMA.S_mo_261580.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for developing the \code{MeasureTheory} and \code{ProbabilityTheory} libraries.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

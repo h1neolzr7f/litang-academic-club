@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\setlist{topsep=2.5pt,itemsep=1pt,parsep=0pt}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,patterns}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{5.5pt plus 2pt minus 1.5pt}
+  \setlength{\belowdisplayskip}{5.5pt plus 2pt minus 1.5pt}
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}
+}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sn}{S^{n-1}}
+\newcommand{\Bn}{B_n}
+\newcommand{\sig}{\sigma_{n-1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{{\ttfamily\scriptsize\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{An Elementary, Formally Verified Anti-Concentration Inequality\\ for Polynomials on the Unit Sphere}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration}{\code{github.com/h1neolzr7f/sphere-polynomial-anticoncentration}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an elementary, fully explicit, and machine-checked anti-concentration inequality for real multivariate polynomials evaluated under the uniform probability measure $\sig$ on the unit sphere $\Sn \subset \R^n$ ($n \ge 2$), settling MathOverflow Question~467022. Specifically, for every integer $n \ge 2$, every degree $d \ge 1$, every polynomial $P \in \R[x_1,\dots,x_n]$ of total degree $d$ satisfying $\Var_{X \sim \sig}(P(X)) = 1$, and every $\varepsilon \ge 0$, we establish
+\[
+  \sig\bigl(\{x \in \Sn : |P(x)| \le \varepsilon\}\bigr)
+  \le c'(n,d)\,\varepsilon^{1/(10d)},
+\]
+with the explicit dimension-free exponent $c(n,d) = \frac{1}{10\max(d,1)}$ and explicit prefactor $c'(n,d) = \max\!\bigl(1,\, (2^n + 2^{n-1} \cdot 60(2d+1)(4d+1))/\omega_n\bigr)$, where $\omega_n = \vol(B_n(0,1))$. Rather than invoking Carbery--Wright log-concavity, Brunn--Minkowski localization, or Chebyshev--Remez extremals, our proof combines four self-contained ingredients: (i)~peak extraction $|P(u_0)| \ge 1$ from unit variance and compactness; (ii)~alignment of the radial cone in $B_n(0,1)$ via an involutive Householder reflection sending $e_0 \mapsto u_0$; (iii)~Fubini slicing into a narrow polar cylinder and stereographically parameterized great-circle arcs; and (iv)~a univariate polynomial sublevel measure bound proved via intermediate-value-separated Lagrange interpolation. The entire proof ($1{,}200$ lines, $13$ lemmas/theorems, $1$ definition) is formally verified in Lean~4 (\code{v4.33.1}, Mathlib) as \code{OMA.solution} with zero \code{sorry}, zero custom axioms, and zero \code{native_decide}, and is independently audited in Python against exact spherical integrals, zonal harmonics, and seeded Monte Carlo tests.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Anti-concentration; Multivariate polynomials; Unit sphere; Carbery--Wright inequality; Remez inequality; Lagrange interpolation; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 60E15 (Primary); 26C05, 52A20, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Quantitative anti-concentration bounds for low-degree polynomials---also known as small-ball probabilities or sublevel-set measure estimates---occupy a central role across harmonic analysis, convex geometry, probability theory, and theoretical computer science. In one dimension, Remez's classical inequality~\cite{remez1936propriete} bounds the supremum of a degree-$d$ polynomial on an interval in terms of its supremum on any measurable subset of given Lebesgue measure, with Chebyshev polynomials as extremizers; Brudny{\u{\i}} and Ganzburg~\cite{brudnyi1973extremal} extended this to multivariate polynomials on convex bodies. In the probabilistic setting, the celebrated Carbery--Wright inequality~\cite{carbery2001distributional} establishes that for any log-concave probability measure $\mu$ on $\R^n$ and any degree-$d$ polynomial $P$,
+\[
+  \mu\bigl(\{x \in \R^n : |P(x)| \le \varepsilon\}\bigr)
+  \le C\,d\,\left(\frac{\varepsilon}{\Var_\mu(P)^{1/2}}\right)^{1/d}
+\]
+for a universal constant $C > 0$. Subsequent refinements and alternative proofs have employed needle-decomposition methods~\cite{nazarov2003geometric}, elementary Gaussian inductions~\cite{lovett2010elementary}, Littlewood--Offord techniques for product measures~\cite{meka2016anticoncentration}, and Fourier-analytic covariance bounds~\cite{glazer2022anticoncentration}.
+
+When $X$ is instead uniformly distributed on the unit sphere $\Sn = \{x \in \R^n : \|x\|_2 = 1\}$ under the normalized surface (Haar) measure $\sig$, the distribution is supported on a curved hypersurface of Lebesgue measure zero and is \emph{not} log-concave on $\R^n$. In MathOverflow Question~467022~\cite{mo467022}, Sudharsan Rajendiran asked whether an analogous power-law anti-concentration bound holds for degree-$d$ polynomials of unit variance on $\Sn$, and what proof techniques establish it. The question was formalized in Lean~4 as \code{OMA.S_mo_467022.main} in \code{lefttosolve2/open-math-agents}, with the necessary hypothesis $n \ge 2$: for $n = 1$, the sphere $S^0 = \{-1, 1\}$ is discrete, and the degree-$1$ polynomial $P(x) = 1 - x$ has $\E[P(X)] = 1$ and $\Var(P(X)) = 1$, yet vanishes with probability $\sigma_0(\{P = 0\}) = 1/2 > 0$, violating any $\varepsilon^c$ bound at $\varepsilon = 0$.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+For every pair of integers $n, d \in \N$ with $n \ge 2$, define
+\begin{equation}
+\label{eq:constants}
+  c(n,d) \coloneqq \frac{1}{10\max(d,1)}, \qquad
+  c'(n,d) \coloneqq \max\!\left(1,\, \frac{2^n + 2^{n-1} \cdot 60(2d+1)(4d+1)}{\omega_n}\right),
+\end{equation}
+where $\omega_n = \vol\bigl(B_n(0,1)\bigr) = \pi^{n/2} / \Gamma(n/2 + 1)$ is the $n$-dimensional Lebesgue volume of the open unit ball in $\R^n$. Then for every polynomial $P \in \R[x_1,\dots,x_n]$ of total degree $d$ satisfying $\Var_{X \sim \sig}(P(X)) = 1$ and every real $\varepsilon \ge 0$,
+\begin{equation}
+\label{eq:main-bound}
+  \sig\bigl(\{x \in \Sn : |P(x)| \le \varepsilon\}\bigr) \le c'(n,d)\,\varepsilon^{c(n,d)}.
+\end{equation}
+In particular, at $\varepsilon = 0$, every nonconstant polynomial of total degree $d$ with unit variance on $\Sn$ ($n \ge 2$) vanishes on a $\sig$-null set.
+\end{theorem}
+
+\paragraph{Architectural Motivation and Contributions.}
+Standard analytic routes to Theorem~\ref{thm:main}---such as homogenizing $P$ to a Gaussian variable $Z \sim \mathcal{N}(0, I_n)$ via polar factorization $Z = \|Z\|_2 X$ and invoking Carbery--Wright~\cite{carbery2001distributional}, or reducing to Remez's inequality on spherical caps via Chebyshev extremals~\cite{remez1936propriete,brudnyi1973extremal}---require substantial convex-geometric or hypercontractive infrastructure not yet available in Mathlib~\cite{mathlib2020lean}. Our goal is therefore an \emph{entirely elementary, self-contained proof} that compiles cleanly inside the Lean~4 kernel~\cite{moura2021lean4} while yielding explicit, dimension-free exponents and closed-form constants:
+\begin{enumerate}
+  \item \textbf{Cone-volume and Householder alignment (Section~\ref{sec:prelim}):} Because Mathlib defines the spherical measure $\sig$ directly through the radial cone $(0,1)\cdot A \subset B_n(0,1)$, rotating the unit-variance peak $u_0 \in \Sn$ ($|P(u_0)| \ge 1$) to $e_0$ via an explicit involutive Householder reflection transfers the problem to an $n$-dimensional Lebesgue volume bound inside $B_n(0,1)$.
+  \item \textbf{IVT-separated 1D Lagrange interpolation (Section~\ref{sec:lagrange}):} We prove a standalone 1D sublevel bound (Theorem~\ref{thm:1d-lagrange}) using only the intermediate value theorem on the cumulative measure function $f(x) = \vol(S \cap [0,x])$ and uniqueness of degree-$\le D$ Lagrange interpolation---completely avoiding Chebyshev polynomials, Markov brothers' inequalities, or differentiation of polynomials.
+  \item \textbf{Fubini stereographic great-circle slicing (Section~\ref{sec:slicing}):} Splitting $B_n(0,1)$ into a polar cylinder $\{r \le \delta\}$ of volume $\le 2^n\delta$ and an off-axis region $\{r > \delta\}$, every 1D vertical slice $(y_0, y')$ maps stereographically onto a great circle through $u_0$ via $t = (s - y_0)/r$. Clearing the denominator $(1+t^2)^d$ yields a univariate polynomial $Q(t)$ of degree $\le 2d$ with $|Q(0)| = |P(u_0)| \ge 1$. Balancing the polar-cylinder bound $O(\delta)$ against the Jacobian-weighted slice bound $O(\varepsilon^{1/(2d)} / \delta^4)$ uniquely selects $\delta = \varepsilon^{1/(10d)}$.
+  \item \textbf{Machine-checked proof and dual audit (Section~\ref{sec:verification}):} The complete $1{,}200$-line Lean~4 proof (\code{mo-467022.lean}, PR~\#185706) uses zero \code{sorry}, zero \code{axiom}, and zero \code{native_decide}, and is independently audited by a stdlib-only Python verifier across exact spherical integrals, zonal harmonics, and $60{,}000$-sample spherical Monte Carlo stress tests.
+\end{enumerate}
+
+\section{Preliminaries, Peak Extraction, and Householder Cone Alignment}
+\label{sec:prelim}
+
+Throughout, let $E = \R^n$ equipped with the Euclidean norm $\|x\|_2 = \bigl(\sum_{i=0}^{n-1} x_i^2\bigr)^{1/2}$ (\texttt{\small EuclideanSpace $\R$ (Fin n)}), let $B_n(0,1) = \{y \in E : \|y\|_2 < 1\}$ with Lebesgue volume $\omega_n = \vol(B_n(0,1))$, and let $\Sn = \{x \in E : \|x\|_2 = 1\}$. Following Mathlib's \code{Measure.toSphere} and the specification \code{OMA.S_mo_467022.unifSphere}, for every measurable set $A \subseteq \Sn$ we define the radial cone
+\[
+  K_0(A) \coloneqq (0,1) \cdot A = \{r x : 0 < r < 1,\; x \in A\} \subseteq B_n(0,1).
+\]
+By Mathlib's \code{Measure.toSphere_apply'} and \code{Measure.toSphere_apply_univ}, the unnormalized spherical measure satisfies $\vol_{\mathrm{sph}}(A) = n \cdot \vol(K_0(A))$ and $\vol_{\mathrm{sph}}(\Sn) = n \cdot \omega_n$. Normalizing by $\vol_{\mathrm{sph}}(\Sn)^{-1}$ cancels the dimension factor $n$ and yields the exact cone-volume identity
+\begin{equation}
+\label{eq:cone-vol}
+  \sig(A) = \frac{\vol(K_0(A))}{\omega_n},
+\end{equation}
+and confirms that $\sig$ is a probability measure for every $n \ge 1$ (\code{isProbabilityMeasure_unifSphere}).
+
+For $P \in \R[x_0,\dots,x_{n-1}]$ (\texttt{\small MvPolynomial (Fin n) $\R$}), write $\mathrm{evalS}_P : \Sn \to \R$ for its restriction to $\Sn$, which is continuous (\code{continuous_evalS}).
+
+\begin{lemma}[Unit-Variance Peak Extraction, \code{exists_sphere_abs_ge_one}]
+\label{lem:peak}
+Let $n \ge 1$ and $P \in \R[x_0,\dots,x_{n-1}]$ satisfy $\Var_{X \sim \sig}(P(X)) = 1$. Then there exists $u_0 \in \Sn$ such that $|P(u_0)| \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Since $\Sn$ is compact and $\mathrm{evalS}_P$ is continuous, $\mathrm{evalS}_P$ is bounded and hence in $L^2(\sig)$. Therefore
+\[
+  1 = \Var_{\sig}(P) = \int_{\Sn} P(x)^2\,d\sig(x) - \left(\int_{\Sn} P(x)\,d\sig(x)\right)^2
+  \le \int_{\Sn} P(x)^2\,d\sig(x).
+\]
+Suppose toward a contradiction that $|P(x)| < 1$ for all $x \in \Sn$. By compactness of $\Sn$ (nonempty since $n \ge 1$), the continuous function $x \mapsto |P(x)|$ attains its maximum $M = |P(u_0)| < 1$ at some $u_0 \in \Sn$. Then $P(x)^2 \le M^2$ everywhere on $\Sn$, whence
+\[
+  1 \le \int_{\Sn} P(x)^2\,d\sig(x) \le \int_{\Sn} M^2\,d\sig(x) = M^2 < 1,
+\]
+a contradiction.
+\end{proof}
+
+To align the peak $u_0 \in \Sn$ with the first standard basis vector $e_0 = (1,0,\dots,0)$, we construct an explicit involutive orthogonal reflection (formalized as \code{exists_involutive_isometry} and \code{involutive_isometry_measurePreserving}).
+
+\begin{lemma}[Householder Alignment]
+\label{lem:householder}
+For any two unit vectors $e_0, u_0 \in \Sn$, there exists a linear isometry $U : E \to E$ such that $U(e_0) = u_0$, $U(U(x)) = x$ for all $x \in E$, and $\vol(U(S)) = \vol(S)$ for every set $S \subseteq E$.
+\end{lemma}
+
+\begin{proof}
+If $u_0 = e_0$, take $U = \mathrm{Id}$. Otherwise set $w = u_0 - e_0 \neq 0$ and define the Householder reflection
+\[
+  U(x) \coloneqq x - \frac{2\langle w, x \rangle}{\|w\|_2^2}\,w.
+\]
+Direct expansion using $\langle w, U(x) \rangle = -\langle w, x \rangle$ shows $U(U(x)) = x$, and
+\[
+  \|U(x)\|_2^2 = \|x\|_2^2 - \frac{4\langle w, x\rangle^2}{\|w\|_2^2} + \frac{4\langle w, x\rangle^2}{\|w\|_2^2} = \|x\|_2^2.
+\]
+Moreover, $\|w\|_2^2 = \|u_0\|_2^2 + \|e_0\|_2^2 - 2\langle u_0, e_0\rangle = 2 - 2\langle u_0, e_0\rangle$ and $\langle w, e_0\rangle = \langle u_0, e_0\rangle - 1 = -\frac{1}{2}\|w\|_2^2$, giving $U(e_0) = e_0 + w = u_0$. Finally, $U^2 = \mathrm{Id}$ implies $(\det U)^2 = 1$, hence $|\det U| = 1$, so by the Haar change-of-variables identity (\code{Measure.addHaar_image_linearMap}) we have $\vol(U(S)) = |\det U|\,\vol(S) = \vol(S)$.
+\end{proof}
+
+For $A = \{x \in \Sn : |P(x)| \le \varepsilon\}$, applying $U$ to the radial cone $K_0 = (0,1)\cdot A$ produces the rotated cone
+\begin{equation}
+\label{eq:rotated-cone}
+  K \coloneqq U(K_0) = \left\{y \in E : 0 < \|y\|_2 < 1 \text{ and } \bigl|P\bigl(U(\|y\|_2^{-1} y)\bigr)\bigr| \le \varepsilon\right\}
+\end{equation}
+with $\vol(K) = \vol(K_0)$ (verified in \code{core_bound} using $U^2 = \mathrm{Id}$ and $\|U(y)\|_2 = \|y\|_2$). Figure~\ref{fig:architecture} illustrates the complete geometric reduction from $K \subset B_n(0,1)$ to 1D Lagrange interpolation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  box/.style={draw=black!65,rounded corners=3pt,fill=gray!6,inner sep=3.5pt}
+]
+  % Left panel: Unit ball B_n(0,1), polar cylinder S1, vertical slice in S2
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0, 2.55) {(a) Cone split in $B_n(0,1)$ after $U(e_0)=u_0$};
+    % Unit circle representing B_n
+    \draw[thick,blue!50!black,fill=blue!4] (0,0) circle (1.60);
+    % Polar cylinder S1: |y'| <= delta
+    \fill[teal!22,opacity=0.85] (-0.26,-1.58) rectangle (0.26,1.58);
+    \draw[teal!60!black,dashed] (-0.26,-1.65) -- (-0.26,1.65);
+    \draw[teal!60!black,dashed] (0.26,-1.65) -- (0.26,1.65);
+    % Axes
+    \draw[->,black!75] (-1.95,0) -- (2.00,0) node[right,font=\scriptsize] {$y'$};
+    \draw[->,black!75] (0,-1.80) -- (0,2.05) node[right=2pt,font=\scriptsize] {$y_0$};
+    % Fixed transverse point y' and vertical fiber in S2
+    \draw[red!75!black,very thick] (0.92,-1.31) -- (0.92,1.31);
+    \fill[red!75!black] (0.92,0) circle (1.7pt);
+    \node[red!75!black,font=\scriptsize,below right=-1pt] at (0.92,-0.04) {$r=\|y'\|_2$};
+    % Sample point y = (y0, y') and radial projection to sphere
+    \fill[red!75!black] (0.92,0.68) circle (1.9pt);
+    \node[red!75!black,font=\scriptsize,right=2pt] at (0.92,0.60) {$(y_0,y')$};
+    \draw[orange!80!black,thick,->] (0,0) -- (1.287,0.951);
+    \fill[orange!80!black] (1.287,0.951) circle (2.0pt);
+    \node[orange!75!black,font=\scriptsize,anchor=west] at (1.36,1.18) {$\gamma_{u_0,v}(t)\in\Sn$};
+    % Pole e0
+    \fill[blue!70!black] (0,1.60) circle (2.0pt) node[above left=-1pt,font=\scriptsize] {$e_0$};
+    % Cylinder label cleanly outside left of circle
+    \node[teal!60!black,font=\scriptsize,align=center] at (-2.12,1.35) {Polar cylinder $S_1$\\$\|y'\|_2 \le \delta$\\$\vol \le 2^n\delta$};
+    \draw[->,teal!60!black,thin] (-1.45,1.02) -- (-0.28,0.65);
+    % S2 label cleanly outside bottom-right of circle
+    \node[red!70!black,font=\scriptsize,align=center] at (1.92,-1.35) {Slice $S_2(y')$\\$y_0 = \varphi_r(t)$};
+    \draw[->,red!70!black,thin] (1.35,-1.20) -- (0.98,-0.92);
+  \end{scope}
+
+  % Arrow between panels
+  \draw[->,very thick,black!70] (2.60,0.0) -- (4.15,0.0)
+    node[midway,above=2pt,font=\scriptsize,align=center] {Stereographic\\$t = (s - y_0)/r$}
+    node[midway,below=2pt,font=\scriptsize,align=center] {$Q(t) = (1+t^2)^d$\\$\times P(\gamma_{u_0,v}(t))$};
+
+  % Right panel: 1D sublevel set and IVT-separated Lagrange nodes
+  \begin{scope}[shift={(7.10,0)}]
+    \node[font=\small\bfseries] at (0.30, 2.55) {(b) 1D pullback $Q(t)$ and Lagrange nodes};
+    % Axes
+    \draw[->,black!75] (-2.15,-1.05) -- (2.75,-1.05) node[right,font=\scriptsize] {$t$};
+    \draw[->,black!75] (-1.95,-1.20) -- (-1.95,2.00) node[right=2pt,font=\scriptsize] {$|Q(t)|$};
+    % Threshold band |Q(t)| <= eta
+    \fill[red!14] (-1.95,-1.05) rectangle (2.40,-0.52);
+    \draw[red!70!black,dashed] (-1.95,-0.52) -- (2.48,-0.52) node[right,font=\scriptsize] {$\eta$};
+    % Level 1 at t=0
+    \fill[blue!70!black] (-1.95,1.25) circle (2.0pt) node[left=2pt,font=\scriptsize] {$\ge 1$};
+    % Smooth oscillating polynomial curve dipping into sublevel band
+    \draw[thick,blue!65!black,smooth] plot coordinates {
+      (-1.95,1.25) (-1.55,0.32) (-1.15,-0.85) (-0.70,-0.22) (-0.25,-0.88)
+      (0.20,0.22) (0.65,-0.82) (1.10,-0.16) (1.50,-0.90) (1.95,0.55)
+    };
+    % R = 3/delta tick well to the right of t_D
+    \draw[black!75] (2.30,-1.13) -- (2.30,-0.97);
+    \node[below=3pt,font=\scriptsize] at (2.30,-1.05) {$R = 3/\delta$};
+    \node[below=3pt,font=\scriptsize] at (-1.95,-1.05) {$0$};
+    % Separated nodes t_0, t_1, t_2, t_D
+    \foreach \x/\lbl in {-1.15/t_0, -0.25/t_1, 0.65/t_2, 1.50/t_D}{
+      \fill[red!75!black] (\x,-1.05) circle (1.9pt);
+      \node[below=3pt,font=\scriptsize,red!75!black] at (\x,-1.05) {$\lbl$};
+    }
+    % Separation bracket
+    \draw[<->,teal!60!black,thick] (-1.15,-1.65) -- (-0.25,-1.65)
+      node[midway,below,font=\scriptsize] {$|t_i - t_j| \ge \frac{L}{2D+1}$};
+    % Summary callout placed cleanly in upper right (zero overlap)
+    \node[box,font=\scriptsize,align=left] at (0.72,1.25) {
+      $\deg Q \le D = 2d,\; |Q(0)| \ge 1$\\
+      $L^D \le (D+1)((2D+1)R)^D\eta$\\
+      $\delta = \varepsilon^{1/(10d)} \Rightarrow |\varphi_r(T)| \lesssim \varepsilon^{1/(10d)}$
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric architecture of the proof of Theorem~\ref{thm:main}. (a)~After aligning $e_0$ with a unit-variance peak $u_0 \in \Sn$, the cone $K \subset B_n(0,1)$ is split into the polar cylinder $S_1$ ($\|y'\|_2 \le \delta$) and the off-axis Fubini region $S_2$, where each vertical slice $y_0 = \varphi_r(t)$ maps radially to a great circle $\gamma_{u_0,v}(t)$ through $u_0$. (b)~Clearing $(1+t^2)^d$ produces a degree-$\le 2d$ polynomial $Q(t)$ anchored at $|Q(0)| \ge 1$, whose sublevel measure $L$ is bounded by IVT-separated Lagrange interpolation.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Univariate Sublevel Bound via IVT-Separated Lagrange Interpolation}
+\label{sec:lagrange}
+
+We now prove the self-contained 1D polynomial anti-concentration lemma that replaces Remez's Chebyshev-based theorem in our formalization. The idea is remarkably elementary: if the closed sublevel set $S = \{t \in [0, R] : |Q(t)| \le \eta\}$ has positive Lebesgue measure $L$, then the continuous cumulative measure function $f(x) = \vol(S \cap [0, x])$ increases from $0$ to $L$ at rate at most $1$; partitioning $[0, L]$ into $2D+1$ equal bands and selecting one point of $S$ from each alternate band yields $D + 1$ points in $S$ that are mutually separated by at least $L / (2D+1)$, which controls the Lagrange basis polynomials evaluated at $0$.
+
+\begin{theorem}[1D Polynomial Sublevel Measure Bound, \code{poly_sublevel_measure_le}]
+\label{thm:1d-lagrange}
+Let $D \ge 1$ be an integer, let $Q \in \R[X]$ be a univariate polynomial with $\deg Q \le D$ and $|Q(0)| \ge 1$, and let $R > 0$, $\eta > 0$. Define the sublevel set $S \coloneqq \{t \in [0, R] : |Q(t)| \le \eta\}$ and let $L \coloneqq \vol(S)$. Then
+\begin{equation}
+\label{eq:1d-lagrange}
+  L^D \le (D + 1)\,\bigl((2D + 1) R\bigr)^D\,\eta.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The set $S$ is closed (hence measurable) and contained in $[0, R]$, so $0 \le L \le R < \infty$. If $L = 0$, then $L^D = 0$ (as $D \ge 1$) and~\eqref{eq:1d-lagrange} holds trivially by positivity of the right-hand side. Assume therefore that $L > 0$.
+
+Define the cumulative measure function $f : [0, R] \to \R$ by $f(x) = \vol(S \cap [0, x])$. For any $0 \le x \le y \le R$, the disjoint decomposition $S \cap [0, y] = (S \cap [0, x]) \sqcup (S \cap (x, y])$ yields
+\begin{equation}
+\label{eq:f-lip}
+  0 \le f(y) - f(x) = \vol\bigl(S \cap (x, y]\bigr) \le \vol\bigl((x, y]\bigr) = y - x.
+\end{equation}
+Thus $f$ is nondecreasing and $1$-Lipschitz (hence continuous) on $[0, R]$, with $f(0) = \vol(S \cap \{0\}) = 0$ and $f(R) = L$.
+
+For each $k \in \{0, 1, \dots, D\}$, the values $a_k \coloneqq \frac{2k}{2D+1} L$ and $b_k \coloneqq \frac{2k+1}{2D+1} L$ lie in $[0, L] = [f(0), f(R)]$ with $a_k < b_k$. By the intermediate value theorem applied to $f$ on $[0, R]$, there exist $x_k, y_k \in [0, R]$ with $f(x_k) = a_k$ and $f(y_k) = b_k$. Monotonicity of $f$ forces $x_k < y_k$, and~\eqref{eq:f-lip} gives $\vol(S \cap (x_k, y_k]) = f(y_k) - f(x_k) = \frac{L}{2D + 1} > 0$. Hence $S \cap (x_k, y_k]$ is nonempty, so we may pick $t_k \in S$ with $x_k < t_k \le y_k$.
+
+For any $0 \le i < j \le D$, we have $2j - (2i + 1) \ge 1$, so $f(x_j) - f(y_i) = \frac{2j - (2i + 1)}{2D + 1} L \ge \frac{L}{2D + 1} > 0$. Monotonicity of $f$ implies $y_i \le x_j$, and the $1$-Lipschitz bound~\eqref{eq:f-lip} gives $t_j - t_i \ge x_j - y_i \ge f(x_j) - f(y_i) \ge \frac{L}{2D + 1}$. Consequently, the $D + 1$ points $t_0, \dots, t_D \in S \subseteq [0, R]$ are pairwise distinct and satisfy
+\begin{equation}
+\label{eq:sep}
+  |t_i - t_j| \ge \frac{L}{2D + 1} \qquad \text{for all } i \neq j.
+\end{equation}
+
+Now form the Lagrange interpolation polynomial of $Q$ at the nodes $t_0, \dots, t_D$:
+\[
+  H(X) \coloneqq \sum_{k=0}^{D} Q(t_k)\,\ell_k(X), \qquad
+  \ell_k(X) \coloneqq \prod_{j \neq k} \frac{X - t_j}{t_k - t_j}.
+\]
+Each $\ell_k$ has degree $D$, so $\deg H \le D$ and hence $\deg(Q - H) \le D$. Since $H(t_m) = Q(t_m)$ for all $m \in \{0, \dots, D\}$, the polynomial $Q - H$ vanishes at $D + 1$ distinct points and therefore $Q = H$ identically.
+
+Evaluating at $X = 0$ and applying the triangle inequality, $|Q(t_k)| \le \eta$, $|t_j| \le R$, and the separation bound~\eqref{eq:sep} gives
+\begin{align*}
+  1 \le |Q(0)| = |H(0)|
+  &\le \sum_{k=0}^{D} |Q(t_k)| \prod_{j \neq k} \frac{|t_j|}{|t_k - t_j|} \\
+  &\le \sum_{k=0}^{D} \eta \prod_{j \neq k} \frac{R}{L / (2D + 1)}
+  = (D + 1)\,\eta\,\left(\frac{(2D + 1) R}{L}\right)^D.
+\end{align*}
+Multiplying both sides by $L^D > 0$ yields~\eqref{eq:1d-lagrange}.
+\end{proof}
+
+\section{Stereographic Great-Circle Slicing and Proof of the Main Theorem}
+\label{sec:slicing}
+
+We next link the 1D sublevel estimate of Theorem~\ref{thm:1d-lagrange} to vertical Fubini slices of the rotated cone $K \subset B_n(0,1)$ via the rational stereographic parameterization of a great circle.
+
+\begin{definition}[Great-Circle Numerator Polynomial, \code{circlePoly}]
+\label{def:circlepoly}
+For $d \in \N$, a polynomial $P \in \R[x_0,\dots,x_{n-1}]$ with $\mathrm{totalDegree}(P) \le d$, and vectors $u, v \in E$, define the univariate polynomial $Q = \mathrm{circlePoly}_{d,P,u,v} \in \R[X]$ by
+\[
+  Q(X) \coloneqq \sum_{\alpha \in \operatorname{supp}(P)} c_\alpha\,(1 + X^2)^{d - |\alpha|}
+  \prod_{i=0}^{n-1} \bigl(u_i(1 - X^2) + 2 v_i X\bigr)^{\alpha_i},
+\]
+where $P(x) = \sum_\alpha c_\alpha x^\alpha$ and $|\alpha| = \sum_{i=0}^{n-1} \alpha_i$.
+\end{definition}
+
+\begin{lemma}[Degree and Evaluation of \code{circlePoly}]
+\label{lem:circlepoly}
+Assume $\mathrm{totalDegree}(P) \le d$. Then $Q = \mathrm{circlePoly}(d, P, u, v)$ satisfies:
+\begin{enumerate}
+  \item $\deg Q \le 2d$ (\code{circlePoly_natDegree_le});
+  \item for every $t \in \R$,
+  \begin{equation}
+  \label{eq:circle-eval}
+    Q(t) = (1 + t^2)^d \, P\!\left(\frac{1 - t^2}{1 + t^2}\,u + \frac{2t}{1 + t^2}\,v\right)
+  \end{equation}
+  (\code{circlePoly_eval});
+  \item in particular, $Q(0) = P(u)$ (\code{circlePoly_eval_zero}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every monomial $\alpha \in \operatorname{supp}(P)$, we have $|\alpha| \le d$. The factor $(1 + X^2)^{d - |\alpha|}$ has degree at most $2(d - |\alpha|)$, and each factor $(u_i(1 - X^2) + 2 v_i X)^{\alpha_i}$ has degree at most $2\alpha_i$; summing gives total degree at most $2(d - |\alpha|) + 2|\alpha| = 2d$. For~\eqref{eq:circle-eval}, since $1 + t^2 > 0$, multiplying $(1 + t^2)^d = (1 + t^2)^{d - |\alpha|} \prod_i (1 + t^2)^{\alpha_i}$ into each monomial term cancels every denominator $(1 + t^2)^{\alpha_i}$. Setting $t = 0$ immediately gives $Q(0) = P(u)$.
+\end{proof}
+
+Now consider a fixed transverse vector $y' \in \R^{n-1}$ with radial norm $r = \|y'\|_2 \in (0, 1)$, and a vertical coordinate $y_0 \in \R$ with $s = \sqrt{y_0^2 + r^2} < 1$. Because $r > 0$, we have $|y_0| < s$, so $s - y_0 > 0$ and $s + y_0 > 0$. Setting the stereographic parameter
+\begin{equation}
+\label{eq:stereo-t}
+  t \coloneqq \frac{s - y_0}{r} = \frac{r}{s + y_0} > 0,
+\end{equation}
+elementary algebra (\code{stereographic_identities}) verifies the exact rational recovery identities
+\begin{equation}
+\label{eq:stereo-id}
+  \varphi_r(t) \coloneqq \frac{r(1 - t^2)}{2t} = y_0, \qquad
+  s = \frac{r(1 + t^2)}{2t}, \qquad
+  \frac{y_0}{s} = \frac{1 - t^2}{1 + t^2}, \qquad
+  \frac{r}{s} = \frac{2t}{1 + t^2}.
+\end{equation}
+Consequently, the radial projection of $(y_0, y')$ onto $\Sn$, mapped by $U$, traverses the great circle
+\[
+  U\!\left(\frac{(y_0, y')}{s}\right) = \frac{1 - t^2}{1 + t^2}\,u_0 + \frac{2t}{1 + t^2}\,v,
+  \qquad \text{where } v \coloneqq U\bigl(r^{-1}(0, y')\bigr) \in \Sn.
+\]
+
+\begin{lemma}[Stereographic Slice Measure Bound, \code{slice_image_measure_le}]
+\label{lem:slice}
+Let $d \ge 1$, $0 < r < 1$, $0 < \varepsilon \le 1$, and set $\delta \coloneqq \varepsilon^{1/(10d)} \in (0, 1]$. Let $Q \in \R[X]$ satisfy $\deg Q \le 2d$ and $|Q(0)| \ge 1$, and set $\eta \coloneqq \varepsilon (10/\delta^2)^d$ and
+\[
+  T \coloneqq \left\{t \in \left[\frac{\delta}{3},\, \frac{3}{\delta}\right] : |Q(t)| \le \eta\right\}.
+\]
+Then the image of $T$ under $\varphi_r(t) = \frac{r(1 - t^2)}{2t}$ satisfies
+\begin{equation}
+\label{eq:slice-bound}
+  \vol\bigl(\varphi_r(T)\bigr) \le 60\,(2d + 1)(4d + 1)\,\varepsilon^{1/(10d)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $T \subseteq [\delta/3, 3/\delta] \subset (0, \infty)$, the map $\varphi_r$ is differentiable with derivative
+\[
+  \varphi_r'(t) = -\frac{r(1 + t^2)}{2t^2} = -r\left(\frac{1}{2t^2} + \frac{1}{2}\right).
+\]
+Since $0 < r < 1$, $t \ge \delta/3$, and $1 \le 1/\delta^2$ (as $\delta \le 1$), we obtain the uniform Jacobian bound
+\[
+  |\varphi_r'(t)| \le 1 \cdot \left(\frac{9}{2\delta^2} + \frac{1}{2\delta^2}\right) = \frac{5}{\delta^2} \qquad (\forall t \in T).
+\]
+Moreover, $\varphi_r$ is strictly decreasing (hence injective) on $(0, \infty)$ because $\varphi_r(a) = \varphi_r(b)$ implies $r(b - a)(1 + ab) = 0$ with $r > 0$ and $1 + ab > 0$. By the 1D change-of-variables formula (\code{lintegral_image_eq_lintegral_abs_deriv_mul}),
+\begin{equation}
+\label{eq:jac-vol}
+  \vol\bigl(\varphi_r(T)\bigr) = \int_T |\varphi_r'(t)|\,dt \le \frac{5}{\delta^2}\,\vol(T).
+\end{equation}
+
+Next, since $T \subseteq \{t \in [0, 3/\delta] : |Q(t)| \le \eta\}$, applying Theorem~\ref{thm:1d-lagrange} with $D = 2d$ and $R = 3/\delta$ gives
+\[
+  \vol(T)^{2d} \le (2d + 1)\,\left((4d + 1)\,\frac{3}{\delta}\right)^{2d} \cdot \varepsilon\left(\frac{10}{\delta^2}\right)^d.
+\]
+Using the elementary estimates $2d + 1 \le (2d + 1)^{2d}$ and $(10/\delta^2)^d \le (16/\delta^2)^d = (4/\delta)^{2d}$, we consolidate all $(2d)$-th powers into $\vol(T)^{2d} \le \bigl((2d + 1)(4d + 1)\,\frac{12}{\delta^2}\bigr)^{2d} \varepsilon$, and taking the $(2d)$-th root gives $\vol(T) \le (2d + 1)(4d + 1)\,\frac{12}{\delta^2}\,\varepsilon^{1/(2d)}$. Substituting this into~\eqref{eq:jac-vol} and using the exact exponent cancellation $\varepsilon^{1/(2d)} / \delta^4 = \varepsilon^{\frac{1}{2d} - \frac{4}{10d}} = \varepsilon^{\frac{1}{10d}}$ yields $\vol(\varphi_r(T)) \le 60(2d + 1)(4d + 1)\,\varepsilon^{1/(10d)}$, completing the proof.
+\end{proof}
+
+We now assemble the full spherical bound for $d \ge 1$ and $0 < \varepsilon \le 1$.
+
+\begin{theorem}[Core Cone-Split Bound, \code{core_bound}]
+\label{thm:core}
+Write $n = m + 1$ with $m \ge 1$, let $d \ge 1$, let $P \in \R[x_0,\dots,x_m]$ have $\mathrm{totalDegree}(P) \le d$, suppose $u_0 \in \Sn$ satisfies $|P(u_0)| \ge 1$, and let $0 < \varepsilon \le 1$. Then
+\begin{equation}
+\label{eq:core}
+  \sig\bigl(\{x \in \Sn : |P(x)| \le \varepsilon\}\bigr)
+  \le \frac{2^{m+1} + 2^m \cdot 60(2d + 1)(4d + 1)}{\omega_{m+1}}\,\varepsilon^{1/(10d)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:cone-vol} and Lemma~\ref{lem:householder}, $\sig(A) = \vol(K)/\omega_{m+1}$ where $K \subset B_{m+1}(0,1)$ is given by~\eqref{eq:rotated-cone}. Identify $E$ measure-preservingly with $\R \times \R^m$ via $y \mapsto (y_0, y')$ (\code{MeasurableEquiv.piFinSuccAbove}), let $S \subseteq \R \times \R^m$ be the image of $K$, and set $\delta = \varepsilon^{1/(10d)} \in (0, 1]$. Partition $S = S_1 \cup S_2$ according to the transverse radius $r(y') = \|y'\|_2$:
+\[
+  S_1 \coloneqq \{(y_0, y') \in S : \|y'\|_2 \le \delta\}, \qquad
+  S_2 \coloneqq \{(y_0, y') \in S : \|y'\|_2 > \delta\}.
+\]
+
+\emph{Step 1: Polar cylinder $S_1$.}
+Every $(y_0, y') \in S_1$ satisfies $y_0^2 + \|y'\|_2^2 < 1$ and $|y'_i| \le \|y'\|_2 \le \delta$ for all $i \in \{1, \dots, m\}$, so $S_1 \subseteq [-1, 1] \times [-\delta, \delta]^m$. Since $m \ge 1$ and $0 < \delta \le 1$, we have $\delta^m \le \delta$, and therefore
+\begin{equation}
+\label{eq:vol-s1}
+  \vol(S_1) \le 2 \cdot (2\delta)^m = 2^{m+1}\delta^m \le 2^{m+1}\delta = 2^{m+1}\varepsilon^{1/(10d)}.
+\end{equation}
+
+\emph{Step 2: Off-axis region $S_2$ via Fubini slicing.}
+Fix any $y' \in \R^m$ and let $S_2(y') = \{y_0 \in \R : (y_0, y') \in S_2\}$ be the vertical slice. If $y' \notin [-1, 1]^m$, or if $r = \|y'\|_2$ fails to satisfy $\delta < r < 1$, then $S_2(y') = \emptyset$. Assume therefore that $y' \in [-1, 1]^m$ and $\delta < r < 1$. Set $v = U(r^{-1}(0, y'))$ and $Q = \mathrm{circlePoly}(d, P, u_0, v)$. By Lemma~\ref{lem:circlepoly}, $\deg Q \le 2d$ and $|Q(0)| = |P(u_0)| \ge 1$.
+
+For every $y_0 \in S_2(y')$, let $s = \sqrt{y_0^2 + r^2} \in (0, 1)$ and $t = (s - y_0)/r = r/(s + y_0)$ as in~\eqref{eq:stereo-t}. Since $|y_0| \le 1$ and $s \le 1$, we have $s + y_0 \le 3$ and $s - y_0 \le 3$, whence
+\[
+  \frac{\delta}{3} \le \frac{r}{3} \le \frac{r}{s + y_0} = t = \frac{s - y_0}{r} \le \frac{3}{r} \le \frac{3}{\delta}.
+\]
+Furthermore, $1 + t^2 \le 1 + (3/\delta)^2 \le 1/\delta^2 + 9/\delta^2 = 10/\delta^2$. Using~\eqref{eq:stereo-id} and Lemma~\ref{lem:circlepoly},
+\[
+  |Q(t)| = (1 + t^2)^d \,\bigl|P\bigl(U(s^{-1}(y_0, y'))\bigr)\bigr|
+  \le \left(\frac{10}{\delta^2}\right)^d \varepsilon = \eta.
+\]
+Thus $t \in T$ and $y_0 = \varphi_r(t)$, proving $S_2(y') \subseteq \varphi_r(T)$. Applying Lemma~\ref{lem:slice} gives
+\[
+  \vol\bigl(S_2(y')\bigr) \le \vol\bigl(\varphi_r(T)\bigr) \le C_2 \coloneqq 60(2d + 1)(4d + 1)\,\varepsilon^{1/(10d)}.
+\]
+Integrating over $y' \in [-1, 1]^m$ by Fubini--Tonelli (\code{Measure.prod_apply_symm}) yields
+\begin{equation}
+\label{eq:vol-s2}
+  \vol(S_2) = \int_{\R^m} \vol\bigl(S_2(y')\bigr)\,dy'
+  \le \int_{[-1,1]^m} C_2\,dy' = 2^m C_2.
+\end{equation}
+
+Combining~\eqref{eq:vol-s1} and~\eqref{eq:vol-s2} via $\vol(S) \le \vol(S_1) + \vol(S_2)$ and dividing by $\omega_{m+1}$ yields~\eqref{eq:core}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n \ge 2$ and $d \in \N$, and let $c = c(n,d)$ and $C = c'(n,d)$ be given by~\eqref{eq:constants}. Suppose $P \in \R[x_0,\dots,x_{n-1}]$ has $\mathrm{totalDegree}(P) = d$ and $\Var_{\sig}(P) = 1$.
+
+\emph{Case 1: $d = 0$.} A polynomial of total degree $0$ is constant (\code{MvPolynomial.totalDegree_eq_zero_iff_eq_C}), so $\Var_{\sig}(P) = 0 \neq 1$; this case is vacuous.
+
+\emph{Case 2: $d \ge 1$ and $\varepsilon > 0$.} Here $\max(d, 1) = d$, so $c = 1/(10d)$. If $0 < \varepsilon \le 1$, write $n = m + 1$ ($m \ge 1$), invoke Lemma~\ref{lem:peak} to obtain $u_0 \in \Sn$ with $|P(u_0)| \ge 1$, and apply Theorem~\ref{thm:core} together with the definition of $C$. If $\varepsilon > 1$, then since $\sig$ is a probability measure, $C \ge 1$, and $\varepsilon^c \ge 1$, we have $\sig(\{|P| \le \varepsilon\}) \le 1 \le C\,\varepsilon^c$.
+
+\emph{Case 3: $d \ge 1$ and $\varepsilon = 0$.} We must show $a \coloneqq \sig(\{|P| \le 0\}) \le C \cdot 0^c = 0$. Suppose for contradiction that $a > 0$. Set $\eta \coloneqq (a / (2C))^{10d} > 0$. By monotonicity of measure and Case~2 applied at $\eta > 0$,
+\[
+  a \le \sig\bigl(\{|P| \le \eta\}\bigr) \le C\,\eta^{1/(10d)} = C \cdot \frac{a}{2C} = \frac{a}{2},
+\]
+contradicting $a > 0$. Hence $a = 0$, completing the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Formal Verification, Independent Numerical Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/mo-467022.lean}, $1{,}200$ lines, $63{,}854$ bytes) with SHA-256 digest
+\[
+  \texttt{\small c1709812a7987943b62610bf4845f7222f53604de3709eeafc18560e6bab0554},
+\]
+containing $13$ lemmas/theorems and $1$ definition, verified against the verbatim upstream statement \code{OMA.S_mo_467022.main} (\code{lean/OMAStatements/S_mo_467022.lean}, $46$ lines, $2{,}095$ bytes, SHA-256 \code{b0fd90205354dfc3...}) under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean} commit \code{0df444a3} (submitted as PR~\#185706). Static and kernel audits confirm:
+\begin{itemize}
+  \item \textbf{Foundational axioms only:} \code{OMA.solution} depends strictly on standard Lean~4 axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero custom axioms.
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{partial}, or \code{implemented_by}.
+\end{itemize}
+Table~\ref{tab:traceability} maps every result in this manuscript to its exact Lean~4 declaration and line number.
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to verified declarations in \code{lean/mo-467022.lean} (namespace \code{OMA_mo_467022_proof}, except \code{OMA.solution}).}
+\label{tab:traceability}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration & Line & Role in Proof \\
+\midrule
+Thm.~\ref{thm:1d-lagrange} (1D sublevel bound) & \tcode{poly_sublevel_measure_le} & 10 & IVT Lagrange interpolation \\
+Def.~\ref{def:circlepoly} (Numerator poly) & \tcode{circlePoly} & 303 & Rational circle pullback \\
+Lem.~\ref{lem:circlepoly}(1) (Degree $\le 2d$) & \tcode{circlePoly_natDegree_le} & 312 & Degree upper bound \\
+Lem.~\ref{lem:circlepoly}(2) (Evaluation) & \tcode{circlePoly_eval} & 382 & Clearing $(1+t^2)^d$ \\
+Lem.~\ref{lem:circlepoly}(3) (Anchor at $0$) & \tcode{circlePoly_eval_zero} & 420 & $Q(0) = P(u)$ \\
+Lem.~\ref{lem:householder} (Reflection map) & \tcode{exists_involutive_isometry} & 427 & Isometry $U(e_0) = u_0$ \\
+Lem.~\ref{lem:householder} (Vol. invariance) & \tcode{involutive_isometry_measurePreserving} & 484 & $|\det U|=1 \Rightarrow \vol(U\cdot)=\vol$ \\
+Sec.~\ref{sec:prelim} (Prob. measure) & \tcode{isProbabilityMeasure_unifSphere} & 503 & $\sig(\Sn) = 1$ ($n \ge 1$) \\
+Sec.~\ref{sec:prelim} (Continuity) & \tcode{continuous_evalS} & 523 & Continuity of $P|_{\Sn}$ \\
+Lem.~\ref{lem:peak} (Peak extraction) & \tcode{exists_sphere_abs_ge_one} & 535 & $\Var=1 \Rightarrow |P(u_0)| \ge 1$ \\
+Eq.~\eqref{eq:stereo-id} (Stereographic) & \tcode{stereographic_identities} & 575 & Recovery of $y_0, s$ from $t$ \\
+Lem.~\ref{lem:slice} (1D slice bound) & \tcode{slice_image_measure_le} & 600 & Jacobian + $\delta^4$ cancellation \\
+Thm.~\ref{thm:core} (Cone split) & \tcode{core_bound} & 766 & $S_1 \cup S_2$ + Fubini bound \\
+Thm.~\ref{thm:main} (Main theorem) & \tcode{OMA.solution} & 1128 & Cases $d=0, \varepsilon>1, \varepsilon=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Numerical \& Symbolic Verification.}
+To independently corroborate our closed-form constants~\eqref{eq:constants}, intermediate algebraic identities, and quantitative behavior against concrete test polynomials, we implemented a stdlib-only Python verifier (\code{scripts/01_verify_independent.py}, runtime $1.611\text{ s}$) sharing zero code with Lean. It verifies:
+\begin{enumerate}
+  \item \textbf{Algebraic identities and $n = 1$ necessity:} All $18$ grid points for~\eqref{eq:stereo-id} hold to absolute error $< 7.0 \times 10^{-15}$; the pullback identity~\eqref{eq:circle-eval} holds to relative error $< 2.1 \times 10^{-15}$; all $12$ exact sublevel checks of Theorem~\ref{thm:1d-lagrange} on $Q(t) = 1 - t^D$ ($D \in \{1,2,4,6\}$) pass; and $P(x) = 1 - x$ on $S^0 = \{-1, 1\}$ has $\Var = 1$ and $\sigma_0(\{P=0\}) = 1/2$, confirming $n \ge 2$ is sharp.
+  \item \textbf{Exact unit-variance monomials ($48$ closed-form tests):} For $n \in \{2,3,4\}$ and $d \in \{1,2,3,4\}$, we normalize $P_{n,d}(x) = \alpha_{n,d} x_1^d$ via the exact spherical moments $\E[x_1^{2k}] = \Gamma(k+\tfrac{1}{2})\Gamma(\tfrac{n}{2}) / (\sqrt{\pi}\,\Gamma(k+\tfrac{n}{2}))$ and compute $\sig(\{|P_{n,d}| \le \varepsilon\})$ analytically from the beta marginal of $x_1$ on $\Sn$ ($\tfrac{2}{\pi}\arcsin\tau$ on $S^1$, $\tau$ on $S^2$, and $\tfrac{2}{\pi}(\tau\sqrt{1-\tau^2}+\arcsin\tau)$ on $S^3$) for $\varepsilon \in \{10^{-1}, 10^{-2}, 10^{-4}, 10^{-8}\}$ (Table~\ref{tab:constants}).
+  \item \textbf{Zonal spherical harmonics ($20$ tests) and seeded Monte Carlo ($6$ non-zonal families):} Exact closed-form probabilities for Chebyshev harmonics $\sqrt{2}\,T_d(x_1)$ on $S^1$, $200{,}000$-point midpoint quadrature for Legendre harmonics $\sqrt{2d+1}\,P_d(x_1)$ on $S^2$, and deterministic seeded spherical sampling ($60{,}000$ samples/dimension, seed \code{20261203}) on shifted linear, bilinear, quadratic-difference, and cubic-product unit-variance polynomials all satisfy~\eqref{eq:main-bound} by $4$--$6$ orders of magnitude (Table~\ref{tab:stress}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit constants $c(n,d) = \frac{1}{10d}$ and $c'(n,d)$ from Theorem~\ref{thm:main}, compared against exact closed-form sublevel probabilities of the unit-variance monomial $P_{n,d}(x) = \alpha_{n,d} x_1^d$ at $\varepsilon = 10^{-2}$ and $\varepsilon = 10^{-4}$.}
+\label{tab:constants}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccrrrcrrr@{}}
+\toprule
+$n$ & $d$ & $\omega_n$ & $c(n,d)$ & $c'(n,d)$ & $\alpha_{n,d}$ & $\Pr[|P_{n,d}| \le 10^{-2}]$ & $\Pr[|P_{n,d}| \le 10^{-4}]$ & Bound at $10^{-4}$ \\
+\midrule
+2 & 1 & 3.141593 & 0.100 &   574.23 & 1.4142 & 0.004502 & 0.000045 &   228.61 \\
+2 & 2 & 3.141593 & 0.050 & 1{,}720.15 & 2.8284 & 0.037876 & 0.003785 & 1{,}085.34 \\
+2 & 4 & 3.141593 & 0.025 & 5{,}845.44 & 2.7440 & 0.158036 & 0.049513 & 4{,}643.20 \\
+\addlinespace[3pt]
+3 & 1 & 4.188790 & 0.100 &   861.35 & 1.7321 & 0.005774 & 0.000058 &   342.91 \\
+3 & 2 & 4.188790 & 0.050 & 2{,}580.22 & 3.3541 & 0.054602 & 0.005460 & 1{,}628.01 \\
+3 & 4 & 4.188790 & 0.025 & 8{,}768.16 & 3.7500 & 0.227244 & 0.071861 & 6{,}964.80 \\
+\addlinespace[3pt]
+4 & 1 & 4.934802 & 0.100 & 1{,}462.27 & 2.0000 & 0.006366 & 0.000064 &   582.14 \\
+4 & 2 & 4.934802 & 0.050 & 4{,}380.32 & 4.0000 & 0.063635 & 0.006366 & 2{,}763.79 \\
+4 & 4 & 4.934802 & 0.025 & 14{,}885.30 & 5.0596 & 0.266458 & 0.084832 & 11{,}823.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Independent stress-tests at $\varepsilon = 10^{-2}$ on unit-variance zonal harmonics (exact/quadrature) and non-zonal/non-centered polynomials ($60{,}000$ deterministic seeded spherical samples per dimension, seed \code{20261203}).}
+\label{tab:stress}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcclrrr@{}}
+\toprule
+Polynomial $P(x)$ & $n$ & $d$ & Method & $\widehat{\Var}(P)$ & $\Pr[|P|\le 10^{-2}]$ & Bound $c'\varepsilon^c$ \\
+\midrule
+$\sqrt{2}\,T_3(x_1)$ & 2 & 3 & Exact closed form & 1.0000 & 0.004502 & 2{,}982.39 \\
+$\sqrt{7}\,P_3(x_1)$ & 3 & 3 & 1D grid ($200\text{k}$ pts) & 1.0000 & 0.005040 & 4{,}473.59 \\
+$\sqrt{9}\,P_4(x_1)$ & 3 & 4 & 1D grid ($200\text{k}$ pts) & 1.0000 & 0.004990 & 7{,}814.63 \\
+\addlinespace[3pt]
+$1 + \sqrt{2}\,x_1$ & 2 & 1 & Seeded MC ($60\text{k}$) & 1.0014 & 0.006683 &   362.32 \\
+$\sqrt{8}\,x_1 x_2$ & 2 & 2 & Seeded MC ($60\text{k}$) & 0.9979 & 0.004500 & 1{,}366.36 \\
+$\sqrt{15/4}\,(x_1^2 - x_2^2)$ & 3 & 2 & Seeded MC ($60\text{k}$) & 1.0027 & 0.013967 & 2{,}049.54 \\
+$\sqrt{105}\,x_1 x_2 x_3$ & 3 & 3 & Seeded MC ($60\text{k}$) & 1.0030 & 0.015367 & 4{,}473.59 \\
+$\sqrt{6}\,(x_1^2 - x_2^2)$ & 4 & 2 & Seeded MC ($60\text{k}$) & 1.0063 & 0.019000 & 3{,}479.41 \\
+$\sqrt{192}\,x_1 x_2 x_3$ & 4 & 3 & Seeded MC ($60\text{k}$) & 1.0051 & 0.029700 & 7{,}594.61 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+Prior to release (December~3, 2026), an automated primary-source audit (\code{scripts/02_audit_prior_art.py}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-467022.lean} is present on \code{main} while \code{proofs/mo-467022.lean} is absent (no merged proof); (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing open proof PRs as of \code{2026-12-03T05:09:19Z}); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, finding no prior published formalization or Zenodo preprint settling \code{OMA.S_mo_467022.main}. For complete methodological transparency, automated proof-search and AI-assisted formalization tools were used during proof engineering and manuscript preparation; mathematical correctness rests solely on the machine-checked Lean~4 kernel proof and independent Python verification suite. All source files, verification reports, and this manuscript are archived openly at \url{https://github.com/h1neolzr7f/sphere-polynomial-anticoncentration}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+As illustrated by the monomial family $P_{n,d}(x) = \alpha_{n,d} x_1^d$ in Table~\ref{tab:constants}, where $\sig(\{|P_{n,d}| \le \varepsilon\}) = \Theta_{n,d}(\varepsilon^{1/d})$ as $\varepsilon \to 0^+$, the optimal anti-concentration exponent for degree-$d$ polynomials on $\Sn$ is $1/d$, matching the Carbery--Wright rate~\cite{carbery2001distributional}. Our elementary Householder--stereographic--Lagrange pipeline trades a fixed factor of $10$ in the exponent to obtain the dimension-free exponent $1/(10d)$ without requiring convex-body localization, hypercontractivity, or Chebyshev extremals. Two natural refinements immediately suggest themselves:
+\begin{enumerate}
+  \item \textbf{Dimension-dependent exponent sharpening:} In Step~1 of Theorem~\ref{thm:core}, the polar cylinder $S_1$ actually has volume at most $2^n \delta^{n-1}$. Balancing $\delta^{n-1} = \varepsilon^{1/(2d)} / \delta^4$ sets $\delta = \varepsilon^{\frac{1}{2(n+3)d}}$ and improves the elementary exponent from $\frac{1}{10d}$ to $\frac{n-1}{2(n+3)d}$, approaching $\frac{1}{2d}$ as $n \to \infty$ with virtually no additional proof complexity.
+  \item \textbf{Formalizing sharp log-concave anti-concentration in Mathlib:} Developing Brunn--Minkowski needle decomposition~\cite{nazarov2003geometric} or Remez--Chebyshev extremal bounds~\cite{remez1936propriete} in Lean~4 would bridge the remaining constant factor in the exponent and yield dimension-free prefactors $c'(d) = O(d)$ in both the Gaussian and spherical settings.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank Sudharsan Rajendiran for posing MathOverflow Question~467022~\cite{mo467022}, the maintainers of \code{lefttosolve2/open-math-agents} for formalizing \code{OMA.S_mo_467022.main}, and the Lean~4 and Mathlib communities for their verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

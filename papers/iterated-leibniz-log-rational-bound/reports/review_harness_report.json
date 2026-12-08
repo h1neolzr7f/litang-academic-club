@@ -1,0 +1,130 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (33d6e4d2fd7be4286a6a5f7fb0f2de2293bb9c97ce1cd8d2f50b17c4646ac5cc)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (192)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (8{,}712)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (34)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}218)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (7)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Decimal precision digits (60)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total grid points (539)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total Leibniz terms checked (22{,}099)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Global max tightness rho (0.487103)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Cauchy beats Leibniz count (0/539)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (7 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits mamiladi, MO 331407, Cauchy context, and harmonic collapse",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 4947702
+      }
+    }
+  }
+}

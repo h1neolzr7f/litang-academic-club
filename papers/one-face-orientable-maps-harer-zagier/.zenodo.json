@@ -1,0 +1,69 @@
+{
+  "title": "Exact Enumeration of One-Vertex One-Face Orientable Maps via an Iterated Chapuy Bijection: A Formally Verified Lean 4 Proof",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We present a self-contained, purely bijective, formally verified Lean 4 proof of the Harer-Zagier / OEIS A035319 enumeration formula for rooted one-vertex, one-face orientable maps of genus n (2n edges, 4n darts): for every integer n &gt;= 0, the number of fixed-point-free involutions alpha on 4n darts whose face permutation alpha * rho is a single 4n-cycle equals (4n)! / (2^(2n) (2n+1)!) = (4n-1)!! / (2n+1).</p><p><strong>Proof architecture:</strong> Bypassing matrix integrals, group characters, and generating functions entirely, our formalization constructs an explicit iterated Chapuy 3-cycle bijection between pairs (alpha, tau) of a one-face map and one of its 2n drops (trisections) and the complete complement of non-unicellular fixed-point-free involutions on 4n darts. Each forward 3-cycle step right-multiplies both the vertex rotation r and face permutation s by cyc3(c, tau, c'), preserving s = alpha * r, conjugating r via an explicit piecewise-linear block-swap permutation, and splitting the tau-orbit into three orbits (+2 faces) until tau becomes the strictly largest orbit minimum; the backward loop iteratively merges the three highest-minimum orbits (-2 faces) back to a single face. Partitioning all (4n-1)!! fixed-point-free involutions into unicellular maps and their complement immediately yields (2n+1) * mapCount(n) = (4n-1)!!.</p><p><strong>Verification:</strong> The complete 3,344-line Lean 4.33.1 + Mathlib proof (163,113 bytes, 116 lemmas/theorems, 36 definitions; OMA.solution against OMA.S_oeis_a035319.main, PR #184754) contains zero sorry, zero admit, zero axiom, and zero native_decide, and is independently audited in pure Python by exhaustively checking all 10,503 fixed-point-free involutions and all 8,996 Chapuy bijection pairs across genera n = 1, 2, 3 together with exact closed-form and Harer-Zagier recurrence checks up to n = 50.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "enumerative combinatorics",
+    "unicellular maps",
+    "orientable maps",
+    "Harer-Zagier formula",
+    "Chapuy bijection",
+    "OEIS A035319",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A035319",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Sequence OEIS A035319 (with Eric M. Rains formula comment); statement formalized as OMA.S_oeis_a035319.main in lefttosolve2/open-math-agents (proof PR #184754). Proof SHA-256: 8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9."
+}

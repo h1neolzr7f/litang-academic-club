@@ -1,0 +1,1861 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:32Z",
+  "problem_id": "mo-415983",
+  "proof_sha256": "9da8997963c0fe2b20276a759e72064b12317b7d0bd2b64a51b90c963d819188",
+  "statement_sha256": "10f349ff518d83d969c094cd4bfef250860606d3dbd41b8d04f16260bf3a1aed",
+  "static_hygiene": {
+    "lines": 325,
+    "bytes": 15226,
+    "statement_lines": 31,
+    "statement_bytes": 1260,
+    "theorem_and_lemma_count": 5,
+    "theorem_and_lemma_names": [
+      "extreme_tight_kernel_trivial",
+      "exists_subset_card_finrank_trivial_ker",
+      "card_nonconst_bool",
+      "main_proof",
+      "OMA.solution"
+    ],
+    "definition_and_structure_count": 0,
+    "instance_count": 0,
+    "forbidden_token_hits": {},
+    "clean": true
+  },
+  "lean_kernel_audit": {
+    "checker": "lefttosolve2/open-math-agents tools/check.sh",
+    "verdict": "accepted",
+    "polarity": "solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "completed_utc": "2026-12-02T10:42:31Z"
+  },
+  "exact_rational_geometry_verification": {
+    "dimension_pairs_covered": 20,
+    "subspaces_verified": 45,
+    "total_extreme_points_enumerated": 508,
+    "total_non_diagonal_extreme_points_mapped": 418,
+    "all_bound_checks_passed": true,
+    "all_four_proof_invariants_passed": true,
+    "m1_tightness_verified": true,
+    "mn_tightness_verified": true,
+    "m2_universal_parallelogram_4_vertices": true,
+    "m2_cases_tested": 15,
+    "elapsed_seconds": 0.679,
+    "summary_by_dimension_pair": {
+      "(2,1)": {
+        "n": 2,
+        "m": 1,
+        "max_observed_vertices": 2,
+        "best_example": "n2_m1_diagonal_line",
+        "formal_bound": 2,
+        "naive_face_bound": 4,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(2,2)": {
+        "n": 2,
+        "m": 2,
+        "max_observed_vertices": 4,
+        "best_example": "n2_m2_full_cube",
+        "formal_bound": 4,
+        "naive_face_bound": 4,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(3,1)": {
+        "n": 3,
+        "m": 1,
+        "max_observed_vertices": 2,
+        "best_example": "n3_m1_diagonal_line",
+        "formal_bound": 2,
+        "naive_face_bound": 6,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(3,2)": {
+        "n": 3,
+        "m": 2,
+        "max_observed_vertices": 4,
+        "best_example": "n3_m2_coord_block",
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight_achieved": false,
+        "cases_tested": 5
+      },
+      "(3,3)": {
+        "n": 3,
+        "m": 3,
+        "max_observed_vertices": 8,
+        "best_example": "n3_m3_full_cube",
+        "formal_bound": 8,
+        "naive_face_bound": 8,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(4,1)": {
+        "n": 4,
+        "m": 1,
+        "max_observed_vertices": 2,
+        "best_example": "n4_m1_diagonal_line",
+        "formal_bound": 2,
+        "naive_face_bound": 8,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(4,2)": {
+        "n": 4,
+        "m": 2,
+        "max_observed_vertices": 4,
+        "best_example": "n4_m2_coord_block",
+        "formal_bound": 14,
+        "naive_face_bound": 24,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(4,3)": {
+        "n": 4,
+        "m": 3,
+        "max_observed_vertices": 10,
+        "best_example": "n4_m3_convex_4gon",
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight_achieved": false,
+        "cases_tested": 5
+      },
+      "(4,4)": {
+        "n": 4,
+        "m": 4,
+        "max_observed_vertices": 16,
+        "best_example": "n4_m4_full_cube",
+        "formal_bound": 16,
+        "naive_face_bound": 16,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(5,1)": {
+        "n": 5,
+        "m": 1,
+        "max_observed_vertices": 2,
+        "best_example": "n5_m1_diagonal_line",
+        "formal_bound": 2,
+        "naive_face_bound": 10,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(5,2)": {
+        "n": 5,
+        "m": 2,
+        "max_observed_vertices": 4,
+        "best_example": "n5_m2_coord_block",
+        "formal_bound": 22,
+        "naive_face_bound": 40,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(5,3)": {
+        "n": 5,
+        "m": 3,
+        "max_observed_vertices": 12,
+        "best_example": "n5_m3_moment_curve",
+        "formal_bound": 62,
+        "naive_face_bound": 80,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(5,4)": {
+        "n": 5,
+        "m": 4,
+        "max_observed_vertices": 22,
+        "best_example": "n5_m4_moment_curve",
+        "formal_bound": 72,
+        "naive_face_bound": 80,
+        "tight_achieved": false,
+        "cases_tested": 4
+      },
+      "(5,5)": {
+        "n": 5,
+        "m": 5,
+        "max_observed_vertices": 32,
+        "best_example": "n5_m5_full_cube",
+        "formal_bound": 32,
+        "naive_face_bound": 32,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(6,1)": {
+        "n": 6,
+        "m": 1,
+        "max_observed_vertices": 2,
+        "best_example": "n6_m1_diagonal_line",
+        "formal_bound": 2,
+        "naive_face_bound": 12,
+        "tight_achieved": true,
+        "cases_tested": 1
+      },
+      "(6,2)": {
+        "n": 6,
+        "m": 2,
+        "max_observed_vertices": 4,
+        "best_example": "n6_m2_coord_block",
+        "formal_bound": 32,
+        "naive_face_bound": 60,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(6,3)": {
+        "n": 6,
+        "m": 3,
+        "max_observed_vertices": 14,
+        "best_example": "n6_m3_convex_6gon",
+        "formal_bound": 122,
+        "naive_face_bound": 160,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(6,4)": {
+        "n": 6,
+        "m": 4,
+        "max_observed_vertices": 24,
+        "best_example": "n6_m4_moment_curve",
+        "formal_bound": 212,
+        "naive_face_bound": 240,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(6,5)": {
+        "n": 6,
+        "m": 5,
+        "max_observed_vertices": 40,
+        "best_example": "n6_m5_moment_curve",
+        "formal_bound": 182,
+        "naive_face_bound": 192,
+        "tight_achieved": false,
+        "cases_tested": 3
+      },
+      "(6,6)": {
+        "n": 6,
+        "m": 6,
+        "max_observed_vertices": 64,
+        "best_example": "n6_m6_full_cube",
+        "formal_bound": 64,
+        "naive_face_bound": 64,
+        "tight_achieved": true,
+        "cases_tested": 1
+      }
+    },
+    "detailed_subspace_cases": [
+      {
+        "label": "n2_m1_diagonal_line",
+        "n": 2,
+        "m": 1,
+        "vertex_count": 2,
+        "non_diagonal_vertices": 0,
+        "formal_bound": 2,
+        "naive_face_bound": 4,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n2_m2_full_cube",
+        "n": 2,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 4,
+        "naive_face_bound": 4,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n3_m1_diagonal_line",
+        "n": 3,
+        "m": 1,
+        "vertex_count": 2,
+        "non_diagonal_vertices": 0,
+        "formal_bound": 2,
+        "naive_face_bound": 6,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n3_m2_coord_block",
+        "n": 3,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n3_m2_moment_curve",
+        "n": 3,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "label": "n3_m2_skew_plane",
+        "n": 3,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "label": "n3_m3_full_cube",
+        "n": 3,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 8,
+        "naive_face_bound": 8,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n4_m1_diagonal_line",
+        "n": 4,
+        "m": 1,
+        "vertex_count": 2,
+        "non_diagonal_vertices": 0,
+        "formal_bound": 2,
+        "naive_face_bound": 8,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n4_m2_coord_block",
+        "n": 4,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 14,
+        "naive_face_bound": 24,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n4_m2_moment_curve",
+        "n": 4,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 14,
+        "naive_face_bound": 24,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "label": "n4_m2_skew_plane",
+        "n": 4,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 14,
+        "naive_face_bound": 24,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -2,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n4_m3_coord_block",
+        "n": 4,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n4_m3_moment_curve",
+        "n": 4,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            9,
+            16
+          ]
+        ]
+      },
+      {
+        "label": "n4_m3_convex_4gon",
+        "n": 4,
+        "m": 3,
+        "vertex_count": 10,
+        "non_diagonal_vertices": 8,
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            10,
+            8,
+            1
+          ],
+          [
+            0,
+            1,
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "label": "n4_m4_full_cube",
+        "n": 4,
+        "m": 4,
+        "vertex_count": 16,
+        "non_diagonal_vertices": 14,
+        "formal_bound": 16,
+        "naive_face_bound": 16,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n5_m1_diagonal_line",
+        "n": 5,
+        "m": 1,
+        "vertex_count": 2,
+        "non_diagonal_vertices": 0,
+        "formal_bound": 2,
+        "naive_face_bound": 10,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n5_m2_coord_block",
+        "n": 5,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 22,
+        "naive_face_bound": 40,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n5_m2_moment_curve",
+        "n": 5,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 22,
+        "naive_face_bound": 40,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "label": "n5_m2_skew_plane",
+        "n": 5,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 22,
+        "naive_face_bound": 40,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            2,
+            0,
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n5_m3_coord_block",
+        "n": 5,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 62,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n5_m3_moment_curve",
+        "n": 5,
+        "m": 3,
+        "vertex_count": 12,
+        "non_diagonal_vertices": 10,
+        "formal_bound": 62,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            4,
+            9,
+            16,
+            25
+          ]
+        ]
+      },
+      {
+        "label": "n5_m3_convex_5gon",
+        "n": 5,
+        "m": 3,
+        "vertex_count": 12,
+        "non_diagonal_vertices": 10,
+        "formal_bound": 62,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            10,
+            3,
+            -8,
+            -8,
+            3
+          ],
+          [
+            0,
+            10,
+            6,
+            -6,
+            -10
+          ]
+        ]
+      },
+      {
+        "label": "n5_m4_coord_block",
+        "n": 5,
+        "m": 4,
+        "vertex_count": 16,
+        "non_diagonal_vertices": 14,
+        "formal_bound": 72,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n5_m4_moment_curve",
+        "n": 5,
+        "m": 4,
+        "vertex_count": 22,
+        "non_diagonal_vertices": 20,
+        "formal_bound": 72,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            4,
+            9,
+            16,
+            25
+          ],
+          [
+            1,
+            8,
+            27,
+            64,
+            125
+          ]
+        ]
+      },
+      {
+        "label": "n5_m4_balanced_hyperplane",
+        "n": 5,
+        "m": 4,
+        "vertex_count": 14,
+        "non_diagonal_vertices": 12,
+        "formal_bound": 72,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n5_m5_full_cube",
+        "n": 5,
+        "m": 5,
+        "vertex_count": 32,
+        "non_diagonal_vertices": 30,
+        "formal_bound": 32,
+        "naive_face_bound": 32,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n6_m1_diagonal_line",
+        "n": 6,
+        "m": 1,
+        "vertex_count": 2,
+        "non_diagonal_vertices": 0,
+        "formal_bound": 2,
+        "naive_face_bound": 12,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n6_m2_coord_block",
+        "n": 6,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 32,
+        "naive_face_bound": 60,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n6_m2_moment_curve",
+        "n": 6,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 32,
+        "naive_face_bound": 60,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      {
+        "label": "n6_m2_skew_plane",
+        "n": 6,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 32,
+        "naive_face_bound": 60,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            -2,
+            1,
+            -2,
+            1,
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "label": "n6_m3_coord_block",
+        "n": 6,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 122,
+        "naive_face_bound": 160,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n6_m3_moment_curve",
+        "n": 6,
+        "m": 3,
+        "vertex_count": 12,
+        "non_diagonal_vertices": 10,
+        "formal_bound": 122,
+        "naive_face_bound": 160,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            1,
+            4,
+            9,
+            16,
+            25,
+            36
+          ]
+        ]
+      },
+      {
+        "label": "n6_m3_convex_6gon",
+        "n": 6,
+        "m": 3,
+        "vertex_count": 14,
+        "non_diagonal_vertices": 12,
+        "formal_bound": 122,
+        "naive_face_bound": 160,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            10,
+            8,
+            1,
+            -7,
+            -9,
+            -2
+          ],
+          [
+            0,
+            7,
+            10,
+            5,
+            -5,
+            -9
+          ]
+        ]
+      },
+      {
+        "label": "n6_m4_coord_block",
+        "n": 6,
+        "m": 4,
+        "vertex_count": 16,
+        "non_diagonal_vertices": 14,
+        "formal_bound": 212,
+        "naive_face_bound": 240,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n6_m4_moment_curve",
+        "n": 6,
+        "m": 4,
+        "vertex_count": 24,
+        "non_diagonal_vertices": 22,
+        "formal_bound": 212,
+        "naive_face_bound": 240,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            1,
+            4,
+            9,
+            16,
+            25,
+            36
+          ],
+          [
+            1,
+            8,
+            27,
+            64,
+            125,
+            216
+          ]
+        ]
+      },
+      {
+        "label": "n6_m4_octahedral_projection",
+        "n": 6,
+        "m": 4,
+        "vertex_count": 10,
+        "non_diagonal_vertices": 8,
+        "formal_bound": 212,
+        "naive_face_bound": 240,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "n6_m5_coord_block",
+        "n": 6,
+        "m": 5,
+        "vertex_count": 32,
+        "non_diagonal_vertices": 30,
+        "formal_bound": 182,
+        "naive_face_bound": 192,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n6_m5_moment_curve",
+        "n": 6,
+        "m": 5,
+        "vertex_count": 40,
+        "non_diagonal_vertices": 38,
+        "formal_bound": 182,
+        "naive_face_bound": 192,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            1,
+            4,
+            9,
+            16,
+            25,
+            36
+          ],
+          [
+            1,
+            8,
+            27,
+            64,
+            125,
+            216
+          ],
+          [
+            1,
+            16,
+            81,
+            256,
+            625,
+            1296
+          ]
+        ]
+      },
+      {
+        "label": "n6_m5_balanced_3v3_hyperplane",
+        "n": 6,
+        "m": 5,
+        "vertex_count": 20,
+        "non_diagonal_vertices": 18,
+        "formal_bound": 182,
+        "naive_face_bound": 192,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "n6_m6_full_cube",
+        "n": 6,
+        "m": 6,
+        "vertex_count": 64,
+        "non_diagonal_vertices": 62,
+        "formal_bound": 64,
+        "naive_face_bound": 64,
+        "tight": true,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n3_m2_rhombus_x1_plus_x2_eq_2x3",
+        "n": 3,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n3_m2_generic_parallelogram",
+        "n": 3,
+        "m": 2,
+        "vertex_count": 4,
+        "non_diagonal_vertices": 2,
+        "formal_bound": 8,
+        "naive_face_bound": 12,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "label": "n4_m3_balanced_2v2_hyperplane",
+        "n": 4,
+        "m": 3,
+        "vertex_count": 6,
+        "non_diagonal_vertices": 4,
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "label": "n4_m3_skew_hyperplane_21m1m2",
+        "n": 4,
+        "m": 3,
+        "vertex_count": 8,
+        "non_diagonal_vertices": 6,
+        "formal_bound": 26,
+        "naive_face_bound": 32,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "n5_m4_skew_hyperplane",
+        "n": 5,
+        "m": 4,
+        "vertex_count": 18,
+        "non_diagonal_vertices": 16,
+        "formal_bound": 72,
+        "naive_face_bound": 80,
+        "tight": false,
+        "all_tight_kernel_trivial": true,
+        "all_size_m_basis_extracted": true,
+        "all_nonconst_bool": true,
+        "sigma_map_injective": true,
+        "basis_columns": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+}

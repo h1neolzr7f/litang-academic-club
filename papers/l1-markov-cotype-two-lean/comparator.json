@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Solution.theorem_1_2_l1_real",
+    "Solution.metric_markov_cotype_two_l1_real_sharp",
+    "Solution.corollary_5_1_l1_complex",
+    "Solution.metric_markov_cotype_two_l1_complex_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

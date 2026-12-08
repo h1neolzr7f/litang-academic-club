@@ -1,0 +1,146 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (bf836ac00360c00efbc9da4842c161ebb573ab28c98939b44aeaac84cfeb7ab0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (bf789021a58a306fadf62883f96347800158e7d464d1108a9234212f5e468da4)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (361)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (15{,}506)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (75)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (3{,}885)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (26)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (11)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Voronoi circumradius^2 (9/11)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean euclid_div analytic bound (15/16)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean euclid_div grid checks (13{,}520)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total arbitrary chains (28)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Optimal 5-step chains (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total greedy chains (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Landscape pairs scanned (515)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Strict counterexamples in scan (1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Weak-only counterexamples in scan (4)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (37 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Schoeneberg, @fabiengrilleau, Rolletschek, and Motzkin scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 4632321
+      }
+    }
+  }
+}

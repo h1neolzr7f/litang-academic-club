@@ -1,0 +1,126 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (9da8997963c0fe2b20276a759e72064b12317b7d0bd2b64a51b90c963d819188)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (10f349ff518d83d969c094cd4bfef250860606d3dbd41b8d04f16260bf3a1aed)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (325)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (15{,}226)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement lines (31)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement bytes (1{,}260)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (5)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Dimension pairs covered (20)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Subspaces verified (45)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total extreme points enumerated (508)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Non-diagonal extreme points mapped (418)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: m=2 cases tested (15)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (6 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Vanessa, Klitzing, Aubrun, and discusses McMullen/sharpness",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{} (prevents \\nolinkurl eating spaces)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 4847227
+      }
+    }
+  }
+}

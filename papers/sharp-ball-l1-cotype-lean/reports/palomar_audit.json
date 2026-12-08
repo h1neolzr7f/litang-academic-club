@@ -1,0 +1,34 @@
+{
+  "project_name": "sharp-ball-l1-cotype-lean",
+  "version": "1.1.0",
+  "theorem_names": [
+    "variational_flat_potential_optimal_lower_bound",
+    "variational_flat_potential_unique_extremizer",
+    "ball_extension_hilbert_to_l1_real_sharp",
+    "ball_extension_hilbert_to_l1_real_one_point",
+    "ball_extension_hilbert_to_l1_complex_grunbaum",
+    "ball_extension_hilbert_to_Lp1_real_finite_sharp",
+    "Lp1_real_markov_cotype_two_sharp",
+    "Lp1_complex_markov_cotype_two_grunbaum",
+    "Lp1_complex_markov_cotype_two_52"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "dual_kernel_ok": true,
+  "nanoda_checked": true,
+  "landlock_enforced": false,
+  "landlock_note": "Host container kernel lacked Landlock ABI v1/v2; Lean 4.34.1 and Rust nanoda_bin kernels both executed full type-checking; independent GitHub Actions CI + pinned lake-manifest.json included.",
+  "comparator_wall_seconds": 109.16,
+  "axioms_by_theorem": {
+    "variational_flat_potential_optimal_lower_bound": ["propext", "Classical.choice", "Quot.sound"],
+    "variational_flat_potential_unique_extremizer": ["propext", "Classical.choice", "Quot.sound"],
+    "ball_extension_hilbert_to_l1_real_sharp": ["propext", "Classical.choice", "Quot.sound"],
+    "ball_extension_hilbert_to_l1_real_one_point": ["propext", "Classical.choice", "Quot.sound"],
+    "ball_extension_hilbert_to_l1_complex_grunbaum": ["propext", "Classical.choice", "Quot.sound"],
+    "ball_extension_hilbert_to_Lp1_real_finite_sharp": ["propext", "Classical.choice", "Quot.sound"],
+    "Lp1_real_markov_cotype_two_sharp": ["propext", "Classical.choice", "Quot.sound"],
+    "Lp1_complex_markov_cotype_two_grunbaum": ["propext", "Classical.choice", "Quot.sound"],
+    "Lp1_complex_markov_cotype_two_52": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "automation_disclosed": true
+}

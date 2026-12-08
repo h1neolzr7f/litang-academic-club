@@ -1,0 +1,79 @@
+{
+  "title": "Formally Verified Non-Optimality of Minimal-Remainder Euclidean Division in Z[(1+sqrt(-11))/2]",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 proof (OMA.solution for OMA.S_mo_143065.main, addressing MathOverflow Question 143065 posed by Torsten Schoeneberg and formalized by @fabiengrilleau) demonstrating that greedy minimal-remainder Euclidean division does not always minimize the number of division steps for a fixed Euclidean norm. Working in O = Z[omega], the ring of integers of Q(sqrt(-11)) with omega = (1 + sqrt(-11))/2 and field norm N(x + y*omega) = x^2 + x*y + 3*y^2, we formally certify that O is a norm-Euclidean integral domain and that for the pair A = -3 + 4*omega (N(A) = 45) and B = -5 + 2*omega (N(B) = 27), there exists a 5-step Euclidean division chain, no division chain takes fewer than 5 steps, and every greedy minimal-remainder division chain (allowing arbitrary tie-breaking among equal-norm remainders) terminates in exactly 6 steps.</p><p><strong>Proof Architecture:</strong> The 361-line (15,506-byte) Lean 4.33.1 + Mathlib formalization establishes the Euclidean division property via an explicit sequential rounding bound achieving N(r) &lt;= (15/16) N(b) &lt; N(b) (tightened geometrically by the exact hexagonal Voronoi covering radius squared R^2 = 9/11 &lt; 1). To certify universally quantified lower bounds over all division chains without trusting native_decide, it proves sound and complete characterization lemmas (mem_pRems_isRem, isRem_mem_pRems) showing that every valid remainder of a divided by b arises from an explicit 4-candidate integer quotient list candQs, then discharges finite recursive tree certificates (noShortChain and exactGreedy) inside the Lean kernel via decide.</p><p><strong>Independent Verification:</strong> A standalone pure-stdlib Python verifier independently validates static Lean hygiene (26 theorems/lemmas, 11 definitions, zero sorry/axiom/native_decide), ring/Voronoi invariants across 13,520 division pairs, the complete 28-chain arbitrary Euclidean tree (length distribution {5: 2, 6: 8, 7: 12, 8: 6}) and 2-chain greedy tree (length distribution {6: 2}), and a symmetry-reduced landscape scan of all 515 pairs with 0 &lt; N(b) &lt; N(a) &lt;= 45, confirming that (A, B) with norms (45, 27) is the unique norm-minimal tie-independent counterexample in Z[(1+sqrt(-11))/2].</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Euclidean algorithm",
+    "minimal remainder",
+    "shortest division chains",
+    "imaginary quadratic rings",
+    "norm-Euclidean domains",
+    "Voronoi covering radius",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/143065",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Torsten Schoeneberg on MathOverflow 143065 (2013-09-24); formalized in Lean 4 by @fabiengrilleau as OMA.S_mo_143065.main in lefttosolve2/open-math-agents. Proof SHA-256: bf836ac00360c00efbc9da4842c161ebb573ab28c98939b44aeaac84cfeb7ab0."
+}

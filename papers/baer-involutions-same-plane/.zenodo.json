@@ -1,0 +1,75 @@
+{
+  "title": "Distinct Baer Involutions Fixing the Same Subplane: A Formally Verified Construction via the Hall Plane of Order 9",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, formally verified proof in Lean 4 resolving the existence question of MathOverflow 433260 (formalized as OMA.S_mo_433260.main): there exists a finite projective plane of square order q^2 admitting two distinct Baer involutions sigma != alpha that fix the exact same Baer subplane of order q pointwise.</p><p><strong>Proof Method:</strong> Whereas every Desarguesian finite projective plane PG(2, q^2) admits a unique Baer involution fixing a given Baer subplane PG(2, q) pointwise (induced by the Frobenius generator of Gal(F_{q^2}/F_q) ~= C_2), we construct the minimal non-Desarguesian example at order 9 = 3^2: the Hall plane Pi(H_9) (91 points and 91 lines) coordinatized by the 9-element Hall right quasifield / nearfield H_9 = F_3 x F_3, containing PG(2, 3) = Pi(F_3) (13 points and 13 lines) as a Baer subplane via the canonical embedding a |-> (a, 0). In Lean 4, we develop a lightweight 7-axiom right quasifield plane builder (QuasiField -> HasLines -> ProjectivePlane via Mathlib's finite double-counting upgrade HasLines.hasPoints rfl) and lift two distinct involutory quasifield automorphisms of H_9 fixing F_3 x {0} pointwise—phi_0(a, b) = (a, -b) and phi_1(a, b) = (a + b, -b)—to two distinct Baer involutions sigma != alpha of Pi(H_9), separated at the slope point at infinity (0, 1).</p><p><strong>Verification:</strong> Complete 664-line (25,834-byte) Lean 4.33.1 + Mathlib proof (OMA.solution; 16 theorems/lemmas, 19 definitions/structures; zero sorry, zero axiom, zero native_decide), independently re-verified via pure-Python combinatorial checks in 0.68 s across all 729 right-distributivity/associativity triples of H_9, the full automorphism group Aut(H_9) ~= S_3 (5,040 permutations; 3 involutions, 2 order-3 elements), all 4,095 point-pair and 4,095 line-pair incidence axioms of Pi(H_9), an explicit non-Desarguesian configuration witness, 8,281 collineation checks per involution, and the contrasting Galois uniqueness on Desarguesian planes PG(2, q^2) for q = 2, 3, 4.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "finite projective planes",
+    "Baer involutions",
+    "Baer subplanes",
+    "Hall plane of order 9",
+    "right quasifield",
+    "nearfield",
+    "non-Desarguesian geometry",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/baer-involutions-same-plane",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/433260",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by THC on MathOverflow 433260 (2022-10-26, unanswered as of audit); formalized in Lean 4 by @Aryan-Poonacha as OMA.S_mo_433260.main in lefttosolve2/open-math-agents. Proof SHA-256: 7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b."
+}

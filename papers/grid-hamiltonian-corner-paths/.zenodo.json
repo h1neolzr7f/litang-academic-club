@@ -1,0 +1,79 @@
+{
+  "title": "Exact Enumeration and Structure of Corner-to-Corner Grid Hamiltonian Paths: A Formally Verified Recursive Equivalence in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 proof (OMA.solution for OMA.S_mo_480706.main, addressing the Lean 4 formalization by Marcus Buffett of MathOverflow Question 480706 posed by Nate River) establishing the exact bijective identity between the extensional set CornerPaths n of opposite-corner Hamiltonian paths on the (n+1) x (n+1) square lattice graph and the recursive state-space counter continuations.</p><p><strong>Proof Architecture:</strong> The 126-line (5,844-byte) Lean 4.33.1 + Mathlib formalization (4 theorems/lemmas, 1 definition; zero sorry, zero axiom, zero native_decide) lifts the grid problem to a general finite-graph theorem (card_contList) valid for any decidable relation adj on a finite-pool type V, arbitrary step budget k, start u, destination dest, and unvisited vertex pool S. It certifies finiteness via an explicit injection into Fin k -> S (finite_contList) and constructs an explicit dependent-sum type equivalence decomposing (k+1)-step paths by their first step into filtered neighbors and erased vertex pools, recovering OMA.solution without even invoking the odd-side parity hypothesis (since both sides vanish identically on even grids by checkerboard bipartiteness).</p><p><strong>Independent Verification &amp; Structural Analysis:</strong> A standalone pure-stdlib Python verifier independently validates static Lean hygiene, cross-checks verbatim continuations recursion against exhaustive path enumeration for 1x1 through 5x5 grids and general directed/undirected test graphs, computes exact structural invariants on 3x3 (2 paths) and 5x5 (104 paths: 52 East + 52 North, 30 Klein-four orbits = 8 size-2 centrally symmetric orbits + 22 size-4 orbits, turn distribution spanning 8 to 18 bends), and verifies five odd square-grid terms of OEIS A001184 up to 9x9 (1, 2, 104, 111712, 2688307514) plus the 6x6 rectangular table (OEIS A333580) via an independent plug-connectivity frontier transfer-matrix engine in 0.634 seconds.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Hamiltonian paths",
+    "square grid graphs",
+    "self-avoiding walks",
+    "combinatorial enumeration",
+    "transfer-matrix method",
+    "OEIS A001184",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/480706",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Nate River on MathOverflow 480706 (2024-10-15); formalized in Lean 4 by Marcus Buffett as OMA.S_mo_480706.main in lefttosolve2/open-math-agents. Proof SHA-256: 6ceb2d82d88a97d3061584d0b745f6fe9af13189385e149498ac71702dcc76cc."
+}

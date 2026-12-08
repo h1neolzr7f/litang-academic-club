@@ -1,0 +1,134 @@
+{
+  "generated_at_utc": "2026-12-03T07:45:31Z",
+  "problem_id": "mo-261580",
+  "verdict": "DISPROOF_VERIFIED",
+  "elapsed_seconds": 0.388,
+  "proof_sha256": "53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843",
+  "statement_sha256": "a75e51b0bb8dc3d672a12e3880c43b5bc656752caff2b4283eac9e68dbb7c010",
+  "static_hygiene": {
+    "proof_sha256": "53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843",
+    "statement_sha256": "a75e51b0bb8dc3d672a12e3880c43b5bc656752caff2b4283eac9e68dbb7c010",
+    "proof_lines": 304,
+    "proof_bytes": 14137,
+    "statement_lines": 26,
+    "statement_bytes": 1036,
+    "theorem_and_lemma_count": 14,
+    "definition_and_structure_count": 2,
+    "instance_count": 0,
+    "statement_theorem_count": 1,
+    "statement_definition_count": 1,
+    "forbidden_tokens_found": [],
+    "exact_disproof_interface_match": true,
+    "declarations_verified": [
+      "pos",
+      "pos_pos",
+      "measurable_pos",
+      "f",
+      "measurable_f",
+      "expMeasure_Iic",
+      "expMeasure_Iic_zero",
+      "pos_ae_eq_id",
+      "hypoexp_two_Iic",
+      "hypoexp_two_Iic_zero",
+      "hypoexp_two_eq_inter_Ioi",
+      "f_nonneg",
+      "strictMonoOn_f",
+      "f_surj_nonneg",
+      "map_f_hypoexp_two",
+      "OMA.disproof"
+    ],
+    "proof_theorems_and_lemmas": [
+      "pos_pos",
+      "measurable_pos",
+      "measurable_f",
+      "expMeasure_Iic",
+      "expMeasure_Iic_zero",
+      "pos_ae_eq_id",
+      "hypoexp_two_Iic",
+      "hypoexp_two_Iic_zero",
+      "hypoexp_two_eq_inter_Ioi",
+      "f_nonneg",
+      "strictMonoOn_f",
+      "f_surj_nonneg",
+      "map_f_hypoexp_two",
+      "OMA.disproof"
+    ],
+    "proof_definitions": [
+      "pos",
+      "f"
+    ]
+  },
+  "analytic_and_quadrature_verification": {
+    "erlang2_convolution_max_error": 1.0977885267493548e-12,
+    "comonotonic_pushforward_max_error": 1.1102230246251565e-16,
+    "ivt_surjectivity_bound_verified_points": 201,
+    "everywhere_ordering_grid_pairs_verified": 100,
+    "witness_t": 1.0,
+    "F_D1_at_1": 0.6321205588285577,
+    "F_D2_at_1": 0.512410701280739,
+    "cdf_gap_at_1": 0.11970985754781871,
+    "cdf_crossing_t_c": 1.2564312086261697,
+    "cdf_at_crossing": 0.7153318629591616,
+    "mode_D2": 0.9624236501192069,
+    "pdf_D2_at_mode": 0.8399620946571751,
+    "ks_pos_t": 0.5289518115935989,
+    "ks_pos_gap": 0.25596198727682273,
+    "ks_neg_t": 1.855985254039858,
+    "ks_neg_gap": 0.12734390651527172,
+    "ks_distance": 0.25596198727682273,
+    "ks_argmax": 0.5289518115935989,
+    "mean_D1": 1.0,
+    "mean_D2": 0.9999999999999988,
+    "var_D1": 1.0,
+    "var_D2": 0.1926947246463826,
+    "variance_ratio_D1_over_D2": 5.189555665496901,
+    "cov_coupling1": 1.0,
+    "corr_coupling1": 0.7071067811865475,
+    "cov_coupling2": 1.4036526376768088,
+    "corr_coupling2": 0.9925322985316555,
+    "cov_coupling2_quadrature_discrepancy": 5.870859354217828e-13,
+    "median_D1": 0.6931471805599453,
+    "median_D2": 0.9851998094567154,
+    "convex_order_min_integrated_cdf_gap": 0.004666764034716963,
+    "mixture_continuum_samples": [
+      {
+        "theta": 0.0,
+        "cdf_at_1": 0.6321205588,
+        "variance": 1.0
+      },
+      {
+        "theta": 0.25,
+        "cdf_at_1": 0.6021930944,
+        "variance": 0.7981736812
+      },
+      {
+        "theta": 0.5,
+        "cdf_at_1": 0.5722656301,
+        "variance": 0.5963473623
+      },
+      {
+        "theta": 0.75,
+        "cdf_at_1": 0.5423381657,
+        "variance": 0.3945210435
+      },
+      {
+        "theta": 1.0,
+        "cdf_at_1": 0.5124107013,
+        "variance": 0.1926947246
+      }
+    ]
+  },
+  "monte_carlo_cross_check": {
+    "n_samples": 200000,
+    "seed": 261580,
+    "strict_ordering_coupling1_rate": 1.0,
+    "strict_ordering_coupling2_rate": 1.0,
+    "empirical_F_D1_at_1": 0.63326,
+    "empirical_F_D2_at_1": 0.51356,
+    "empirical_gap_at_1": 0.11970000000000003,
+    "empirical_mean_D1": 0.9988583268906621,
+    "empirical_mean_D2": 0.999679333995291,
+    "empirical_var_D1": 1.006143024999282,
+    "empirical_var_D2": 0.19248471795154887
+  }
+}

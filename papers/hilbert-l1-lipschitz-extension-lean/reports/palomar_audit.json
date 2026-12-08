@@ -1,0 +1,50 @@
+{
+  "project_name": "hilbert-l1-lipschitz-extension-lean",
+  "theorem_names": [
+    "ball_extension_hilbert_to_l1_real",
+    "ball_extension_hilbert_to_l1_complex",
+    "ball_extension_hilbert_to_Lp1_real_finite",
+    "Lp1_real_markov_cotype_two",
+    "Lp1_complex_markov_cotype_two"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "scores": {
+    "notability": 5,
+    "statement_alignment": 5,
+    "definition_fidelity": 5,
+    "literature": 5,
+    "clarity": 5
+  },
+  "findings": [],
+  "dual_kernel_ok": true,
+  "nanoda_checked": true,
+  "axioms_by_theorem": {
+    "ball_extension_hilbert_to_l1_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ball_extension_hilbert_to_l1_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ball_extension_hilbert_to_Lp1_real_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Lp1_real_markov_cotype_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Lp1_complex_markov_cotype_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation_disclosed": true,
+  "created_at": 1796363377.162115
+}

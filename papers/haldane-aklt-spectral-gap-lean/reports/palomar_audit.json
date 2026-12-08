@@ -1,0 +1,59 @@
+{
+  "project_name": "haldane-aklt-spectral-gap-lean",
+  "theorem_names": [
+    "aklt_periodic_uniform_spectral_gap_pure",
+    "knabe_m3_periodic_spectral_gap_pure",
+    "real_factorizable_trotter_spatial_transfer_pure",
+    "heisenberg_spin1_energy_bounds_pure",
+    "pure_spin1_heisenberg_haldane_gap_sharpened_pure"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "scores": {
+    "notability": 5,
+    "statement_alignment": 5,
+    "definition_fidelity": 5,
+    "literature": 5,
+    "clarity": 5
+  },
+  "findings": [],
+  "dual_kernel_ok": true,
+  "nanoda_checked": true,
+  "palomar_duration_sec": 155.244,
+  "axioms_by_theorem": {
+    "aklt_periodic_uniform_spectral_gap_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "knabe_m3_periodic_spectral_gap_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "real_factorizable_trotter_spatial_transfer_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "heisenberg_spin1_energy_bounds_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pure_spin1_heisenberg_haldane_gap_sharpened_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation_disclosed": true,
+  "scope_notes": {
+    "unconditional_theorems": [
+      "aklt_periodic_uniform_spectral_gap_pure",
+      "knabe_m3_periodic_spectral_gap_pure",
+      "real_factorizable_trotter_spatial_transfer_pure",
+      "heisenberg_spin1_energy_bounds_pure"
+    ],
+    "conditional_bootstrap_theorem": "pure_spin1_heisenberg_haldane_gap_sharpened_pure reduces unique ground state and uniform gap gamma_L > 57/10000 = 0.0057 for every even L >= 60 solely to the single first initialization pair S(60, 105/4) >= 7/8 and T(120, 105/4) >= 7/8 (eliminating Appendix B)."
+  }
+}

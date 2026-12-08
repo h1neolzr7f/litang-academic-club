@@ -1,0 +1,280 @@
+{
+  "generated_at_utc": "2026-12-03T07:46:02Z",
+  "problem_id": "mo-331407",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "mathoverflow_question": {
+    "question_id": 331407,
+    "title": "A bound using Cauchy formula",
+    "owner": "mamiladi",
+    "creation_date_utc": "2019-05-13",
+    "is_answered": false,
+    "answer_count": 0,
+    "link": "https://mathoverflow.net/questions/331407/a-bound-using-cauchy-formula"
+  },
+  "zenodo_records": [
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.16551547",
+      "title": "Corrélations entre proportions céphaliques et cérébrales chez les Anoures (vue d'ensemble et comparaison avec les Urodèles)",
+      "publication_date": "1956-06",
+      "creators": [
+        "Jacquot, Marcel"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-331407",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.24092095",
+      "title": "Transcending Transcendence - A Formally Verified Differential-Algebraic Reduction for Schanuel's Conjecture",
+      "publication_date": "2026-11-09",
+      "creators": [
+        "Reed, Jonathan ƒ(n)"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.5650659",
+      "title": "Oeuvres philosophiques, latines et françaises, de feu M. de Leibnitz. Publiées par M. Rud. Eric. Raspe, avec une préface de Mr. Kaestner",
+      "publication_date": "1765-11-05",
+      "creators": [
+        "Leibniz, Gottfried Wilhelm"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.24321837",
+      "title": "De causa gravitatis, et defensio sententiae suae de veris naturae legibus contra Cartesianos",
+      "publication_date": "1690-11-17",
+      "creators": [
+        "Leibniz, Gottfried Wilhelm"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.17774513",
+      "title": "Brevis demonstratio erroris memorabilis Cartesii et aliorum circa legem naturae secundum quam volunt a Deo eandem semper quantitatem motus conservari, qua et in re mechanica abutuntur",
+      "publication_date": "1686-01-06",
+      "creators": [
+        "Leibniz, Gottfried Wilhelm"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.17592908",
+      "title": "Generales Inquisitiones de Analysi Notionum et Veritatum",
+      "publication_date": "1686-11-12",
+      "creators": [
+        "Leibniz, Gottfried Wilhelm"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.5281/zenodo.5650723",
+      "title": "Specimen dynamicum pro admirandis naturae legibus circa corporum vires et mutuas actiones detegendis, et ad suas causas revocandis",
+      "publication_date": "1695-04-01",
+      "creators": [
+        "Leibniz, Gottfried Wilhelm"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"iteratedDeriv\" \"Leibniz\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Finite-sheeted Cauchy operator at rational corners",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2606.12722",
+      "authors": [
+        "Louis Shuo Wang"
+      ]
+    },
+    {
+      "title": "Geometry of Logarithmic Strain Measures in Solid Mechanics",
+      "year": 2016,
+      "doi": "https://doi.org/10.1007/s00205-016-1007-x",
+      "authors": [
+        "Patrizio Neff",
+        "Bernhard Eidel",
+        "Robert J. Martin"
+      ]
+    },
+    {
+      "title": "College Students’ Concept Images of Asymptotes, Limits, and Continuity of Rational Functions",
+      "year": 2010,
+      "doi": null,
+      "authors": [
+        "Girija Sarada Nair"
+      ]
+    },
+    {
+      "title": "Fractional Bernstein–Walsh inequalities over cusped domains: Boundary geometry and logarithmic growth effects",
+      "year": 2026,
+      "doi": "https://doi.org/10.3934/math.20261512",
+      "authors": [
+        "P. Özkartepe",
+        "Zeynep Geçit"
+      ]
+    },
+    {
+      "title": "Higher-order chain rules for tensor fields, generalized Bell polynomials, and estimates in Orlicz-Sobolev-Slobodeckij and total variation spaces",
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.jmaa.2023.128005",
+      "authors": [
+        "Martin W. Licht"
+      ]
+    },
+    {
+      "title": "Hamiltonian structure of rational isomonodromic deformation systems",
+      "year": 2023,
+      "doi": "https://doi.org/10.1063/5.0142532",
+      "authors": [
+        "Marco Bertola",
+        "J. Harnad",
+        "Jacques Hurtubise"
+      ]
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1007/978-94-010-2196-8",
+      "status": "VERIFIED",
+      "title": "Advanced Combinatorics",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 1974
+    },
+    {
+      "doi": "10.1017/CBO9780511801655",
+      "status": "VERIFIED",
+      "title": "Analytic Combinatorics",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2009
+    },
+    {
+      "doi": "10.1137/1.9780898717761",
+      "status": "VERIFIED",
+      "title": "Evaluating Derivatives",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2008
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "generated_at_utc": "2026-12-03T07:47:13Z",
+  "problem_id": "mo-124897",
+  "polarity": "disproof",
+  "proof_sha256": "e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51",
+  "statement_sha256": "d2542b6e21a1d5a284e236b8a1da39032f48e6df9c00d5140208f06f9d15933c",
+  "static_hygiene": {
+    "proof_lines": 201,
+    "proof_bytes": 8533,
+    "statement_lines": 59,
+    "statement_bytes": 3211,
+    "proof_definitions": [
+      "derivDer",
+      "evenSub"
+    ],
+    "proof_definition_count": 2,
+    "proof_lemmas": [
+      "pow_apply_eq_iterate",
+      "derivDer_iter_natDegree_zero",
+      "isLocallyNilpotent_derivDer",
+      "deriv_pow_mul_zero",
+      "filt_mul_mem",
+      "filtPrev_le_filt",
+      "isGradedSubalgebra_evenSub"
+    ],
+    "proof_theorems": [
+      "OMA.disproof"
+    ],
+    "proof_theorem_and_lemma_count": 8,
+    "proof_instance_count": 0,
+    "statement_definitions": [
+      "IsLocallyNilpotentDer",
+      "filt",
+      "filtPrev",
+      "IsGradedSubalgebra",
+      "grOf"
+    ],
+    "statement_definition_count": 5,
+    "statement_theorem_count": 1,
+    "forbidden_token_hits": {},
+    "has_exact_import": true,
+    "has_exact_disproof_signature": true,
+    "pass": true
+  },
+  "derivation_and_filtration_verification": {
+    "sample_polynomial_count": 81,
+    "leibniz_pair_checks": 6561,
+    "linearity_checks": 662,
+    "local_nilpotency_checks": 81,
+    "filtration_monomial_max_degree": 12,
+    "filt_mul_mem_checks": 2025,
+    "D_2_X_2_exact": 2,
+    "pass": true
+  },
+  "even_subalgebra_and_obstruction_verification": {
+    "max_degree_checked": 10,
+    "graded_dimensions": [
+      {
+        "degree": 0,
+        "dim_A_prev": 0,
+        "dim_S_i": 1,
+        "dim_A_i": 1,
+        "dim_C_i": 1
+      },
+      {
+        "degree": 1,
+        "dim_A_prev": 1,
+        "dim_S_i": 1,
+        "dim_A_i": 2,
+        "dim_C_i": 0
+      },
+      {
+        "degree": 2,
+        "dim_A_prev": 2,
+        "dim_S_i": 3,
+        "dim_A_i": 3,
+        "dim_C_i": 1
+      },
+      {
+        "degree": 3,
+        "dim_A_prev": 3,
+        "dim_S_i": 3,
+        "dim_A_i": 4,
+        "dim_C_i": 0
+      },
+      {
+        "degree": 4,
+        "dim_A_prev": 4,
+        "dim_S_i": 5,
+        "dim_A_i": 5,
+        "dim_C_i": 1
+      },
+      {
+        "degree": 5,
+        "dim_A_prev": 5,
+        "dim_S_i": 5,
+        "dim_A_i": 6,
+        "dim_C_i": 0
+      },
+      {
+        "degree": 6,
+        "dim_A_prev": 6,
+        "dim_S_i": 7,
+        "dim_A_i": 7,
+        "dim_C_i": 1
+      },
+      {
+        "degree": 7,
+        "dim_A_prev": 7,
+        "dim_S_i": 7,
+        "dim_A_i": 8,
+        "dim_C_i": 0
+      },
+      {
+        "degree": 8,
+        "dim_A_prev": 8,
+        "dim_S_i": 9,
+        "dim_A_i": 9,
+        "dim_C_i": 1
+      },
+      {
+        "degree": 9,
+        "dim_A_prev": 9,
+        "dim_S_i": 9,
+        "dim_A_i": 10,
+        "dim_C_i": 0
+      },
+      {
+        "degree": 10,
+        "dim_A_prev": 10,
+        "dim_S_i": 11,
+        "dim_A_i": 11,
+        "dim_C_i": 1
+      }
+    ],
+    "unit_in_S_0": true,
+    "closure_checks_by_parity": {
+      "even_even": 1225,
+      "even_odd": 840,
+      "odd_even": 840,
+      "odd_odd": 576
+    },
+    "total_closure_checks": 3481,
+    "obstruction_grid_checks": 121,
+    "contradiction_constant": 2,
+    "pass": true
+  },
+  "structural_landscape_and_remarks_verification": {
+    "submonoids_generated_in_1_to_8": {
+      "total_distinct_submonoids": 37,
+      "liftable_count": 2,
+      "non_liftable_count": 35,
+      "minimal_obstruction_degree": 2,
+      "obstruction_degree_distribution": {
+        "2": 4,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 4,
+        "7": 2,
+        "8": 1
+      }
+    },
+    "cyclic_submonoid_obstructions": [
+      {
+        "m": 2,
+        "obstruction_transition": "2 -> 1",
+        "D_m_X_m": 2
+      },
+      {
+        "m": 3,
+        "obstruction_transition": "3 -> 2",
+        "D_m_X_m": 6
+      },
+      {
+        "m": 4,
+        "obstruction_transition": "4 -> 3",
+        "D_m_X_m": 24
+      },
+      {
+        "m": 5,
+        "obstruction_transition": "5 -> 4",
+        "D_m_X_m": 120
+      },
+      {
+        "m": 6,
+        "obstruction_transition": "6 -> 5",
+        "D_m_X_m": 720
+      },
+      {
+        "m": 7,
+        "obstruction_transition": "7 -> 6",
+        "D_m_X_m": 5040
+      },
+      {
+        "m": 8,
+        "obstruction_transition": "8 -> 7",
+        "D_m_X_m": 40320
+      },
+      {
+        "m": 9,
+        "obstruction_transition": "9 -> 8",
+        "D_m_X_m": 362880
+      },
+      {
+        "m": 10,
+        "obstruction_transition": "10 -> 9",
+        "D_m_X_m": 3628800
+      }
+    ],
+    "heden_edit3_nonuniqueness_verified": {
+      "algebra": "Q[x,y]",
+      "derivation": "d/dy",
+      "B1": "Q[y]",
+      "B2": "Q[y+x]",
+      "degrees_verified": 6,
+      "distinct_subalgebras_same_gr": true
+    },
+    "heden_edit2_sl2_example_verified": {
+      "relation_annihilated": true,
+      "monomial_ideal_checks": 10
+    },
+    "pass": true
+  },
+  "elapsed_seconds": 0.7404,
+  "overall_status": "PASS"
+}

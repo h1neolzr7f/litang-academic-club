@@ -1,0 +1,198 @@
+{
+  "generated_at_utc": "2026-12-03T06:09:10Z",
+  "problem_id": "oeis-a205532",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.5281/zenodo.20034395",
+      "title": "SciLib Mathlib Knowledge Graph (asserted-only RDF dump)",
+      "publication_date": "2026-05-05",
+      "creators": [
+        "Khalov, Andrey P.",
+        "Ataeva, Olga M.",
+        "Tuchkova, Natalia P."
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.1038/scientificamerican04041885-7711asupp",
+      "title": "Simple Methods of Calculating Stresses in Girders",
+      "publication_date": "1885-04-04",
+      "creators": [
+        "Lean, Charles"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.1038/041060b0",
+      "title": "A Brilliant Meteor",
+      "publication_date": "1889-11-21",
+      "creators": [
+        "Lean, W.-M. Scarnell"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.1080/14786441808652031",
+      "title": "XXX. On the temperature of the mines in Cornwall",
+      "publication_date": "1818-09-01",
+      "creators": [
+        "Lean, Thomas"
+      ]
+    },
+    {
+      "query": "\"A102295\" \"Lean\"",
+      "doi": "10.5281/zenodo.6259840",
+      "title": "COVRIN WP2 SARS-CoV-2 Characterisation Deliverable D2.3.2 Report on pathology per species and investigative toolboxes",
+      "publication_date": "2022-02-24",
+      "creators": [
+        "Lean, Fabian"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23354927",
+      "title": "Congruence proofs for two self-consistent continued fractions: OEIS A338632 and A158119",
+      "publication_date": "2026-10-13",
+      "creators": [
+        "Chao, Peggy Pei-Yu"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.5808368",
+      "title": "A350044",
+      "publication_date": "2021-12-29",
+      "creators": [
+        "Eduardo Jose Acuña Tarazona"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.5795159",
+      "title": "Comparative plot about two sequences of integers very similar to each other: A348960 vs A127034",
+      "publication_date": "2021-12-21",
+      "creators": [
+        "Paul F. Marrero Romero"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.24724638",
+      "title": "Rank concordance of order statistics and the enumeration of shifted strips",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Anonymous"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23445724",
+      "title": "Congruences for Restricted-Cycle and Pell-Weighted Permutations",
+      "publication_date": "2026-10-18",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23564835",
+      "title": "Congruence Structures and Diagonal Inversion in Formal Generating Functions",
+      "publication_date": "2026-10-23",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.21465793",
+      "title": "Cross-referencing NIST CODATA physical constants against OEIS sequences",
+      "publication_date": "2026-07-21",
+      "creators": [
+        "Imtiaz, Aitzaz"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23143042",
+      "title": "Explicit Infinite Families of Squares, Cubes, and Fourth Powers with No Equal Adjacent Decimal Digits",
+      "publication_date": "2026-10-05",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23355312",
+      "title": "Exact algebraic degrees and finite digit rules for normalized Stieltjes fractions",
+      "publication_date": "2026-10-13",
+      "creators": [
+        "Chao, Peggy Pei-Yu"
+      ]
+    },
+    {
+      "query": "oeis-a205532",
+      "doi": "10.5281/zenodo.23478066",
+      "title": "Divisibility Thresholds, Binomial Counts, and Record Growth in Pascal's Triangle",
+      "publication_date": "2026-10-19",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": []
+}

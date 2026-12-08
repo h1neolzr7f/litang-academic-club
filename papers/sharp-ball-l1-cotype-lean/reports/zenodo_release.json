@@ -1,0 +1,23 @@
+{
+  "record_id": 24833486,
+  "version": "1.1.0",
+  "doi": "10.5281/zenodo.24833486",
+  "doi_url": "https://doi.org/10.5281/zenodo.24833486",
+  "concept_doi": "10.5281/zenodo.24831973",
+  "concept_doi_url": "https://doi.org/10.5281/zenodo.24831973",
+  "record_url": "https://zenodo.org/record/24833486",
+  "previous_version_doi": "10.5281/zenodo.24831974",
+  "files": [
+    {
+      "filename": "verification_report.json",
+      "filesize": 4560,
+      "checksum": "6d428a48bbbbaafed4530826a65dca77"
+    },
+    {
+      "filename": "sharp-ball-l1-cotype-lean-v1.1.0.pdf",
+      "filesize": 179636,
+      "checksum": "dbb56609ef58eb71e65d54dfeb18e432"
+    }
+  ],
+  "published_at": true
+}

@@ -1,0 +1,128 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: SHA-256 digest (200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (1{,}422)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (45{,}838)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (59)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (25)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Vertices (48)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Edges (177)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Minimum degree (7)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Vertex connectivity kappa(G) (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Vertex-edge pairs checked (8{,}496)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Unordered edge pairs checked (15{,}576)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact crossing pairs (39)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: BBox certified pairs (13{,}562)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Orient-only certified pairs (1{,}975)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact chromatic number (6)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (22 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Anti-overclaim: explicitly states kappa(G)=3 and 7-connected case remains open",
+      "pass": true
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 3766012
+      }
+    }
+  }
+}

@@ -1,0 +1,729 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.74in,bottom=0.74in,left=0.88in,right=0.88in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{2.5pt}\setlength{\belowdisplayshortskip}{2.5pt}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{microtype}
+\linespread{0.92}
+\emergencystretch=2.2em
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\cyc}{\operatorname{cyc}_3}
+\newcommand{\bswap}{\operatorname{blockSwap}}
+\newcommand{\orbcnt}{\operatorname{orbitCount}}
+\newcommand{\orbset}{\operatorname{orbitSet}}
+\newcommand{\orbmin}{\operatorname{orbitMin}}
+\newcommand{\orbmins}{\operatorname{orbitMins}}
+\newcommand{\betw}{\operatorname{betweenCycle}}
+\newcommand{\drops}{\operatorname{drops}}
+\newcommand{\odf}{\operatorname{oddDoubleFact}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{\texttt{\scriptsize\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Exact Enumeration of One-Vertex One-Face\\ Orientable Maps via an Iterated Chapuy Bijection:\\ A Formally Verified Lean~4 Proof}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier}{\code{github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, purely bijective, formally verified Lean~4 proof of the Harer--Zagier / OEIS~\code{A035319} enumeration theorem for rooted orientable maps of genus~$n$ with one vertex, one face, and $2n$~edges: for every integer $n \ge 0$, the count of fixed-point-free edge involutions $\alpha$ on $4n$~darts whose face permutation $\alpha \circ \rho$ (with $\rho$ the standard cyclic shift) is a single $4n$-cycle equals
+\[
+  \mathrm{mapCount}(n) \;=\; \frac{(4n)!}{2^{2n}(2n+1)!} \;=\; \frac{(4n-1)!!}{2n+1}.
+\]
+Bypassing Gaussian matrix integrals, symmetric-group character theory, and generating functions entirely, our formalization implements an explicit \emph{iterated Chapuy $3$-cycle bijection} between pairs $(\alpha,\tau)$ consisting of a one-face map $\alpha$ and one of its $2n$ \emph{drops} (trisections) and the full complement of all non-unicellular fixed-point-free involutions on $4n$~darts. Each forward step right-multiplies both the vertex rotation~$r$ and the face permutation~$s = \alpha r$ by a canonical $3$-cycle $\cyc(c,\tau,c')$, conjugating~$r$ via an explicit piecewise-linear block-swap permutation and splitting the $\tau$-orbit into three orbits ($+2$~faces) until $\tau$ becomes the strictly largest orbit minimum; the inverse loop iteratively merges the three highest-minimum orbits ($-2$~faces) back to a single face. Partitioning all $(4n-1)!!$ fixed-point-free involutions into one-face maps and their complement immediately yields $(2n+1)\,\mathrm{mapCount}(n) = (4n-1)!!$. The complete proof ($3{,}344$~lines, $163{,}113$~bytes, $116$~lemmas/theorems, $36$~definitions) is verified in Lean~4 (\code{v4.33.1}, Mathlib) with zero \code{sorry}, zero \code{admit}, zero \code{axiom}, and zero \code{native_decide}, and is independently audited in pure Python by exhaustively checking all $10{,}503$~fixed-point-free involutions and all $8{,}996$~Chapuy bijection pairs across genera $n = 1, 2, 3$ as well as exact closed-form and Harer--Zagier recurrence checks up to $n = 50$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Enumerative combinatorics; Unicellular maps; Orientable maps; Harer--Zagier formula; Chapuy bijection; OEIS A035319; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 05A15 (Primary); 05A19, 05C10, 05C30, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A \emph{rooted orientable combinatorial map} with $E$~edges is specified algebraically by a pair of permutations $(\rho, \alpha)$ on the set of $2E$ half-edges (\emph{darts}), where the cycles of $\rho$ record the cyclic order of darts incident to each vertex, $\alpha$ is a fixed-point-free involution pairing the two darts of each edge, and the cycles of the composition $s = \alpha \circ \rho$ trace the oriented boundaries of the faces. When the map has a single vertex ($V = 1$) and is rooted at dart~$0$, we may canonicalize the vertex rotation to the standard cyclic shift $\rho = \code{finRotate}\,(2E)$ ($x \mapsto x + 1 \bmod 2E$). By Euler's polyhedral formula $V - E + F = 2 - 2\gamma$, a one-vertex map with $E$~edges and $F$~faces embeds into a closed orientable surface of genus $\gamma = (E + 1 - F)/2$. In particular, a one-vertex, \emph{one-face} (\emph{unicellular}) orientable map of genus $n \ge 1$ has $F = 1$, hence $E = 2n$~edges and $N = 4n$~darts---equivalently, an edge-pairing of a $4n$-gon whose boundary gluing produces a single vertex on a genus-$n$ surface.
+
+The enumeration of one-vertex orientable maps by genus is a cornerstone of topological combinatorics and mathematical physics. Walsh and Lehman~\cite{walsh1972counting} initiated the systematic enumeration of rooted maps by genus. Harer and Zagier~\cite{harer1986euler} famously computed the virtual Euler characteristic of the moduli space $\mathcal{M}_g$ by establishing the generating-function identity and three-term recurrence for the numbers $\varepsilon_g(E)$ of rooted one-vertex maps with $E$~edges and genus~$g$; in the maximal-genus one-face specialization $E = 2n$ and $g = n$, their formula collapses to the single-term closed form
+\begin{equation}
+\label{eq:hz-oneface}
+  \varepsilon_n(2n) \;=\; \frac{(4n)!}{2^{2n}(2n+1)!} \;=\; \frac{(4n-1)!!}{2n+1}
+  \qquad (n = 0, 1, 2, \dots),
+\end{equation}
+recorded as OEIS sequence \code{A035319}~\cite{oeisA035319} ($1, 1, 21, 1485, 225225, 59520825, \dots$, where Eric~M.~Rains also noted its conjectural appearance as the unique nontrivial Betti number of a hyperoctahedral poset). Subsequent proofs of the Harer--Zagier formula illuminated deep connections across algebra and combinatorics: Jackson~\cite{jackson1987counting} and Zagier~\cite{zagier1995distribution} gave proofs via symmetric-group character theory, Lass~\cite{lass2001demonstration} provided the first combinatorial proof via edge-colored trees, Goulden and Nica~\cite{goulden2005direct} constructed a direct bijection with rooted trees, and Chapuy~\cite{chapuy2011new} introduced a remarkably simple \emph{trisection} (slice-and-reglue) bijection on unicellular maps of arbitrary genus.
+
+In the benchmark repository \code{lefttosolve2/open-math-agents}, the one-face enumeration identity~\eqref{eq:hz-oneface} is formalized as \code{OMA.S_oeis_a035319.main}. Let us state the exact Lean~4 definitions and target theorem.
+
+\begin{definition}[One-Vertex One-Face Maps, \code{MapInvol}, \code{mapCount}]
+\label{def:mapinvol}
+For every $g \in \N$, let $N = 4(g+1)$ and $\rho_N = \code{finRotate}\,N \in \Sym_N$. Define the type of rooted one-vertex, one-face orientable maps of genus $g + 1$ (\code{OMA.S_oeis_a035319.MapInvol}) by
+\[
+  \mathrm{MapInvol}(g) \;=\; \bigl\{\alpha \in \Sym_N : \alpha^2 = 1,\; (\forall x,\, \alpha(x) \neq x),\; \alpha\rho_N\text{ is a single } N\text{-cycle}\bigr\},
+\]
+where being a single $N$-cycle is expressed via \code{Equiv.Perm.IsCycle} on $\alpha\rho_N$ with $\forall x,\, (\alpha\rho_N)(x) \neq x$. Define $\mathrm{mapCount}(0) = 1$, $\mathrm{mapCount}(g + 1) = |\mathrm{MapInvol}(g)|$, and the odd double factorial (\code{oddDoubleFact})
+\[
+  \odf(k) \;=\; \prod_{\substack{0 \le i \le k \\ i\text{ odd}}} i.
+\]
+\end{definition}
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+For every $n \in \N$,
+\[
+  \mathrm{mapCount}(n) \;=\; \frac{(4n)!}{2^{2n}(2n+1)!}
+  \qquad\text{and}\qquad
+  \mathrm{mapCount}(n) \;=\; \frac{\odf(4n - 1)}{2n + 1}.
+\]
+\end{theorem}
+
+\paragraph{Why an Iterated Chapuy Bijection?}
+Formalizing either Harer--Zagier's Gaussian matrix-integral proof~\cite{harer1986euler} or Jackson/Zagier's character-theoretic proof~\cite{jackson1987counting,zagier1995distribution} in Lean~4~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} would require substantial analytic or representation-theoretic infrastructure (Wick's theorem, orthogonal polynomials, or Murnaghan--Nakayama evaluations for hook characters). Instead, we exploit a striking specialization of Chapuy's trisection mechanism~\cite{chapuy2011new} tailored to the maximal-genus case $E = 2n$:
+\begin{enumerate}
+  \item \textbf{Fixed-point-free involutions and drop cardinality (Section~\ref{sec:fpf-drops}):} An explicit pairing equivalence gives $|\mathrm{FPFInvol}(2k)| = (2k-1)!!$ and $\sgn(\alpha) = (-1)^k$. For $N = 4n$, parity forces $\orbcnt(\alpha\rho_N)$ to be \emph{odd} for every $\alpha \in \mathrm{FPFInvol}(4n)$, and every $\alpha \in \mathrm{MapInvol}(n-1)$ has \emph{exact} drop cardinality $|\drops(\alpha)| = 2n$.
+  \item \textbf{Canonical cycle coordinates and block-swap conjugacy (Section~\ref{sec:blockswap}):} Every full $N$-cycle $r$ carries a coordinate permutation $\pos_r \in \Sym_N$ with $\pos_r(r^k(0)) = k$. Right-multiplying $r$ by the $3$-cycle $\cyc(a,b,c)$ with $\pos_r(a) < \pos_r(b) < \pos_r(c)$ produces a new full cycle $r'$ whose coordinate is $\pos_{r'} = \bswap(p_a,p_b,p_c) \circ \pos_r$, exchanging two adjacent intervals.
+  \item \textbf{Surgical $3$-cycle splitting and merging (Section~\ref{sec:blockswap}):} On the face permutation $s = \alpha r$, right-multiplying by $\cyc(c,\tau,c')$ for $c, c', \tau$ ordered along a single cycle splits that orbit into three orbits ($+2$~faces), while right-multiplying by $\cyc(a,b,\tau)$ for $a, b, \tau$ in three distinct orbits merges them into one orbit ($-2$~faces), all while preserving the relation $s' = \alpha r'$.
+  \item \textbf{Well-founded iterated loops and direct partition bijection (Sections~\ref{sec:loops}--\ref{sec:bijection}):} Iterating the forward split step from $(\rho_N, \alpha\rho_N, \tau)$ until $\tau$ becomes its own orbit minimum (strictly largest among all orbit minima), and conjugating back by $q = \pos(r_f)$, yields an explicit bijection
+  \[
+    \mathrm{MapPair}(n-1) \;\simeq\; \mathrm{NonMapFPF}(n-1)
+  \]
+  between unicellular maps paired with a drop and \emph{all} non-unicellular involutions on $4n$~darts (Figure~\ref{fig:genus1}). Partitioning $\mathrm{FPFInvol}(4n) \simeq \mathrm{MapInvol}(n-1) \oplus \mathrm{NonMapFPF}(n-1)$ immediately gives
+  \[
+    (4n-1)!! \;=\; \mathrm{mapCount}(n) + 2n \cdot \mathrm{mapCount}(n) \;=\; (2n+1)\,\mathrm{mapCount}(n),
+  \]
+  proving Theorem~\ref{thm:main} directly in elementary permutation group theory.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92, >=Stealth,
+  dart/.style={circle,draw=blue!60!black,fill=blue!10,inner sep=1.3pt,font=\scriptsize\bfseries},
+  drop/.style={circle,draw=red!75!black,fill=red!14,inner sep=1.3pt,font=\scriptsize\bfseries},
+  edge/.style={line width=1.05pt},
+  box/.style={draw=black!35,rounded corners=4pt,fill=gray!4,inner sep=5pt}
+]
+  % Left panel: unique genus-1 one-face map alpha = (0 2)(1 3)
+  \node[box,minimum width=4.65cm,minimum height=4.15cm] (Lbox) at (0,0) {};
+  \node[font=\footnotesize\bfseries,anchor=north] at (0,1.98) {Unique $\alpha \in \mathrm{MapInvol}(0)$};
+  \begin{scope}[shift={(0,0.28)}]
+    \draw[thick,black!75,fill=white] (0,0) circle (0.28);
+    \node[font=\scriptsize] at (0,0) {$v$};
+    \node[dart] (d0) at (0.88,0) {0};
+    \node[drop] (d1) at (0,0.78) {1};
+    \node[drop] (d2) at (-0.88,0) {2};
+    \node[dart] (d3) at (0,-0.78) {3};
+    \draw[black!60,thin] (0.28,0) -- (d0) (0,0.28) -- (d1) (-0.28,0) -- (d2) (0,-0.28) -- (d3);
+    \draw[edge,blue!70!black] (d0) to[out=58,in=122,looseness=1.42] (d2);
+    \draw[edge,teal!70!black] (d1) to[out=-28,in=28,looseness=1.52] (d3);
+  \end{scope}
+  \node[font=\scriptsize,align=center,anchor=south] at (0,-1.96)
+    {$\alpha=(0\,2)(1\,3),\; s=(0\,3\,2\,1)$\\[-1pt]
+     $\textcolor{red!75!black}{\drops(\alpha)=\{1,2\}}$ ($F=1$)};
+
+  % Arrows to the two NonMapFPF images
+  \draw[->,thick,red!75!black] (2.42,0.52) -- node[above,font=\scriptsize,sloped]{$\tau=1$} node[below,font=\scriptsize,sloped]{$\cyc(0,1,2)$} (4.48,1.08);
+  \draw[->,thick,red!75!black] (2.42,-0.52) -- node[above,font=\scriptsize,sloped]{$\tau=2$} node[below,font=\scriptsize,sloped]{$\cyc(0,2,3)$} (4.48,-1.08);
+
+  % Top-right panel: beta_1 = (0 1)(2 3)
+  \node[box,minimum width=6.55cm,minimum height=1.82cm] (R1) at (7.85,1.08) {};
+  \begin{scope}[shift={(5.48,1.08)}]
+    \draw[thick,black!75,fill=white] (0,0) circle (0.17);
+    \node[dart,inner sep=1pt] (a0) at (0.50,0) {0};
+    \node[dart,inner sep=1pt] (a1) at (0,0.46) {1};
+    \node[dart,inner sep=1pt] (a2) at (-0.50,0) {2};
+    \node[dart,inner sep=1pt] (a3) at (0,-0.46) {3};
+    \draw[edge,blue!70!black] (a0) to[out=75,in=15] (a1);
+    \draw[edge,teal!70!black] (a2) to[out=-105,in=-165] (a3);
+  \end{scope}
+  \node[font=\scriptsize,align=left,anchor=west] at (6.26,1.08)
+    {$\beta_1 = (0\,1)(2\,3) \in \mathrm{NonMapFPF}(0)$\\[1pt]
+     $s_1 = \beta_1\rho_4 = (0)(1\,3)(2)$ ($F=3$)\\[1pt]
+     $\max\orbmins = 2 = q_f(1)$};
+
+  % Bottom-right panel: beta_2 = (0 3)(1 2)
+  \node[box,minimum width=6.55cm,minimum height=1.82cm] (R2) at (7.85,-1.08) {};
+  \begin{scope}[shift={(5.48,-1.08)}]
+    \draw[thick,black!75,fill=white] (0,0) circle (0.17);
+    \node[dart,inner sep=1pt] (b0) at (0.50,0) {0};
+    \node[dart,inner sep=1pt] (b1) at (0,0.46) {1};
+    \node[dart,inner sep=1pt] (b2) at (-0.50,0) {2};
+    \node[dart,inner sep=1pt] (b3) at (0,-0.46) {3};
+    \draw[edge,blue!70!black] (b0) to[out=-75,in=-15] (b3);
+    \draw[edge,teal!70!black] (b1) to[out=165,in=105] (b2);
+  \end{scope}
+  \node[font=\scriptsize,align=left,anchor=west] at (6.26,-1.08)
+    {$\beta_2 = (0\,3)(1\,2) \in \mathrm{NonMapFPF}(0)$\\[1pt]
+     $s_2 = \beta_2\rho_4 = (0\,2)(1)(3)$ ($F=3$)\\[1pt]
+     $\max\orbmins = 3 = q_f(2)$};
+\end{tikzpicture}
+\caption{The Chapuy bijection at genus $n = 1$ ($N = 4$~darts, $g = 0$). The unique unicellular torus map $\alpha = (0\,2)(1\,3)$ has two drops $\tau \in \{1, 2\}$ (highlighted in red), which map in a single $3$-cycle step to the two planar non-unicellular involutions $\beta_1 = (0\,1)(2\,3)$ and $\beta_2 = (0\,3)(1\,2)$, realizing $(2\cdot 1 + 1)\cdot 1 = 3!! = 3$.}
+\label{fig:genus1}
+\end{figure}
+
+\section{Fixed-Point-Free Involutions, Orbit Parity, and Drops}
+\label{sec:fpf-drops}
+
+For any $m \in \N$, define the type of fixed-point-free involutions on $\Fin m$ by
+\[
+  \mathrm{FPFInvol}(m) \;=\; \{\alpha \in \Sym_m : \alpha^2 = 1 \;\land\; \forall x,\, \alpha(x) \neq x\}
+\]
+(\code{FPFInvol}). Every $\alpha \in \mathrm{FPFInvol}(2k+2)$ is uniquely determined by the image $a = \alpha(0) \in \{1,\dots,2k+1\}$ together with the restriction of $\alpha$ to the $2k$-element complement $\{x \in \Fin(2k+2) : x \neq 0 \land x \neq a\}$. Using Mathlib's order-preserving injection \code{finSuccAboveEquiv}, we construct an explicit bijection
+\[
+  \code{fpfSuccEquiv}\; k \;:\; \mathrm{FPFInvol}(2k+2) \;\simeq\; \Fin(2k+1) \times \mathrm{FPFInvol}(2k)
+\]
+via the pairing and unpairing maps \code{fpfPair}, \code{fpfUnpair}, and \code{restEquiv}, where $\alpha$ factors as a disjoint product $\mathrm{swap}(0,a) \cdot \mathrm{ofSubtype}(\beta)$. Induction on $k$ yields three foundational identities.
+
+\begin{lemma}[Sign and Cardinality of $\mathrm{FPFInvol}(2k)$]
+\label{lem:fpf}
+For every $k \in \N$:
+\begin{enumerate}
+  \item Every $\alpha \in \mathrm{FPFInvol}(2k)$ has permutation sign $\sgn(\alpha) = (-1)^k$ (\code{sign_fpfInvol}).
+  \item $|\mathrm{FPFInvol}(2k)| = \odf(2k - 1) = (2k - 1)!!$ (\code{card_fpfInvol}).
+  \item $\odf(2k - 1) \cdot 2^k k! = (2k)!$ (\code{oddDoubleFact_mul_pow_fact}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $k = 0$, $\mathrm{FPFInvol}(0)$ is a singleton containing the identity permutation of sign~$+1$, and $\odf(0) = 1$. For $k+1$, \code{fpfSuccEquiv} writes $\alpha = \mathrm{swap}(0,a) \cdot \mathrm{ofSubtype}(\beta)$ with $a \neq 0$, multiplying the sign by $-1$ and multiplying the cardinality by $2k+1$; combining with $\odf(2k+1) = (2k+1)\odf(2k-1)$ (\code{oddDoubleFact_two_mul_succ}) proves~(1) and~(2). Part~(3) follows by induction from $(2k+2)! = (2k+2)(2k+1)(2k)! = 2(k+1)(2k+1)(2k)!$.
+\end{proof}
+
+Next, we formalize full cycles and total orbit counts on $\Fin N$. Say that $r \in \Sym_N$ is a \emph{full cycle} (\code{FullCycle}) if $r$ is a single cycle (\code{r.IsCycle}) with no fixed points ($\forall x,\, r(x) \neq x$). Define the \emph{orbit count} of any $s \in \Sym_N$---counting both fixed points ($1$-cycles) and nontrivial cycles---by
+\[
+  \orbcnt(s) \;=\; |\Fin N \setminus \supp(s)| + |\code{cycleFactorsFinset}(s)|
+\]
+(\code{orbitCount}). By disjoint cycle induction (\code{Perm.cycle_induction_on}), every $s \in \Sym_N$ satisfies
+\begin{equation}
+\label{eq:sign-perm}
+  \sgn(s) \;=\; (-1)^{|\supp(s)| + |\code{cycleFactorsFinset}(s)|}
+\end{equation}
+(\code{sign_perm_eq}), since a single cycle of length $\ell$ has sign $(-1)^{\ell - 1} = (-1)^{\ell + 1}$.
+
+\begin{lemma}[Odd Orbit Count and Unicellularity Criterion]
+\label{lem:orbit-parity}
+Let $g \in \N$ and $N = 4(g+1)$.
+\begin{enumerate}
+  \item For every $\alpha \in \mathrm{FPFInvol}(N)$ and every full cycle $r \in \Sym_N$, $\orbcnt(\alpha r)$ is odd (\code{orbitCount_odd}).
+  \item For any $N \ge 2$ and $s \in \Sym_N$, $\orbcnt(s) = 1$ if and only if $\mathrm{FullCycle}(s)$ (\code{orbitCount_eq_one_iff}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $N = 2 \cdot 2(g+1)$ is a multiple of~$4$, Lemma~\ref{lem:fpf}(1) gives $\sgn(\alpha) = (-1)^{2(g+1)} = +1$, while a full $N$-cycle $r$ has $\supp(r) = \Fin N$ and sign $(-1)^{N-1} = -1$. Thus $\sgn(\alpha r) = -1$. By~\eqref{eq:sign-perm}, $|\supp(\alpha r)| + |\code{cycleFactorsFinset}(\alpha r)|$ is odd. Adding the even identity $|\Fin N \setminus \supp(\alpha r)| + |\supp(\alpha r)| = 4(g+1)$ shows that $\orbcnt(\alpha r)$ is odd. Part~(2) is immediate: $\orbcnt(s) = 1$ with $N \ge 2$ precludes $s = 1$ (which has $N \ge 2$ fixed points), forcing $|\Fin N \setminus \supp(s)| = 0$ and $|\code{cycleFactorsFinset}(s)| = 1$.
+\end{proof}
+
+\begin{definition}[Drops, \code{drops}]
+\label{def:drops}
+For $N \ge 1$ and $\alpha \in \Sym_N$, define the \emph{drop set} of $\alpha$ by
+\[
+  \drops(\alpha) \;=\; \bigl\{\tau \in \Fin N : \tau \neq 0 \;\land\; \tau < (\alpha \rho_N)^{-1}(\tau)\bigr\},
+\]
+where $<$ denotes the standard linear order on $\Fin N = \{0, 1, \dots, N-1\}$.
+\end{definition}
+
+Geometrically, since $s = \alpha\rho_N$ traces the face boundary around the unique vertex, $s^{-1}(\tau)$ is the dart preceding $\tau$ in the face cycle; a nonzero dart $\tau$ with $\tau < s^{-1}(\tau)$ represents a \emph{descent} (drop) in the canonical dart labeling along the face walk, matching Chapuy's notion of a \emph{trisection}~\cite{chapuy2011new}.
+
+\begin{proposition}[Exact Drop Cardinality, \code{card_drops}]
+\label{prop:card-drops}
+For every $g \in \N$ and every $\alpha \in \mathrm{MapInvol}(g)$,
+\[
+  |\drops(\alpha)| \;=\; 2(g + 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $N = 4(g+1)$, $S_1 = \{y \in \Fin N : \alpha(y) < y\}$, and $S_2 = \{y \in \Fin N : y < \alpha(y)\}$. Because $\alpha$ is a fixed-point-free involution, $S_1$ and $S_2$ partition $\Fin N$ and $\alpha$ restricts to a bijection $S_1 \to S_2$; hence $|S_2| = N/2 = 2(g+1)$. Since $\alpha^{-1} = \alpha$, we have
+\[
+  (\alpha \rho_N)^{-1}(\tau) \;=\; \rho_N^{-1}(\alpha(\tau)) \;=\; \alpha(\tau) - 1 \pmod N.
+\]
+Note that $0 \in S_2$ (as $\alpha(0) \neq 0$) while $\alpha(0) \notin S_2$ (as $\alpha(\alpha(0)) = 0 \le \alpha(0)$). We claim the exact set identity
+\[
+  \drops(\alpha) \;=\; \{\alpha(0)\} \cup (S_2 \setminus \{0\}).
+\]
+Indeed, for $\tau = \alpha(0) \neq 0$, we have $(\alpha\rho_N)^{-1}(\tau) = 0 - 1 = N - 1$; moreover $\alpha(0) \neq N - 1$ because $(\alpha\rho_N)(N - 1) = \alpha(0) \neq N - 1$ (as $\alpha\rho_N$ has no fixed points), so $\tau < N - 1$ and $\alpha(0) \in \drops(\alpha)$. For any $\tau \neq \alpha(0)$, we have $\alpha(\tau) \neq 0$, so $(\alpha(\tau) - 1)$ has integer value $\alpha(\tau) - 1$ without wraparound; furthermore $\alpha(\tau) - 1 \neq \tau$ because $\alpha(\tau) = \tau + 1$ would imply $(\alpha\rho_N)(\tau) = \alpha(\tau + 1) = \tau$, contradicting fixed-point-freeness of $\alpha\rho_N$. Therefore, for $\tau \neq 0$ and $\tau \neq \alpha(0)$, the strict inequality $\tau < \alpha(\tau) - 1$ holds if and only if $\tau < \alpha(\tau)$, i.e., $\tau \in S_2 \setminus \{0\}$. Since $\alpha(0) \notin S_2 \setminus \{0\}$ and $0 \in S_2$, we conclude $|\drops(\alpha)| = |S_2| - 1 + 1 = 2(g+1)$.
+\end{proof}
+
+\section{Cycle Coordinates, Block Swaps, and 3-Cycle Surgery}
+\label{sec:blockswap}
+
+To manipulate the vertex rotation $r$ and the face permutation $s = \alpha r$ cleanly inside Lean~4 without rebuilding quotient maps at every step, we introduce canonical coordinates for arbitrary full $N$-cycles and analyze right-multiplication by $3$-cycles.
+
+\subsection{Canonical Position Coordinates and Piecewise-Linear Block Swaps}
+
+If $r \in \Sym_N$ is a full cycle ($N \ge 1$), then $\operatorname{ord}(r) = N$ (\code{fullCycle_orderOf}), and the map $k \mapsto r^k(0)$ is a bijection $\Fin N \to \Fin N$ (\code{fullCycle_pow_inj}). Its inverse defines the \emph{canonical position coordinate}
+\[
+  \pos_r \;\in\; \Sym_N, \qquad \pos_r(r^k(0)) = k
+\]
+(\code{pos}). Directly from this definition, $\pos_r(0) = 0$ (\code{pos_zero}), $\pos_r(r(x)) = \pos_r(x) + 1$ (\code{pos_apply_r}), $\pos_{\rho_N} = 1$ (\code{pos_finRotate}), and $\pos_r$ conjugates $r$ back to the standard shift:
+\begin{equation}
+\label{eq:pos-conj}
+  \pos_r \cdot r \cdot \pos_r^{-1} \;=\; \rho_N
+\end{equation}
+(\code{pos_conj}). Moreover, if $p \in \Sym_N$ satisfies $p(0) = 0$, then $p r p^{-1}$ is a full cycle with $\pos_{p r p^{-1}} = \pos_r \cdot p^{-1}$ (\code{pos_conj_perm}), so $\pos_{p r p^{-1}}(p(z)) = \pos_r(z)$ for all $z$.
+
+For $a, b, c \in \Fin N$, define the $3$-cycle $\cyc(a,b,c) = \mathrm{swap}(a,b) \cdot \mathrm{swap}(b,c)$ (\code{cyc3}), which maps $a \mapsto b \mapsto c \mapsto a$ when $a, b, c$ are distinct. Given indices $0 \le p_a < p_b < p_c < N$, define the \emph{block-swap permutation} $\bswap(p_a,p_b,p_c) \in \Sym_N$ (\code{blockSwap}) by
+\begin{equation}
+\label{eq:blockswap}
+  \bswap(p_a, p_b, p_c)(p) \;=\;
+  \begin{cases}
+    p, & p \le p_a \text{ or } p > p_c, \\
+    p + (p_c - p_b), & p_a < p \le p_b, \\
+    p - (p_b - p_a), & p_b < p \le p_c.
+  \end{cases}
+\end{equation}
+Geometrically, $\bswap(p_a,p_b,p_c)$ fixes $[0, p_a]$ and $(p_c, N)$, and exchanges the adjacent non-empty intervals $I_1 = (p_a, p_b]$ and $I_2 = (p_b, p_c]$ while preserving the internal linear order of each interval.
+
+\begin{lemma}[Block-Swap Conjugacy of Full Cycles, \code{blockSwap_conj}, \code{blockSwap_pos_eq}]
+\label{lem:blockswap}
+Let $N \ge 2$, let $r \in \Sym_N$ be a full cycle, and let $a, b, c \in \Fin N$ satisfy $p_a < p_b < p_c$, where $p_x = \pos_r(x)$. Set $f = \bswap(p_a, p_b, p_c)$ and $r' = r \cdot \cyc(a,b,c)$. Then:
+\begin{enumerate}
+  \item $(f \cdot \pos_r) \cdot r' \cdot (f \cdot \pos_r)^{-1} = \rho_N$.
+  \item $r'$ is a full cycle on $\Fin N$, and its canonical coordinate satisfies $\pos_{r'} = f \cdot \pos_r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $q = f \cdot \pos_r$. Since $p_a \ge 0$,~\eqref{eq:blockswap} fixes~$0$, so $q(0) = f(0) = 0$. Verifying the identity $f(\pos_r(r(\cyc(a,b,c)(x)))) = f(\pos_r(x)) + 1 \pmod N$ splits into four cases:
+\begin{itemize}
+  \item $x = a$: $\pos_r(r(b)) = p_b + 1 \in I_2$ maps under $f$ to $p_a + 1 = f(p_a) + 1$.
+  \item $x = b$: $\pos_r(r(c)) = p_c + 1 \pmod N$ is fixed by $f$, matching $f(p_b) + 1 = p_c + 1 \pmod N$.
+  \item $x = c$: $\pos_r(r(a)) = p_a + 1 \in I_1$ maps under $f$ to $p_a + 1 + (p_c - p_b) = f(p_c) + 1$.
+  \item $x \notin \{a,b,c\}$: $\pos_r(x)$ is not an interval endpoint $p_a, p_b, p_c$, so $\pos_r(x)$ and $\pos_r(x)+1$ lie in the same block (or wrap from $N - 1$ to $0$), whence $f(\pos_r(x)+1) = f(\pos_r(x)) + 1 \pmod N$.
+\end{itemize}
+Thus $q r' q^{-1} = \rho_N$. Conjugating $\rho_N$ by $q^{-1}$ shows $r'$ is a full cycle, and uniqueness of the $0$-fixing conjugator (\code{pos_eq_of_conj_eq_finRotate}) yields $\pos_{r'} = q = f \cdot \pos_r$.
+\end{proof}
+
+\subsection{Orbit Minima and Surgical 3-Cycle Splitting and Merging}
+
+For any $s \in \Sym_N$ and full cycle $r \in \Sym_N$, let $\orbset_s(x) = \{y \in \Fin N : s.\mathrm{SameCycle}(x, y)\}$ (\code{orbitSet}). Define the \emph{orbit minimum} of $x$ relative to $r$ as the unique element $\orbmin_r(s, x) \in \orbset_s(x)$ minimizing $\pos_r$ (\code{orbitMin}), and let
+\[
+  \orbmins_r(s) \;=\; \{m \in \Fin N : \forall y \in \orbset_s(m),\; \pos_r(m) \le \pos_r(y)\}
+\]
+(\code{orbitMins}). Every orbit has a unique minimum, giving $|\orbmins_r(s)| = \orbcnt(s)$ via \code{orbitCount_eq_card_orbitMins}. Moreover, for any $p \in \Sym_N$ with $p(0) = 0$, conjugation maps orbit minima equivariantly (\code{orbitMin_conj}, \code{orbitMins_conj}):
+\[
+  \orbmin_{prp^{-1}}(psp^{-1}, p(x)) = p(\orbmin_r(s, x)), \qquad
+  \orbmins_{prp^{-1}}(psp^{-1}) = p(\orbmins_r(s)).
+\]
+
+For $u \in \Fin N$, let $\mathrm{cycleLen}_s(u) \ge 1$ be the smallest positive $k$ with $s^k(u) = u$ (\code{cycleLen}); for $y \in \orbset_s(u)$, let $\mathrm{stepDist}_s(u, y) < \mathrm{cycleLen}_s(u)$ be the unique $k$ with $s^k(u) = y$ (\code{stepDist}). Define the open cycle arc strictly between $u$ and $v$ along the forward $s$-orbit by
+\[
+  \betw_s(u, v) \;=\; \{y \in \orbset_s(u) : 0 < \mathrm{stepDist}_s(u, y) < \mathrm{stepDist}_s(u, v)\}
+\]
+(\code{betweenCycle}). Right-multiplication by a $3$-cycle performs exact dual surgeries on the cycle decomposition of $s$:
+
+\begin{lemma}[3-Cycle Split and Merge Surgery, \code{sameCycle_split}, \code{sameCycle_merge}]
+\label{lem:split-merge}
+Let $s \in \Sym_N$.
+\begin{enumerate}
+  \item \textbf{Split ($1 \to 3$ orbits):} Suppose $c, c', \tau$ lie in the same $s$-orbit with $c' \in \betw_s(c, \tau)$, i.e., $0 < d' < d_\tau < \ell$ where $d' = \mathrm{stepDist}_s(c, c')$, $d_\tau = \mathrm{stepDist}_s(c, \tau)$, and $\ell = \mathrm{cycleLen}_s(c)$. Let $s' = s \cdot \cyc(c, \tau, c')$. Then $s'$ splits $\orbset_s(c)$ into three pairwise disjoint orbits:
+  \begin{align*}
+    \orbset_{s'}(c)  &= \{c\} \cup \{s^k(c) : d_\tau < k < \ell\}, \\
+    \orbset_{s'}(\tau) &= \{\tau\} \cup \{s^k(c) : d' < k < d_\tau\}, \\
+    \orbset_{s'}(c') &= \{c'\} \cup \{s^k(c) : 0 < k < d'\},
+  \end{align*}
+  and leaves $\orbset_{s'}(x) = \orbset_s(x)$ unchanged for all $x \notin \orbset_s(c)$.
+  \item \textbf{Merge ($3 \to 1$ orbit):} Suppose $a, b, c \in \Fin N$ lie in three pairwise distinct $s$-orbits, and let $s' = s \cdot \cyc(a, b, c)$. Then $s'$ merges those three orbits into a single orbit with
+  \begin{align*}
+    \orbset_{s'}(a) &= \orbset_s(a) \cup \orbset_s(b) \cup \orbset_s(c), \\
+    \betw_{s'}(a, c) &= \orbset_s(b) \cup (\orbset_s(c) \setminus \{c\}),
+  \end{align*}
+  and leaves $\orbset_{s'}(x) = \orbset_s(x)$ unchanged for all $x \notin \orbset_{s'}(a)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~(1), write the $s$-orbit of $c$ as $(c, s(c), \dots, c', \dots, \tau, \dots, s^{\ell-1}(c))$. Under $s'(x) = s(\cyc(c,\tau,c')(x))$, we have $s'(c) = s(\tau) = s^{d_\tau+1}(c)$, $s'(\tau) = s(c') = s^{d'+1}(c)$, and $s'(c') = s(c)$, while $s'(y) = s(y)$ elsewhere. Applying \code{orbitSet_eq_image_of_loop} to the three closed loops of lengths $\ell - d_\tau$, $d_\tau - d'$, and $d'$ yields the exact three-way partition. In~(2), let $o_a, o_b, o_c$ be the cycle lengths of $a, b, c$ under $s$. Starting from $a$, the iterates of $s'$ traverse
+\[
+  a \mapsto s(b) \mapsto \dots \mapsto b \mapsto s(c) \mapsto \dots \mapsto c \mapsto s(a) \mapsto \dots \mapsto s^{o_a-1}(a) \mapsto a,
+\]
+forming a single cycle of length $o_a + o_b + o_c$ whose elements strictly between $a$ and $c$ are $\orbset_s(b) \cup (\orbset_s(c) \setminus \{c\})$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92, >=Stealth,
+  stepbox/.style={draw=black!40,rounded corners=3pt,fill=gray!3,inner sep=4.5pt,font=\scriptsize,text width=12.6cm,align=left}
+]
+  \definecolor{amber}{RGB}{235,160,30}
+  % Top panel: Generic blockSwap schematic
+  \node[font=\footnotesize\bfseries,anchor=west] at (-0.1,2.45) {(a) Piecewise-linear block swap $\bswap(p_a,p_b,p_c)$ induced by $r \mapsto r \cdot \cyc(a,b,c)$:};
+  % Before bar
+  \draw[fill=gray!10,draw=black!50] (0.55,1.65) rectangle (3.05,2.10) node[midway,font=\scriptsize] {$[0,\,p_a]$ (fixed)};
+  \draw[fill=blue!18,draw=blue!60!black] (3.05,1.65) rectangle (6.75,2.10) node[midway,font=\scriptsize] {$I_1 = (p_a,\,p_b]$};
+  \draw[fill=amber!28,draw=orange!70!black] (6.75,1.65) rectangle (9.65,2.10) node[midway,font=\scriptsize] {$I_2 = (p_b,\,p_c]$};
+  \draw[fill=gray!10,draw=black!50] (9.65,1.65) rectangle (12.45,2.10) node[midway,font=\scriptsize] {$(p_c,\,N)$ (fixed)};
+  \node[font=\scriptsize,anchor=east] at (0.45,1.87) {$\pos_r$:};
+  % After bar
+  \draw[fill=gray!10,draw=black!50] (0.55,0.68) rectangle (3.05,1.13) node[midway,font=\scriptsize] {$[0,\,p_a]$ (fixed)};
+  \draw[fill=amber!28,draw=orange!70!black] (3.05,0.68) rectangle (5.95,1.13) node[midway,font=\scriptsize] {$I_2 - (p_b{-}p_a)$};
+  \draw[fill=blue!18,draw=blue!60!black] (5.95,0.68) rectangle (9.65,1.13) node[midway,font=\scriptsize] {$I_1 + (p_c{-}p_b)$};
+  \draw[fill=gray!10,draw=black!50] (9.65,0.68) rectangle (12.45,1.13) node[midway,font=\scriptsize] {$(p_c,\,N)$ (fixed)};
+  \node[font=\scriptsize,anchor=east] at (0.45,0.90) {$\pos_{r'}$:};
+  % Crossing arrows
+  \draw[->,thick,blue!70!black] (4.90,1.62) -- (7.80,1.16);
+  \draw[->,thick,orange!75!black] (8.20,1.62) -- (4.50,1.16);
+
+  % Bottom panel: Concrete 2-step trace for n=2 (N=8) using clean relative node positioning
+  \node[font=\footnotesize\bfseries,anchor=west] (hdrB) at (-0.1,0.16) {(b) Verified 2-step \code{chapuyFwd} trace at genus $n=2$ ($N=8$, $\alpha=(0\,2)(1\,4)(3\,6)(5\,7)$, $\tau=3$):};
+
+  \node[stepbox,below=0.14cm of hdrB.south west,anchor=north west] (S0) {
+    \textbf{Init ($F=1$):}\;
+    $r_0 = (0\,1\,2\,3\,4\,5\,6\,7)$,\;
+    $s_0 = \alpha r_0 = (0\,4\,7\,2\,6\,5\,3\,1)$,\;
+    $\orbmins = \{\mathbf{0}\}$,\; $(c,\tau,c')=(0,3,4)$.
+  };
+  \node[stepbox,below=0.28cm of S0] (S1) {
+    \textbf{Step 1 ($F=3$, $\cdot\cyc(0,3,4)$):}\;
+    $r_1 = (0\,\mathbf{4}\,1\,2\,3\,5\,6\,7)$,\;
+    $s_1 = (0\,1)(4)(2\,6\,5\,3\,7)$,\;
+    $\orbmins = \{0,4,\mathbf{2}\}$,\; $(c,\tau,c')=(2,3,5)$.
+  };
+  \node[stepbox,below=0.28cm of S1] (S2) {
+    \textbf{Step 2 ($F=5$, $\cdot\cyc(2,3,5)$):}\;
+    $r_2 = (0\,4\,1\,2\,\mathbf{5}\,3\,6\,7)$,\;
+    $s_2 = (0\,1)(4)(2\,7)(5\,6)(3)$,\;
+    $\orbmins = \{0,4,2,5,\mathbf{3}\}$ ($\tau{=}3$ stops!).
+  };
+  \node[stepbox,below=0.28cm of S2,fill=teal!6,draw=teal!60!black] (S3) {
+    \textbf{Conjugate by $q = \pos_{r_2}$:}\;
+    $\beta = q\alpha q^{-1} = (0\,3)(1\,2)(4\,7)(5\,6) \in \mathrm{NonMapFPF}(1)$,\;
+    $\beta\rho_8 = (0\,2)(1)(3\,7)(4\,6)(5)$ ($F=5$).
+  };
+  \draw[->,thick,black!65] (S0.south) -- (S1.north);
+  \draw[->,thick,black!65] (S1.south) -- (S2.north);
+  \draw[->,thick,black!65] (S2.south) -- (S3.north);
+\end{tikzpicture}
+\caption{(a)~The block-swap coordinate update $\pos_{r'} = \bswap(p_a,p_b,p_c) \circ \pos_r$ of Lemma~\ref{lem:blockswap}. (b)~Complete 2-step execution of \code{chapuyFwd} on a genus-$2$ one-face map ($N = 8$~darts) reaching a $5$-face planar involution; reversing the arrows executes \code{chapuyBwd} starting from the maximum orbit minimum $\tau_0 = q(3) = 5$ of $\beta\rho_8$.}
+\label{fig:blockswap-trace}
+\end{figure}
+
+\section{The Iterated Chapuy Loops and Step-by-Step Invertibility}
+\label{sec:loops}
+
+We now define the forward splitting step \code{fwdNext}, the backward merging step \code{bwdNext}, their well-founded loops \code{fwdLoop} and \code{bwdLoop}, and the loop invariants \code{FwdInv} and \code{BwdInv} that guarantee exact step-by-step invertibility.
+
+\begin{definition}[Forward and Backward Chapuy Steps, \code{fwdNext}, \code{bwdNext}]
+\label{def:steps}
+Let $N \ge 2$, $r, s \in \Sym_N$, and $\tau \in \Fin N$. Assume $\mathrm{FullCycle}(r)$.
+\begin{enumerate}
+  \item \textbf{Forward step (\code{fwdNext}):} Let $c = \orbmin_r(s, \tau)$. If $\tau \neq c$ and the set
+  \[
+    S \;=\; \{u \in \betw_s(c, \tau) : \pos_r(\tau) < \pos_r(u)\}
+  \]
+  is nonempty, let $c' = \mathrm{pickMinPos}_r(S)$ be the element of $S$ minimizing $\pos_r$, and set
+  \[
+    \mathrm{fwdNext}(r, s, \tau) \;=\; \bigl(r \cdot \cyc(c, \tau, c'),\; s \cdot \cyc(c, \tau, c')\bigr).
+  \]
+  Otherwise $\mathrm{fwdNext}(r, s, \tau) = (r, s)$.
+  \item \textbf{Backward step (\code{bwdNext}):} Let $m_\tau = \orbmin_r(s, \tau)$ and $S_1 = \orbmins_r(s) \setminus \{m_\tau\}$. If $S_1$ is nonempty, let $b = \mathrm{pickMaxPos}_r(S_1)$ be the element of $S_1$ maximizing $\pos_r$; if $S_2 = S_1 \setminus \{b\}$ is nonempty, let $a = \mathrm{pickMaxPos}_r(S_2)$ and set
+  \[
+    \mathrm{bwdNext}(r, s, \tau) \;=\; \bigl(r \cdot \cyc(a, b, \tau),\; s \cdot \cyc(a, b, \tau)\bigr).
+  \]
+  Otherwise $\mathrm{bwdNext}(r, s, \tau) = (r, s)$.
+\end{enumerate}
+\end{definition}
+
+Two immediate algebraic properties make these maps extraordinarily clean in Lean~4:
+\begin{itemize}
+  \item \textbf{Involution preservation (\code{fwdNext_mul}, \code{bwdNext_mul}):} Because both components are right-multiplied by the \emph{same} $3$-cycle $g_3$, if $s = \alpha r$ then $s' = s g_3 = \alpha (r g_3) = \alpha r'$. Thus the edge involution $\alpha = s r^{-1}$ is strictly invariant throughout both loops (\code{fwdLoop_mul}, \code{bwdLoop_mul}).
+  \item \textbf{Conjugation equivariance (\code{fwdNext_conj}, \code{bwdNext_conj}):} Because $\pos_{p r p^{-1}}(p(z)) = \pos_r(z)$ for any $p \in \Sym_N$ fixing~$0$, all position comparisons, orbit minima, and $\betw$ sets transport equivariantly under conjugation by $p$; hence $\mathrm{fwdNext}(prp^{-1}, psp^{-1}, p(\tau)) = (pr'p^{-1}, ps'p^{-1})$ and identically for $\mathrm{bwdNext}$.
+\end{itemize}
+
+Define the well-founded loops (\code{fwdLoop}, \code{bwdLoop}) by iterating \code{fwdNext} while $\tau \neq \orbmin_r(s, \tau)$ and $\orbcnt(s') > \orbcnt(s)$ (terminating on $N - \orbcnt(s)$), and iterating \code{bwdNext} while $\orbcnt(s) > 1$ and $\orbcnt(s') < \orbcnt(s)$ (terminating on $\orbcnt(s)$). Conjugation equivariance lifts by well-founded induction to \code{fwdLoop_conj} and \code{bwdLoop_conj}.
+
+\begin{definition}[Forward and Backward Loop Invariants, \code{FwdInv}, \code{BwdInv}]
+\label{def:invariants}
+A triple $(r, s, \tau)$ satisfies $\mathrm{FwdInv}(r, s, \tau)$ if $\mathrm{FullCycle}(r)$, $N \ge 2$, $\orbcnt(s)$ is odd, $\tau \neq 0$, and:
+\begin{enumerate}
+  \item[(I1)] \textbf{Maximality of the $\tau$-orbit minimum:} For every $m \in \orbmins_r(s)$ different from $m_\tau := \orbmin_r(s, \tau)$, we have $\pos_r(m) < \pos_r(m_\tau)$.
+  \item[(I2)] \textbf{Drop property:} Either $\tau = \orbmin_r(s, \tau)$, or $\pos_r(\tau) < \pos_r(s^{-1}(\tau))$.
+\end{enumerate}
+The slightly stronger invariant $\mathrm{BwdInv}(r, s, \tau)$ replaces~(I2) with: either $(s^{-1}(\tau) = \tau \land \tau = \orbmin_r(s, \tau))$, or $\pos_r(\tau) < \pos_r(s^{-1}(\tau))$. (Notice $\mathrm{FwdInv} \Rightarrow \mathrm{BwdInv}$ by \code{fwdInv_to_bwdInv}, because if $\tau = \orbmin_r(s, \tau)$ and $s^{-1}(\tau) \neq \tau$, minimality forces $\pos_r(\tau) < \pos_r(s^{-1}(\tau))$.)
+\end{definition}
+
+The heart of the formalization lies in the two symmetric one-step specification theorems (\code{fwdStep_spec} and \code{bwdStep_spec}, spanning lines~2193--2785 of \code{lean/oeis-a035319.lean}), which we summarize below.
+
+\begin{theorem}[Exact Step-by-Step Invertibility, \code{fwdStep_spec}, \code{bwdStep_spec}]
+\label{thm:step-spec}
+Let $N \ge 2$, $r, s \in \Sym_N$, and $\tau \in \Fin N$.
+\begin{enumerate}
+  \item \textbf{Forward step:} Suppose $\mathrm{FwdInv}(r, s, \tau)$ and $\tau \neq \orbmin_r(s, \tau)$. Setting $(r', s') = \mathrm{fwdNext}(r, s, \tau)$, we have:
+  \begin{enumerate}
+    \item $\mathrm{FullCycle}(r')$ and $\orbcnt(s') = \orbcnt(s) + 2$, so \code{fwdCond} holds;
+    \item $\mathrm{FwdInv}(r', s', \tau)$ holds;
+    \item \code{bwdCond} holds at $(r', s', \tau)$ and $\mathrm{bwdNext}(r', s', \tau) = (r, s)$.
+  \end{enumerate}
+  \item \textbf{Backward step:} Suppose $\mathrm{BwdInv}(r, s, \tau)$ and $\orbcnt(s) > 1$. Setting $(r', s') = \mathrm{bwdNext}(r, s, \tau)$, we have:
+  \begin{enumerate}
+    \item $\mathrm{FullCycle}(r')$ and $\orbcnt(s') = \orbcnt(s) - 2$, so \code{bwdCond} holds;
+    \item $\mathrm{BwdInv}(r', s', \tau)$ holds;
+    \item \code{fwdCond} holds at $(r', s', \tau)$ and $\mathrm{fwdNext}(r', s', \tau) = (r, s)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(1), since $\tau \neq c := \orbmin_r(s, \tau)$, condition~(I2) gives $\pos_r(\tau) < \pos_r(s^{-1}(\tau))$, which forces $s^{-1}(\tau) \in \betw_s(c, \tau)$ (\code{inv_apply_mem_between}); hence the candidate set $S$ is nonempty and $c' = \mathrm{pickMinPos}_r(S)$ is well-defined with $p_a := \pos_r(c) < p_b := \pos_r(\tau) < p_c := \pos_r(c')$. By Lemma~\ref{lem:blockswap}, $r' = r \cdot \cyc(c,\tau,c')$ is a full cycle with $\pos_{r'} = f \circ \pos_r$, where $f = \bswap(p_a,p_b,p_c)$. By Lemma~\ref{lem:split-merge}(1), $s' = s \cdot \cyc(c,\tau,c')$ splits $\orbset_s(c)$ into three orbits containing $c$, $c'$, and $\tau$ (increasing $\orbcnt$ by $+2$ and preserving oddness). Crucially, inspecting the interval shift~\eqref{eq:blockswap}:
+\begin{itemize}
+  \item Every old orbit minimum $m \neq c$ had $\pos_r(m) < p_a$, so $f$ fixes it and its orbit (unchanged by $s'$) keeps minimum $m$ at position $< p_a$.
+  \item In $\orbset_{s'}(c)$, every element had $\pos_r \ge p_a$, so $c$ remains its minimum at $\pos_{r'}(c) = p_a$.
+  \item In $\orbset_{s'}(c')$, minimality of $c'$ in $S$ ensures every other element $y \in \orbset_{s'}(c')$ has either $p_a < \pos_r(y) < p_b$ (shifted into $(p_a + (p_c - p_b),\, p_c)$) or $\pos_r(y) > p_c$ (fixed above $p_c$), so $c'$ becomes the unique minimum of $\orbset_{s'}(c')$ at $\pos_{r'}(c') = p_a + (p_c - p_b) > p_a$.
+  \item In $\orbset_{s'}(\tau)$, every element $y$ has either $y = \tau$ (shifted to $p_c$) or $p_a < \pos_r(y)$ (shifted above $p_a + (p_c - p_b)$ or fixed above $p_c$), so its minimum $m_\tau' = \orbmin_{r'}(s', \tau)$ satisfies $\pos_{r'}(m_\tau') > \pos_{r'}(c') > \pos_{r'}(c) > \pos_{r'}(m)$ for all other minima $m$!
+\end{itemize}
+This simultaneously establishes~(I1) for $(r', s', \tau)$ and identifies $c'$ and $c$ as the \emph{top two} elements of $\orbmins_{r'}(s') \setminus \{m_\tau'\}$ under $\pos_{r'}$. Consequently, $\mathrm{bwdNext}(r', s', \tau)$ selects $b = c'$ and $a = c$ and multiplies by $\cyc(c, c', \tau) = \cyc(c, \tau, c')^{-1}$ (\code{cyc3_inv}), recovering $(r, s)$ exactly! Finally, if $\tau \neq m_\tau'$, then $s'^{-1}(\tau) = s^{-1}(\tau)$ (unless $s^{-1}(\tau) = c'$, in which case $s'^{-1}(\tau) = \tau$ makes $\tau$ a $1$-cycle, hence $\tau = m_\tau'$); since $\pos_r(s^{-1}(\tau)) > p_c$ (by minimality of $c'$ in $S$), $f$ fixes $s^{-1}(\tau)$ above $p_c = \pos_{r'}(\tau)$, preserving~(I2).
+
+For~(2), oddness of $\orbcnt(s) > 1$ forces $\orbcnt(s) \ge 3$, so $S_1 = \orbmins_r(s) \setminus \{m_\tau\}$ has at least two elements, yielding $b = \mathrm{pickMaxPos}_r(S_1)$ and $a = \mathrm{pickMaxPos}_r(S_1 \setminus \{b\})$ with $\pos_r(a) < \pos_r(b) < \pos_r(m_\tau) \le \pos_r(\tau)$. Applying Lemma~\ref{lem:blockswap} to $(a,b,\tau)$ and Lemma~\ref{lem:split-merge}(2) merges the three distinct orbits of $a, b, \tau$ into one orbit ($-2$~faces) whose minimum under $\pos_{r'}$ is $a$, strictly exceeding all untouched orbit minima (which lie below $\pos_r(a)$). Moreover, $\betw_{s'}(a, \tau) = \orbset_s(b) \cup (\orbset_s(\tau) \setminus \{\tau\})$, and under the block swap every element of $\orbset_s(b)$ shifts above $\pos_{r'}(\tau)$ with $b$ attaining the exact minimum $\pos_{r'}$-coordinate among them, while $\orbset_s(\tau) \setminus \{\tau\}$ lies either below $\pos_{r'}(\tau)$ or above $\pos_{r'}(b)$; hence $\mathrm{fwdNext}(r', s', \tau)$ selects $c = a$ and $c' = b$, multiplying by $\cyc(a, \tau, b) = \cyc(a, b, \tau)^{-1}$ to recover $(r, s)$.
+\end{proof}
+
+Well-founded induction on Theorem~\ref{thm:step-spec} yields termination and mutual cancellation of the full loops (\code{fwdLoop_inv}, \code{bwdLoop_inv}, \code{bwdLoop_fwdLoop}, \code{fwdLoop_bwdLoop}):
+\begin{corollary}[Loop Termination and Mutual Cancellation]
+\label{cor:loops}
+\begin{enumerate}
+  \item If $\mathrm{FwdInv}(r, s, \tau)$ holds and $(r_f, s_f) = \mathrm{fwdLoop}(r, s, \tau)$, then $\mathrm{FwdInv}(r_f, s_f, \tau)$ holds, $\tau = \orbmin_{r_f}(s_f, \tau)$, and $\mathrm{bwdLoop}(r_f, s_f, \tau)$ equals $\mathrm{bwdLoop}(r, s, \tau)$.
+  \item If $\mathrm{BwdInv}(r, s, \tau)$ holds and $(r_b, s_b) = \mathrm{bwdLoop}(r, s, \tau)$, then $\mathrm{BwdInv}(r_b, s_b, \tau)$ holds, $\orbcnt(s_b) = 1$, and $\mathrm{fwdLoop}(r_b, s_b, \tau)$ equals $\mathrm{fwdLoop}(r, s, \tau)$.
+\end{enumerate}
+\end{corollary}
+
+\section{The Chapuy Bijection and Proof of the Main Theorem}
+\label{sec:bijection}
+
+Fix $g \in \N$ and set $N = 4(g+1)$ and $r_0 = \rho_N = \code{finRotate}\,N$. Define the two sides of our bijection:
+\begin{align*}
+  \mathrm{MapPair}(g) &\;=\; \Sigma\,\alpha : \mathrm{MapInvol}(g),\; \{\tau \in \Fin N : \tau \in \drops(\alpha)\}, \\
+  \mathrm{NonMapFPF}(g) &\;=\; \{\alpha \in \mathrm{FPFInvol}(N) : \neg\,\mathrm{FullCycle}(\alpha r_0)\}
+\end{align*}
+(\code{MapPair}, \code{NonMapFPF}).
+
+\paragraph{Forward Map (\code{chapuyFwd}).}
+Given $p = (\alpha, \tau) \in \mathrm{MapPair}(g)$, set $s_0 = \alpha r_0$. Because $\alpha \in \mathrm{MapInvol}(g)$, $\orbcnt(s_0) = 1$ (odd), so $\orbmins_{r_0}(s_0)$ is a singleton; since $\tau \in \drops(\alpha)$ and $\pos_{r_0} = 1$, we have $\tau \neq 0$ and $\pos_{r_0}(\tau) < \pos_{r_0}(s_0^{-1}(\tau))$. Thus $\mathrm{FwdInv}(r_0, s_0, \tau)$ holds (\code{mapInvol_fwdInv}). Let $(r_f, s_f) = \mathrm{fwdLoop}(r_0, s_0, \tau)$ and set $q_f = \pos_{r_f} \in \Sym_N$. Define
+\[
+  \mathrm{chapuyFwd}(g)(\alpha, \tau) \;=\; \alpha_{\mathrm{out}} \;:=\; q_f \alpha q_f^{-1}.
+\]
+Clearly $\alpha_{\mathrm{out}} \in \mathrm{FPFInvol}(N)$. By \code{fwdLoop_mul} and~\eqref{eq:pos-conj}, $s_f = \alpha r_f$ and $q_f r_f q_f^{-1} = r_0$, whence $\alpha_{\mathrm{out}} r_0 = q_f s_f q_f^{-1}$. By Corollary~\ref{cor:loops}(1), $\tau = \orbmin_{r_f}(s_f, \tau) \in \orbmins_{r_f}(s_f)$ and $\tau \neq 0$; since $0$ is always an orbit minimum (having $\pos_{r_f}(0) = 0$), $\orbmins_{r_f}(s_f)$ contains at least the two distinct elements $0$ and $\tau$. Thus $\orbcnt(\alpha_{\mathrm{out}} r_0) = \orbcnt(s_f) \ge 2$, proving $\neg\,\mathrm{FullCycle}(\alpha_{\mathrm{out}} r_0)$, so $\alpha_{\mathrm{out}} \in \mathrm{NonMapFPF}(g)$.
+
+\paragraph{Backward Map (\code{chapuyBwd}).}
+Conversely, given $\alpha \in \mathrm{NonMapFPF}(g)$, set $s_0 = \alpha r_0$ and $S_0 = \orbmins_{r_0}(s_0)$. By Lemma~\ref{lem:orbit-parity}, $|S_0| = \orbcnt(s_0)$ is odd and distinct from~$1$, hence at least~$3$. Let $\tau_0 = \mathrm{pickMaxPos}_{r_0}(S_0)$ denote the \emph{strictly largest} orbit minimum of $s_0$. Since $0 \in S_0$ and $|S_0| \ge 3$, we have $\tau_0 \neq 0$; by definition of $\tau_0$, all other orbit minima lie strictly below $\tau_0$, and either $s_0^{-1}(\tau_0) = \tau_0$ or $\tau_0 < s_0^{-1}(\tau_0)$ (since $\tau_0$ minimizes its own orbit). Thus $\mathrm{BwdInv}(r_0, s_0, \tau_0)$ holds (\code{nonMap_bwdInv}). Let $(r_b, s_b) = \mathrm{bwdLoop}(r_0, s_0, \tau_0)$ and set $q_b = \pos_{r_b}$. Define
+\[
+  \mathrm{chapuyBwd}(g)(\alpha) \;=\; (\alpha_{\mathrm{rec}},\, \tau_{\mathrm{rec}}) \;:=\; \bigl(q_b \alpha q_b^{-1},\; q_b(\tau_0)\bigr).
+\]
+By Corollary~\ref{cor:loops}(2), $\orbcnt(s_b) = 1$, so $\alpha_{\mathrm{rec}} r_0 = q_b s_b q_b^{-1}$ is a full cycle, placing $\alpha_{\mathrm{rec}} \in \mathrm{MapInvol}(g)$. Since $q_b(0) = 0$ and $\tau_0 \neq 0$, we have $\tau_{\mathrm{rec}} = q_b(\tau_0) \neq 0$. Moreover, because $s_b$ is a full cycle on $N \ge 2$ elements, $s_b^{-1}(\tau_0) \neq \tau_0$, so the second disjunct of $\mathrm{BwdInv}(r_b, s_b, \tau_0)$ yields $\pos_{r_b}(\tau_0) < \pos_{r_b}(s_b^{-1}(\tau_0))$, which rewrites as $\tau_{\mathrm{rec}} < (\alpha_{\mathrm{rec}} r_0)^{-1}(\tau_{\mathrm{rec}})$. Hence $\tau_{\mathrm{rec}} \in \drops(\alpha_{\mathrm{rec}})$ and $(\alpha_{\mathrm{rec}}, \tau_{\mathrm{rec}}) \in \mathrm{MapPair}(g)$.
+
+\begin{theorem}[The Iterated Chapuy Bijection, \code{chapuyEquiv}]
+\label{thm:chapuy-equiv}
+For every $g \in \N$, $\mathrm{chapuyFwd}(g)$ and $\mathrm{chapuyBwd}(g)$ are mutual two-sided inverses, establishing an equivalence
+\[
+  \code{chapuyEquiv}\; g \;:\; \mathrm{MapPair}(g) \;\simeq\; \mathrm{NonMapFPF}(g).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Left inverse:} Start from $p = (\alpha, \tau) \in \mathrm{MapPair}(g)$, run $(r_f, s_f) = \mathrm{fwdLoop}(r_0, s_0, \tau)$, set $q_f = \pos_{r_f}$, and let $\alpha_{\mathrm{out}} = q_f \alpha q_f^{-1}$. Because $\alpha_{\mathrm{out}} r_0 = q_f s_f q_f^{-1}$ and $q_f(0) = 0$, the orbit minima of $\alpha_{\mathrm{out}} r_0$ are the $q_f$-images of $\orbmins_{r_f}(s_f)$, with positions preserved. Since Corollary~\ref{cor:loops}(1) guarantees $\tau = \orbmin_{r_f}(s_f, \tau)$ is the strictly largest element of $\orbmins_{r_f}(s_f)$, the maximum orbit minimum $\tau_0$ selected by \code{chapuyBwd} satisfies $\tau_0 = q_f(\tau)$! Now apply conjugation equivariance (\code{bwdLoop_conj}) and Corollary~\ref{cor:loops}(1):
+\begin{align*}
+  \mathrm{bwdLoop}(r_0,\, \alpha_{\mathrm{out}} r_0,\, \tau_0)
+  &= \mathrm{bwdLoop}(q_f r_f q_f^{-1},\, q_f s_f q_f^{-1},\, q_f(\tau)) \\
+  &= \bigl(q_f (\mathrm{bwdLoop}(r_f, s_f, \tau))_1 q_f^{-1},\; q_f (\mathrm{bwdLoop}(r_f, s_f, \tau))_2 q_f^{-1}\bigr) \\
+  &= \bigl(q_f (\mathrm{bwdLoop}(r_0, s_0, \tau))_1 q_f^{-1},\; q_f (\mathrm{bwdLoop}(r_0, s_0, \tau))_2 q_f^{-1}\bigr) \\
+  &= (q_f r_0 q_f^{-1},\; q_f s_0 q_f^{-1}),
+\end{align*}
+where the last step uses $\orbcnt(s_0) = 1$, so \code{bwdLoop} terminates immediately at $(r_0, s_0)$. Therefore the first component is $r_b = q_f r_0 q_f^{-1}$, whose canonical position coordinate (\code{pos_conj_perm}, \code{pos_finRotate}) is $q_b = \pos_{r_0} \cdot q_f^{-1} = q_f^{-1}$. Hence $q_b \alpha_{\mathrm{out}} q_b^{-1} = q_f^{-1}(q_f \alpha q_f^{-1}) q_f = \alpha$ and $q_b(\tau_0) = q_f^{-1}(q_f(\tau)) = \tau$.
+
+\emph{Right inverse:} Symmetrically, starting from $\alpha \in \mathrm{NonMapFPF}(g)$ with maximum orbit minimum $\tau_0$, run $(r_b, s_b) = \mathrm{bwdLoop}(r_0, s_0, \tau_0)$, set $q_b = \pos_{r_b}$, and let $(\alpha_{\mathrm{rec}}, \tau_{\mathrm{rec}}) = (q_b \alpha q_b^{-1}, q_b(\tau_0))$. Conjugation equivariance (\code{fwdLoop_conj}) and Corollary~\ref{cor:loops}(2) give
+\begin{align*}
+  \mathrm{fwdLoop}(r_0,\, \alpha_{\mathrm{rec}} r_0,\, \tau_{\mathrm{rec}})
+  &= \bigl(q_b (\mathrm{fwdLoop}(r_0, s_0, \tau_0))_1 q_b^{-1},\; q_b (\mathrm{fwdLoop}(r_0, s_0, \tau_0))_2 q_b^{-1}\bigr) \\
+  &= (q_b r_0 q_b^{-1},\; q_b s_0 q_b^{-1}),
+\end{align*}
+since $\tau_0 = \orbmin_{r_0}(s_0, \tau_0)$ makes \code{fwdLoop} terminate immediately at $(r_0, s_0)$. Thus $q_f = \pos_{q_b r_0 q_b^{-1}} = q_b^{-1}$, and $q_f \alpha_{\mathrm{rec}} q_f^{-1} = q_b^{-1}(q_b \alpha q_b^{-1})q_b = \alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n = 0$, $\mathrm{mapCount}(0) = 1$, $(4\cdot 0)!/(2^0 \cdot 1!) = 1$, and $\odf(0)/1 = 1$. For $n = g + 1 \ge 1$ (proved in \code{mapCount_succ_mul}, \code{main_formula}, and \code{OMA.solution}), partition $\mathrm{FPFInvol}(4n)$ according to whether $\alpha\rho_{4n}$ is a full cycle (\code{fpfPartitionEquiv}):
+\[
+  \mathrm{FPFInvol}(4n) \;\simeq\; \mathrm{MapInvol}(g) \oplus \mathrm{NonMapFPF}(g).
+\]
+By Proposition~\ref{prop:card-drops}, every fiber $\{\tau : \tau \in \drops(\alpha)\}$ has cardinality $2n$, giving $\mathrm{MapPair}(g) \simeq \mathrm{MapInvol}(g) \times \Fin(2n)$ (\code{mapPairProdEquiv}). Combining this with Theorem~\ref{thm:chapuy-equiv} and Lemma~\ref{lem:fpf}(2) yields
+\begin{align*}
+  \odf(4n - 1)
+  &= |\mathrm{FPFInvol}(4n)|
+   = |\mathrm{MapInvol}(g)| + |\mathrm{NonMapFPF}(g)| \\
+  &= |\mathrm{MapInvol}(g)| + |\mathrm{MapPair}(g)|
+   = \mathrm{mapCount}(n) + 2n \cdot \mathrm{mapCount}(n) \\
+  &= (2n + 1)\,\mathrm{mapCount}(n).
+\end{align*}
+Dividing both sides by $2n + 1 > 0$ gives $\mathrm{mapCount}(n) = \odf(4n - 1)/(2n + 1)$. Finally, multiplying both sides by $2^{2n}(2n)!$ and applying Lemma~\ref{lem:fpf}(3) with $k = 2n$ yields
+\begin{align*}
+  \mathrm{mapCount}(n) \cdot 2^{2n}(2n + 1)!
+  &= \bigl(\mathrm{mapCount}(n)(2n + 1)\bigr) \cdot 2^{2n}(2n)! \\
+  &= \odf(4n - 1) \cdot 2^{2n}(2n)!
+   = (4n)!,
+\end{align*}
+whence $\mathrm{mapCount}(n) = (4n)! / (2^{2n}(2n + 1)!)$, completing the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}[Genus-Reduction Interpretation]
+Because each iteration of \code{fwdLoop} adds exactly $+2$ to $\orbcnt(s)$ (decreasing the surface genus by~$1$), a pair $(\alpha, \tau) \in \mathrm{MapPair}(n-1)$ maps to a non-unicellular involution $\beta$ with $F = 2k + 1$ faces (genus $n - k$) in \emph{exactly $k$ iterations} of \code{fwdLoop}, for $1 \le k \le n$. In particular, the $k = n$ stratum ($F = 2n + 1$ faces, genus~$0$) counts precisely the $C_{2n} = \frac{1}{2n+1}\binom{4n}{2n}$ non-crossing planar matchings on $4n$~darts.
+\end{remark}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/oeis-a035319.lean}, $3{,}344$~lines, $163{,}113$~bytes) with SHA-256 digest
+\[
+  \texttt{\small 8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9},
+\]
+importing the verbatim upstream statement \code{OMAStatements.S_oeis_a035319} (SHA-256 prefix \code{7aa0790d39ee}). It contains $116$~lemmas and theorems and $36$~definitions, proving \code{OMA.solution} against the target theorem \code{OMA.S_oeis_a035319.main} under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} (commit \code{0df444a3}):
+\begin{itemize}
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{partial}, or \code{implemented_by}.
+  \item \textbf{Pure symbolic proof:} Only a single trivial \code{decide} occurs (casting $2\cdot 0 = 0$ in the $k = 0$ base case of \code{sign_fpfInvol}); every combinatorial, cyclic, and bijective step is checked symbolically inside the Lean~4 kernel using solely standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+\end{itemize}
+Table~\ref{tab:traceability} provides declaration-level traceability from each result in this paper to its exact verified declaration and line number in \code{lean/oeis-a035319.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Declaration-level traceability from manuscript results to \code{lean/oeis-a035319.lean}.}
+\label{tab:traceability}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{OMA.P_oeis_a035319.*}) & Line & Role \\
+\midrule
+$\mathrm{FPFInvol}$ pairing & \tcode{FPFInvol}, \tcode{fpfSuccEquiv} & 10, 178 & Recursive involution \\
+Lem.~\ref{lem:fpf} (Sign, count) & \tcode{sign_fpfInvol}, \tcode{card_fpfInvol} & 221, 251 & $(-1)^k$ and $(2k-1)!!$ \\
+Lem.~\ref{lem:fpf} (Factorial) & \tcode{oddDoubleFact_mul_pow_fact} & 267 & $(2k-1)!!\,2^k k!=(2k)!$ \\
+Lem.~\ref{lem:orbit-parity} (Parity) & \tcode{sign_perm_eq}, \tcode{orbitCount_odd} & 281, 301 & Odd face count \\
+Lem.~\ref{lem:orbit-parity} (1-face) & \tcode{FullCycle}, \tcode{orbitCount_eq_one_iff} & 295, 334 & $\orbcnt=1 \iff$ full \\
+Prop.~\ref{prop:card-drops} (Drops) & \tcode{drops}, \tcode{card_drops} & 363, 366 & $|\drops(\alpha)| = 2(g+1)$ \\
+Cycle coordinates & \tcode{pos}, \tcode{pos_conj}, \tcode{pos_conj_perm} & 505--558 & Canonical $r \mapsto \rho_N$ \\
+Lem.~\ref{lem:blockswap} (Block swap) & \tcode{cyc3}, \tcode{blockSwap}, \tcode{blockSwap_conj} & 580--674 & Interval exchange \\
+Orbit minima & \tcode{orbitMins}, \tcode{orbitCount_eq_card_orbitMins} & 818, 910 & Minima bijection \\
+Lem.~\ref{lem:split-merge} (Surgery) & \tcode{sameCycle_split}, \tcode{sameCycle_merge} & 1177, 1383 & $1{\to}3$ and $3{\to}1$ orbits \\
+Def.~\ref{def:steps} (Loops) & \tcode{fwdNext}, \tcode{fwdLoop}, \tcode{bwdNext}, \tcode{bwdLoop} & 1866--2093 & Iterated $3$-cycle steps \\
+Def.~\ref{def:invariants} (Invariants) & \tcode{FwdInv}, \tcode{BwdInv} & 2141, 2149 & Max-min \& drop inv. \\
+Thm.~\ref{thm:step-spec} (Step inv.) & \tcode{fwdStep_spec}, \tcode{bwdStep_spec} & 2193, 2525 & Exact step inverses \\
+Cor.~\ref{cor:loops} (Cancel) & \tcode{bwdLoop_fwdLoop}, \tcode{fwdLoop_bwdLoop} & 2829, 2847 & Full loop cancellation \\
+Thm.~\ref{thm:chapuy-equiv} (Bijection) & \tcode{chapuyFwd}, \tcode{chapuyBwd}, \tcode{chapuyEquiv} & 2955--3137 & $\mathrm{MapPair}\simeq\mathrm{NonMapFPF}$ \\
+Thm.~\ref{thm:main} (Main) & \tcode{mapCount_succ_mul}, \tcode{main_formula}, \tcode{OMA.solution} & 3298--3343 & Final enumeration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Exhaustive Python Verification.}
+To independently validate both the theorem statement and the constructive Chapuy bijection without sharing any code with Lean, we implemented a stdlib-only Python verifier (\code{scripts/01_verify_artifact.py}, executing in $1.0837\text{ s}$) performing three independent checks:
+\begin{enumerate}
+  \item \textbf{Exhaustive involution and bijection replay ($n = 1, 2, 3$):} Enumerating all $3 + 105 + 10{,}395 = 10{,}503$ fixed-point-free involutions on $N = 4, 8, 12$ darts confirms odd face-orbit count on every involution, exact unicellular map counts $1, 21, 1{,}485$ ($1{,}507$ total), exact drop count $|\drops(\alpha)| = 2n$ on all $1{,}507$ unicellular maps, and exact two-sided inversion $\mathrm{chapuyBwd}(\mathrm{chapuyFwd}(\alpha,\tau)) = (\alpha,\tau)$ and $\mathrm{chapuyFwd}(\mathrm{chapuyBwd}(\beta)) = \beta$ on all $2 + 84 + 8{,}910 = 8{,}996$ pairs (Table~\ref{tab:exhaustive}). Moreover, the distribution of \code{fwdLoop} iteration counts $k \in \{1,\dots,n\}$ matches the Harer--Zagier face-count histogram $F = 2k + 1$ identically (including $C_2 = 2$, $C_4 = 14$, and $C_6 = 132$ planar maps at $k = n$).
+  \item \textbf{Exact arbitrary-precision closed forms ($n = 0,\dots,50$):} Exact integer arithmetic verifies $(2n+1) \mid (4n-1)!!$ and $(4n)!/(2^{2n}(2n+1)!) = (4n-1)!!/(2n+1)$ for all $0 \le n \le 50$.
+  \item \textbf{Harer--Zagier recurrence cross-check ($n = 1,\dots,10$):} Computing the full two-parameter table $\varepsilon_g(e)$ via the classical Harer--Zagier recurrence
+  \[
+    (e+1)\varepsilon_g(e) \;=\; 2(2e-1)\varepsilon_g(e-1) + (2e-1)(e-1)(2e-3)\varepsilon_{g-1}(e-2)
+  \]
+  matches $\mathrm{mapCount}(n) = \varepsilon_n(2n)$ and $\sum_{g=0}^n \varepsilon_g(2n) = (4n-1)!!$ identically for $1 \le n \le 10$ (Table~\ref{tab:terms}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive Python verification across all $10{,}503$ fixed-point-free involutions for $n = 1, 2, 3$ (\code{reports/verification_report.json}). Every face count $F = 2k + 1$ ($k \ge 1$) matches the exact number of pairs terminating after $k$ steps of \code{fwdLoop}.}
+\label{tab:exhaustive}
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $N$ & $(4n-1)!!$ & $|\mathrm{MapInvol}|$ & $|\mathrm{NonMapFPF}|$ & Drops & $F{=}1$ & $F{=}3$ ($k{=}1$) & $F{=}5$ ($k{=}2$) & $F{=}7$ ($k{=}3$) \\
+\midrule
+1 &  4 &      3 &     1 &     2 & 2 &     1 &     2 &   --- & --- \\
+2 &  8 &    105 &    21 &    84 & 4 &    21 &    70 &    14 & --- \\
+3 & 12 & 10,395 & 1,485 & 8,910 & 6 & 1,485 & 6,468 & 2,310 & 132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of OEIS~\code{A035319} verified against both closed forms and the Harer--Zagier recurrence ($n = 0,\dots,7$; verified up to $n = 50$ in \code{reports/verification_report.json}).}
+\label{tab:terms}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Edges $2n$ & Darts $4n$ & $2n+1$ & $(4n-1)!!$ & $\mathrm{mapCount}(n) = \varepsilon_n(2n)$ \\
+\midrule
+0 &  0 &  0 &  1 &                       1 &                     1 \\
+1 &  2 &  4 &  3 &                       3 &                     1 \\
+2 &  4 &  8 &  5 &                     105 &                    21 \\
+3 &  6 & 12 &  7 &                  10,395 &                 1,485 \\
+4 &  8 & 16 &  9 &               2,027,025 &               225,225 \\
+5 & 10 & 20 & 11 &             654,729,075 &            59,520,825 \\
+6 & 12 & 24 & 13 &         316,234,143,225 &        24,325,703,325 \\
+7 & 14 & 28 & 15 &     213,458,046,676,875 &    14,230,536,445,125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+The mathematical formula~\eqref{eq:hz-oneface} is classical~\cite{walsh1972counting,harer1986euler,chapuy2011new,oeisA035319}; our contribution is a self-contained, purely bijective, machine-checked Lean~4 formalization of the exact benchmark target \code{OMA.S_oeis_a035319.main}. Prior to release (December~3, 2026), an automated primary-source audit (\code{scripts/02_prior_art_audit.py}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming \code{statements/oeis-a035319.lean} is present while \code{proofs/oeis-a035319.lean} is absent on \code{main} (our verified proof is submitted as PR~\#184754); (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing pending proof PRs); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, finding no prior Lean~4 formalization of \code{oeis-a035319} or the iterated Chapuy bijection. For full methodological transparency, AI-assisted formalization tools were used during proof engineering and manuscript preparation; mathematical correctness rests entirely on the Lean~4 kernel proof and independent verification artifacts archived openly at \url{https://github.com/h1neolzr7f/one-face-orientable-maps-harer-zagier}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Our formalization demonstrates that Chapuy's trisection mechanism~\cite{chapuy2011new} can be encoded purely inside finite permutation groups on $\Fin N$ using canonical cycle coordinates (\code{pos}), piecewise-linear block swaps (\code{blockSwap}), and well-founded $3$-cycle splitting/merging loops---completely bypassing topological surface gluings, matrix integrals, and character theory. The same Lean~4 infrastructure (canonical cycle coordinates, \code{sameCycle_split}, \code{sameCycle_merge}, and \code{orbitMins}) provides a direct foundation for formalizing Chapuy's full multi-genus identity
+\[
+  2g\,\varepsilon_g(e) \;=\; \sum_{p \ge 1} \binom{e + 1 - 2g}{2p + 1}\,\varepsilon_{g-p}(e),
+\]
+the general Harer--Zagier recurrence, and non-orientable one-face map enumerations in Mathlib.
+
+\section*{Acknowledgments}
+The authors thank the maintainers of the On-Line Encyclopedia of Integer Sequences~\cite{oeisA035319} and Eric~M.~Rains for documenting sequence \code{A035319}, the contributors to the \code{open-math-agents} repository for formalizing \code{OMA.S_oeis_a035319.main}, and the Lean~4 and Mathlib communities for the formal verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

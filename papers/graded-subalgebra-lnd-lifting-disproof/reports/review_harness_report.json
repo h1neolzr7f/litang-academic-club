@@ -1,0 +1,142 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (d2542b6e21a1d5a284e236b8a1da39032f48e6df9c00d5140208f06f9d15933c)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (201)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (8{,}533)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (59)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (3{,}211)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (8)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Leibniz pair checks (6{,}561)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Linearity checks (662)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Filtration mul checks (2{,}025)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: evenSub total closure checks (3{,}481)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Obstruction grid checks (121)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total distinct submonoids (1..8) (37)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Non-liftable submonoids (1..8) (35)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: SL_2 monomial checks (10)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (10 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Heden, @thomasfredrickson, Paul Levy, Allen Knutson, and Edit 2/3 scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5130905
+      }
+    }
+  }
+}

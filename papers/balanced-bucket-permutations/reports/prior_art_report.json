@@ -1,0 +1,409 @@
+{
+  "generated_at_utc": "2026-12-03T05:05:52Z",
+  "problem_id": "mo-110769",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T04:53:45.984Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.3875956",
+      "title": "TACH-Two-level-Attributed-Consistent-Hashing",
+      "publication_date": "2020-06-04",
+      "creators": [
+        "Linsu"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.3875965",
+      "title": "Chiliad-Spring/TACH-Two-level-Attributed-Consistent-Hashing: TACH",
+      "publication_date": "2020-06-04",
+      "creators": [
+        "Chiliad-Spring"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.24700803",
+      "title": "Balanced inversion sums over Rana-group cosets",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.18360230",
+      "title": "Achieving the Neural Frontier: The LLM Race for Scalable Retrieval",
+      "publication_date": "2026-01-24",
+      "creators": [
+        "Caprazli, Kafkas M."
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.376621",
+      "title": "peterkirton/permutations: Permutations v1.0",
+      "publication_date": "2017-03-10",
+      "creators": [
+        "peterkirton"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5061/dryad.654sm",
+      "title": "Data from: Mortality risk and social network position in resident killer whales: sex differences and the importance of resource abundance",
+      "publication_date": "2017-11-09",
+      "creators": [
+        "Ellis, Samuel",
+        "Franks, Daniel W.",
+        "Nattrass, Stuart",
+        "Cant, Michael A."
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.10995995",
+      "title": "Coprime Permutations",
+      "publication_date": "2022-08-24",
+      "creators": [
+        "Pomerance, C."
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.15418894",
+      "title": "MULTICRITERION OPTIMIZATION OF LAMINATE STACKING SEQUENCE FOR MAXIMUM FAILURE MARGINS",
+      "publication_date": "1999",
+      "creators": [
+        "Petri Kere",
+        "Juhani Koski"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.24767303",
+      "title": "Sharp enumeration and the common limit of fixed-height multidimensional permutations",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"consistent hashing\" \"permutations\" \"balanced\"",
+      "doi": "10.5281/zenodo.7424881",
+      "title": "Positive Thompson Permutations of width 7",
+      "publication_date": "2022-12-22",
+      "creators": [
+        "Valeriano Aiello",
+        "Stefano Iovieno"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21062666",
+      "title": "Lean 4 demostration",
+      "publication_date": "2026-06-30",
+      "creators": [
+        "Ortiz, Luis",
+        "Fontalba, Marc",
+        "Guasque, Ana",
+        "Balbastre, Patricia"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22970145",
+      "title": "Almost-Sure Radial Laws for Nested Random Polynomials and Erdős Problem #522",
+      "publication_date": "2026-09-25",
+      "creators": [
+        "Kawada, Sebastien"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17079867",
+      "title": "An introduction to Lean 4",
+      "publication_date": "2025-09-08",
+      "creators": [
+        "Cosme Llópez, Enric",
+        "Gong, Lü"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21074395",
+      "title": "Consistent Histories in Lean 4",
+      "publication_date": "2026-07-15",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.20755695",
+      "title": "Lean 4 Mechanization of CV-Rules",
+      "publication_date": "2026-06-24",
+      "creators": [
+        "Hoshino, Takashi"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17611735",
+      "title": "Heterogeneous Broadcast in Lean 4",
+      "publication_date": "2025-11-14",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24368904",
+      "title": "Generalized Confluence in Lean 4",
+      "publication_date": "2026-11-19",
+      "creators": [
+        "Özdemir, Zafer"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24000482",
+      "title": "Tusnády's problem in Lean 4",
+      "publication_date": "2026-11-06",
+      "creators": [
+        "Wengiel, Nicola"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24260444",
+      "title": "Minimum inter-event time for ordinal (Kendall τ_b) event triggers: proofs, counterexamples and an open conjecture",
+      "publication_date": "2026-11-15",
+      "creators": [
+        "Padilla-Villanueva, Johel"
+      ]
+    },
+    {
+      "query": "\"min-wise independent\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.23553054",
+      "title": "白河时空",
+      "publication_date": "2026-10-22",
+      "creators": [
+        "Li, Peng"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    },
+    {
+      "query": "mo-110769",
+      "doi": "10.5281/zenodo.6569097",
+      "title": "NOCHIZIQLI ELEMENTLАR АSOSIDАGI KONTАKTSIZ KOMMUTАTSIYALOVCHI BOSHQАRUV  ZАNJIRLАRINING TАDQIQ QILISH",
+      "publication_date": "2022-05-21",
+      "creators": [
+        "Xaydarov Shoxboz Ochil o'g'li",
+        "To'xtamishev Muzaffar Rustamjon o'g'li"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"min-wise independent\" AND all:\"permutations\"",
+      "id": "http://arxiv.org/abs/1512.07911v1",
+      "title": "Geometric representation of 3-restricted min-wise independent sets of permutations",
+      "published": "2015-12-24",
+      "authors": [
+        "Victor Bargachev"
+      ]
+    },
+    {
+      "query": "all:\"min-wise independent\" AND all:\"permutations\"",
+      "id": "http://arxiv.org/abs/1708.04799v1",
+      "title": "Efficient Compression Technique for Sparse Sets",
+      "published": "2017-08-16",
+      "authors": [
+        "Rameshwar Pratap",
+        "Ishan Sohony",
+        "Raghav Kulkarni"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Consistent Hashing with Bounded Loads",
+      "year": 2016,
+      "doi": "https://doi.org/10.48550/arxiv.1608.01350",
+      "authors": [
+        "Vahab Mirrokni",
+        "Mikkel Thorup",
+        "Morteza Zadimoghaddam"
+      ]
+    },
+    {
+      "title": "Discrete Graph Hashing",
+      "year": 2014,
+      "doi": null,
+      "authors": [
+        "Wei Liu",
+        "Cun Mu",
+        "Sanjiv Kumar",
+        "Shih‐Fu Chang"
+      ]
+    },
+    {
+      "title": "More Analysis of Double Hashing for Balanced Allocations",
+      "year": 2015,
+      "doi": "https://doi.org/10.1137/1.9781611974324.1",
+      "authors": [
+        "Michael Mitzenmacher"
+      ]
+    },
+    {
+      "title": "Hashing for Similarity Search: A Survey",
+      "year": 2014,
+      "doi": "https://doi.org/10.48550/arxiv.1408.2927",
+      "authors": [
+        "Jingdong Wang",
+        "Heng Tao Shen",
+        "Jingkuan Song",
+        "Jianqiu Ji"
+      ]
+    },
+    {
+      "title": "Deep Hashing with Hash-Consistent Large Margin Proxy Embeddings",
+      "year": 2020,
+      "doi": "https://doi.org/10.1007/s11263-020-01362-7",
+      "authors": [
+        "Pedro M. Morgado",
+        "Yunsheng Li",
+        "José Costa Pereira",
+        "Mohammad Javad Saberian",
+        "Nuno M. Vasconcelos"
+      ]
+    },
+    {
+      "title": "Learning to Hash for Indexing Big Data—A Survey",
+      "year": 2015,
+      "doi": "https://doi.org/10.1109/jproc.2015.2487976",
+      "authors": [
+        "Jun Wang",
+        "Wei Liu",
+        "Sanjiv Kumar",
+        "Shih‐Fu Chang"
+      ]
+    },
+    {
+      "title": "Query Independent Weighted Minwise Hashing",
+      "year": 2026,
+      "doi": "https://doi.org/10.65091/icicset.v3i1.71",
+      "authors": [
+        "Dinesh Maharjan"
+      ]
+    },
+    {
+      "title": "Iceberg Hashing: Optimizing Many Hash-Table Criteria at Once",
+      "year": 2023,
+      "doi": "https://doi.org/10.1145/3625817",
+      "authors": [
+        "Michael A. Bender",
+        "Alex Conway",
+        "Martín Farach-Colton",
+        "William Kuszmaul",
+        "Guido Tagliavini"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "unipotent-restriction-direct-summands",
+  "zenodo_record_id": 24771425,
+  "doi": "10.5281/zenodo.24771425",
+  "doi_url": "https://doi.org/10.5281/zenodo.24771425",
+  "conceptdoi": "10.5281/zenodo.24771424",
+  "conceptdoi_url": "https://doi.org/10.5281/zenodo.24771424",
+  "record_html": "https://zenodo.org/record/24771425",
+  "publication_date": "2026-12-03",
+  "version": "1.0.0",
+  "title": "A Formally Verified Disproof of the Direct Summand Conjecture for Restrictions to Maximal Unipotent Lie Subalgebras",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "files": [
+    "prior_art_report.json",
+    "verification_report.json",
+    "mo-443843.lean",
+    "unipotent-restriction-direct-summands-v1.0.0.pdf",
+    "review_harness_report.json"
+  ]
+}

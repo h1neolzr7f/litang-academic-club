@@ -1,0 +1,69 @@
+{
+  "title": "A Formally Verified Proof that the Metric Dimension of the Hamming Graph H(4,6) is 10",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We prove that the exact metric dimension of the four-dimensional senary Hamming graph H(4,6) = K_6^{\\square 4} is 10, settling MathOverflow Question 514640.</p><p><strong>Upper bound:</strong> An explicit 10-word resolving set W_10 (an inclusion-minimal distance-3 code in H(4,6)) certified injective on all 1,296 vertices via a kernel-verified depth-11 balanced binary search tree.</p><p><strong>Lower bound:</strong> Base-5 fiber linearization and a special-fiber acyclicity theorem (the bipartite graph between coordinates and empty/singleton fibers must be a forest) collapse the 6^36 search space modulo S_4 x S_9 to exactly 275 canonical profiles, refuted by a 7,066-token row-symmetry-reduced MRV certificate.</p><p><strong>Verification:</strong> Complete 3,720-line Lean 4.33.1 + Mathlib proof checked strictly inside the Lean kernel (zero sorry, zero native_decide, standard axioms propext/Classical.choice/Quot.sound) with an independent Python verifier replaying all 839,160 vertex pairs and all 275 refutation trees in 0.20 s.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "metric dimension",
+    "Hamming graph",
+    "H(4,6)",
+    "resolving set",
+    "combinatorics",
+    "Lean 4",
+    "formal verification",
+    "certified computation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/hamming-h46-metric-dimension",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/514640",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Statement formalized in Lean 4 by @joce as OMA.S_mo_514640.main in lefttosolve2/open-math-agents (PR #124876). Proof SHA-256: aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee."
+}

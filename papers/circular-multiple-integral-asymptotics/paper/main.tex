@@ -1,0 +1,754 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{2.5pt}\setlength{\belowdisplayshortskip}{2.5pt}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{microtype}
+\linespread{0.96}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\err}{\operatorname{err}_1}
+\newcommand{\pmass}{\operatorname{pairMass}}
+\newcommand{\cross}{\operatorname{cross}}
+\newcommand{\prev}{\operatorname{prev}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Joint Asymptotics of an Alternating Circular\\ Multiple Integral: A Formally Verified\\ Lean~4 Proof}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics}{\code{github.com/h1neolzr7f/circular-multiple-integral-asymptotics}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified Lean~4 proof of the joint asymptotic formula for the alternating circular multiple integral posed in MathOverflow Question~173212. For every even integer $m = 2r \ge 4$ and positive integration limits $t = (t_0, \dots, t_{m-1}) \in (0,\infty)^m$, define
+\[
+  f_m(a,b;t) = \int_0^{t_0} \cdots \int_0^{t_{m-1}} \prod_{j=0}^{m-1} \bigl|x_j - x_{(j-1)\bmod m}\bigr|^{e_j}\,dx,
+\]
+where $e_j = a$ for even $j$ and $e_j = b$ for odd $j$. We prove that as $(a, b) \to (0, -1)$ jointly within the half-plane $b > -1$,
+\[
+  (b + 1)^{m/2} f_m(a,b;t) \longrightarrow C(t) := \prod_{k=0}^{r-1} \bigl(t_{2k+1} + t_{2k} - |t_{2k+1} - t_{2k}|\bigr) = 2^r \prod_{k=0}^{r-1} \min(t_{2k}, t_{2k+1}).
+\]
+Because $|x - y|^b$ admits no fixed integrable dominating envelope as $b \to -1^+$, the Dominated Convergence Theorem cannot be applied directly. Instead, setting $\eps = b + 1 > 0$, we absorb the $r$ singular $b$-factors into a product of $r$ finite pair measures $\mu_k$ on $[0, t_{2k}] \times [0, t_{2k+1}]$ with density $\eps |y - x|^{\eps - 1}$. Each $\mu_k$ has closed-form total mass $\pmass(t_{2k}, t_{2k+1}, \eps) \to 2\min(t_{2k}, t_{2k+1})$ and $\eps$-uniform one-dimensional marginals bounded by $2L$ times Lebesgue measure ($L = \max(1, \max_i t_i)$). Combining an elementary product-deviation inequality $|\prod_{k=0}^{r-1} u_k - 1| \le \sum_{k=0}^{r-1} |u_k^r - 1|$ with two-coordinate product-measure marginalization (using $r \ge 2$ so each $a$-edge joins two distinct pair measures) yields an explicit, $\eps$-uniform non-asymptotic error bound valid for all $-1 < b \le 0$ and $|ra| \le 1/2$, simultaneously establishing integrability and closing the joint limit by a two-dimensional filter squeeze. The complete proof ($1{,}109$ lines, $65{,}273$ bytes, $30$ lemmas/theorems, $7$ definitions) is kernel-verified in Lean~4 (\code{v4.33.1}, Mathlib) with zero \code{sorry}, zero \code{admit}, zero \code{axiom}, zero \code{native_decide}, and zero \code{decide}, and independently validated in pure-stdlib Python via exact cell-averaged Galerkin operator-trace discretization across $m \in \{4,6,8\}$ ($64$ joint-limit evaluations, $20$ exact $a=0$ checks, and $5{,}000$ algebraic trials).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Asymptotic analysis; Circular multiple integral; Singular integral kernels; Product measures; Harmonic analysis; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 41A60 (Primary); 28A35, 42B20, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Multiple integrals whose integrands are cyclic products of singular power-law kernels $|x_j - x_{j-1}|^{\alpha_j}$ arise naturally in harmonic analysis, mathematical physics, fractional potential theory, and correlation-function asymptotics~\cite{gelfand1964generalized,lieb2001analysis,grafakos2014classical}. As an exponent $\alpha_j$ approaches the critical integrability threshold $-1$ from above, the normalized kernel $\frac{1}{2}(\alpha_j + 1)|x - y|^{\alpha_j}$ behaves distributionally as an approximate identity concentrating along the diagonal $x = y$~\cite{gelfand1964generalized}. When multiple such singularities interact in a closed cycle alongside secondary exponents that simultaneously vary---and may even become weakly singular themselves---rigorous justification of the joint asymptotic regime requires careful control of cross-variable couplings without destroying uniform integrability.
+
+In MathOverflow Question~173212~\cite{mo173212} (\emph{Asymptotic analysis involving a circular multiple integral}), Sudharsan Rajendiran posed the following problem. Fix an even integer $m = 2r \ge 4$ and positive upper limits $t_0, t_1, \dots, t_{m-1} > 0$ (indexed $0$-based to match the formalization; in $1$-based indexing these correspond to $t_1, \dots, t_m > 0$). Consider the circular multiple integral over the box $B(t) := \prod_{i=0}^{m-1} [0, t_i] \subset \R^m$:
+\begin{equation}
+\label{eq:f-def}
+  f_m(a, b; t) := \int_{B(t)} \prod_{j=0}^{m-1} \bigl|x_j - x_{(j-1)\bmod m}\bigr|^{e_j}\,dx,
+  \qquad
+  e_j := \begin{cases} a & \text{if } j \text{ is even,} \\ b & \text{if } j \text{ is odd.} \end{cases}
+\end{equation}
+Explicitly, writing $x_0, x_1, \dots, x_{2r-1}$, the integrand alternates between $a$-factors and $b$-factors around the $2r$-cycle:
+\[
+  |x_0 - x_{2r-1}|^a |x_1 - x_0|^b |x_2 - x_1|^a |x_3 - x_2|^b \cdots |x_{2r-2} - x_{2r-3}|^a |x_{2r-1} - x_{2r-2}|^b.
+\]
+When $a = 0$, the even-index edges vanish and the $2r$-fold integral factorizes immediately into $r$ independent two-dimensional integrals over $[0, t_{2k}] \times [0, t_{2k+1}]$. For each pair $(A, B) = (t_{2k}, t_{2k+1})$ and $b > -1$, elementary integration yields the exact closed-form identity
+\begin{equation}
+\label{eq:a0-exact}
+  \int_0^A \int_0^B |y - x|^b\,dy\,dx
+  = \frac{A^{b+2} + B^{b+2} - |B - A|^{b+2}}{(b + 1)(b + 2)}.
+\end{equation}
+Multiplying by $(b + 1)$ and letting $b \to -1^+$ yields $A + B - |B - A| = 2\min(A, B)$. This exact $a = 0$ computation led Rajendiran to conjecture that in the \emph{joint} two-variable limit $(a, b) \to (0, -1)$ with $b > -1$,
+\[
+  f_m(a, b; t) \sim (b + 1)^{-m/2} \prod_{k=0}^{m/2 - 1} \bigl(t_{2k+1} + t_{2k} - |t_{2k+1} - t_{2k}|\bigr).
+\]
+As noted in~\cite{mo173212}, the obstruction to a naive proof is that the Dominated Convergence Theorem~\cite{folland1999real,stein2005real} fails directly: as $b \to -1^+$, the singular factor $|x_{2k+1} - x_{2k}|^b$ blows up non-integrably along the diagonal $x_{2k+1} = x_{2k}$, while the joint limit permits $a$ to approach $0$ from \emph{either} side (including $a < 0$, where the cross-factors $|x_{2k} - x_{2k-1}|^a$ are also unbounded near their own diagonals) and along arbitrary non-tangential or tangential paths in the half-plane $\{b > -1\}$.
+
+This problem was formalized as a Lean~4 benchmark target by \code{@AndrewG179} as \code{OMA.S_mo_173212.main} in \code{lefttosolve2/open-math-agents}, with our self-contained proof submitted as PR~\#185711. Below we state the main formal theorem together with the stronger quantitative estimate proved inside its body.
+
+\begin{theorem}[Main Asymptotic Theorem, \code{OMA.solution}]
+\label{thm:main}
+For every even integer $m \ge 4$ and every tuple $t : \mathrm{Fin}\,m \to \R$ satisfying $t_i > 0$ for all $i$, let $f_m(a, b; t)$ be the Lebesgue integral~\eqref{eq:f-def} and define
+\[
+  C(t) := \prod_{k=0}^{m/2 - 1} \bigl(t_{2k+1} + t_{2k} - |t_{2k+1} - t_{2k}|\bigr)
+  = 2^{m/2} \prod_{k=0}^{m/2 - 1} \min(t_{2k}, t_{2k+1}) > 0.
+\]
+Then, along the punctured-half-plane neighborhood filter $\mathcal{N}_{\{(a,b) \in \R^2 : b > -1\}}(0, -1)$,
+\[
+  \lim_{\substack{(a,b) \to (0,-1) \\ b > -1}} (b + 1)^{m/2} f_m(a, b; t) = C(t).
+\]
+\end{theorem}
+
+In fact, our proof establishes a stronger, completely explicit non-asymptotic inequality that isolates the $a$-perturbation uniformly in $b \in (-1, 0]$. Writing $m = 2r$ ($r \ge 2$), $s_k = t_{2k}$, $u_k = t_{2k+1}$, $L = \max(1, \max_{0 \le i < 2r} t_i) \ge 1$, and defining for $\eps > 0$ and $c > -1$:
+\begin{align}
+  \pmass(A, B, \eps) &:= \frac{A^{\eps+1} + B^{\eps+1} - |B - A|^{\eps+1}}{\eps + 1}, \label{eq:pmass-def} \\
+  \err(L, c) &:= \frac{|c|}{c + 1} + \left|\frac{L^{c+1} - 1}{c + 1} - (L - 1)\right|, \label{eq:err1-def}
+\end{align}
+we prove the following uniform quantitative estimate.
+
+\begin{theorem}[Uniform Non-Asymptotic Error Bound, inside \code{main_two_mul}]
+\label{thm:quant}
+For every $r \ge 2$, $t : \mathrm{Fin}(2r) \to (0,\infty)$, and every $(a, b) \in \R^2$ satisfying $-1 < b \le 0$ and $|ra| \le 1/2$, the integrand in~\eqref{eq:f-def} is Lebesgue integrable on $B(t)$ and satisfies
+\begin{equation}
+\label{eq:quant-bound}
+  \left|(b + 1)^r f_{2r}(a, b; t) - \prod_{k=0}^{r-1} \pmass(s_k, u_k, b + 1)\right|
+  \le r \cdot 2^{r+1} L^{2r-1}\,\err(L, r a).
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Structural Necessity of $m \ge 4$]
+The condition $r \ge 2$ (i.e.\ $m \ge 4$) is not an artifact of the proof. When $m = 2$ ($r = 1$), both edges of the $2$-cycle connect the \emph{same} pair $(x_0, x_1)$, so the integrand collapses to $|x_1 - x_0|^{a+b}$ and $(b + 1) f_2(a, b; t) = \frac{b+1}{a+b+1}\,\pmass(t_0, t_1, a + b + 1)$. Along the path $a = \lambda(b + 1)$ with $\lambda > -1$, this ratio converges to $\frac{1}{1+\lambda} C(t)$, so the joint limit as $(a, b) \to (0, -1)$ \emph{does not exist} when $m = 2$! For $m = 2r \ge 4$, by contrast, every $a$-edge joins two \emph{distinct} $b$-pairs ($k \neq (k-1) \bmod r$), decoupling the two singularities and restoring a unique path-independent joint limit.
+\end{remark}
+
+\paragraph{Proof Architecture and Formalization Contributions.}
+Informal analysis of singular limits often appeals to weak convergence of measures, distributional residues, or generalized Young/Brascamp--Lieb inequalities, all of which carry substantial formalization overhead in a proof assistant such as Lean~4~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020}. Inspired by the perturbation perspective noted on MathOverflow~\cite{mo173212}, our formal proof achieves a completely elementary, self-contained, and constructive measure-theoretic argument in four stages:
+\begin{enumerate}
+  \item \textbf{Measure-preserving pairing and exact pair masses (Section~\ref{sec:pairing}):} Reindexing $\R^{2r} \cong (\R^2)^r$ absorbs the rescaled singular kernels $\eps |x_{2k+1} - x_{2k}|^{\eps - 1}$ ($\eps = b + 1$) into a product of $r$ finite Borel measures $\mu = \bigotimes_{k=0}^{r-1} \mu_k$ whose total mass is $\prod_{k=0}^{r-1} \pmass(s_k, u_k, \eps)$ identically.
+  \item \textbf{$\eps$-uniform marginal domination and explicit deviation bounds (Section~\ref{sec:marginals}):} Exact 1D slice integration shows that every slice of $\mu_k$ has mass $\le 2L$ uniformly for $\eps \in (0, 1]$, dominating both 1D marginals of $\mu_k$ by $2L \cdot \mathrm{Leb}$. Independently of $\eps$, exact integration over $[0,1] \cup [1,L]$ bounds $\iint_{[0,L]^2} ||x-y|^c - 1|\,dy\,dx \le 2L\,\err(L, c)$.
+  \item \textbf{Algebraic product-deviation decoupling (Section~\ref{sec:limit}):} The elementary inequality $|\prod_{k=0}^{r-1} u_k - 1| \le \sum_{k=0}^{r-1} |u_k^r - 1|$ replaces the global $r$-fold cross-product perturbation $|\cross_a(z) - 1|$ by a sum of $r$ two-pair terms depending only on $(z_k, z_{\prev(k)})$. Marginalizing the $r - 2$ spectators via Tonelli's theorem produces Theorem~\ref{thm:quant} and automatic integrability of $\cross_a$.
+  \item \textbf{Joint 2D filter squeeze (Section~\ref{sec:limit}):} Combining~\eqref{eq:quant-bound} with the triangle inequality separates the joint 2D limit into $\err(L, ra) \to 0$ (as $a \to 0$) and $\prod_k \pmass(s_k, u_k, b+1) \to C(t)$ (as $b \to -1^+$), yielding Theorem~\ref{thm:main} as well as an $O(|a| + (b+1))$ convergence rate.
+\end{enumerate}
+
+\section{Alternating Cycle Decomposition and Exact Pair Measures}
+\label{sec:pairing}
+
+Fix an integer $r \ge 2$, set $m = 2r$, and let $t : \mathrm{Fin}(2r) \to (0,\infty)$. Write the even and odd box limits as
+\[
+  s_k := t_{2k} > 0, \qquad u_k := t_{2k+1} > 0 \qquad (k \in \mathrm{Fin}\,r),
+\]
+and define the cyclic predecessor map $\prev : \mathrm{Fin}\,r \to \mathrm{Fin}\,r$ by $\prev(k) := (k + r - 1) \bmod r$ (\code{prevFin}).
+
+\begin{lemma}[Distinctness of Cyclic Predecessors, \code{prevFin_ne}]
+\label{lem:prev-ne}
+Because $r \ge 2$, every $k \in \mathrm{Fin}\,r$ satisfies $k \neq \prev(k)$.
+\end{lemma}
+
+\begin{proof}
+If $k = 0$, then $\prev(0) = r - 1 \neq 0$ since $r \ge 2$; if $k \ge 1$, then $\prev(k) = k - 1 < k$.
+\end{proof}
+
+To separate the $b$-edges from the $a$-edges cleanly at the measure-theoretic level, we construct the index bijection $\mathrm{finPairEquiv}_r : \mathrm{Fin}\,r \oplus \mathrm{Fin}\,r \xrightarrow{\sim} \mathrm{Fin}(2r)$ sending $\mathrm{inl}\,k \mapsto 2k$ and $\mathrm{inr}\,k \mapsto 2k + 1$ (\code{finPairEquiv}), and lift it to a measurable equivalence
+\[
+  \Phi_r : (\mathrm{Fin}\,r \to \R \times \R) \xrightarrow{\;\sim_m\;} (\mathrm{Fin}(2r) \to \R),
+  \qquad
+  (\Phi_r z)_{2k} = (z_k)_1,\quad (\Phi_r z)_{2k+1} = (z_k)_2
+\]
+(\code{pairMeasEquiv}, \code{pairMeasEquiv_even}, and \code{pairMeasEquiv_odd}). By composing Mathlib's volume-preserving equivalences for product-arrow rearrangement, sum-pi splitting, and coordinate reindexing, we see that $\Phi_r$ preserves Lebesgue measure (\code{volume_preserving_pairMeasEquiv}).
+
+Under $\Phi_r$, the integration box $B(t) = \prod_{i=0}^{2r-1} [0, t_i]$ pulls back to $\prod_{k=0}^{r-1} ([0, s_k] \times [0, u_k])$, and splitting the cyclic product by parity (\code{prod_range_two_mul}) factors the integrand as
+\begin{equation}
+\label{eq:integrand-split}
+  \mathrm{integrand}_{2r}(a, b, \Phi_r z)
+  = \cross_a(z) \cdot \prod_{k=0}^{r-1} \bigl|(z_k)_2 - (z_k)_1\bigr|^b,
+\end{equation}
+where the $a$-exponent \emph{cross-factor} is
+\[
+  \cross_a(z) := \prod_{k=0}^{r-1} \bigl|(z_k)_1 - (z_{\prev(k)})_2\bigr|^a.
+\]
+
+Now set $\eps := b + 1 > 0$, so $b = \eps - 1$. For any $A, B \ge 0$ and $\eps > 0$, define the nonnegative measurable \emph{pair density} $\rho_{A,B,\eps} : \R^2 \to [0, \infty]$ and associated \emph{pair measure} $\mu_{A,B,\eps}$ on $\R^2$ (\code{pairDensity}, \code{measurable_pairDensity}, \code{pairMeasure}):
+\[
+  \rho_{A,B,\eps}(x, y) := \mathbf{1}_{[0,A] \times [0,B]}(x, y)\,\eps\,|y - x|^{\eps - 1},
+  \qquad
+  d\mu_{A,B,\eps}(x, y) := \rho_{A,B,\eps}(x, y)\,dx\,dy.
+\]
+
+\begin{lemma}[Exact 1D Singular Slice Integrals]
+\label{lem:slice-exact}
+Let $\eps > 0$ and $x, B \ge 0$. Then $y \mapsto \eps |y - x|^{\eps - 1}$ is Lebesgue integrable on $[0, B]$ (\code{integrableOn_pair_slice}), and (\code{integral_pair_slice_le}, \code{integral_pair_slice_gt}):
+\begin{equation}
+\label{eq:slice-exact}
+  \int_0^B \eps |y - x|^{\eps - 1}\,dy =
+  \begin{cases}
+    x^\eps + (B - x)^\eps & \text{if } 0 \le x \le B, \\
+    x^\eps - (x - B)^\eps & \text{if } x \ge B.
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\eps - 1 > -1$, the power function $u \mapsto u^{\eps - 1}$ is interval-integrable on $[0, c]$ with $\int_0^c u^{\eps - 1}\,du = c^\eps/\eps$ (\code{integral_rpow_zero_to}). If $x \le B$, splitting $[0, B] = [0, x] \cup [x, B]$ and substituting $u = x - y$ on $[0, x]$ and $u = y - x$ on $[x, B]$ gives $\int_0^x \eps u^{\eps-1}\,du + \int_0^{B-x} \eps u^{\eps-1}\,du = x^\eps + (B - x)^\eps$. If $x \ge B$, then $|y - x| = x - y$ throughout $[0, B]$, so substituting $u = x - y$ yields $\int_{x-B}^x \eps u^{\eps - 1}\,du = x^\eps - (x - B)^\eps$.
+\end{proof}
+
+\begin{proposition}[Exact Total Pair Mass, \code{pairMeasure_univ}, \code{pairMeasure_isFinite}]
+\label{prop:pair-mass}
+For all $\eps > 0$ and $A, B \ge 0$, the pair measure $\mu_{A,B,\eps}$ is a finite Borel measure on $\R^2$ with exact total mass
+\begin{equation}
+\label{eq:pair-mass}
+  \mu_{A,B,\eps}(\R^2) = \pmass(A, B, \eps) = \frac{A^{\eps + 1} + B^{\eps + 1} - |B - A|^{\eps + 1}}{\eps + 1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Tonelli's theorem and symmetry of $(x, y) \mapsto |y - x|^{\eps - 1}$, we may assume $A \le B$ (\code{pairMeasure_univ_of_le}). For each $x \in [0, A]$, Lemma~\ref{lem:slice-exact} evaluates the inner $y$-integral over $[0, B]$ as $x^\eps + (B - x)^\eps$. Integrating this nonnegative function over $x \in [0, A]$ gives
+\[
+  \int_0^A \bigl(x^\eps + (B - x)^\eps\bigr)\,dx
+  = \frac{A^{\eps + 1}}{\eps + 1} + \frac{B^{\eps + 1} - (B - A)^{\eps + 1}}{\eps + 1}
+  = \pmass(A, B, \eps),
+\]
+using $|B - A| = B - A$. In particular $\mu_{A,B,\eps}(\R^2) < \infty$, so $\mu_{A,B,\eps}$ is finite.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Left panel: Alternating 6-cycle (m=6, r=3)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries\footnotesize] at (0, 2.55) {(a) Alternating $2r$-cycle ($m = 6$, $r = 3$)};
+    \def\Rcyc{1.62}
+    % 6 vertices placed so pairs (0,1), (2,3), (4,5) sit neatly grouped
+    \coordinate (x0) at (110:\Rcyc);
+    \coordinate (x1) at (70:\Rcyc);
+    \coordinate (x2) at (-10:\Rcyc);
+    \coordinate (x3) at (-50:\Rcyc);
+    \coordinate (x4) at (-130:\Rcyc);
+    \coordinate (x5) at (-170:\Rcyc);
+
+    % Shaded pair-measure ovals
+    \draw[fill=teal!12, draw=teal!65!black, rounded corners=12pt, line width=0.8pt]
+      ($(x0)+(-0.38,0.28)$) rectangle ($(x1)+(0.38,-0.28)$);
+    \node[teal!60!black, font=\scriptsize\bfseries] at (0, 2.08) {$\mu_0$ on $[0,s_0]\times[0,u_0]$};
+
+    \begin{scope}[rotate=-120]
+      \draw[fill=teal!12, draw=teal!65!black, rounded corners=12pt, line width=0.8pt]
+        ($(110:\Rcyc)+(-0.38,0.28)$) rectangle ($(70:\Rcyc)+(0.38,-0.28)$);
+    \end{scope}
+    \node[teal!60!black, font=\scriptsize\bfseries] at (2.25, -1.05) {$\mu_1$};
+
+    \begin{scope}[rotate=120]
+      \draw[fill=teal!12, draw=teal!65!black, rounded corners=12pt, line width=0.8pt]
+        ($(110:\Rcyc)+(-0.38,0.28)$) rectangle ($(70:\Rcyc)+(0.38,-0.28)$);
+    \end{scope}
+    \node[teal!60!black, font=\scriptsize\bfseries] at (-2.25, -1.05) {$\mu_2$};
+
+    % b-edges (thick teal)
+    \draw[line width=2.0pt, teal!75!black] (x0) -- (x1);
+    \node[teal!70!black, font=\tiny] at (0, 1.08) {$|x_1{-}x_0|^b$};
+    \draw[line width=2.0pt, teal!75!black] (x2) -- (x3);
+    \node[teal!70!black, font=\tiny] at (0.58, -0.34) {$|x_3{-}x_2|^b$};
+    \draw[line width=2.0pt, teal!75!black] (x4) -- (x5);
+    \node[teal!70!black, font=\tiny] at (-0.58, -0.34) {$|x_5{-}x_4|^b$};
+
+    % a-edges (dashed crimson)
+    \draw[line width=1.2pt, dashed, red!70!black] (x1) -- node[above right, font=\scriptsize, inner sep=1.5pt] {$|x_2{-}x_1|^a$} (x2);
+    \draw[line width=1.2pt, dashed, red!70!black] (x3) -- node[below, font=\scriptsize, inner sep=2.5pt] {$|x_4{-}x_3|^a$} (x4);
+    \draw[line width=1.2pt, dashed, red!70!black] (x5) -- node[above left, font=\scriptsize, inner sep=1.5pt] {$|x_0{-}x_5|^a$} (x0);
+
+    % Nodes
+    \foreach \p/\lbl in {x0/$x_0$, x1/$x_1$, x2/$x_2$, x3/$x_3$, x4/$x_4$, x5/$x_5$} {
+      \fill[white] (\p) circle (6.5pt);
+      \draw[thick, black!80] (\p) circle (6.5pt);
+      \node[font=\scriptsize] at (\p) {\lbl};
+    }
+
+    % Clean non-overlapping legend under left panel
+    \draw[line width=2.0pt, teal!75!black] (-2.45, -2.18) -- (-2.00, -2.18);
+    \node[anchor=west, font=\scriptsize] at (-1.94, -2.18) {Pair ($b = \eps - 1$)};
+    \draw[line width=1.2pt, dashed, red!70!black] (0.35, -2.18) -- (0.80, -2.18);
+    \node[anchor=west, font=\scriptsize] at (0.86, -2.18) {Cross ($a$)};
+  \end{scope}
+
+  % Right panel: Single pair measure geometry on [0, s_k] x [0, u_k]
+  \begin{scope}[shift={(6.3, -1.60)}]
+    \node[font=\bfseries\footnotesize] at (1.90, 4.15) {(b) Pair measure $\mu_k$ on $[0, s_k] \times [0, u_k]$};
+    % Axes
+    \draw[->, thick] (0,0) -- (3.15, 0) node[right, font=\scriptsize] {$x = (z_k)_1$};
+    \draw[->, thick] (0,0) -- (0, 3.30) node[above, font=\scriptsize] {$y = (z_k)_2$};
+    % Rectangle [0, s_k] x [0, u_k] with s_k = 2.0, u_k = 2.75
+    \fill[teal!8] (0,0) rectangle (2.0, 2.75);
+    % Diagonal concentration band around y = x for x in [0, 2.0]
+    \fill[teal!28] (0,0) -- (0, 0.25) -- (2.0, 2.25) -- (2.0, 1.75) -- (0.25, 0) -- cycle;
+    \draw[line width=1.6pt, teal!75!black] (0,0) -- (2.0, 2.0);
+    \draw[thick, black!75] (0,0) rectangle (2.0, 2.75);
+
+    % Vertical slice at fixed x
+    \draw[line width=1.1pt, red!75!black, densely dotted] (1.15, 0) -- (1.15, 2.75);
+    \fill[red!75!black] (1.15, 1.15) circle (1.8pt);
+    \node[below, font=\scriptsize, red!75!black] at (1.15, -0.02) {$x$};
+
+    % Ticks
+    \draw (2.0, 0.06) -- (2.0, -0.06) node[below, font=\scriptsize] {$s_k$};
+    \draw (0.06, 2.0) -- (-0.06, 2.0) node[left, font=\scriptsize] {$s_k$};
+    \draw (0.06, 2.75) -- (-0.06, 2.75) node[left, font=\scriptsize] {$u_k$};
+    \node[below left, font=\scriptsize] at (0,0) {$0$};
+
+    % Annotations
+    \draw[->, teal!70!black] (2.48, 1.35) -- (1.72, 1.72);
+    \node[anchor=west, font=\scriptsize, align=left, teal!60!black] at (2.50, 1.28) {Concentrates\\on $y = x$,\\mass $\to 2s_k$};
+
+    \draw[->, red!75!black] (2.48, 2.55) -- (1.22, 2.45);
+    \node[anchor=west, font=\scriptsize, align=left, red!70!black] at (2.50, 2.55) {1D slice\\$\le 2L$ (unif.\\in $\eps \in (0,1]$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric and combinatorial architecture of the formal proof. (a)~The alternating $2r$-cycle ($r \ge 2$) partitions into $r$ disjoint singular $b$-pairs ($\mu_0, \dots, \mu_{r-1}$) linked cyclically by $a$-exponent cross-edges; because $r \ge 2$, every cross-edge connects two \emph{distinct} pair measures ($k \neq \prev(k)$). (b)~As $\eps = b + 1 \to 0^+$, each pair measure $\mu_k$ concentrates along the diagonal segment $\{y = x\} \cap [0, \min(s_k, u_k)]^2$ with limiting mass $2\min(s_k, u_k) = s_k + u_k - |u_k - s_k|$, while every vertical or horizontal slice stays bounded by $2L$ uniformly in $\eps \in (0, 1]$.}
+\label{fig:bipartite-pairing}
+\end{figure}
+
+Defining the product measure $\mu := \bigotimes_{k=0}^{r-1} \mu_k$ on $\mathrm{Fin}\,r \to \R \times \R$, where $\mu_k := \mu_{s_k, u_k, \eps}$, we obtain two foundational identities (\code{measure_pi_withDensity}, \code{pairMeasure_univ}):
+\begin{align}
+  \mu(\mathrm{univ}) &= \prod_{k=0}^{r-1} \pmass(s_k, u_k, \eps), \label{eq:mu-univ} \\
+  \eps^r f_{2r}(a, b; t) &= \int \cross_a(z)\,d\mu(z). \label{eq:f-as-mu}
+\end{align}
+Identity~\eqref{eq:f-as-mu} is proved by pulling the Lebesgue integral over $B(t)$ back along $\Phi_r$, invoking \code{measure_pi_withDensity} to identify $\mu$ with the density $\prod_k \rho_{s_k, u_k, \eps}(z_k)$ against Lebesgue volume, and matching~\eqref{eq:integrand-split} pointwise on the box $\prod_k ([0, s_k] \times [0, u_k])$. Notice that this identity already explains the entire asymptotic problem in one line: $\eps^r f_{2r}(a, b; t)$ is the integral of the perturbation $\cross_a(z)$ against a finite product measure $\mu$ whose total mass~\eqref{eq:mu-univ} already converges to $C(t)$!
+
+\section{\texorpdfstring{$\varepsilon$}{eps}-Uniform Marginal Domination and Deviation Integrals}
+\label{sec:marginals}
+
+To show that $\int (\cross_a(z) - 1)\,d\mu(z)$ vanishes uniformly in $\eps \in (0, 1]$ as $a \to 0$, we need bounds on the marginals of $\mu_k$ that \emph{do not depend on $\eps$}. Set $L := \max\bigl(1, \max_{0 \le i < 2r} t_i\bigr) \ge 1$. Because $L \ge 1$ and $0 < \eps \le 1$, every $z \in [0, L]$ satisfies the elementary monotonicity estimate
+\[
+  z^\eps \le L^\eps \le L^1 = L.
+\]
+Combined with Lemma~\ref{lem:slice-exact}, this immediately gives the uniform slice bound.
+
+\begin{lemma}[$\eps$-Uniform Slice Bound, \code{lintegral_pair_slice_le}]
+\label{lem:slice-unif}
+Let $0 < \eps \le 1$, $L \ge 1$, and $0 \le x, B \le L$. Then
+\[
+  \int_0^B \eps |y - x|^{\eps - 1}\,dy \le 2L.
+\]
+\end{lemma}
+
+\begin{proof}
+If $x \le B$, then $0 \le x \le L$ and $0 \le B - x \le L$, so Lemma~\ref{lem:slice-exact} gives $x^\eps + (B - x)^\eps \le L + L = 2L$. If $x > B$, then Lemma~\ref{lem:slice-exact} gives $x^\eps - (x - B)^\eps \le x^\eps \le L \le 2L$.
+\end{proof}
+
+Integrating any nonnegative measurable test function $h : \R \to [0, \infty]$ against the first or second coordinate of $\mu_{A,B,\eps}$ now dominates both 1D marginals of $\mu_{A,B,\eps}$ by $2L$ times Lebesgue measure.
+
+\begin{proposition}[$\eps$-Uniform Marginal Domination, \code{pairMeasure_fst_le}, \code{pairMeasure_snd_le}, \code{pairMeasure_univ_le}]
+\label{prop:marginals}
+Let $0 < \eps \le 1$, $L \ge 1$, $0 \le A, B \le L$, and let $h : \R \to [0, \infty]$ be measurable. Then:
+\begin{align}
+  \int_{\R^2} h(p_1)\,d\mu_{A,B,\eps}(p) &\le 2L \int_0^A h(x)\,dx, \label{eq:marg-fst} \\
+  \int_{\R^2} h(p_2)\,d\mu_{A,B,\eps}(p) &\le 2L \int_0^B h(y)\,dy, \label{eq:marg-snd} \\
+  \mu_{A,B,\eps}(\R^2) &\le 2L^2. \label{eq:marg-univ}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By Tonelli's theorem and Lemma~\ref{lem:slice-unif},
+\[
+  \int_{\R^2} h(p_1)\,d\mu_{A,B,\eps}(p)
+  = \int_0^A h(x) \left(\int_0^B \eps |y - x|^{\eps - 1}\,dy\right) dx
+  \le 2L \int_0^A h(x)\,dx,
+\]
+proving~\eqref{eq:marg-fst}. Swapping coordinates $(x, y) \mapsto (y, x)$ shows $\int h(p_2)\,d\mu_{A,B,\eps} = \int h(p_1)\,d\mu_{B,A,\eps}$, yielding~\eqref{eq:marg-snd}. Taking $h \equiv 1$ in~\eqref{eq:marg-fst} gives $\mu_{A,B,\eps}(\R^2) \le 2L \cdot A \le 2L^2$.
+\end{proof}
+
+Next, we bound the $L^1$ deviation of the power kernel $|x - y|^c$ from $1$ on the square $[0, L]^2$ in completely explicit closed form, with zero dependence on $\eps$.
+
+\begin{lemma}[1D and 2D Power-Deviation Integrals]
+\label{lem:dev-box}
+Let $L \ge 1$ and $c > -1$. Recall $\err(L, c) = \frac{|c|}{c+1} + \left|\frac{L^{c+1} - 1}{c+1} - (L - 1)\right| \ge 0$ (\code{err1_nonneg}). Then (\code{lintegral_abs_rpow_sub_one_Icc}, \code{lintegral_abs_sub_rpow_sub_one_box}):
+\begin{align}
+  \int_0^L |u^c - 1|\,du &\le \err(L, c), \label{eq:dev-1d} \\
+  \int_0^L \int_0^L \bigl||x - y|^c - 1\bigr|\,dy\,dx &\le 2L\,\err(L, c). \label{eq:dev-2d}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:dev-1d}, split $[0, L] = [0, 1] \cup [1, L]$. On $(0, 1]$, the sign of $u^c - 1$ is constant: if $c \ge 0$ then $u^c \le 1$ and $\int_0^1 (1 - u^c)\,du = 1 - \frac{1}{c+1} = \frac{c}{c+1}$; if $-1 < c < 0$ then $u^c \ge 1$ and $\int_0^1 (u^c - 1)\,du = \frac{1}{c+1} - 1 = \frac{-c}{c+1}$. In both cases $\int_0^1 |u^c - 1|\,du = \frac{|c|}{c+1}$. Similarly, on $[1, L]$, $u^c - 1$ has constant sign matching the sign of $c$, giving
+\[
+  \int_1^L |u^c - 1|\,du = \left|\int_1^L (u^c - 1)\,du\right| = \left|\frac{L^{c+1} - 1}{c + 1} - (L - 1)\right|,
+\]
+so~\eqref{eq:dev-1d} holds (in fact with equality!). For~\eqref{eq:dev-2d}, fix $x \in [0, L]$ and cover $[0, L] \subseteq [0, x] \cup [x, L]$. Using the translation/reflection measure-preserving maps $y \mapsto x - y$ on $[0, x]$ (mapping onto $[0, x] \subseteq [0, L]$) and $y \mapsto y - x$ on $[x, L]$ (mapping onto $[0, L - x] \subseteq [0, L]$), each half-integral is bounded by $\int_0^L |u^c - 1|\,du \le \err(L, c)$. Hence every $x$-slice is at most $2\,\err(L, c)$, and integrating over $x \in [0, L]$ gives $2L\,\err(L, c)$.
+\end{proof}
+
+\section{Product-Deviation Decoupling and Joint Limit Proof}
+\label{sec:limit}
+
+The remaining obstacle is that $\cross_a(z) = \prod_{k=0}^{r-1} |(z_k)_1 - (z_{\prev(k)})_2|^a$ couples all $r$ pairs simultaneously in a single product. Rather than expanding $\prod_{k=0}^{r-1} (1 + h_k) - 1$ into $2^r - 1$ multilinear terms (which would require bounding arbitrary subgraphs of the $2r$-cycle), we decouple the product in a single elementary algebraic inequality that inflates each exponent by at most a factor of $r$.
+
+\begin{lemma}[Product-Deviation Inequality]
+\label{lem:alg-prod}
+For every integer $r \ge 1$ and reals $u_0, \dots, u_{r-1} \ge 0$, we have (\code{abs_prod_sub_one_le}):
+\begin{equation}
+\label{eq:alg-prod}
+  \left|\prod_{k=0}^{r-1} u_k - 1\right| \le \sum_{k=0}^{r-1} \bigl|u_k^r - 1\bigr|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We establish the lower and upper bounds separately.
+
+\emph{Lower bound.} First, an immediate induction on finite sets $S$ shows that whenever $0 \le v_i \le 1$ for all $i \in S$, one has $1 - \prod_{i \in S} v_i \le \sum_{i \in S} (1 - v_i)$ (\code{one_sub_prod_le_sum_one_sub}), because inserting an element $a$ satisfies $v_a(1 - \prod_S v_i) \le 1 - \prod_S v_i$. Setting $v_k := \min(u_k, 1) \in [0, 1]$, we have $\prod_{k=0}^{r-1} v_k \le \prod_{k=0}^{r-1} u_k$, so
+\[
+  1 - \prod_{k=0}^{r-1} u_k \le 1 - \prod_{k=0}^{r-1} v_k \le \sum_{k=0}^{r-1} (1 - v_k).
+\]
+For each $k$, if $u_k \le 1$ then $u_k^r \le u_k = v_k$ (since $r \ge 1$), giving $1 - v_k \le 1 - u_k^r \le |u_k^r - 1|$; if $u_k > 1$ then $1 - v_k = 0 \le |u_k^r - 1|$. Summing over $k$ yields $1 - \prod_k u_k \le \sum_k |u_k^r - 1|$.
+
+\emph{Upper bound.} Choose $k_0 \in \mathrm{Fin}\,r$ maximizing $u_k$. If $u_{k_0} \le 1$, then $\prod_k u_k \le 1$, so $\prod_k u_k - 1 \le 0 \le \sum_k |u_k^r - 1|$. If $u_{k_0} > 1$, then $\prod_{k=0}^{r-1} u_k \le u_{k_0}^r$, whence
+\[
+  \prod_{k=0}^{r-1} u_k - 1 \le u_{k_0}^r - 1 \le |u_{k_0}^r - 1| \le \sum_{k=0}^{r-1} |u_k^r - 1|. \qedhere
+\]
+\end{proof}
+
+We also record the product-measure marginalization lemma for any two distinct coordinates of a finite product measure.
+
+\begin{lemma}[Two-Coordinate Marginalization, \code{lintegral_pi_two_coords}]
+\label{lem:two-coords}
+Let $\mu_0, \dots, \mu_{r-1}$ be finite measures on $\R^2$ with product measure $\mu = \bigotimes_{j=0}^{r-1} \mu_j$. For any distinct indices $k \neq k'$ in $\mathrm{Fin}\,r$ and any measurable function $F : \R^2 \times \R^2 \to [0, \infty]$,
+\[
+  \int F(z_k, z_{k'})\,d\mu(z)
+  = \left(\prod_{\substack{j=0 \\ j \neq k,\, j \neq k'}}^{r-1} \mu_j(\R^2)\right)
+    \int_{\R^2} \int_{\R^2} F(p, q)\,d\mu_{k'}(q)\,d\mu_k(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Splitting $\mathrm{Fin}\,r$ via \code{measurePreserving_piEquivPiSubtypeProd} into the predicate $P(j) \iff (j = k \vee j = k')$ and its complement $\neg P$, Tonelli's theorem factors out the constant measure $\prod_{j \notin \{k, k'\}} \mu_j(\R^2)$ of the $r - 2$ spectator coordinates. Splitting the two-element subtype $\{j : P(j)\}$ once more into $\{j : j = k\}$ and $\{j : j = k'\}$ (using $k \neq k'$) and applying \code{measurePreserving_piUnique} identifies the remaining integral with the iterated integral against $\mu_k \otimes \mu_{k'}$.
+\end{proof}
+
+We now have all ingredients to prove Theorems~\ref{thm:quant} and~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}]
+Fix $-1 < b \le 0$ and $|ra| \le 1/2$. Set $\eps = b + 1 \in (0, 1]$ and $c := ra \ge -1/2 > -1$. Let $\mu_k = \mu_{s_k, u_k, \eps}$ and $\mu = \bigotimes_{k=0}^{r-1} \mu_k$, which satisfies~\eqref{eq:mu-univ} and~\eqref{eq:f-as-mu}.
+
+Applying Lemma~\ref{lem:alg-prod} pointwise to $u_k(z) = |(z_k)_1 - (z_{\prev(k)})_2|^a \ge 0$ and using $(x^a)^r = x^{ra}$ for $x \ge 0$ and $r \ge 1$ (\code{rpow_pow_nat}) yields
+\[
+  \bigl|\cross_a(z) - 1\bigr|
+  \le \sum_{k=0}^{r-1} \Bigl|\bigl|(z_k)_1 - (z_{\prev(k)})_2\bigr|^{ra} - 1\Bigr|.
+\]
+Integrating against $\mu$ as an extended nonnegative (\code{ENNReal}) Lebesgue integral gives
+\[
+  \int \bigl|\cross_a(z) - 1\bigr|\,d\mu(z)
+  \le \sum_{k=0}^{r-1} \int F\bigl(z_k, z_{\prev(k)}\bigr)\,d\mu(z),
+\]
+where $F(p, q) := \bigl||p_1 - q_2|^{ra} - 1\bigr|$. For each $k \in \mathrm{Fin}\,r$, Lemma~\ref{lem:prev-ne} guarantees $k \neq \prev(k)$, so Lemma~\ref{lem:two-coords} applies with $k' = \prev(k)$:
+\[
+  \int F\bigl(z_k, z_{\prev(k)}\bigr)\,d\mu(z)
+  = \left(\prod_{j \notin \{k, \prev(k)\}} \mu_j(\R^2)\right)
+    \int_{\R^2} \int_{\R^2} \bigl||p_1 - q_2|^{ra} - 1\bigr|\,d\mu_{\prev(k)}(q)\,d\mu_k(p).
+\]
+There are exactly $r - 2$ spectator indices $j \notin \{k, \prev(k)\}$, and Proposition~\ref{prop:marginals}\eqref{eq:marg-univ} bounds their product by $(2L^2)^{r-2}$. For the double integral, applying Proposition~\ref{prop:marginals}\eqref{eq:marg-snd} to the inner $q$-integral (enlarging $[0, u_{\prev(k)}] \subseteq [0, L]$) and then Proposition~\ref{prop:marginals}\eqref{eq:marg-fst} to the outer $p$-integral (enlarging $[0, s_k] \subseteq [0, L]$), followed by Lemma~\ref{lem:dev-box}\eqref{eq:dev-2d}, yields
+\begin{align*}
+  \int_{\R^2} \int_{\R^2} \bigl||p_1 - q_2|^{ra} - 1\bigr|\,d\mu_{\prev(k)}(q)\,d\mu_k(p)
+  &\le (2L) \int_{\R^2} \left(\int_0^L \bigl||p_1 - y|^{ra} - 1\bigr|\,dy\right) d\mu_k(p) \\
+  &\le (2L)^2 \int_0^L \int_0^L \bigl||x - y|^{ra} - 1\bigr|\,dy\,dx \\
+  &\le (2L)^2 \cdot 2L\,\err(L, ra) = (2L)^3\,\err(L, ra).
+\end{align*}
+Summing the $r$ identical upper bounds gives
+\begin{equation}
+\label{eq:l1-err}
+  \int \bigl|\cross_a(z) - 1\bigr|\,d\mu(z)
+  \le r (2L^2)^{r-2} (2L)^3\,\err(L, ra)
+  = r \cdot 2^{r+1} L^{2r-1}\,\err(L, ra) < \infty.
+\end{equation}
+Because $\cross_a - 1$ is measurable and has finite $L^1(\mu)$-norm by~\eqref{eq:l1-err}, $\cross_a - 1 \in L^1(\mu)$; since $\mu$ is finite, the constant function $1$ is in $L^1(\mu)$, whence $\cross_a = (\cross_a - 1) + 1 \in L^1(\mu)$ automatically. Finally, by~\eqref{eq:mu-univ}, \eqref{eq:f-as-mu}, and the triangle inequality for Bochner integrals,
+\[
+  \left|\eps^r f_{2r}(a, b; t) - \prod_{k=0}^{r-1} \pmass(s_k, u_k, \eps)\right|
+  = \left|\int (\cross_a(z) - 1)\,d\mu(z)\right|
+  \le \int \bigl|\cross_a(z) - 1\bigr|\,d\mu(z),
+\]
+and inserting~\eqref{eq:l1-err} establishes~\eqref{eq:quant-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $m = 2r$ with $r \ge 2$ (\code{OMA.solution} reduces directly to \code{main_two_mul}). Let $\mathcal{F} := \mathcal{N}_{\{(a,b) \in \R^2 : -1 < b\}}(0, -1)$. Eventually along $\mathcal{F}$, we have $-1 < b \le 0$ and $|ra| \le 1/2$, so Theorem~\ref{thm:quant} and the triangle inequality yield
+\[
+  \bigl|(b + 1)^r f_{2r}(a, b; t) - C(t)\bigr|
+  \le K(r, L)\,\err(L, r a)
+    + \left|\prod_{k=0}^{r-1} \pmass(s_k, u_k, b + 1) - C(t)\right|,
+\]
+where $K(r, L) := r \cdot 2^{r+1} L^{2r-1}$. Now examine the two terms separately:
+\begin{enumerate}
+  \item Since $L \ge 1 > 0$, the map $c \mapsto \err(L, c)$ is continuous at $c = 0$ with $\err(L, 0) = 0$. Since $(a, b) \mapsto ra$ tends to $0$ along $\mathcal{F}$, $K(r, L)\,\err(L, ra) \to 0$.
+  \item For each $k \in \mathrm{Fin}\,r$, the map $\eps \mapsto \pmass(s_k, u_k, \eps) = (s_k^{\eps+1} + u_k^{\eps+1} - |u_k - s_k|^{\eps+1})/(\eps + 1)$ is continuous at $\eps = 0$ (note that $0^{\eps + 1}$ is continuous at $\eps = 0$ since $\eps + 1 = 1 > 0$) with value $\pmass(s_k, u_k, 0) = u_k + s_k - |u_k - s_k|$. Hence as $b + 1 \to 0$ along $\mathcal{F}$, $\prod_{k=0}^{r-1} \pmass(s_k, u_k, b + 1) \to C(t)$.
+\end{enumerate}
+Applying the squeeze theorem (\code{squeeze_zero_norm'}) finishes the proof that $(b+1)^r f_{2r}(a,b;t) \to C(t)$ along $\mathcal{F}$.
+\end{proof}
+
+\begin{remark}[Quantitative Convergence Rate]
+Expanding~\eqref{eq:pmass-def} and~\eqref{eq:err1-def} around $c = 0$ and $\eps = 0$ shows immediately that $\err(L, c) = |c|\bigl(1 + |L\ln L - L + 1|\bigr) + O(c^2)$ and $\pmass(A, B, \eps) = 2\min(A,B) + \eps\bigl(A\ln A + B\ln B - |B-A|\ln|B-A| - 2\min(A,B)\bigr) + O(\eps^2)$ (with $0\ln 0 := 0$). Thus Theorem~\ref{thm:quant} implies a linear joint convergence rate:
+\[
+  \bigl|(b + 1)^r f_{2r}(a, b; t) - C(t)\bigr| = O_{r, t}\bigl(|a| + (b + 1)\bigr)
+  \qquad \text{as } (a, b) \to (0, -1^+).
+\]
+\end{remark}
+
+\section{Formal Verification, Independent Numerical Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/mo-173212.lean}, $1{,}109$ lines, $65{,}273$ bytes) with SHA-256 digest
+\[
+  \texttt{\small 6a60d7748659fb23c1c68097dff741054b649632be20166c9f207e27754a958a},
+\]
+importing the verbatim statement \code{OMAStatements.S_mo_173212} ($55$ lines, $2{,}575$ bytes, SHA-256 prefix \code{3af20d071a80}). It contains $30$ lemmas and theorems and $7$ definitions, and proves \code{OMA.solution} against the exact benchmark type \code{OMA.S_mo_173212.main} under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} (commit \code{0df444a3}):
+\begin{itemize}
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{partial}, or \code{implemented_by}.
+  \item \textbf{Pure analytic kernel proof:} Zero occurrences of \code{decide}; every measure-theoretic, Tonelli, and filter-limit step is verified symbolically inside the Lean~4 kernel using only the standard foundational axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\end{itemize}
+Table~\ref{tab:traceability} maps each result in this paper to its exact verified declaration and line number in \code{lean/mo-173212.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Declaration-level traceability from manuscript results to \code{lean/mo-173212.lean}.}
+\label{tab:traceability}
+\footnotesize
+\renewcommand{\code}[1]{\texttt{\scriptsize\nolinkurl{#1}}}
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\code{Mo173212Proof.*}) & Line & Role \\
+\midrule
+Lem.~\ref{lem:alg-prod} (Helper) & \code{one_sub_prod_le_sum_one_sub} & 10 & $1 - \prod v_i \le \sum(1-v_i)$ \\
+Lem.~\ref{lem:alg-prod} (Decoupling) & \code{abs_prod_sub_one_le} & 28 & $|\prod u_k - 1| \le \sum|u_k^r - 1|$ \\
+Power composition & \code{rpow_pow_nat} & 74 & $(x^a)^r = x^{ra}$ \\
+Tonelli product & \code{lintegral_pi_prod}, \code{measure_pi_withDensity} & 86, 120 & Product densities \\
+Lem.~\ref{lem:two-coords} (2-coord) & \code{lintegral_pi_two_coords} & 149 & Marginalize $r-2$ pairs \\
+Lem.~\ref{lem:slice-exact} (1D slice) & \code{integral_pair_slice_le}, \code{integral_pair_slice_gt} & 276, 314 & Exact $\int_0^B \eps|y-x|^{\eps-1}$ \\
+Lem.~\ref{lem:slice-unif} (Uniform) & \code{lintegral_pair_slice_le} & 328 & Slice $\le 2L$ ($\eps$-unif.) \\
+Pair density/measure & \code{pairDensity}, \code{pairMeasure}, \code{pairMass} & 354--365 & Pair measure defs \\
+Prop.~\ref{prop:pair-mass} (Mass) & \code{pairMeasure_univ}, \code{pairMeasure_isFinite} & 416, 432 & Exact $\mu_{A,B,\eps}(\R^2)$ \\
+Prop.~\ref{prop:marginals} (Marginals) & \code{pairMeasure_fst_le}, \code{pairMeasure_snd_le} & 438, 470 & $\le 2L\cdot\mathrm{Leb}$ \\
+Prop.~\ref{prop:marginals} (Total) & \code{pairMeasure_univ_le} & 490 & $\mu_{A,B,\eps}(\R^2) \le 2L^2$ \\
+Lem.~\ref{lem:dev-box} (1D dev) & \code{err1}, \code{lintegral_abs_rpow_sub_one_Icc} & 502, 508 & 1D $|u^c - 1|$ bound \\
+Lem.~\ref{lem:dev-box} (2D box) & \code{lintegral_abs_sub_rpow_sub_one_box} & 582 & $\le 2L\,\err(L, c)$ \\
+Sec.~\ref{sec:pairing} (Pairing) & \code{finPairEquiv}, \code{pairMeasEquiv} & 648, 664 & $(\R^2)^r \simeq_m \R^{2r}$ \\
+Volume preservation & \code{volume_preserving_pairMeasEquiv} & 669 & Measure-preserving \\
+Lem.~\ref{lem:prev-ne} (Distinct) & \code{prevFin}, \code{prevFin_ne} & 691, 694 & $k \neq \prev(k)$ ($r \ge 2$) \\
+Thms.~\ref{thm:quant}, \ref{thm:main} & \code{main_two_mul}, \code{OMA.solution} & 719, 1103 & Quantitative \& main \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Pure-Stdlib Python Numerical Verification.}
+To independently validate both the asymptotic limit (Theorem~\ref{thm:main}) and the non-asymptotic uniform error bound (Theorem~\ref{thm:quant}) using zero shared code with Lean, we implemented a stdlib-only Python verifier (\code{scripts/01_verify_artifact.py}, runtime $0.5883\text{ s}$) based on the \emph{operator-trace representation} of~\eqref{eq:f-def}. Observe that defining integral operators $A_k : L^2([0, t_{2\prev(k)+1}]) \to L^2([0, t_{2k}])$ with kernel $|x - y|^a$ and $B_k : L^2([0, t_{2k}]) \to L^2([0, t_{2k+1}])$ with kernel $|y - x|^b$, the circular multiple integral equals the operator trace
+\[
+  f_{2r}(a, b; t) = \Tr\bigl(B_{r-1} A_{r-1} \cdots B_1 A_1 B_0 A_0\bigr).
+\]
+Naive quadrature or Monte Carlo fails catastrophically as $b \to -1^+$ due to the diagonal singularity $|y - x|^b$. Instead, we discretize each operator in an $N$-cell piecewise-constant orthonormal basis on $[0, t_\ell]$ using the \emph{exact closed-form cell average} of $|y - x|^\nu$ over $[\alpha, \beta] \times [\gamma, \delta]$:
+\[
+  \int_\alpha^\beta \int_\gamma^\delta |y - x|^\nu\,dy\,dx
+  = \frac{|\delta - \alpha|^{\nu+2} + |\gamma - \beta|^{\nu+2} - |\delta - \beta|^{\nu+2} - |\gamma - \alpha|^{\nu+2}}{(\nu + 1)(\nu + 2)},
+\]
+scaling each $B_k$ analytically by $\eps = b + 1$ so the factor $(\nu + 1) = \eps$ cancels identically before floating-point evaluation. Across four test configurations spanning $m \in \{4, 6, 8\}$---namely \code{m4_unit} ($t = (1,1,1,1)$, $C = 4.0$, $N = 36$), \code{m4_asymmetric} ($t = (0.7, 1.3, 1.8, 0.9)$, $C = 2.52$, $N = 36$), \code{m6_mixed} ($t = (0.6, 1.2, 1.5, 0.8, 1.1, 1.4)$, $C = 4.224$, $N = 28$), and \code{m8_mixed} ($t = (0.8, 1.1, 1.4, 0.9, 1.2, 0.7, 1.0, 1.3)$, $C = 8.064$, $N = 24$)---every check passes (Table~\ref{tab:num-verify}, Figure~\ref{fig:convergence}):
+\begin{enumerate}
+  \item \textbf{Exact $a = 0$ benchmark:} Across all $20$ tests ($\eps \in \{0.5, 10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}\}$ across all four configurations), the Galerkin trace matches $\prod_k \pmass(s_k, u_k, \eps)$ to a maximum absolute error of $2.49 \times 10^{-14}$ (machine precision).
+  \item \textbf{Grid-refinement stability:} On \code{m4_asymmetric} at $b = -0.99$, refining $N = 36 \to 48$ changes the computed integral by only $2.78 \times 10^{-7}$ at $a = +0.01$ and $1.31 \times 10^{-5}$ at $a = -0.01$.
+  \item \textbf{Joint 2D convergence and Lean bound audit:} Across all $64$ evaluated $(a, b)$ points spanning four distinct 2D approach rays (positive diagonal $a = \eps$, negative diagonal $a = -\eps$, and steep $\eps \ll |a|$ rays of both signs), $(b+1)^r f_{2r}(a,b;t)$ converges smoothly to $C(t)$ from below for $a > 0$ and from above for $a < 0$, with \emph{zero violations} of Theorem~\ref{thm:quant}'s non-asymptotic bound~\eqref{eq:quant-bound}. Remarkably, on \code{m4_unit}, the Lean bound $16 \cdot \frac{2|a|}{1+2a}$ tracks the true error $|(b+1)^2 f_4 - \prod_k \pmass|$ within a constant factor of $2.67\times$ across two decades of $|a|$ (Figure~\ref{fig:convergence}b).
+  \item \textbf{Algebraic inequality audit:} Across $5{,}000$ deterministic seeded random vectors ($r \in \{2,\dots,6\}$, $u_k \in [0, 2]$), Lemma~\ref{lem:alg-prod} holds with zero violations and sharpest observed ratio $\mathrm{LHS}/\mathrm{RHS} = 0.965544$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Selected independent Galerkin operator-trace evaluations from \code{reports/verification_report.json} ($64$ total joint-limit points across $m \in \{4,6,8\}$). Here $F_{\mathrm{res}} := (b+1)^r f_{2r}(a,b;t)$, $M_\eps := \prod_{k=0}^{r-1}\pmass(s_k, u_k, \eps)$, and $B_{\mathrm{Lean}} := K(r, L)\,\err(L, ra)$ is Theorem~\ref{thm:quant}'s uniform bound.}
+\label{tab:num-verify}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Config ($m$, $C$) & $a$ & $\eps = b+1$ & $F_{\mathrm{res}}$ & $M_\eps$ & $|F_{\mathrm{res}}{-}C|/C$ & $|F_{\mathrm{res}}{-}M_\eps|$ & $B_{\mathrm{Lean}}$ & Pass \\
+\midrule
+\code{m4_unit} ($4$, $4.000$) & $+0.100$ & $0.1000$ & $2.49086$ & $3.30579$ & $3.77\times 10^{-1}$ & $8.15\times 10^{-1}$ & $2.67\times 10^{0}$ & \checkmark \\
+\code{m4_unit} ($4$, $4.000$) & $+0.010$ & $0.0100$ & $3.80610$ & $3.92118$ & $4.85\times 10^{-2}$ & $1.15\times 10^{-1}$ & $3.14\times 10^{-1}$ & \checkmark \\
+\code{m4_unit} ($4$, $4.000$) & $+0.001$ & $0.0010$ & $3.98006$ & $3.99201$ & $4.98\times 10^{-3}$ & $1.20\times 10^{-2}$ & $3.19\times 10^{-2}$ & \checkmark \\
+\code{m4_unit} ($4$, $4.000$) & $-0.010$ & $0.0100$ & $4.04170$ & $3.92118$ & $1.04\times 10^{-2}$ & $1.21\times 10^{-1}$ & $3.27\times 10^{-1}$ & \checkmark \\
+\code{m4_unit} ($4$, $4.000$) & $-0.001$ & $0.0010$ & $4.00402$ & $3.99201$ & $1.00\times 10^{-3}$ & $1.20\times 10^{-2}$ & $3.21\times 10^{-2}$ & \checkmark \\
+\midrule
+\code{m4_asymmetric} ($4$, $2.520$) & $+0.010$ & $0.0100$ & $2.41165$ & $2.49197$ & $4.30\times 10^{-2}$ & $8.03\times 10^{-2}$ & $2.31\times 10^{0}$ & \checkmark \\
+\code{m4_asymmetric} ($4$, $2.520$) & $+0.001$ & $0.0010$ & $2.50885$ & $2.51716$ & $4.42\times 10^{-3}$ & $8.31\times 10^{-3}$ & $2.34\times 10^{-1}$ & \checkmark \\
+\code{m4_asymmetric} ($4$, $2.520$) & $-0.001$ & $0.0010$ & $2.52551$ & $2.51716$ & $2.19\times 10^{-3}$ & $8.35\times 10^{-3}$ & $2.35\times 10^{-1}$ & \checkmark \\
+\code{m4_asymmetric} ($4$, $2.520$) & $+0.002$ & $0.0001$ & $2.50311$ & $2.51972$ & $6.70\times 10^{-3}$ & $1.66\times 10^{-2}$ & $4.68\times 10^{-1}$ & \checkmark \\
+\midrule
+\code{m6_mixed} ($6$, $4.224$) & $+0.010$ & $0.0100$ & $3.95554$ & $4.14226$ & $6.36\times 10^{-2}$ & $1.87\times 10^{-1}$ & $1.18\times 10^{1}$ & \checkmark \\
+\code{m6_mixed} ($6$, $4.224$) & $+0.001$ & $0.0010$ & $4.19617$ & $4.21570$ & $6.59\times 10^{-3}$ & $1.95\times 10^{-2}$ & $1.21\times 10^{0}$ & \checkmark \\
+\code{m6_mixed} ($6$, $4.224$) & $-0.001$ & $0.0010$ & $4.23535$ & $4.21570$ & $2.69\times 10^{-3}$ & $1.96\times 10^{-2}$ & $1.22\times 10^{0}$ & \checkmark \\
+\midrule
+\code{m8_mixed} ($8$, $8.064$) & $+0.010$ & $0.0100$ & $7.35674$ & $7.83924$ & $8.77\times 10^{-2}$ & $4.83\times 10^{-1}$ & $5.57\times 10^{1}$ & \checkmark \\
+\code{m8_mixed} ($8$, $8.064$) & $+0.001$ & $0.0010$ & $7.98993$ & $8.04113$ & $9.19\times 10^{-3}$ & $5.12\times 10^{-2}$ & $5.76\times 10^{0}$ & \checkmark \\
+\code{m8_mixed} ($8$, $8.064$) & $-0.001$ & $0.0010$ & $8.09270$ & $8.04113$ & $3.56\times 10^{-3}$ & $5.16\times 10^{-2}$ & $5.80\times 10^{0}$ & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize, scale=0.95]
+  % Left Panel: Normalized ratio F_res / C(t) vs log10(eps) for eps in [1e-3, 1e-1]
+  % Map x = (log10(eps) + 3) * 2.4 in [0, 4.8]; y = (ratio - 0.5) * 4.2 in [0, 3.78] (ratio in [0.5, 1.4])
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries\footnotesize] at (2.4, 4.12) {(a) Two-sided joint approach to $C(t)$};
+    % Axes box
+    \draw[thick] (0,0) rectangle (4.8, 3.78);
+    % Horizontal reference line at ratio = 1.0 -> y = 0.5 * 4.2 = 2.10
+    \draw[dashed, black!60, line width=0.8pt] (0, 2.10) -- (4.8, 2.10);
+    \node[anchor=east, font=\tiny, black!70] at (4.72, 1.94) {Limit $1.0$};
+
+    % Y ticks: 0.6, 0.8, 1.0, 1.2, 1.4
+    \foreach \r/\yl in {0.6/0.42, 0.8/1.26, 1.0/2.10, 1.2/2.94, 1.4/3.78} {
+      \draw (0, \yl) -- (-0.08, \yl) node[left] {$\r$};
+      \draw[black!10] (0, \yl) -- (4.8, \yl);
+    }
+    % X ticks: eps = 1e-3 (0), 1e-2 (2.4), 1e-1 (4.8)
+    \foreach \x/\xl in {0/$10^{-3}$, 1.145/$3{\cdot}10^{-3}$, 2.4/$10^{-2}$, 3.545/$3{\cdot}10^{-2}$, 4.8/$10^{-1}$} {
+      \draw (\x, 0) -- (\x, -0.08) node[below] {\xl};
+      \draw[black!10] (\x, 0) -- (\x, 3.78);
+    }
+    \node[font=\scriptsize] at (2.4, -0.78) {$\eps = b + 1$ (with $a = \pm\eps$)};
+    \node[rotate=90, anchor=center, font=\scriptsize] at (-0.82, 1.89) {$(b+1)^r f_{2r}(a,b;t) / C(t)$};
+
+    % m4_unit pos_diag
+    \draw[line width=1.2pt, teal!75!black]
+      (0.000, 2.079) -- (1.145, 2.037) -- (2.400, 1.896) -- (3.545, 1.525) -- (4.800, 0.515);
+    \foreach \pt in {(0.000, 2.079), (1.145, 2.037), (2.400, 1.896), (3.545, 1.525), (4.800, 0.515)} {
+      \fill[teal!75!black] \pt circle (1.8pt);
+    }
+
+    % m4_unit neg_diag
+    \draw[line width=1.2pt, red!75!black]
+      (0.000, 2.104) -- (1.145, 2.113) -- (2.400, 2.144) -- (3.545, 2.242) -- (4.800, 2.707);
+    \foreach \pt in {(0.000, 2.104), (1.145, 2.113), (2.400, 2.144), (3.545, 2.242), (4.800, 2.707)} {
+      \fill[red!75!black] \pt circle (1.8pt);
+    }
+
+    % m6_mixed pos_diag
+    \draw[line width=1.1pt, densely dashed, blue!70!black]
+      (0.000, 2.072) -- (1.145, 2.018) -- (2.400, 1.833) -- (3.545, 1.359) -- (4.800, 0.169);
+    \foreach \pt in {(0.000, 2.072), (1.145, 2.018), (2.400, 1.833), (3.545, 1.359), (4.800, 0.169)} {
+      \draw[blue!70!black, fill=white, line width=0.8pt] \pt circle (1.8pt);
+    }
+
+    % m6_mixed neg_diag
+    \draw[line width=1.1pt, densely dashed, orange!85!black]
+      (0.000, 2.111) -- (1.145, 2.134) -- (2.400, 2.215) -- (3.545, 2.460) -- (4.800, 3.511);
+    \foreach \pt in {(0.000, 2.111), (1.145, 2.134), (2.400, 2.215), (3.545, 2.460), (4.800, 3.511)} {
+      \draw[orange!85!black, fill=white, line width=0.8pt] \pt circle (1.8pt);
+    }
+
+    % Compact legend inside top-left
+    \fill[white, fill opacity=0.90] (0.14, 2.74) rectangle (2.68, 3.68);
+    \draw[black!30] (0.14, 2.74) rectangle (2.68, 3.68);
+    \draw[line width=1.2pt, red!75!black] (0.24, 3.52) -- (0.60, 3.52);
+    \node[anchor=west, font=\tiny] at (0.64, 3.52) {$m=4$, $a = -\eps$};
+    \draw[line width=1.2pt, teal!75!black] (0.24, 3.29) -- (0.60, 3.29);
+    \node[anchor=west, font=\tiny] at (0.64, 3.29) {$m=4$, $a = +\eps$};
+    \draw[line width=1.1pt, densely dashed, orange!85!black] (0.24, 3.06) -- (0.60, 3.06);
+    \node[anchor=west, font=\tiny] at (0.64, 3.06) {$m=6$, $a = -\eps$};
+    \draw[line width=1.1pt, densely dashed, blue!70!black] (0.24, 2.83) -- (0.60, 2.83);
+    \node[anchor=west, font=\tiny] at (0.64, 2.83) {$m=6$, $a = +\eps$};
+  \end{scope}
+
+  % Right Panel: Log-log error |F_res - M_eps| vs Lean bound B_Lean on m4_unit
+  \begin{scope}[shift={(7.25,0)}]
+    \node[font=\bfseries\footnotesize] at (2.4, 4.12) {(b) Log-log tightness of Theorem~\ref{thm:quant} ($m=4$)};
+    \draw[thick] (0,0) rectangle (4.8, 3.78);
+
+    % Y ticks: 1e-2 (0), 1e-1 (1.26), 1e0 (2.52), 1e1 (3.78)
+    \foreach \yl/\lbl in {0/$10^{-2}$, 1.26/$10^{-1}$, 2.52/$10^{0}$, 3.78/$10^{1}$} {
+      \draw (0, \yl) -- (-0.08, \yl) node[left] {\lbl};
+      \draw[black!10] (0, \yl) -- (4.8, \yl);
+    }
+    % X ticks
+    \foreach \x/\xl in {0/$10^{-3}$, 1.145/$3{\cdot}10^{-3}$, 2.4/$10^{-2}$, 3.545/$3{\cdot}10^{-2}$, 4.8/$10^{-1}$} {
+      \draw (\x, 0) -- (\x, -0.08) node[below] {\xl};
+      \draw[black!10] (\x, 0) -- (\x, 3.78);
+    }
+    \node[font=\scriptsize] at (2.4, -0.78) {$|a|$ (with $\eps = |a|$)};
+    \node[rotate=90, anchor=center, font=\scriptsize] at (-0.88, 1.89) {Error $|F_{\mathrm{res}} - M_\eps|$ and $B_{\mathrm{Lean}}$};
+
+    % Lean bound pos_diag
+    \draw[line width=1.2pt, densely dashed, purple!80!black]
+      (0.000, 0.635) -- (1.145, 1.234) -- (2.400, 1.886) -- (3.545, 2.466) -- (4.800, 3.057);
+    \foreach \pt in {(0.000, 0.635), (1.145, 1.234), (2.400, 1.886), (3.545, 2.466), (4.800, 3.057)} {
+      \draw[purple!80!black, fill=white, line width=0.8pt] \pt circle (1.8pt);
+    }
+
+    % Lean bound neg_diag
+    \draw[line width=1.1pt, dotted, red!70!black]
+      (0.000, 0.638) -- (1.145, 1.241) -- (2.400, 1.908) -- (3.545, 2.532) -- (4.800, 3.279);
+
+    % Observed errM pos_diag
+    \draw[line width=1.2pt, teal!75!black]
+      (0.000, 0.097) -- (1.145, 0.694) -- (2.400, 1.337) -- (3.545, 1.894) -- (4.800, 2.408);
+    \foreach \pt in {(0.000, 0.097), (1.145, 0.694), (2.400, 1.337), (3.545, 1.894), (4.800, 2.408)} {
+      \fill[teal!75!black] \pt circle (1.8pt);
+    }
+
+    % Observed errM neg_diag
+    \draw[line width=1.1pt, red!75!black]
+      (0.000, 0.100) -- (1.145, 0.702) -- (2.400, 1.362) -- (3.545, 1.968) -- (4.800, 2.652);
+
+    % Constant-factor annotation arrow cleanly placed in open space
+    \draw[<->, black!75, line width=0.75pt] (2.40, 1.41) -- (2.40, 1.83);
+    \draw[black!55, line width=0.5pt] (2.40, 1.62) -- (2.92, 0.92);
+    \node[anchor=north west, font=\tiny, black!85, fill=white, fill opacity=0.85, inner sep=1.5pt] at (2.35, 0.95) {$\approx 2.7\times$ ($O(|a|)$ slope)};
+
+    % Legend top-left
+    \fill[white, fill opacity=0.90] (0.14, 2.74) rectangle (2.82, 3.68);
+    \draw[black!30] (0.14, 2.74) rectangle (2.82, 3.68);
+    \draw[line width=1.2pt, densely dashed, purple!80!black] (0.24, 3.52) -- (0.60, 3.52);
+    \node[anchor=west, font=\tiny] at (0.64, 3.52) {$B_{\mathrm{Lean}}$ ($a > 0$)};
+    \draw[line width=1.1pt, dotted, red!70!black] (0.24, 3.29) -- (0.60, 3.29);
+    \node[anchor=west, font=\tiny] at (0.64, 3.29) {$B_{\mathrm{Lean}}$ ($a < 0$)};
+    \draw[line width=1.2pt, teal!75!black] (0.24, 3.06) -- (0.60, 3.06);
+    \node[anchor=west, font=\tiny] at (0.64, 3.06) {$|F_{\mathrm{res}} - M_\eps|$ ($a > 0$)};
+    \draw[line width=1.1pt, red!75!black] (0.24, 2.83) -- (0.60, 2.83);
+    \node[anchor=west, font=\tiny] at (0.64, 2.83) {$|F_{\mathrm{res}} - M_\eps|$ ($a < 0$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Independent numerical verification from \code{reports/verification_report.json}. (a)~Normalized rescaled integral $(b+1)^r f_{2r}(a,b;t)/C(t)$ along diagonal rays $a = +\eps$ (approaching $1$ from below) and $a = -\eps$ (approaching $1$ from above) for \code{m4_unit} ($m=4$) and \code{m6_mixed} ($m=6$). (b)~Log-log comparison on \code{m4_unit} between the observed discrepancy $|F_{\mathrm{res}} - M_\eps|$ and Theorem~\ref{thm:quant}'s non-asymptotic uniform bound $B_{\mathrm{Lean}} = 16\,\err(1, 2a)$, demonstrating identical $O(|a|)$ scaling within a constant factor of $\approx 2.7\times$.}
+\label{fig:convergence}
+\end{figure}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+The mathematical question was posed in July~2014 on MathOverflow~\cite{mo173212}, where an informal perturbation sketch (splitting $|u|^a = 1 + h$ and estimating error terms in $L^1$) was suggested in discussion; our contribution is a complete, quantitative, and machine-checked Lean~4 formalization of the exact benchmark statement \code{OMA.S_mo_173212.main} with an explicit $\eps$-uniform non-asymptotic error bound (Theorem~\ref{thm:quant}). Prior to release (December~3, 2026), an automated primary-source audit (\code{scripts/02_prior_art_audit.py}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-173212.lean} (formalized by \code{@AndrewG179}) is present while \code{proofs/mo-173212.lean} is absent on \code{main}; (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing pending proof PRs as of \code{2026-12-03T05:09Z}); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, finding no published preprint or peer-reviewed Lean~4 formalization of \code{mo-173212}. For full methodological transparency, AI-assisted formalization tools were used during proof engineering and manuscript preparation; mathematical correctness rests solely on the Lean~4 kernel proof and independent verification artifacts archived openly at \url{https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Absorbing singular kernel factors into finite product measures with $\eps$-uniform Lebesgue-dominated marginals---coupled with the elementary product-deviation inequality $|\prod_k u_k - 1| \le \sum_k |u_k^r - 1|$---provides a lightweight, completely self-contained blueprint for formalizing singular multi-variable asymptotic limits in Lean~4 without heavy distribution theory or Brascamp--Lieb machinery. Natural extensions of the present framework include: (i)~generalizing the alternating exponents to inhomogeneous tuples $(a_0, \dots, a_{r-1}) \to 0$ and $(b_0, \dots, b_{r-1}) \to (-1, \dots, -1)$ (for which the exact same pair-measure architecture carries over verbatim with $\prod_k (b_k + 1)$); (ii)~extracting the explicit first-order $O(|a| + (b+1))$ correction term, where the coefficient of $a$ involves the exact logarithmic pair integral $\int_0^{s_k}\!\int_0^{u_{\prev(k)}} \ln|x - y|\,dy\,dx$; and (iii)~analyzing more general bipartite or $k$-partite singular interaction graphs where the critical edges form a disjoint union of trees or matchings.
+
+\section*{Acknowledgments}
+The authors thank Sudharsan Rajendiran for posing MathOverflow Question~173212~\cite{mo173212}, as well as \code{@AndrewG179} for formalizing \code{OMA.S_mo_173212.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the formal verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

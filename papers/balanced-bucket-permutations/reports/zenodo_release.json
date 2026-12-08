@@ -1,0 +1,57 @@
+{
+  "repo": "balanced-bucket-permutations",
+  "zenodo_record_id": 24770129,
+  "doi": "10.5281/zenodo.24770129",
+  "doi_url": "https://doi.org/10.5281/zenodo.24770129",
+  "conceptdoi": "10.5281/zenodo.24770128",
+  "conceptdoi_url": "https://doi.org/10.5281/zenodo.24770128",
+  "record_html": "https://zenodo.org/record/24770129",
+  "publication_date": "2026-12-03",
+  "version": "1.0.0",
+  "title": "Formally Verified Discrepancy Bounds for Balanced Bucket Permutations and Permutation-Based Consistent Hashing",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "files": [
+    "verification_report.json",
+    "mo-110769.lean",
+    "lean_check_verdict.json",
+    "prior_art_report.json",
+    "balanced-bucket-permutations-v1.0.0.pdf",
+    "review_harness_report.json"
+  ]
+}

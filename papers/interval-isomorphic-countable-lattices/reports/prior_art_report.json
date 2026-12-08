@@ -1,0 +1,400 @@
+{
+  "generated_at_utc": "2026-12-03T06:09:53Z",
+  "problem_id": "mo-339700",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.20529363",
+      "title": "Coincidence Site Lattices of planar hexagonal lattices",
+      "publication_date": "2026-06-03",
+      "creators": [
+        "Aragon Vera, Jose Luis"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.24704226",
+      "title": "An Intuitive Guide, Formal Complexity Audit, and rank⁴ Upper-Bound Compression for Galactic Quantum Module-Lattice Algorithms",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Komissarov, Aleksey"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.24447808",
+      "title": "Code, results and generator matrices for \"Improved Lattice Quantizers via Deep-Hole Laminations and Craig Lattices\"",
+      "publication_date": "2026-11-22",
+      "creators": [
+        "Pérez Adán, Darian",
+        "Suárez-Casal, Pedro",
+        "Fresnedo, Óscar",
+        "Castedo, Luis"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.1109/VLSI-SoC.2018.8644806",
+      "title": "Testability of Switching Lattices in the Stuck at Fault Model Publisher: IEEE",
+      "publication_date": "2020-02-27",
+      "creators": [
+        "Bernasconi, Anna",
+        "Ciriani, Valentina",
+        "Frontini, Luca"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.24706523",
+      "title": "agda-lattices: lattice theory in Agda",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "DeMeo, William"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.31219/osf.io/fzpc4",
+      "title": "Lattices, Order",
+      "publication_date": "2022-10-31",
+      "creators": [
+        "Lobo, Matheus P."
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.1016/j.jmrt.2023.10.002",
+      "title": "Effect of powder milling on sintering behavior and monotonic and cyclic mechanical properties of Mo and Mo-Si lattices produced by direct ink writing",
+      "publication_date": "2025-10-30",
+      "creators": [
+        "Tkachenko, Serhii",
+        "Slámečka, Karel",
+        "Oliver-Urrutia, Carolina",
+        "Ksenzova, Olha"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.13764168",
+      "title": "On Distributive Pseudo Complemented Lattice",
+      "publication_date": "2024-09-15",
+      "creators": [
+        "Hasan, Md. Nazmul",
+        "Azad, Abul Kalam"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.23419393",
+      "title": "The variety of integral residuated lattices fails the amalgamation property",
+      "publication_date": "2026-10-16",
+      "creators": [
+        "Lupini, Martino"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"lattices\"",
+      "doi": "10.5281/zenodo.19957365",
+      "title": "Lattices, Order",
+      "publication_date": "2022-10-31",
+      "creators": [
+        "Lobo, Matheus Pereira"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21062666",
+      "title": "Lean 4 demostration",
+      "publication_date": "2026-06-30",
+      "creators": [
+        "Ortiz, Luis",
+        "Fontalba, Marc",
+        "Guasque, Ana",
+        "Balbastre, Patricia"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22970145",
+      "title": "Almost-Sure Radial Laws for Nested Random Polynomials and Erdős Problem #522",
+      "publication_date": "2026-09-25",
+      "creators": [
+        "Kawada, Sebastien"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17079867",
+      "title": "An introduction to Lean 4",
+      "publication_date": "2025-09-08",
+      "creators": [
+        "Cosme Llópez, Enric",
+        "Gong, Lü"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21074395",
+      "title": "Consistent Histories in Lean 4",
+      "publication_date": "2026-07-15",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.20755695",
+      "title": "Lean 4 Mechanization of CV-Rules",
+      "publication_date": "2026-06-24",
+      "creators": [
+        "Hoshino, Takashi"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17611735",
+      "title": "Heterogeneous Broadcast in Lean 4",
+      "publication_date": "2025-11-14",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24368904",
+      "title": "Generalized Confluence in Lean 4",
+      "publication_date": "2026-11-19",
+      "creators": [
+        "Özdemir, Zafer"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24000482",
+      "title": "Tusnády's problem in Lean 4",
+      "publication_date": "2026-11-06",
+      "creators": [
+        "Wengiel, Nicola"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24260444",
+      "title": "Minimum inter-event time for ordinal (Kendall τ_b) event triggers: proofs, counterexamples and an open conjecture",
+      "publication_date": "2026-11-15",
+      "creators": [
+        "Padilla-Villanueva, Johel"
+      ]
+    },
+    {
+      "query": "\"interval-isomorphic\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.23553054",
+      "title": "白河时空",
+      "publication_date": "2026-10-22",
+      "creators": [
+        "Li, Peng"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.16362294",
+      "title": "Sullivant, William Nov 3, 1855",
+      "publication_date": "1855-11-03",
+      "creators": [
+        "Sullivant, William S. (William Starling)"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    },
+    {
+      "query": "mo-339700",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"interval-isomorphic\" AND all:\"lattice\"",
+      "id": "http://arxiv.org/abs/1205.1927v4",
+      "title": "Interval enforceable properties of finite groups",
+      "published": "2012-05-09",
+      "authors": [
+        "William DeMeo"
+      ]
+    },
+    {
+      "query": "all:\"interval-isomorphic\" AND all:\"lattice\"",
+      "id": "http://arxiv.org/abs/2607.01206v1",
+      "title": "Decomposition of Greedy Tamari Intervals and Bipartite Planar Maps",
+      "published": "2026-07-01",
+      "authors": [
+        "Philippe Biane",
+        "Wenjie Fang"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Distributive lattice orderings and Priestley duality",
+      "year": 2007,
+      "doi": "https://doi.org/10.48550/arxiv.0705.3878",
+      "authors": [
+        "Michel Krebs",
+        "Dominic van der Zypen"
+      ]
+    },
+    {
+      "title": "Priestley Duality and Representations of Global Dynamics",
+      "year": 2025,
+      "doi": "https://doi.org/10.1007/s12346-025-01343-6",
+      "authors": [
+        "William D. Kalies",
+        "Robert Vandervorst"
+      ]
+    },
+    {
+      "title": "On the choice of topological dual of a lattice",
+      "year": 2026,
+      "doi": null,
+      "authors": [
+        "Mai Gehrke",
+        "Elena Pozzan"
+      ]
+    },
+    {
+      "title": "An Analysis of Countable Sublattices of Free Lattices",
+      "year": 2016,
+      "doi": "https://doi.org/10.11575/prism/24830",
+      "authors": [
+        "Brian T. Chan"
+      ]
+    },
+    {
+      "title": "Topological Duality for Distributive Lattices: Theory and Applications",
+      "year": 2022,
+      "doi": null,
+      "authors": [
+        "Mai Gehrke",
+        "Sam van Gool"
+      ]
+    },
+    {
+      "title": "Topological Duality for Distributive Lattices: Theory and Applications",
+      "year": 2024,
+      "doi": "https://doi.org/10.1017/9781009349680",
+      "authors": [
+        "Mai Gehrke",
+        "Sam van Gool"
+      ]
+    },
+    {
+      "title": "Sheaf representations of MV-algebras and lattice-ordered abelian groups via duality",
+      "year": 2014,
+      "doi": "https://doi.org/10.1016/j.jalgebra.2014.06.031",
+      "authors": [
+        "Mai Gehrke",
+        "Sam van Gool",
+        "Vincenzo Marra"
+      ]
+    },
+    {
+      "title": "Topological Duality for Distributive Lattices: Theory and Applications",
+      "year": 2022,
+      "doi": "https://doi.org/10.48550/arxiv.2203.03286",
+      "authors": [
+        "Mai Gehrke",
+        "Sam van Gool"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (6ceb2d82d88a97d3061584d0b745f6fe9af13189385e149498ac71702dcc76cc)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (7e0281f8c61f2dc3edb0c331d54a7fde6df7b12b4b91525f6fe5f74464a83cec)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (126)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (5{,}844)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (33)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}246)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Proof theorem/lemma count (4)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Proof definition count (1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 3x3 count H_3 (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 count H_5 (104)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 7x7 count H_7 (111{,}712)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 9x9 count H_9 (2{,}688{,}307{,}514)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 continuations memo states (89{,}949)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 frontier peak states (40)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 7x7 frontier peak states (228)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 9x9 frontier peak states (1{,}414)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 East-first count (52)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 180-deg centrally symmetric paths (16)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 V_4 total orbits (30)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 min turns (8)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x5 max turns (18)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: 5x6 rectangular count T(5,6) (378)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (9 declarations across proof, statement, and paper)",
+      "pass": true,
+      "missing_proof": [],
+      "missing_stmt": [],
+      "missing_in_tex": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Nate River, Marcus Buffett, Sam Hopkins, Peter Taylor, Collins-Krompart, Jacobsen, OEIS A001184/A333580",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5290923
+      }
+    }
+  }
+}

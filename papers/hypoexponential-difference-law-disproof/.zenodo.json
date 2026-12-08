@@ -1,0 +1,80 @@
+{
+  "title": "Marginals and Strict Ordering Do Not Determine the Difference Law of Hypoexponential Random Variables: A Formally Verified Lean 4 Disproof",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 disproof (OMA.disproof refuting OMA.S_mo_261580.main, addressing MathOverflow Question 261580 posed by Muriel and formalized by @AndrewG179) establishing that the marginal distributions and an everywhere-strict ordering Y &lt; X do not uniquely determine the probability distribution of the difference X - Y for hypoexponential random variables. Instantiating the minimal nontrivial rate lists a = [1, 1] (Erlang(2, 1)) and b = [1] (Exp(1)) on the canonical product probability space (R x R, Exp(1) x Exp(1)), we construct two measurable couplings with identical hypoexponential marginals and strict pointwise ordering Y(p) &lt; X(p) and Y'(p) &lt; X'(p) for all p in R x R via a strictly positive almost-everywhere identity clamp pos(x).</p><p><strong>Coupling Architecture:</strong> Coupling 1 is the independent-increment coupling X = pos(p1) + pos(p2), Y = pos(p1), yielding difference D1 = X - Y ~ Exp(1) with CDF F_D1(1) = 1 - e^{-1} approx 0.632121 and Var(D1) = 1. Coupling 2 is the exact comonotonic (Frechet-Hoeffding upper-bound) quantile coupling X' = X, Y' = f(X') where f(x) = x - log(1 + x) pushes Erlang(2, 1) forward to Exp(1), yielding D2 = X' - Y' = log(1 + X') with closed-form CDF F_D2(t) = 1 - exp(t + 1 - e^t), F_D2(1) = 1 - e^{2 - e} approx 0.512411, and Var(D2) approx 0.192695 (a 5.19x variance reduction despite identical mean E[D1] = E[D2] = 1). Evaluating the two difference laws on (-inf, 1] reduces equality to e^{-1} = e^{2 - e}, contradicting e &lt; 3.</p><p><strong>Dual Verification:</strong> The 304-line (14,137-byte) Lean v4.33.1 + Mathlib formalization (14 theorems/lemmas, 2 definitions; zero sorry/axiom/native_decide) is independently cross-verified by a pure-stdlib Python verifier (0.39s) validating static Lean hygiene, Erlang convolution, comonotonic pushforward, convex-order separation D2 &lt;=_cx D1, exact golden-ratio mode 2 ln(phi), Kolmogorov-Smirnov distance d_KS approx 0.255962, an uncountable continuum of strictly ordered mixture couplings, and a 200,000-sample Monte Carlo check.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "hypoexponential distribution",
+    "Erlang distribution",
+    "probabilistic coupling",
+    "comonotonic coupling",
+    "Frechet-Hoeffding bounds",
+    "stochastic ordering",
+    "convex order",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/hypoexponential-difference-law-disproof",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/261580",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Muriel on MathOverflow 261580 (2017-02-07), with coupling remarks by Mateusz Kwasnicki; formalized in Lean 4 by @AndrewG179 as OMA.S_mo_261580.main in lefttosolve2/open-math-agents. Proof SHA-256: 53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843."
+}

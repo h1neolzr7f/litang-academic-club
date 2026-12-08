@@ -1,0 +1,27 @@
+project: quantum-mass-gap-locality-lean
+version: "1.0.0"
+date: "2026-12-04"
+toolchain: "leanprover/lean4:v4.34.1"
+mathlib_rev: "v4.34.1"
+total_lean_lines: 7358
+dual_kernel_verified: true
+dual_kernel_duration_sec: 293.708
+kernels:
+  - "Lean 4.34.1 default kernel"
+  - "Rust nanoda_bin (comparator + lean4export)"
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+sorry_outside_challenge: 0
+native_decide_count: 0
+theorems:
+  - general_lieb_robinson_bound_pure
+  - hastings_exponential_clustering_pure
+  - lieb_schultz_mattis_spin_half_xxz_pure
+  - affleck_lieb_half_integer_spin_gapless_pure
+  - aklt_periodic_unique_ground_state_and_exponential_clustering_pure
+python_verifier:
+  script: scripts/probe_quantum_mass_gap.py
+  external_dependencies: 0
+  status: PASS

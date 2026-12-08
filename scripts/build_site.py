@@ -54,6 +54,13 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+MONOREPO_BASE = "https://github.com/h1neolzr7f/litang-academic-club"
+
+
+def paper_blob_url(p, relpath):
+    return f"{MONOREPO_BASE}/blob/main/papers/{p['slug']}/{relpath}"
+
+
 def tier_rank(p):
     t = p.get("tier", "literal_note")
     tr = TIER_ORDER.index(t) if t in TIER_ORDER else 9
@@ -148,8 +155,8 @@ def build():
     dk_cards = []
     for p in dk_flagships:
         is_dis = p["kind"] == "disproof"
-        pa_url = f"{p['github_url']}/blob/main/{p['palomar_audit_file']}"
-        ch_url = f"{p['github_url']}/blob/main/Challenge.lean"
+        pa_url = paper_blob_url(p, p["palomar_audit_file"])
+        ch_url = paper_blob_url(p, "Challenge.lean")
         dk_cards.append(
             f'<article class="paper dk-card" data-id="{esc(p["id"])}">\n'
             f'  <div class="paper-top">\n'
@@ -254,9 +261,9 @@ def build():
             else ""
         )
         if p.get("verification_mode") == "dual_kernel_palomar":
-            pa_url = f"{p['github_url']}/blob/main/{p['palomar_audit_file']}"
+            pa_url = paper_blob_url(p, p["palomar_audit_file"])
             ci_link = f'<a href="{esc(pa_url)}" target="_blank" rel="noopener">双内核审计</a>'
-            dev_link = f'<a href="{esc(p["github_url"])}/blob/main/Challenge.lean" target="_blank" rel="noopener">Challenge.lean</a>'
+            dev_link = f'<a href="{esc(paper_blob_url(p, "Challenge.lean"))}" target="_blank" rel="noopener">Challenge.lean</a>'
             sha_short = (p.get("challenge_sha256") or "")[:12]
         else:
             ci_link = (
@@ -539,9 +546,9 @@ def build():
     <div class="verify-box" style="margin-top:26px;">
       <strong>零信任本地复核命令（Reproduce Locally）：</strong>无需信任本页任何文字，直接用开源审计器 + Lean 编译器本地核验：
       <pre>git clone https://github.com/h1neolzr7f/lean-harness-audit.git
-git clone https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean.git
-python3 -m lean_audit audit-repo sharp-ball-l1-cotype-lean   # 需在 lean-harness-audit 目录运行
-cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
+git clone https://github.com/h1neolzr7f/litang-academic-club.git
+python3 -m lean_audit audit-repo ../litang-academic-club/papers/sharp-ball-l1-cotype-lean   # 需在 lean-harness-audit 目录运行
+cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
     </div>
 
     <section id="archive">
@@ -726,7 +733,7 @@ cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
             f"- Scope Audit: {p['scope_audit']}\n"
             f"- Proof Technique: {p['proof_technique_en']}\n"
             f"- DOI: https://doi.org/{p['doi']} | Zenodo JSON API (no browser PoW): https://zenodo.org/api/records/{p['zenodo_id']} | PDF Mirror: {p['pdf_url']}\n"
-            f"- GitHub: {p['github_url']} | Independent Lean CI: {p['github_url']}/actions/workflows/lean_ci.yml | Palomar Audit: {p['github_url']}/blob/main/{p['palomar_audit_file']}\n"
+            f"- GitHub: {p['github_url']} | Monorepo CI: {MONOREPO_BASE}/actions/workflows/verify-catalog.yml | Palomar Audit: {paper_blob_url(p, p['palomar_audit_file'])}\n"
             f"- Headline Declarations:\n```lean\n{p['statement_lean']}\n```\n"
         )
 
@@ -832,8 +839,8 @@ cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
         "| :--- | :--- | :--- | :-: | :--- |",
     ]
     for r in dk_flagships:
-        pa_url = f"{r['github_url']}/blob/main/{r['palomar_audit_file']}"
-        ch_url = f"{r['github_url']}/blob/main/Challenge.lean"
+        pa_url = paper_blob_url(r, r["palomar_audit_file"])
+        ch_url = paper_blob_url(r, "Challenge.lean")
         rm.append(
             f"| `{r['id']}` | {r['category_zh']} | {r['summary_zh']} | "
             f"{r['lean_lines']:,}L · {r.get('headline_theorem_count',0)} 定理 · {r['pages']}p (`{r.get('palomar_duration_sec',0)}s`) | "
@@ -845,9 +852,9 @@ cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build</pre>
         "```bash",
         "# 零信任本地复核示例（用开源 lean-harness-audit 预检 + Lean 编译器重编译）",
         "git clone https://github.com/h1neolzr7f/lean-harness-audit.git",
-        "git clone https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean.git",
-        "(cd lean-harness-audit && python3 -m lean_audit audit-repo ../sharp-ball-l1-cotype-lean)",
-        "cd sharp-ball-l1-cotype-lean && lake exe cache get && lake build",
+        "git clone https://github.com/h1neolzr7f/litang-academic-club.git",
+        "(cd lean-harness-audit && python3 -m lean_audit audit-repo ../litang-academic-club/papers/sharp-ball-l1-cotype-lean)",
+        "cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get && lake build",
         "```",
         "",
         "---",

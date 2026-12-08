@@ -1,0 +1,79 @@
+{
+  "title": "Formally Verified Non-Liftability of Graded Subalgebras of gr_D(A) for Locally Nilpotent Derivations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 disproof (OMA.disproof refuting OMA.S_mo_124897.main, addressing MathOverflow Question 124897 posed by Isac Hedén and formalized in Lean 4 by @thomasfredrickson) showing that not every graded subalgebra C of the associated graded algebra gr_D(A) of a locally nilpotent derivation D on a finitely generated reduced C-algebra A arises as gr_D(B) for a D-invariant subalgebra B of A. Our concrete counterexample takes the univariate polynomial ring A = C[X] with the standard locally nilpotent derivation D = d/dX (whose filtration is A_i = ker D^{i+1} = {deg <= i}) and the even-degree graded subalgebra C = C[X^2] inside gr_D(C[X]) = C[X], encoded via the preimage family evenSub(i) = A_i for even i and A_{i-1} for odd i.</p><p><strong>Proof Architecture:</strong> The 201-line (8,533-byte) Lean 4.33.1 + Mathlib formalization (8 theorems/lemmas, 2 definitions, 0 instances; zero sorry, zero axiom, zero native_decide) constructs derivDer = d/dX, proves local nilpotency via natDegree descent, establishes multiplicative filtration compatibility A_i * A_j <= A_{i+j} by Leibniz-rule induction, and proves all graded-subalgebra axioms for evenSub. Assuming a D-invariant subalgebra B with gr_D(B) = C, decomposing X^2 = b + r with b in B intersect A_2 and r in A_1 forces D(b) in B intersect A_1 <= S_1 = A_0 = ker D, whence D^2(b) = 0 and D^2(r) = 0, yielding the contradiction 2 = D^2(X^2) = 0 in C[X]. This realizes Paul Levy's gr(D)-invariance obstruction at the strictly minimal degree transition 2 -> 1, while transparently distinguishing the formalized title statement from Hedén's Edit 2 lifting question for gr(D)-stable ideal chains.</p><p><strong>Independent Verification:</strong> A standalone pure-stdlib Python verifier (exact rational polynomial arithmetic) independently validates static Lean hygiene, the Leibniz rule across 6,561 polynomial pairs, filtration closure across 2,025 monomial pairs, evenSub closure across 3,481 pairs, the degree-2 obstruction across 121 rational perturbations, the classification of all 37 distinct numerical-submonoid graded subalgebras generated in {1..8} (only {0} and N lift; 35 fail with minimal obstruction degree 2), Hedén's Edit 3 non-uniqueness example (B_1 = Q[y] vs B_2 = Q[y+x] under d/dy on Q[x,y]), and Hedén's Edit 2 O(SL_2) derivation ideal chain.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "locally nilpotent derivations",
+    "associated graded algebra",
+    "graded subalgebras",
+    "commutative algebra",
+    "affine algebraic geometry",
+    "Lean 4",
+    "formal verification",
+    "disproof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/graded-subalgebra-lnd-lifting-disproof",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/124897",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Isac Hedén on MathOverflow 124897 (2013-03-18); formalized in Lean 4 by @thomasfredrickson as OMA.S_mo_124897.main in lefttosolve2/open-math-agents. Proof SHA-256: e198585b0a6526b97496aac4210f64350e96b0d4bac5dd59d1aff00c05ce3b51."
+}

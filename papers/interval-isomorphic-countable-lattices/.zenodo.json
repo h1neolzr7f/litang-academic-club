@@ -1,0 +1,69 @@
+{
+  "title": "Continuum Many Pairwise Non-Isomorphic Interval-Isomorphic Lattices on omega: A Formally Verified Lean 4 Proof via Priestley Duality",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We present a self-contained, formally verified Lean 4 proof answering MathOverflow Question 339700 in the affirmative: there exist 2^aleph_0 pairwise non-isomorphic countable interval-isomorphic lattices on omega (lattices L satisfying L ~= [a, b] for every strict pair a &lt; b in L). In fact, every lattice in our family is a countable bounded distributive lattice.</p><p><strong>Proof architecture:</strong> For each subset S of N, we set Allowed(S) = {0} U {s + 3 : s in S} and form the countable universe Spec(S) of nonempty order-convex subsets of finite products of height-2 diamond posets Diamond(k) with k in Allowed(S). Taking the countable product poset X(S) in which every member of Spec(S) appears infinitely often, we define L(S) as the distributive lattice of finitely-supported upper sets of X(S). For every strict interval A &lt; B in L(S), the finite-prefix difference B \\ A is a nonempty convex member of Spec(S) and is absorbed back into X(S) via fiber-preserving reindexing, yielding L(S) ~= [A, B]. Conversely, elementary finite-prefix prime-filter localization establishes X(S) ~= PrimeFilter(L(S)) without topological machinery, and k &gt;= 3 diamond elimination across products and convex subsets recovers s in S iff HasDiamond(X(S), s + 3), separating all 2^aleph_0 subsets S.</p><p><strong>Verification:</strong> The complete 1,532-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_mo_339700.main, PR #185713) contains zero sorry, zero admit, zero axiom, zero native_decide, and zero decide, supplemented by an independent stdlib-only Python structural audit across 6 subsets (15 pairwise separations), 6,587 strict intervals, 1,750 convex subposets, and 118,170 distributive-lattice triples.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "lattice theory",
+    "interval-isomorphic lattices",
+    "distributive lattices",
+    "Priestley duality",
+    "prime filters",
+    "diamond posets",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/339700",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Problem posed by Sudharsan Rajendiran (MathOverflow #339700); statement formalized in Lean 4 by @AndrewG179 as OMA.S_mo_339700.main in lefttosolve2/open-math-agents (PR #174470; proof PR #185713). Proof SHA-256: 4f76657b00e4291bc65c69910fb7d48e6f396a27c97df3ae5aeb96c0597e0186."
+}

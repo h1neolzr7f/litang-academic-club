@@ -1,0 +1,15 @@
+schema_version: 1
+title: "hilbert-l1-lipschitz-extension-lean"
+toolchain: "leanprover/lean4:v4.34.1"
+challenge_file: Challenge.lean
+solution_file: Solution.lean
+theorem_names:
+  - ball_extension_hilbert_to_l1_real
+  - ball_extension_hilbert_to_l1_complex
+  - ball_extension_hilbert_to_Lp1_real_finite
+  - Lp1_real_markov_cotype_two
+  - Lp1_complex_markov_cotype_two
+automation_disclosed: true
+dual_kernel_verified:
+  comparator: true
+  nanoda: true

@@ -1,0 +1,289 @@
+{
+  "generated_at_utc": "2026-12-03T03:23:54Z",
+  "problem_id": "mo-514640",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T03:21:22.735Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"metric dimension\" \"H(4,6)\"",
+      "error": "The read operation timed out"
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.223602",
+      "title": "FIGURE 8 in Makoiamya cotterallae, a new genus and species of bivalve (Ceratomyidae) from the latest Triassic of New Zealand and New Caledonia",
+      "publication_date": "2013-12-31",
+      "creators": [
+        "Grant-Mackie, John A."
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.24488698",
+      "title": "Hamming extensions and a short proof from Mináč et al.'s cycle answering Nguyen and Tân's primeness question",
+      "publication_date": "2026-11-24",
+      "creators": [
+        "Ma, Haobo",
+        "Zhang, Wenlin"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5061/dryad.sj3tx969f",
+      "title": "Data from: Maximum mutational robustness in genotype-phenotype maps follows a self-similar blancmange-like curve",
+      "publication_date": "2023-07-02",
+      "creators": [
+        "Mohanty, Vaibhav",
+        "Greenbury, Sam",
+        "Sarkany, Tasmin",
+        "Narayanan, Shyam"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.8083733",
+      "title": "Data from: Maximum mutational robustness in genotype-phenotype maps follows a self-similar blancmange-like curve",
+      "publication_date": "2023-07-02",
+      "creators": [
+        "Mohanty, Vaibhav",
+        "Greenbury, Sam",
+        "Sarkany, Tasmin",
+        "Narayanan, Shyam"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.6303658",
+      "title": "Synthesis of some New 1-H-( 4,6-Dimethylpyrimidinyl)- 3-arylamino-3-arylazo-5-methylpyrazoles as Possible Potential Antineoplastics",
+      "publication_date": "1988-05-31",
+      "creators": [
+        "RAJEEV JAIN",
+        "PRATIBHA PANDEY"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.3897/jhr.97.116378.figure4",
+      "title": "Figure 4 from: Žikić V, Mitrović M, Stanković SS, Fernández-Triana JL, Lazarević M, van Achterberg K, Marczak D, Milošević MI, Shaw MR (2024) An integrative taxonomic study of north temperate Cotesia Cameron (Hymenoptera, Braconidae, Microgastrinae) that form silken cocoon balls, with the description of a new species. Journal of Hymenoptera Research 97: 255-276. https://doi.org/10.3897/jhr.97.116378",
+      "publication_date": "2024-04-08",
+      "creators": [
+        "Žikić, Vladimir",
+        "Mitrović, Milana",
+        "Stanković, Saša S.",
+        "Fernández-Triana, José L."
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.15155667",
+      "title": "Table 1 in Scabiosa atropurpurea: A rich source of iridoids with α-glucosidase inhibitory activity evaluated by in vitro and in silico studies",
+      "publication_date": "2023-01-31",
+      "creators": [
+        "Kılınc, Hilal",
+        "Masullo, Milena",
+        "Lauro, Gianluigi",
+        "D'Urso, Gilda"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.24765763",
+      "title": "Counting equality sizes for extra edge connectivity in Hamming graphs",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.15063210",
+      "title": "Agronomic performance and genetic variability of ten (10) accessions of horse gram [Macrotyloma uniflorum (Lam.) Verdc.] in Kamboinsé, Burkina Faso",
+      "publication_date": "2024-10-30",
+      "creators": [
+        "Tuwendsida Joseph Nanama",
+        "Antoine Barro",
+        "Teyioué Benoit Joseph Batiéno",
+        "Zinmanké Coulibaly"
+      ]
+    },
+    {
+      "query": "\"Hamming graph\" \"H(4,6)\"",
+      "doi": "10.5281/zenodo.8181560",
+      "title": "FIGURE 16 in A taxonomic revision of Calendula (Asteraceae) in Morocco, including some taxa from Algeria and Tunisia",
+      "publication_date": "2023-07-24",
+      "creators": [
+        "Gonçalves, Ana Carla",
+        "Ouhammoud, Ahmed",
+        "Amirouche, Rachid",
+        "Santos, Conceição"
+      ]
+    },
+    {
+      "query": "mo-514640",
+      "error": "The read operation timed out"
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2208.01519v1",
+      "title": "Metric Dimension of a Diagonal Family of Generalized Hamming Graphs",
+      "published": "2022-08-02",
+      "authors": [
+        "Briana Foster-Greenwood",
+        "Christine Uhl"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2007.01337v1",
+      "title": "Metric Dimension of Hamming Graphs and Applications to Computational Biology",
+      "published": "2020-07-02",
+      "authors": [
+        "Lucas Laird"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/1112.2106v2",
+      "title": "On the fractional metric dimension of graphs",
+      "published": "2011-12-09",
+      "authors": [
+        "Min Feng",
+        "Benjian Lv",
+        "Kaishun Wang"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2609.32161v1",
+      "title": "Weak $k$-metric dimension of Hamming graphs: rectangular products and near-maximum parameters",
+      "published": "2026-09-26",
+      "authors": [
+        "Aryan Kumar"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2505.19642v1",
+      "title": "On the weak $k$-metric dimension of Hamming graphs",
+      "published": "2025-05-26",
+      "authors": [
+        "Elena Fernandez",
+        "Sandi Klavzar",
+        "Dorota Kuziak",
+        "Manuel Muñoz-Marquez",
+        "Ismael G. Yero"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2012.00396v2",
+      "title": "A bridge between the minimal doubly resolving set problem in (folded) hypercubes and the coin weighing problem",
+      "published": "2020-12-01",
+      "authors": [
+        "Changhong Lu",
+        "Qingjie Ye"
+      ]
+    },
+    {
+      "query": "all:\"metric dimension\" AND all:\"Hamming graph\"",
+      "id": "http://arxiv.org/abs/2107.06951v1",
+      "title": "Levenshtein Graphs: Resolvability, Automorphisms & Determining Sets",
+      "published": "2021-07-14",
+      "authors": [
+        "Perrin E. Ruth",
+        "Manuel E. Lladser"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Binary Graph Neural Networks",
+      "year": 2021,
+      "doi": "https://doi.org/10.1109/cvpr46437.2021.00937",
+      "authors": [
+        "Mehdi Bahri",
+        "G. Bahl",
+        "Stefanos P. Zafeiriou"
+      ]
+    },
+    {
+      "title": "Minimum landmark sensors for hub and spoke grids: Exact metric dimension of K1,m□K1,n",
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.dam.2026.11.024",
+      "authors": [
+        "Mohsen Jannesari",
+        "Akbar Davoodi"
+      ]
+    },
+    {
+      "title": "Modeling Network Populations via Graph Distances",
+      "year": 2020,
+      "doi": "https://doi.org/10.1080/01621459.2020.1763803",
+      "authors": [
+        "Simon Lunagómez",
+        "Sofia C. Olhede",
+        "Patrick J. Wolfe"
+      ]
+    },
+    {
+      "title": "Spatiotemporal Multi-Graph Convolution Network for Ride-Hailing Demand Forecasting",
+      "year": 2019,
+      "doi": "https://doi.org/10.1609/aaai.v33i01.33013656",
+      "authors": [
+        "Geng Xu",
+        "Yaguang Li",
+        "Leye Wang",
+        "Lingyu Zhang",
+        "Qiang Yang"
+      ]
+    },
+    {
+      "title": "Average distance in cyclic bipartite graphs",
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.asej.2026.104475",
+      "authors": [
+        "Savari Prabhu",
+        "M. Anitha",
+        "P. Mohamed Aaris",
+        "M. Arulperumjothi"
+      ]
+    },
+    {
+      "title": "Schrijver-Delsarte rigidity in association schemes and undecidability of quantum graph homomorphism",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2609.20678",
+      "authors": [
+        "Lorenzo Ciardo",
+        "Iris Hebbeker",
+        "Gideo Joubert",
+        "Jana Kreiß",
+        "Antoine Mottet"
+      ]
+    },
+    {
+      "title": "Extending lp--decoding for permutation codes from euclidean to Kendall tau metric",
+      "year": 2012,
+      "doi": null,
+      "authors": [
+        "Han-Bae Kong"
+      ]
+    },
+    {
+      "title": "Higher secondary polytopes and regular plabic graphs",
+      "year": 2022,
+      "doi": "https://doi.org/10.1016/j.aim.2022.108549",
+      "authors": [
+        "Pavel Galashin",
+        "Alexander Postnikov",
+        "Lauren Williams"
+      ]
+    }
+  ]
+}

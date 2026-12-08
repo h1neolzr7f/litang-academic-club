@@ -1,0 +1,55 @@
+{
+  "title": "Exact Variational Optimality (K = 8, Unique phi_2) and Improved Explicit Constants for Ball's Hilbert-to-l1 Lipschitz Extension Problem and Continuous L1(Omega, mu) Metric Markov Cotype Two",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We establish an exact zero-regularity variational characterization and improved explicit upper bounds for Keith Ball's (1992) Hilbert-to-l1/L1 Lipschitz extension problem (first resolved qualitatively by Assaf Naor in September 2026 via de-Holdering factorization, arXiv:2609.07564, and independently via metric Markov cotype 2 by OpenAI Math in October 2026) and for Mendel-Naor's non-reversible metric Markov cotype 2 of continuous L1(Omega, mu). All nine pure-Mathlib theorems (zero custom definitions in Challenge.lean, zero sorry in proofs, standard axioms {propext, Classical.choice, Quot.sound} only) are certified in Lean 4.34.1 + Mathlib, independently checked by the Rust nanoda_bin kernel via comparator + lean4export, and backed by GitHub Actions CI and a pinned lake-manifest.json. Four mathematical components drive the results: (1) Exact existence, optimality, and zero-regularity pointwise uniqueness of the piecewise-quadratic extremizer phi_2: it achieves K = 8 (13.5x below OpenAI's 108) via a 3-line sum-of-squares identity, any function phi: R -> R with phi(0)=0, phi(1)=1 requires K >= 8, and any function achieving K = 8 on Fin 2 must equal phi_2 identically on [0, 1] with zero continuity or measurability assumptions; (2) Boundary-potential recycling in Ball's finite-matrix excursion martingale, giving simultaneous two-scale continuous L1 extension constants (16/3) L^2 (anchor-to-new) and 8 L^2 (new-to-new), and global real extension upper bound K_R(H, l1) <= 2*sqrt(2) (~2.8284); (3) Inverse-geometric upper-window averaging (w_u = q^{-u}/Z at p = 2/(t+2)), reducing the stationary geometric-to-Cesaro comparison constant from 28 (OpenAI 2026) to 2 (within 4/3x of the linear subadditive lower bound 3/2) and yielding continuous real L1(Omega, mu) non-reversible metric Markov cotype 2 with anchor-recycled form 6*anchor + t*edge <= 32*W (C^2 <= 32, C <= 4*sqrt(2), a 94.5x reduction in C^2 / 9.72x in C vs 3024); and (4) Grunbaum-Rutovitz M-gon complex tight frames achieving asymptotic distortion 4/pi (~1.2732), yielding global complex Ball extension upper bound K_C(H, l1) <= 8*sqrt(2)/pi (~3.6013) and continuous complex L1(Omega, mu) metric Markov cotype 2 upper bounds C^2 <= 512/pi^2 + eps and explicit integer C^2 <= 52 at M = 20 (116.3x below 6048 in C^2 / 10.78x in C).",
+  "creators": [
+    {"name": "litangking", "affiliation": "理塘学术俱乐部", "orcid": "0009-0004-8721-354X"},
+    {"name": "bian, yv", "affiliation": "理塘学术俱乐部", "orcid": "0009-0002-6149-1264"},
+    {"name": "bei, hanhai", "affiliation": "理塘学术俱乐部", "orcid": "0009-0002-3372-995X"},
+    {"name": "freeman", "affiliation": "理塘学术俱乐部", "orcid": "0009-0004-0913-7297"},
+    {"name": "12gg", "affiliation": "理塘学术俱乐部", "orcid": "0009-0001-2046-7703"},
+    {"name": "SANG, YAN", "affiliation": "理塘学术俱乐部", "orcid": "0009-0001-8935-8572"},
+    {"name": "JKLORI", "affiliation": "理塘学术俱乐部", "orcid": "0009-0003-8860-3972"},
+    {"name": "zorda", "affiliation": "理塘学术俱乐部", "orcid": "0009-0003-7762-847X"},
+    {"name": "Jasm1ne", "affiliation": "理塘学术俱乐部", "orcid": "0009-0002-4589-3749"}
+  ],
+  "keywords": [
+    "Ball's Lipschitz extension problem",
+    "Lipschitz extension",
+    "Hilbert space",
+    "L1 spaces",
+    "Metric Markov cotype",
+    "Variational uniqueness",
+    "Grunbaum projection constant",
+    "Lean 4",
+    "Mathlib",
+    "Dual-kernel verification"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.1.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24815209",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24811658",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.07564",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ]
+}

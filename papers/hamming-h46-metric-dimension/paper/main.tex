@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dimm}{\operatorname{dim}}
+\newcommand{\mc}{\operatorname{mc}}
+\newcommand{\dH}{d_{\mathrm{H}}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Gspec}{G_{\mathrm{spec}}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Proof that the Metric Dimension\\ of the Hamming Graph $H(4,6)$ is $10$}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/hamming-h46-metric-dimension}{\code{github.com/h1neolzr7f/hamming-h46-metric-dimension}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact metric dimension of the four-dimensional senary Hamming graph $H(4,6) = K_6^{\square 4}$ by proving that $\dimm(H(4,6)) = 10$, resolving MathOverflow Question~514640. For the upper bound, we exhibit an explicit $10$-word resolving set $W_{10} \subset \{0,1,2,3,4,5\}^4$---which is inclusion-minimal and forms a distance-$3$ code---and certify its injectivity on all $6^4 = 1296$ vertices via a kernel-verified balanced binary search tree of depth~$11$. For the lower bound, we establish a base-$5$ fiber linearization of resolving sets and prove a structural \emph{special-fiber acyclicity theorem}: the bipartite incidence graph between coordinates and empty/singleton fibers of any hypothetical $9$-word resolving set must be a forest. Combining exact column-degree bounds with acyclicity and $S_4 \times S_9$ symmetry canonicalization collapses the $6^{36} \approx 1.03 \times 10^{28}$ search space of candidate $9$-tuples to exactly $275$ canonical profiles. Every canonical profile is then refuted by a compact, row-symmetry-reduced Minimum-Remaining-Values (MRV) certificate totaling $7{,}066$ tokens across $11$ chunks. The complete proof ($3{,}720$ lines) is formally verified inside the Lean~4 kernel (\code{v4.33.1}, Mathlib) using only standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero \code{sorry} and zero \code{native_decide}, and is independently replayed in Python in $0.11\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Metric dimension; Hamming graphs; Resolving sets; Symmetry breaking; Formal verification; Lean~4; Certified computation.\\
+\noindent\textbf{MSC 2020:} 05C12 (Primary); 05C30, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $G = (V, E)$ be a finite connected graph with shortest-path distance $d_G : V \times V \to \mathbb{N}$. A vertex subset $S = \{w_1,\dots,w_k\} \subseteq V$ is a \emph{resolving set} of $G$ if the distance representation map
+\[
+  x \longmapsto \bigl(d_G(x, w_1), \dots, d_G(x, w_k)\bigr)
+\]
+is injective on $V$; that is, for every pair of distinct vertices $x \neq y$, there exists $w \in S$ with $d_G(x, w) \neq d_G(y, w)$. The \emph{metric dimension} of $G$, denoted $\dimm(G)$, is the minimum cardinality of a resolving set. Introduced independently by Slater~\cite{slater1975leaves} and Harary and Melter~\cite{harary1976metric}, metric dimension is NP-complete for general graphs~\cite{khuller1996landmarks} and finds applications across network localization, chemistry, coding theory, and sequence embedding~\cite{tillquist2023getting}.
+
+For integers $d \ge 1$ and $q \ge 2$, the \emph{Hamming graph} $H(d,q) = K_q^{\square d}$ has vertex set $[q]^d = \{0,1,\dots,q-1\}^d$, where two words are adjacent if they differ in exactly one coordinate. Consequently, shortest-path distance in $H(d,q)$ coincides with the Hamming distance
+\[
+  \dH(x, y) = \bigl|\{c \in \{0,\dots,d-1\} : x_c \neq y_c\}\bigr|.
+\]
+Determining $\dimm(H(d,q))$ is equivalent to finding the minimum number of non-adaptive black-peg queries needed to uniquely identify a hidden codeword in static Mastermind~\cite{chvatal1983mastermind}. While asymptotic rates are known for large $d$ or large $q$~\cite{chvatal1983mastermind,caceres2007cartesian,jiang2019cartesian}, exact values for small $(d,q)$ remain surprisingly elusive. Even for hypercubes $Q_d = H(d,2)$ exact values are only known for small dimensions, and recent algebraic and computational studies~\cite{laird2020resolvability,fostergreenwood2022diagonal,fernandez2025weak} emphasize how rapidly the search space explodes as both $d$ and $q$ grow.
+
+In MathOverflow Question~514640~\cite{mo514640}, the exact value of $\dimm(H(4,6))$ was asked. Prior observations established $\dimm(H(4,6)) \in \{9,10\}$: randomized constructions produce $10$-element resolving sets, while lower-bound comparisons with $H(3,6)$ rule out size~$8$ but leave open whether a $9$-element resolving set exists. The problem was formalized in Lean~4 by \code{@joce} as \code{OMA.S_mo_514640.main} in \code{lefttosolve2/open-math-agents} (PR~\#124876).
+
+\begin{theorem}[Main Theorem]
+\label{thm:main}
+The metric dimension of the Hamming graph $H(4,6)$ is
+\[
+  \dimm(H(4,6)) = 10.
+\]
+Equivalently, $10$ is the least $k \in \mathbb{N}$ for which there exists a subset $S \subseteq \{0,1,2,3,4,5\}^4$ of cardinality $k$ such that $x \mapsto (\dH(x, s))_{s \in S}$ is injective.
+\end{theorem}
+
+\paragraph{Overview of the Proof and Contributions.}
+A naive brute-force refutation of size-$9$ resolving sets in $H(4,6)$ is completely infeasible: the space of ordered $9$-tuples of words in $\{0,\dots,5\}^4$ has cardinality $6^{36} \approx 1.03 \times 10^{28}$, and even after quotienting by the automorphism group $\operatorname{Aut}(H(4,6)) = S_6 \wr S_4$ and row permutations $S_9$, the number of orbits still exceeds $10^{10}$. Our proof overcomes this barrier via a clean separation between \emph{structural combinatorics} and \emph{kernel-verified search}:
+
+\begin{enumerate}
+  \item \textbf{Base-$5$ fiber linearization (Section~\ref{sec:prelim}):} Resolvability of a $9$-word tuple $W$ is equivalent to injectivity of a $4$-way subset sum over base-$5$ encodings of the $24$ coordinate-symbol fibers.
+  \item \textbf{Special-fiber acyclicity (Section~\ref{sec:acyclicity}):} Every empty or singleton fiber forms a vertex of a bipartite incidence graph $\Gspec(W)$ against the $4$ coordinates. We prove that $\Gspec(W)$ must be \emph{acyclic} (Theorem~\ref{thm:acyclic}), which together with exact column-degree bounds (Lemma~\ref{lem:deg}) and $S_4 \times S_9$ canonicalization reduces all hypothetical $9$-word resolving sets to \emph{exactly $275$ canonical profiles}.
+  \item \textbf{Row-symmetry-reduced MRV refutation (Section~\ref{sec:refutation}):} Using an invariant-preserving row-swap lemma (\code{swap_preserves_stateOk}), we verify a compact $7{,}066$-token refutation certificate across all $275$ profiles.
+  \item \textbf{Zero-\code{native_decide} Lean~4 kernel proof \& dual audit (Section~\ref{sec:verification}):} Unlike proofs relying on untrusted external SAT solvers or Lean's compiler-trusted \code{native_decide}, every computational check---both the depth-$11$ BST inverse for $W_{10}$ and all $11$ refutation chunks---is reduced inside the Lean~4 kernel via \code{by decide}, depending strictly on the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. An independent Python verifier replays the entire upper bound ($839{,}160$ vertex pairs) and lower bound ($275$ profiles, $7{,}066$ tokens) in $0.20\text{ s}$ total.
+\end{enumerate}
+
+\section{Preliminaries and Base-5 Linearization}
+\label{sec:prelim}
+
+Let $\Sigma = \{0,1,2,3,4,5\}$ and $\mathcal{W} = \Sigma^4$ denote the $6^4 = 1296$ vertices of $H(4,6)$. For $x, w \in \mathcal{W}$, define their \emph{match count}
+\[
+  \mc(x, w) = \sum_{c=0}^{3} \mathbf{1}_{x_c = w_c} \in \{0,1,2,3,4\}.
+\]
+Clearly $\dH(x, w) + \mc(x, w) = 4$ (\code{hammingDist_add_matchCount}), so a set $S \subseteq \mathcal{W}$ resolves $H(4,6)$ if and only if $x \mapsto (\mc(x, w))_{w \in S}$ is injective.
+
+If a resolving set $S$ satisfies $|S| < 10$, then repeating an element (or padding with arbitrary words) yields a $9$-tuple $W : \{0,\dots,8\} \to \mathcal{W}$ whose match-count map $x \mapsto (\mc(x, W_r))_{r=0}^8$ is injective (\code{resolves_imp_resolvesW}); we write \texttt{\small ResolvesW W} for this property. For each coordinate $c \in \{0,1,2,3\}$ and symbol $a \in \Sigma$, define the \emph{fiber}
+\[
+  F_{c,a} = \{r \in \{0,\dots,8\} : W_r(c) = a\} \subseteq \{0,\dots,8\},
+\]
+encoded as a $9$-bit integer $\sum_{r \in F_{c,a}} 2^r < 512$ (\code{fiberMask}), and define its \emph{base-$5$ weight}
+\[
+  \Phi(M) = \sum_{r \in M} 5^r \qquad (M \subseteq \{0,\dots,8\}),
+\]
+formalized as \code{maskToB5}.
+
+\begin{proposition}[Base-$5$ Resolvability Criterion]
+\label{prop:base5}
+For every $x = (x_0,x_1,x_2,x_3) \in \mathcal{W}$,
+\[
+  \sum_{c=0}^{3} \Phi(F_{c, x_c}) = \sum_{r=0}^{8} \mc(x, W_r) \, 5^r.
+\]
+Consequently, $W$ satisfies \texttt{\small ResolvesW W} if and only if the map
+\[
+  \Psi_W : \Sigma^4 \longrightarrow \mathbb{N}, \qquad \Psi_W(x_0,x_1,x_2,x_3) = \sum_{c=0}^{3} \Phi(F_{c,x_c})
+\]
+is injective.
+\end{proposition}
+
+\begin{proof}
+Expanding the left-hand side and exchanging summation order gives
+\[
+  \sum_{c=0}^{3} \sum_{r=0}^{8} \mathbf{1}_{W_r(c)=x_c} \, 5^r
+  = \sum_{r=0}^{8} \left(\sum_{c=0}^{3} \mathbf{1}_{x_c = W_r(c)}\right) 5^r
+  = \sum_{r=0}^{8} \mc(x, W_r) \, 5^r.
+\]
+Since $0 \le \mc(x, W_r) \le 4 < 5$ for every $r \in \{0,\dots,8\}$, uniqueness of base-$5$ digit representation (\code{base5_digits_inj}) implies that $\Psi_W(x) = \Psi_W(y)$ holds if and only if $\mc(x, W_r) = \mc(y, W_r)$ for all $r \in \{0,\dots,8\}$ (\code{base5_collision}).
+\end{proof}
+
+\begin{corollary}[Distinct Fibers per Coordinate]
+\label{cor:distinct-fibers}
+If $W$ resolves $H(4,6)$, then for every coordinate $c \in \{0,1,2,3\}$ the six fibers $F_{c,0},\dots,F_{c,5}$ are pairwise distinct (\code{fiberMask_injective}). In particular, each coordinate has at most one empty fiber ($F_{c,a} = \emptyset$).
+\end{corollary}
+
+\begin{proof}
+If $F_{c,a} = F_{c,b}$ for $a \neq b$, then taking two words $x, y \in \mathcal{W}$ that agree outside coordinate $c$ with $x_c = a$ and $y_c = b$ yields $x \neq y$ and $\Psi_W(x) = \Psi_W(y)$, contradicting Proposition~\ref{prop:base5}.
+\end{proof}
+
+\section{Upper Bound: An Explicit $10$-Word Resolving Set}
+\label{sec:upper}
+
+To establish $\dimm(H(4,6)) \le 10$, we exhibit the explicit $10$-word set $W_{10} = \{w_0, \dots, w_9\} \subset \Sigma^4$ listed in Table~\ref{tab:w10}.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit $10$-word resolving set $W_{10}$ for $H(4,6)$ (\code{MO514640.W10}). Any two distinct words in $W_{10}$ have Hamming distance at least $3$, and no $9$-element subset resolves $H(4,6)$.}
+\label{tab:w10}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+Index $i$ & $w_0$ & $w_1$ & $w_2$ & $w_3$ & $w_4$ & $w_5$ & $w_6$ & $w_7$ & $w_8$ & $w_9$ \\
+\midrule
+Word $(x_0,x_1,x_2,x_3)$ & $1023$ & $4113$ & $3311$ & $2155$ & $1201$ & $3004$ & $1545$ & $0224$ & $4550$ & $0333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Upper Bound, \code{exists_ten_resolving}]
+\label{prop:upper}
+The set $W_{10}$ has cardinality $10$ and resolves $H(4,6)$. Hence $\dimm(H(4,6)) \le 10$.
+\end{proposition}
+
+\begin{proof}
+Pairwise distinctness of $w_0,\dots,w_9$ is verified by \code{W10_injective}. Indeed, independent inspection shows $\min_{i \neq j} \dH(w_i, w_j) = 3$, so $W_{10}$ is a $(4,10,3)_6$ code in $H(4,6)$.
+
+To certify injectivity of the distance vector inside the Lean~4 kernel without quadratic $O(|\mathcal{W}|^2)$ pair enumeration (which would require $839{,}160$ comparisons), we pack the $10$ match counts into a single base-$5$ integer
+\[
+  \mathrm{sig}_{10}(x) = \sum_{i=0}^{9} \mc(x, w_i) \, 5^i < 5^{10},
+\]
+and embed a precomputed balanced binary search tree \code{inv10 : BST} of depth $11$ mapping $\mathrm{sig}_{10}(x)$ back to the base-$6$ index $\mathrm{wordToNat}(x) \in \{0,\dots,1295\}$. The kernel checks the single linear-size theorem
+\[
+  \forall x \in \Sigma^4,\quad \mathrm{inv10.lookup}\bigl(\mathrm{sig}_{10}(\mathrm{wordToNat}(x))\bigr) = \mathrm{wordToNat}(x)
+\]
+in $1296$ BST lookups (\code{inv10_ok : ... = true := by decide}). Since $\mathrm{wordToNat}$ is injective (\code{wordToNat_injective}) and $\mathrm{sig}_{10}$ depends only on $(\dH(x, w_i))_{i=0}^9$, $W_{10}$ resolves $H(4,6)$.
+\end{proof}
+
+\section{Lower Bound: Column Degrees and Special-Fiber Acyclicity}
+\label{sec:acyclicity}
+
+Assume for contradiction that $W : \{0,\dots,8\} \to \Sigma^4$ satisfies \texttt{\small ResolvesW W}. In each coordinate $c \in \{0,1,2,3\}$, the six fibers $\{F_{c,a}\}_{a \in \Sigma}$ partition $\{0,\dots,8\}$, so $\sum_{a \in \Sigma} |F_{c,a}| = 9$ (\code{sum_pop9_fibers}).
+
+\begin{definition}[Special Fibers and Profile]
+\label{def:special}
+A fiber $F_{c,a}$ is called \emph{special} if $|F_{c,a}| \le 1$. Specifically, we index the $10$ possible special-fiber types by $V_{\mathrm{spec}} = \{\bot, 0, 1, \dots, 8\}$ (\texttt{\small Option (Fin 9)}), where $\bot$ represents the empty fiber $\emptyset$ and $r \in \{0,\dots,8\}$ represents the singleton fiber $\{r\}$.
+\begin{itemize}
+  \item Let $m_{\bot}(W) \subseteq \{0,1,2,3\}$ (\code{mBot}) be the set of coordinates $c$ containing an empty fiber.
+  \item For each row $r \in \{0,\dots,8\}$, let $m_r(W) \subseteq \{0,1,2,3\}$ (\code{rowMask}) be the set of coordinates $c$ in which $W_r(c)$ is unique in column $c$, i.e., $F_{c, W_r(c)} = \{r\}$.
+  \item Define the \emph{special-fiber bipartite graph} $\Gspec(W)$ on bipartition $\{0,1,2,3\} \sqcup V_{\mathrm{spec}}$, where coordinate $c$ is adjacent to $v \in V_{\mathrm{spec}}$ iff $W$ has a fiber of type $v$ in column $c$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Column Degree Bounds, \code{col_deg_bounds}]
+\label{lem:deg}
+Let $s_c = |\{r \in \{0,\dots,8\} : c \in m_r(W)\}|$ denote the number of singleton fibers in coordinate $c \in \{0,1,2,3\}$. Then:
+\begin{enumerate}
+  \item If $c \in m_{\bot}(W)$ (one empty fiber), then $1 \le s_c \le 4$.
+  \item If $c \notin m_{\bot}(W)$ (no empty fiber), then $3 \le s_c \le 5$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $e_c \in \{0,1\}$ be the number of empty fibers in column $c$ (at most $1$ by Corollary~\ref{cor:distinct-fibers}), and let $b_c = 6 - e_c - s_c$ be the number of fibers of size at least $2$. Since the remaining $9 - s_c$ rows are distributed among these $b_c$ fibers of size $\ge 2$, we have $2 b_c \le 9 - s_c$, i.e.,
+\[
+  2(6 - e_c - s_c) \le 9 - s_c \iff s_c \ge 3 - 2 e_c.
+\]
+On the other hand, $s_c$ cannot equal $6 - e_c$ because then $b_c = 0$ and $\sum_a |F_{c,a}| = s_c \le 6 < 9$; thus $b_c \ge 1$, so $s_c \le 5 - e_c$. Setting $e_c = 1$ gives $1 \le s_c \le 4$, and setting $e_c = 0$ gives $3 \le s_c \le 5$.
+\end{proof}
+
+The key structural obstruction ruling out the vast majority of incidence profiles is the following forest theorem.
+
+\begin{theorem}[Special-Fiber Acyclicity, \code{no_closed_cycle}]
+\label{thm:acyclic}
+If $W : \{0,\dots,8\} \to \Sigma^4$ resolves $H(4,6)$, then the bipartite graph $\Gspec(W)$ is acyclic.
+\end{theorem}
+
+\begin{proof}
+Suppose $\Gspec(W)$ contains a simple cycle of length $2\ell$ ($\ell \ge 2$):
+\[
+  c_0 - v_0 - c_1 - v_1 - \cdots - c_{\ell-1} - v_{\ell-1} - c_0,
+\]
+with pairwise distinct coordinates $c_0,\dots,c_{\ell-1} \in \{0,1,2,3\}$ and pairwise distinct special-fiber types $v_0,\dots,v_{\ell-1} \in V_{\mathrm{spec}}$. By definition of $\Gspec(W)$, for each $i \in \mathbb{Z}/\ell\mathbb{Z}$ there exist symbols $a_i, b_i \in \Sigma$ in column $c_i$ such that $F_{c_i, a_i}$ has type $v_i$ and $F_{c_i, b_i}$ has type $v_{i-1}$. Since $v_i \neq v_{i-1}$, their fiber masks are distinct, so $a_i \neq b_i$.
+
+Define two words $x, y \in \Sigma^4$ by setting $x_{c_i} = a_i$ and $y_{c_i} = b_i$ for each $i \in \{0,\dots,\ell-1\}$, and $x_c = y_c = 0$ for all $c \notin \{c_0,\dots,c_{\ell-1}\}$. Then $x \neq y$ (as $x_{c_0} = a_0 \neq b_0 = y_{c_0}$), yet the two multisets of fiber masks $\{F_{c_i, a_i}\}_{i=0}^{\ell-1}$ and $\{F_{c_i, b_i}\}_{i=0}^{\ell-1}$ are identical (both equal $\{M(v_0), \dots, M(v_{\ell-1})\}$). Therefore
+\[
+  \Psi_W(x) - \Psi_W(y) = \sum_{i=0}^{\ell-1} \Phi(F_{c_i, a_i}) - \sum_{i=0}^{\ell-1} \Phi(F_{c_i, b_i}) = 0,
+\]
+contradicting Proposition~\ref{prop:base5}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  col/.style={circle,draw=blue!60!black,fill=blue!8,minimum size=7.5mm,font=\small\bfseries},
+  spec/.style={rectangle,rounded corners=2pt,draw=teal!60!black,fill=teal!8,minimum width=8mm,minimum height=6mm,font=\small},
+  cyc/.style={line width=1.1pt,red!75!black},
+  alt/.style={line width=1.1pt,blue!65!black,dashed}
+]
+  \node[col] (c0) at (0, 1.4) {$c_0$};
+  \node[col] (c1) at (3.2, 1.4) {$c_1$};
+  \node[col] (c2) at (6.4, 1.4) {$c_2$};
+  \node[spec] (v0) at (1.6, 0) {$v_0$};
+  \node[spec] (v1) at (4.8, 0) {$v_1$};
+  \node[spec] (v2) at (3.2, 2.8) {$v_2$};
+
+  \draw[cyc] (c0) -- node[below left=-2pt,font=\scriptsize] {$a_0$} (v0);
+  \draw[alt] (v0) -- node[below right=-2pt,font=\scriptsize] {$b_1$} (c1);
+  \draw[cyc] (c1) -- node[below left=-2pt,font=\scriptsize] {$a_1$} (v1);
+  \draw[alt] (v1) -- node[below right=-2pt,font=\scriptsize] {$b_2$} (c2);
+  \draw[cyc] (c2) -- node[above right=-2pt,font=\scriptsize] {$a_2$} (v2);
+  \draw[alt] (v2) -- node[above left=-2pt,font=\scriptsize] {$b_0$} (c0);
+
+  \node[align=left,font=\small] at (10.3, 1.4) {
+    Word $x$: picks \textcolor{red!75!black}{\textbf{solid}} edges $(a_0,a_1,a_2)$\\
+    Word $y$: picks \textcolor{blue!65!black}{\textbf{dashed}} edges $(b_0,b_1,b_2)$\\[3pt]
+    Same special-fiber multiset $\{v_0,v_1,v_2\}$\\
+    $\Longrightarrow \Psi_W(x) = \Psi_W(y)$, $x \neq y$.
+  };
+\end{tikzpicture}
+\caption{Geometric mechanism of Theorem~\ref{thm:acyclic}: any closed cycle in $\Gspec(W)$ decomposes into two edge-disjoint matchings selecting distinct words $x \neq y$ with identical base-$5$ weight sums.}
+\label{fig:cycle}
+\end{figure}
+
+Because $\Gspec(W)$ has only $4$ coordinate vertices, Theorem~\ref{thm:acyclic} imposes an extraordinarily tight matroidal constraint: tracking connected components of $\{0,1,2,3\}$ as each multi-column special fiber $v \in V_{\mathrm{spec}}$ (with $|N(v)| \ge 2$) is added (\code{CompInv} / \code{mergeComp}), every addition of a special fiber of degree $d \ge 2$ must merge $d$ distinct components, reducing the component count by exactly $d - 1$ (\code{mergeComp_numComps_alg}). Since we start with $4$ isolated coordinates and end with at least $1$ component,
+\[
+  \sum_{v \in V_{\mathrm{spec}}} \max\bigl(0, \deg_{\Gspec(W)}(v) - 1\bigr) \le 3.
+\]
+
+\paragraph{Symmetry Canonicalization to $275$ Profiles.}
+Permuting coordinates via $\sigma \in S_4$ (\code{permCols}) or permuting rows via $\pi \in S_9$ (\code{permRows}) preserves \code{ResolvesW} (\code{resolvesW_permCols}, \code{resolvesW_permRows}). Canonicalizing $m_{\bot}(W)$ to $\{0,\dots,k-1\}$ (where $k = |m_{\bot}(W)| \in \{0,1,2,3,4\}$), sorting the $9$ row masks $(m_0(W),\dots,m_8(W))$ in a canonical rank order (\code{maskRank}), and choosing the lexicographically minimum $S_4$-orbit representative (\code{isCanonRank}) proves (\code{exists_canon_resolvesW}, \code{canon_profile_mem_genProfiles}) that every $9$-word resolving set transforms into a member of the explicit finite list \code{genProfilesUltra} containing \emph{exactly $275$ canonical profiles}, distributed by empty-column count $k$ as shown in Table~\ref{tab:profiles}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact distribution of the $275$ canonical acyclic special-fiber profiles (\code{genProfilesUltra}) by number of empty columns $k = |m_{\bot}(W)|$.}
+\label{tab:profiles}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Empty columns $k = |m_{\bot}(W)|$ & $0$ & $1$ & $2$ & $3$ & $4$ & \textbf{Total} \\
+\midrule
+Canonical acyclic profiles & $4$ & $92$ & $111$ & $53$ & $15$ & $\mathbf{275}$ \\
+Share of total & $1.5\%$ & $33.5\%$ & $40.4\%$ & $19.3\%$ & $5.5\%$ & $\mathbf{100.0\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Row-Symmetry-Reduced MRV Refutation and Kernel Soundness}
+\label{sec:refutation}
+
+For each of the $275$ canonical profiles $(m_{\bot}, [m_0,\dots,m_8])$, all empty and singleton fibers are already fixed; only the non-singleton fibers (each of cardinality $\ge 2$) remain to be chosen in each column. We formalize a compact backtracking verifier \code{verifyStep} operating on a state \code{VState} storing, for each column $c \in \{0,1,2,3\}$:
+\begin{itemize}
+  \item $K_c$: the list of already-determined fiber pairs $(M, \Phi(M))$ in column $c$,
+  \item $R_c \subseteq \{0,\dots,8\}$: the bitmask of rows not yet assigned to a fiber in column $c$,
+  \item $N_c \in \{0,\dots,6\}$: the number of remaining non-singleton fibers still to be formed from $R_c$.
+\end{itemize}
+A state \code{st} satisfies the soundness invariant \texttt{\small StateOk W st} if every fiber $(M, \Phi(M)) \in K_c$ actually occurs as $F_{c,a}$ for some $a \in \Sigma$, the remaining fibers partition $R_c$ into exactly $N_c$ nonempty blocks each of size at least~$2$, and $|K_c| + N_c = 6$.
+
+\paragraph{Row-Swap Symmetry Breaking.}
+At any intermediate state \code{st}, define for each column $c$ and row $r \in \{0,\dots,8\}$ the column signature $\mathrm{colSig}(K_c, r)$ equal to $0$ if $\{r\} \in K_c$ (singleton), $1$ if $r \in R_c$ (unassigned), and $j + 2$ if $r$ belongs to the $j$-th assigned multi-row block in $K_c$. Packing the four column signatures into a base-$16$ integer gives the row signature $\mathrm{rowSig}(\mathrm{st}, r)$.
+
+\begin{lemma}[Row-Swap Invariance, \code{swap_preserves_stateOk}]
+\label{lem:swap}
+Let $W$ satisfy \texttt{\small ResolvesW W} and \texttt{\small StateOk W st}. If two rows $u, v \in \{0,\dots,8\}$ satisfy $\mathrm{rowSig}(\mathrm{st}, u) = \mathrm{rowSig}(\mathrm{st}, v)$, then swapping rows $u$ and $v$ yields a resolving tuple $W' = W \circ (u\;v)$ that still satisfies \texttt{\small StateOk W' st}.
+\end{lemma}
+
+\begin{proof}
+Because row permutations preserve match-count injectivity (\code{resolvesW_permRows}), $W' = W \circ (u\;v)$ satisfies \texttt{\small ResolvesW W'}. Unpacking the base-$16$ encoding of $\mathrm{rowSig}$, equal row signatures imply $\mathrm{colSig}(K_c, u) = \mathrm{colSig}(K_c, v)$ for every column $c \in \{0,1,2,3\}$ (\code{rowSig_eq_imp_colSig_eq}). Consider the three possible values of this common column signature in column $c$:
+\begin{itemize}
+  \item If $\mathrm{colSig}(K_c, u) = 0$, both $\{u\}$ and $\{v\}$ are already singleton fibers in $K_c$; swapping $u$ and $v$ exchanges their symbols in column $c$ and leaves the set of fibers in $K_c$ unchanged.
+  \item If $\mathrm{colSig}(K_c, u) = 1$, then $u, v \in R_c$ are both unassigned in column $c$, so swapping them fixes every fiber in $K_c$ pointwise and fixes $R_c$ setwise.
+  \item If $\mathrm{colSig}(K_c, u) = j + 2$, then $u$ and $v$ belong to the same assigned multi-row block $M \in K_c$; swapping $u$ and $v$ fixes $M$ setwise and leaves all other fibers untouched.
+\end{itemize}
+Hence every fiber in $K_c$, the unassigned mask $R_c$, and the remaining block count $N_c$ are preserved across all four columns, establishing \texttt{\small StateOk W' st}.
+\end{proof}
+
+Consequently, when branching on a column $c$ with $N_c \ge 2$ and pivot row $r_0 \in R_c$, any non-singleton block $B \subseteq R_c$ containing $r_0$ (with $2 \le |B| \le |R_c| - 2(N_c - 1)$) can be transformed by row swaps preserving \code{StateOk} into a \emph{canonical block} where, within every equivalence class of rows sharing the same $\mathrm{rowSig}$ (excluding $r_0$), the smallest indices are included first (\code{genCanonBlocks}, proved complete in \code{exists_canon_branch}).
+
+\paragraph{Certificate Token Language.}
+Each profile's refutation tree is serialized in preorder as a flat list of natural-number tokens $\mathrm{tok} \in \mathbb{N}$:
+\begin{enumerate}
+  \item \textbf{Forced deduction ($\mathrm{tok} \in \{0,1,2,3\}$):} Requires $N_{\mathrm{tok}} = 1$; pushes the unique remaining block $R_{\mathrm{tok}}$ into $K_{\mathrm{tok}}$ (\code{forced_ok}).
+  \item \textbf{Canonical MRV branch ($4 \le \mathrm{tok} < 40$):} Decodes $c = \lfloor(\mathrm{tok}-4)/9\rfloor$ and pivot $r_0 = (\mathrm{tok}-4) \bmod 9$; requires $N_c \ge 2$ and $r_0 \in R_c$, then recursively refutes every canonical block $B \in \mathrm{genCanonBlocks}(\mathrm{st}, c, r_0)$.
+  \item \textbf{Leaf collision witness ($\mathrm{tok} \ge 40$):} Unpacks $w = \mathrm{tok} - 40$ into eight octal digits $(a_0,a_1,a_2,a_3,b_0,b_1,b_2,b_3) \in \{0,\dots,7\}^8$ referencing known fibers in $K_0,\dots,K_3$ (with digit $7$ marking a shared untouched coordinate). \code{checkLeaf} verifies that at least one coordinate differs and $\sum_{c=0}^3 \Phi(M_{c,a_c}) = \sum_{c=0}^3 \Phi(M_{c,b_c})$, yielding an immediate contradiction via Proposition~\ref{prop:base5} (\code{checkLeaf_contra}).
+\end{enumerate}
+
+\begin{theorem}[Lower Bound, \code{no_nine_resolving}]
+\label{thm:lower}
+No $9$-tuple $W : \{0,\dots,8\} \to \Sigma^4$ resolves $H(4,6)$. Hence $\dimm(H(4,6)) \ge 10$.
+\end{theorem}
+
+\begin{proof}
+By structural induction on the fuel parameter (\code{verifyStep_sound}) and soundness of the initial state (\code{initState_ok}), whenever \texttt{\small verifyProfile p toks = true} no resolving tuple $W$ has canonical profile $p$ (\code{verifyProfile_sound}). The $275$ profiles are partitioned into $11$ chunks (\code{profs_0}--\code{profs_10}, summarized in Table~\ref{tab:chunks}), proved identical to \code{genProfilesUltra} (\code{genProfiles_eq_verified}), and every chunk passes \texttt{\small verifyChunk = true} inside the Lean~4 kernel (\code{verify_0}--\code{verify_10}). Combining this with \code{exists_canon_resolvesW} and \code{canon_profile_mem_genProfiles} yields a contradiction.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Chunk-by-chunk summary of the $7{,}066$-token kernel-checked refutation certificate across all $275$ canonical profiles (\code{verify_0}--\code{verify_10}). Overall tree metrics: $372$ forced steps, $1{,}598$ canonical branchings (max branching factor $21$), $5{,}096$ leaf collisions, and maximum depth $12$.}
+\label{tab:chunks}
+\begin{tabular}{@{}rrrr@{\hspace{2.2em}}rrrr@{}}
+\toprule
+Chunk & Profiles & Tokens & Max tok/prof & Chunk & Profiles & Tokens & Max tok/prof \\
+\midrule
+\code{verify_0}  & 57 & 746 &  40 & \code{verify_6}  & 24 & 715 & 123 \\
+\code{verify_1}  & 40 & 691 & 178 & \code{verify_7}  & 23 & 679 & 131 \\
+\code{verify_2}  & 34 & 739 &  72 & \code{verify_8}  &  2 & 413 & 303 \\
+\code{verify_3}  & 46 & 749 &  64 & \code{verify_9}  &  4 & 719 & 615 \\
+\code{verify_4}  & 31 & 739 & 354 & \code{verify_10} &  7 & 180 &  81 \\
+\code{verify_5}  &  7 & 696 & 233 & \textbf{Total}    & \textbf{275} & \textbf{7{,}066} & \textbf{615} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combining Proposition~\ref{prop:upper} and Theorem~\ref{thm:lower} immediately yields Theorem~\ref{thm:main} (\code{MO514640.main_proof}).
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{mo-514640.lean}, $3{,}720$ lines, $281{,}218$ bytes) with SHA-256 digest
+\[
+  \texttt{\small aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee},
+\]
+containing $155$ lemmas/theorems and $114$ definitions. It was checked under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib commit \code{0df444a3} against the target declaration \code{OMA.S_mo_514640.main} using the official \code{tools/check.sh} harness, achieving \texttt{\small verdict: accepted} with:
+\begin{itemize}
+  \item \textbf{Axioms used:} Strictly within the standard Lean~4 foundational axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, or external oracles. Every finite check is evaluated directly by the Lean~4 kernel reducer via \code{decide}.
+\end{itemize}
+Table~\ref{tab:traceability} provides direct declaration-level traceability between every result in this manuscript and the verified Lean~4 artifact.
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to verified declarations in \code{mo-514640.lean}.}
+\label{tab:traceability}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\code{MO514640.*}) & Line & Method \\
+\midrule
+Prop.~\ref{prop:base5} (Base-$5$ criterion) & \code{base5_collision} & 604 & Kernel proof \\
+Cor.~\ref{cor:distinct-fibers} (Distinct fibers) & \code{fiberMask_injective} & 547 & Kernel proof \\
+Prop.~\ref{prop:upper} ($\dimm \le 10$) & \code{inv10_ok}, \code{exists_ten_resolving} & 102, 142 & BST + \code{decide} \\
+Lem.~\ref{lem:deg} (Column degrees) & \code{col_deg_bounds} & 680 & Kernel proof \\
+Thm.~\ref{thm:acyclic} (Acyclicity) & \code{no_closed_cycle} & 803 & Kernel proof \\
+$275$ canonical profiles & \code{canon_profile_mem_genProfiles} & 2160 & Kernel proof \\
+Lem.~\ref{lem:swap} (Row swaps) & \code{swap_preserves_stateOk} & 2899 & Kernel proof \\
+Thm.~\ref{thm:lower} ($\dimm \ge 10$) & \code{verify_0}--\code{verify_10}, \code{no_nine_resolving} & 3656, 3691 & MRV + \code{decide} \\
+Thm.~\ref{thm:main} (Main theorem) & \code{main_proof}, \code{OMA.solution} & 3709, 3719 & Kernel proof \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Dual Verification.}
+To provide defense-in-depth beyond the Lean~4 kernel, an independent Python verifier (\code{01_verify_independent.py}) sharing zero source code with Lean directly checks:
+\begin{enumerate}
+  \item All $1{,}296$ vertices ($839{,}160$ unordered pairs) of $H(4,6)$ under $W_{10}$ produce $1{,}296$ distinct distance vectors with $0$ collisions ($0.088\text{ s}$), and confirms $W_{10}$ is inclusion-minimal with minimum pairwise Hamming distance $3$.
+  \item All $275$ canonical profiles and all $7{,}066$ tokens ($372$ forced steps, $1{,}598$ MRV branchings, $5{,}096$ leaf collisions, max depth $12$) pass an independent state-machine replay ($0.111\text{ s}$).
+\end{enumerate}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+Prior to publication (December~3, 2026), an automated primary-source audit (\code{02_audit_prior_art.py}) checked: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-514640.lean} (formalized by \code{@joce}, PR~\#124876) exists while \code{proofs/mo-514640.lean} is absent (no merged proof); (ii)~the Left to Solve pending queue (\texttt{\small earliest: \{\}}, zero competing open proof PRs); and (iii)~Zenodo, arXiv, and OpenAlex APIs, finding no published proof or preprint settling $\dimm(H(4,6)) = 10$. In the interest of full methodological transparency, automated search algorithms and AI-assisted formalization tools were used during proof discovery, certificate compression, and manuscript preparation; mathematical correctness rests solely on the machine-checked Lean~4 kernel proof and independent Python replay. All source files, verification reports, and this manuscript are archived openly at \url{https://github.com/h1neolzr7f/hamming-h46-metric-dimension}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+The special-fiber acyclicity theorem (Theorem~\ref{thm:acyclic}) is not specific to $(d,q) = (4,6)$: for any Hamming graph $H(d,q)$ and candidate $m$-word resolving set, the bipartite incidence graph between coordinates $\{0,\dots,d-1\}$ and empty/singleton fibers must be acyclic whenever base-$(d+1)$ linearization applies. Exploring how far this forest reduction paired with row-symmetry-reduced MRV certificates extends---for example to $H(4,7)$, $H(5,5)$, or higher-dimensional small Hamming graphs---is a natural direction for future certified combinatorics.
+
+\section*{Acknowledgments}
+The authors thank the MathOverflow community for posing Question~514640~\cite{mo514640}, \code{@joce} for formalizing the statement \code{OMA.S_mo_514640.main} in \code{lefttosolve2/open-math-agents} (PR~\#124876), and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

@@ -1,0 +1,297 @@
+{
+  "problem_id": "mo-497814",
+  "proof_sha256": "8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8",
+  "statement_sha256": "4306357898b156bbceeae4ded47978db92afc915b5ae22bba3a81aa43d954b46",
+  "static_hygiene": {
+    "file": "mo-497814.lean",
+    "lines": 1807,
+    "bytes": 87561,
+    "sha256": "8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8",
+    "theorem_and_lemma_count": 66,
+    "definition_count": 13,
+    "forbidden_token_hits": {},
+    "clean": true
+  },
+  "exhaustive_adem_verification": {
+    "max_degree": 16,
+    "total_all_pairs_checked": 463,
+    "total_non_admissible_pairs_checked": 314,
+    "total_expansion_terms": 457,
+    "length_k_terms_verified": 259,
+    "length_k_tight_equal_ik": 203,
+    "length_k_strictly_gt_ik": 56,
+    "length_k_plus_1_terms": 198,
+    "invariant_dag_steps_verified": 494,
+    "max_single_step_weight_drop": 15,
+    "counterexamples_found": 0,
+    "by_degree": {
+      "2": {
+        "non_admissible_pairs": 1,
+        "length_k_terms": 0,
+        "length_k_plus_1_terms": 0
+      },
+      "3": {
+        "non_admissible_pairs": 1,
+        "length_k_terms": 1,
+        "length_k_plus_1_terms": 0
+      },
+      "4": {
+        "non_admissible_pairs": 3,
+        "length_k_terms": 1,
+        "length_k_plus_1_terms": 1
+      },
+      "5": {
+        "non_admissible_pairs": 5,
+        "length_k_terms": 2,
+        "length_k_plus_1_terms": 1
+      },
+      "6": {
+        "non_admissible_pairs": 6,
+        "length_k_terms": 3,
+        "length_k_plus_1_terms": 2
+      },
+      "7": {
+        "non_admissible_pairs": 8,
+        "length_k_terms": 4,
+        "length_k_plus_1_terms": 2
+      },
+      "8": {
+        "non_admissible_pairs": 12,
+        "length_k_terms": 4,
+        "length_k_plus_1_terms": 5
+      },
+      "9": {
+        "non_admissible_pairs": 15,
+        "length_k_terms": 7,
+        "length_k_plus_1_terms": 5
+      },
+      "10": {
+        "non_admissible_pairs": 19,
+        "length_k_terms": 12,
+        "length_k_plus_1_terms": 8
+      },
+      "11": {
+        "non_admissible_pairs": 25,
+        "length_k_terms": 15,
+        "length_k_plus_1_terms": 9
+      },
+      "12": {
+        "non_admissible_pairs": 30,
+        "length_k_terms": 17,
+        "length_k_plus_1_terms": 13
+      },
+      "13": {
+        "non_admissible_pairs": 36,
+        "length_k_terms": 21,
+        "length_k_plus_1_terms": 16
+      },
+      "14": {
+        "non_admissible_pairs": 43,
+        "length_k_terms": 25,
+        "length_k_plus_1_terms": 19
+      },
+      "15": {
+        "non_admissible_pairs": 50,
+        "length_k_terms": 29,
+        "length_k_plus_1_terms": 21
+      },
+      "16": {
+        "non_admissible_pairs": 60,
+        "length_k_terms": 36,
+        "length_k_plus_1_terms": 29
+      }
+    },
+    "worked_examples": [
+      {
+        "n": 3,
+        "I": [
+          2,
+          1
+        ],
+        "degree": 6,
+        "k": 2,
+        "i_k": 1,
+        "length_k_terms": [],
+        "length_k_plus_1_terms": [],
+        "min_last_index_len_k": null
+      },
+      {
+        "n": 5,
+        "I": [
+          4,
+          2
+        ],
+        "degree": 11,
+        "k": 2,
+        "i_k": 2,
+        "length_k_terms": [],
+        "length_k_plus_1_terms": [
+          [
+            7,
+            3,
+            1
+          ]
+        ],
+        "min_last_index_len_k": null
+      },
+      {
+        "n": 4,
+        "I": [
+          4,
+          2
+        ],
+        "degree": 10,
+        "k": 2,
+        "i_k": 2,
+        "length_k_terms": [
+          [
+            7,
+            3
+          ]
+        ],
+        "length_k_plus_1_terms": [
+          [
+            6,
+            3,
+            1
+          ]
+        ],
+        "min_last_index_len_k": 3
+      },
+      {
+        "n": 4,
+        "I": [
+          5,
+          2
+        ],
+        "degree": 11,
+        "k": 2,
+        "i_k": 2,
+        "length_k_terms": [
+          [
+            9,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "length_k_plus_1_terms": [
+          [
+            7,
+            3,
+            1
+          ]
+        ],
+        "min_last_index_len_k": 2
+      },
+      {
+        "n": 4,
+        "I": [
+          6,
+          3
+        ],
+        "degree": 13,
+        "k": 2,
+        "i_k": 3,
+        "length_k_terms": [
+          [
+            10,
+            3
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "length_k_plus_1_terms": [
+          [
+            8,
+            4,
+            1
+          ]
+        ],
+        "min_last_index_len_k": 3
+      },
+      {
+        "n": 4,
+        "I": [
+          8,
+          2
+        ],
+        "degree": 14,
+        "k": 2,
+        "i_k": 2,
+        "length_k_terms": [
+          [
+            12,
+            2
+          ],
+          [
+            11,
+            3
+          ]
+        ],
+        "length_k_plus_1_terms": [
+          [
+            10,
+            3,
+            1
+          ]
+        ],
+        "min_last_index_len_k": 2
+      },
+      {
+        "n": 5,
+        "I": [
+          6,
+          3,
+          1
+        ],
+        "degree": 15,
+        "k": 3,
+        "i_k": 1,
+        "length_k_terms": [
+          [
+            11,
+            3,
+            1
+          ]
+        ],
+        "length_k_plus_1_terms": [],
+        "min_last_index_len_k": 1
+      },
+      {
+        "n": 4,
+        "I": [
+          10,
+          5,
+          2
+        ],
+        "degree": 21,
+        "k": 3,
+        "i_k": 2,
+        "length_k_terms": [
+          [
+            12,
+            6,
+            3
+          ]
+        ],
+        "length_k_plus_1_terms": [],
+        "min_last_index_len_k": 3
+      }
+    ],
+    "elapsed_seconds": 0.0084
+  },
+  "bullett_macdonald_and_serre_cartan": {
+    "bullett_macdonald_identities_verified": 45,
+    "adem_representation_relations_verified": 30,
+    "serre_cartan_max_degree": 8,
+    "serre_cartan_admissible_monomials": 19,
+    "serre_cartan_triangular_entries_verified": 37,
+    "elapsed_seconds": 0.0417
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,147 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (53097be0c5a20b5a2f785e5900d8b4a6037232cd84d5861cb95c27a1af395843)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (a75e51b0bb8dc3d672a12e3880c43b5bc656752caff2b4283eac9e68dbb7c010)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (304)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (14{,}137)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (26)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}036)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (14)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (2)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: F_D1(1) 6dp (0.632121)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: F_D2(1) 6dp (0.512411)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: CDF crossing t_c 6dp (1.256431)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Mode 2 ln(phi) 6dp (0.962424)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: KS distance 6dp (0.255962)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Var(D2) 6dp (0.192695)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Cov(X',Y') 6dp (1.403653)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Corr(X',Y') 6dp (0.992532)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Monte Carlo N (200{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (16 declarations in .lean & main.tex)",
+      "pass": true,
+      "missing_in_lean": [],
+      "missing_in_tex": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Muriel, Kwasnicki, @AndrewG179, Strassen, Akkouchi",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5051550
+      }
+    }
+  }
+}

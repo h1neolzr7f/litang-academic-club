@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.72in,bottom=0.72in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.96}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Norm}{N}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Formally Verified Non-Optimality of Minimal-Remainder\\ Euclidean Division in $\mathbb{Z}[(1+\sqrt{-11})/2]$}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal}{\code{github.com/h1neolzr7f/euclidean-algorithm-minimal-remainder-nonoptimal}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In any Euclidean domain equipped with a fixed Euclidean norm $\Norm$, division with remainder generally admits multiple valid remainders satisfying $\Norm(r) < \Norm(b)$, raising the natural optimization question of whether greedily selecting a remainder of smallest norm at every step always yields a shortest Euclidean division chain. While this greedy optimality property holds in $(\Z, |\cdot|)$ by classical results of Kronecker and Goodman--Zaring (and in the four smaller norm-Euclidean imaginary quadratic rings $\OO_{\Q(\sqrt{d})}$ for $d \in \{-3, -1, -7, -2\}$ by Rolletschek), it fails in $\OO = \Z[\omega]$ where $\omega = (1+\sqrt{-11})/2$. Addressing MathOverflow Question~143065 (posed by Torsten Schoeneberg and formalized in Lean~4 by \code{@fabiengrilleau} as \code{OMA.S_mo_143065.main}), we present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) establishing that $\OO = \Z[\omega]$ is a norm-Euclidean integral domain under the field norm $\Norm(x + y\omega) = x^2 + xy + 3y^2$ and that for the explicit coprime pair $A = -3 + 4\omega$ ($\Norm(A) = 45$) and $B = -5 + 2\omega$ ($\Norm(B) = 27$): (i)~there exists a $5$-step Euclidean division chain and no division chain terminates in fewer than $5$ steps; and (ii)~every greedy minimal-remainder division chain---under arbitrary tie-breaking among equal-norm remainders---terminates in exactly $6$ steps. Our $361$-line ($15{,}506$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($26$ theorems/lemmas, $11$ definitions; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) certifies the Euclidean property via an explicit sequential rounding bound $\Norm(r) \le \frac{15}{16}\Norm(b) < \Norm(b)$, proves a sound-and-complete $4$-candidate remainder characterization (\code{candQs}), and discharges universal tree bounds by kernel reduction (\code{decide}). An independent pure-Python verifier re-validates all algebraic, Voronoi-geometric ($R^2 = 9/11$), and combinatorial invariants in $0.18\text{ s}$ across all $28$ arbitrary division chains, both $6$-step greedy chains, and a symmetry-reduced scan of all $515$ pairs with $0 < \Norm(b) < \Norm(a) \le 45$, confirming that $(A, B)$ with norms $(45, 27)$ is the unique norm-minimal tie-independent counterexample in $\Z[(1+\sqrt{-11})/2]$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Euclidean algorithm; Minimal remainder; Shortest division chains; Imaginary quadratic rings; Norm-Euclidean domains; Voronoi covering radius; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 11A05 (Primary); 11R11, 13F07, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+The foundational theory of Euclidean domains developed by Motzkin~\cite{motzkin1949euclidean} and Samuel~\cite{samuel1971about} characterizes Euclideanity via transfinite filtration sets (now called \emph{Motzkin sets}) and proves the existence of a unique pointwise minimal Euclidean function on any Euclidean domain---the so-called ``fastest algorithm'' in Motzkin's terminology. Yet when a \emph{fixed} Euclidean norm $\Norm : R \to \Z_{\ge 0}$ is used operationally to compute greatest common divisors by repeated division with remainder $a = qb + r$ ($\Norm(r) < \Norm(b)$), the remainder $r$ is typically non-unique. For instance, in $(\Z, |\cdot|)$, computing $\gcd(8, 3)$ takes three divisions via least nonnegative remainders ($8 = 2\cdot 3 + 2$, $3 = 1\cdot 2 + 1$, $2 = 2\cdot 1 + 0$) but only two via least absolute remainders ($8 = 3\cdot 3 + (-1)$, $3 = (-3)\cdot(-1) + 0$).
+
+For $(\Z, |\cdot|)$, a classical theorem of Kronecker~\cite{kronecker1901vorlesungen}, refined quantitatively by Goodman and Zaring~\cite{goodman1952euclid} and structurally by Lazard~\cite{lazard1977meilleur}, guarantees that greedily choosing a remainder of minimal absolute value at every step always achieves the minimum possible number of divisions among all valid Euclidean division chains. In September 2013, Torsten Schoeneberg posed MathOverflow Question~143065~\cite{mo143065}, asking as a concrete ``question for starters'' whether this greedy optimality extends to arbitrary Euclidean domains with a fixed Euclidean norm:
+\begin{quote}\itshape
+  For a fixed Euclidean norm, is it true that taking a minimal remainder in each step leads to a minimal number of steps (for this norm)?
+\end{quote}
+In the broader computational number theory literature on norm-Euclidean imaginary quadratic fields $\Q(\sqrt{d})$ ($d \in \{-3, -1, -7, -2, -11\}$; see Lemmermeyer~\cite{lemmermeyer1995euclidean}), Heinrich Rolletschek proved first for the Gaussian integers $\Z[i]$~\cite{rolletschek1986gaussian} and then across all imaginary quadratic rings~\cite{rolletschek1990shortest} (with later extensions to unique factorization domains by Vaskouski and Kondratyonok~\cite{vaskouski2016shortest}) a striking dichotomy: minimal-remainder Euclidean division always produces a shortest division chain in $\OO_{\Q(\sqrt{d})}$ for $d \in \{-3, -1, -7, -2\}$, whereas $d = -11$ is the \emph{unique} norm-Euclidean imaginary quadratic exception where greedy norm minimization can strictly fail!
+
+Despite this classical background, MathOverflow Question~143065 remained without any posted answer as of December 2026 (only a brief comment suggesting counterexamples should exist, with none supplied), and no machine-checked formalization existed. The finite-step counterexample question was formalized in Lean~4 by \code{@fabiengrilleau} as \code{OMA.S_mo_143065.main} in \code{lefttosolve2/open-math-agents}, instantiating the exceptional ring $\OO = \Z[\omega]$ with $\omega = (1+\sqrt{-11})/2$ and the specific pair $A = -3 + 4\omega$, $B = -5 + 2\omega$. In this paper, we present a completely self-contained, formally verified Lean~4 proof (\code{OMA.solution}) inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}, together with an independent exact-arithmetic Python verification and a complete geometric and combinatorial analysis of the counterexample landscape.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{OMA.P_mo_143065.main_proved}]
+\label{thm:main}
+Let $\OO = \Z[\omega]$ be the quadratic integer ring $\texttt{QuadraticAlgebra}\;\Z\;(-3)\;1$ with $\omega^2 = \omega - 3$ (so $\omega = (1+\sqrt{-11})/2$), equipped with the field norm $\Norm(x + y\omega) = x^2 + xy + 3y^2$. Let $A = -3 + 4\omega$ ($\Norm(A) = 45$) and $B = -5 + 2\omega$ ($\Norm(B) = 27$). Then:
+\begin{enumerate}
+  \item $\OO$ is an integral domain ($\texttt{IsDomain}\;\code{O}$);
+  \item $\Norm(z) \ge 0$ for all $z \in \OO$, and $\Norm(z) = 0 \iff z = 0$;
+  \item $\Norm$ is a Euclidean norm on $\OO$: for all $a, b \in \OO$ with $b \neq 0$, there exist $q, r \in \OO$ such that $a = qb + r$ and $\Norm(r) < \Norm(b)$;
+  \item there exists an arbitrary Euclidean division chain starting at $(A, B)$ of length $5$ (formally, $\code{Chain}\;\code{false}\;A\;B\;5$), and every arbitrary division chain satisfies $5 \le k$ whenever $\code{Chain}\;\code{false}\;A\;B\;k$;
+  \item there exists a greedy minimal-remainder division chain starting at $(A, B)$ of length $6$ ($\code{Chain}\;\code{true}\;A\;B\;6$), and every greedy minimal-remainder division chain---allowing arbitrary tie-breaking among equal-norm remainders---satisfies $k = 6$ whenever $\code{Chain}\;\code{true}\;A\;B\;k$.
+\end{enumerate}
+Consequently, choosing a minimal-norm remainder at every division step does not always minimize the number of Euclidean division steps for the fixed Euclidean norm $\Norm$.
+\end{theorem}
+
+\begin{remark}[Scope and Historical Attribution]
+\label{rem:scope}
+Two aspects of scope deserve explicit emphasis:
+\begin{enumerate}
+  \item \textbf{Relation to Motzkin's broader question:} As noted explicitly in the header of \code{S_mo_143065.lean}, Schoeneberg's MathOverflow post~\cite{mo143065} also asked what ``certain additional conditions'' Motzkin~\cite{motzkin1949euclidean} intended when comparing two \emph{distinct} Euclidean norms. That interpretive question is not formalized in \code{OMA.S_mo_143065.main} and lies outside the scope of Theorem~\ref{thm:main}, which resolves the precise fixed-norm sub-question.
+  \item \textbf{Mathematical priority vs.\ formal certification:} The non-optimality of least-norm division chains in $\OO_{\Q(\sqrt{-11})}$ is a known theorem of Rolletschek~\cite{rolletschek1990shortest}. Our contribution is (a)~a compact, zero-axiom, kernel-verified Lean~4 proof of \code{OMA.S_mo_143065.main} using a sound-and-complete $4$-candidate remainder enumerator without \code{native_decide}, and (b)~an independent exact-arithmetic verification showing that $(A, B)$ with norms $(45, 27)$ is in fact the \emph{unique} norm-minimal tie-independent counterexample in $\Z[(1+\sqrt{-11})/2]$ up to units and Galois conjugation.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Ring Geometry of $\mathbb{Z}[\omega]$}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_143065.main}}{OMA.S\_mo\_143065.main}}
+
+In \code{OMAStatements/S_mo_143065.lean} ($75$ lines, $3{,}885$ bytes, formalized by \code{@fabiengrilleau}), the ring of integers of $\Q(\sqrt{-11})$ is represented directly via Mathlib's \code{QuadraticAlgebra} type:
+\[
+  \code{O} \;:=\; \texttt{QuadraticAlgebra}\;\Z\;(-3)\;1,
+\]
+whose elements are pairs $\langle x, y \rangle$ representing $x + y\omega$ subject to the defining quadratic relation $\omega^2 = -3 + \omega$. Its norm is Mathlib's \code{QuadraticAlgebra.norm}, denoted $\code{N} : \code{O} \to \Z$. A remainder relation and an inductive step-counting predicate are defined as follows:
+\begin{align*}
+  \code{IsRem}(a, b, r) &\;\;:\!\!\iff\;\; (\exists q \in \OO,\; a = qb + r) \;\land\; \Norm(r) < \Norm(b),
+\end{align*}
+and $\code{Chain} : \texttt{Bool} \to \code{O} \to \code{O} \to \N \to \texttt{Prop}$ has two constructors:
+\begin{itemize}
+  \item \code{Chain.last}: if $\code{IsRem}(a, b, 0)$, then $\code{Chain}\;\mathit{greedy}\;a\;b\;1$;
+  \item \code{Chain.step}: if $\code{IsRem}(a, b, r)$, $r \neq 0$, the greedy optimality side condition
+    \[
+      \mathit{greedy} = \code{true} \;\to\; \forall r' \in \OO,\; \code{IsRem}(a, b, r') \to \Norm(r) \le \Norm(r')
+    \]
+    holds, and $\code{Chain}\;\mathit{greedy}\;b\;r\;k$, then $\code{Chain}\;\mathit{greedy}\;a\;b\;(k+1)$.
+\end{itemize}
+Notice two crucial modeling features of \code{Chain}:
+\begin{enumerate}
+  \item The count $k$ equals the exact number of division steps until the \emph{first} zero remainder occurs (consistent with the $\Z$ example $\gcd(8,3)$ taking $3$ vs.\ $2$ divisions). In particular, $k \ge 1$ for every valid chain.
+  \item When $\mathit{greedy} = \code{true}$, the condition $\forall r',\; \code{IsRem}(a,b,r') \to \Norm(r) \le \Norm(r')$ permits \emph{any} tie-breaking choice whenever multiple valid remainders achieve the minimum norm. Proving $\forall k,\; \texttt{Chain true A B}\;k \to k = 6$ therefore certifies tie-independence across all minimal-remainder branches simultaneously.
+\end{enumerate}
+
+\subsection{Norm Formula, Integral Domain Property, and Euclidean Division}
+
+To facilitate fast, kernel-checkable integer computations without abstract algebraic overhead, \code{mo-143065.lean} establishes a lightweight isomorphism pair $\code{toO} : \Z \times \Z \to \code{O}$ and $\code{ofO} : \code{O} \to \Z \times \Z$ together with explicit coordinate operations \code{pNorm}, \code{pMul}, \code{pSub}, and \code{pConj}:
+\begin{align*}
+  \code{pNorm}(x, y) &= x^2 + xy + 3y^2, \\
+  \code{pMul}\bigl((x_1, y_1), (x_2, y_2)\bigr) &= (x_1 x_2 - 3 y_1 y_2,\; x_1 y_2 + y_1 x_2 + y_1 y_2), \\
+  \code{pConj}(x, y) &= (x + y,\; -y).
+\end{align*}
+Because $\omega + \bar{\omega} = 1$ and $\omega \bar{\omega} = 3$, the Galois conjugate of $z = x + y\omega$ is $\bar{z} = x + y(1-\omega) = (x+y) - y\omega = \code{toO}(\code{pConj}(\code{ofO}\,z))$, satisfying $z\bar{z} = \langle \Norm(z), 0 \rangle$ (\code{mul_conj_eq}) and $\Norm(\bar{z}) = \Norm(z)$ (\code{N_conj}).
+
+\begin{proposition}[Positive-Definiteness and Domain Property, \code{N_nonneg}, \code{N_eq_zero}, \code{isDomain_O}]
+\label{prop:domain}
+For every $z = x + y\omega \in \OO$, we have the sum-of-squares identity
+\[
+  4\Norm(z) = (2x + y)^2 + 11y^2.
+\]
+Consequently, $\Norm(z) \ge 0$, $\Norm(z) = 0 \iff z = 0$, $\Norm(uv) = \Norm(u)\Norm(v)$, the unit group of $\OO$ is $\{\pm 1\}$, and $\OO$ is an integral domain.
+\end{proposition}
+
+\begin{proof}
+Expanding $(2x+y)^2 + 11y^2 = 4x^2 + 4xy + 12y^2 = 4(x^2 + xy + 3y^2) = 4\Norm(z)$ immediately yields $\Norm(z) \ge 0$ (\code{N_nonneg}) and $\Norm(z) = 0 \implies y = 0 \land 2x+y = 0 \implies z = 0$ (\code{N_eq_zero}). Multiplicativity $\Norm(uv) = \Norm(u)\Norm(v)$ (\code{N_mul}) is a polynomial identity closed by \code{ring}. Nontriviality ($0 \neq 1$ by comparing real coordinates) and absence of zero divisors ($ab = 0 \implies \Norm(a)\Norm(b) = 0 \implies a = 0 \lor b = 0$) then establish $\texttt{IsDomain}\;\code{O}$ (\code{isDomain_O}). Finally, $\Norm(z) = 1 \iff (2x+y)^2 + 11y^2 = 4 \iff y = 0 \land x = \pm 1$, so $\OO^\times = \{\pm 1\}$.
+\end{proof}
+
+To prove that $\Norm$ is a Euclidean norm on $\OO$ (\code{euclid_div}), our Lean formalization avoids real-number or complex-plane geometry altogether and instead constructs an explicit integer quotient $q = \langle q_1, q_2 \rangle$ using Euclidean integer division (\code{Int.ediv} and \code{Int.emod}).
+
+\begin{theorem}[Constructive Euclidean Division Bound, \code{euclid_div}]
+\label{thm:euclid-div}
+For all $a, b \in \OO$ with $b \neq 0$, set $d = \Norm(b) > 0$ and $c = a\bar{b} = \langle c_1, c_2 \rangle \in \OO$. Define
+\[
+  q_2 := \left\lfloor \frac{2c_2 + d}{2d} \right\rfloor, \qquad
+  s := c_2 - q_2 d, \qquad
+  q_1 := \left\lfloor \frac{2c_1 + s + d}{2d} \right\rfloor,
+\]
+and set $q := \langle q_1, q_2 \rangle$ and $r := a - qb$. Then $a = qb + r$ and
+\[
+  16\,\Norm(r) \;\le\; 15\,\Norm(b) \;<\; 16\,\Norm(b),
+\]
+so in particular $\Norm(r) \le \frac{15}{16}\Norm(b) < \Norm(b)$.
+\end{theorem}
+
+\begin{proof}
+By the division algorithm for integers, $2s = ((2c_2 + d) \bmod 2d) - d \in [-d, d)$, whence $4s^2 \le d^2$. Similarly, setting $t := 2(c_1 - q_1 d) + s$, we have $t = ((2c_1 + s + d) \bmod 2d) - d \in [-d, d)$, so $t^2 \le d^2$. Multiplying $r = a - qb$ by $\bar{b}$ and using $b\bar{b} = \langle d, 0 \rangle$ gives $r\bar{b} = c - q\langle d, 0 \rangle = \langle c_1 - q_1 d, s \rangle$. Taking norms and using multiplicativity yields
+\[
+  4\,\Norm(r)\,d = 4\,\Norm(r\bar{b}) = t^2 + 11s^2 \;\le\; d^2 + \frac{11}{4}d^2 = \frac{15}{4}d^2.
+\]
+Multiplying by $4$ and canceling $d > 0$ gives $16\,\Norm(r) \le 15\,d < 16\,d$, hence $\Norm(r) < \Norm(b)$.
+\end{proof}
+
+\subsection{Comparison with Exact Hexagonal Voronoi Geometry}
+
+Geometrically, embedding $\OO = \Z[\omega] \hookrightarrow \C$ via $x + y\omega \mapsto (x + \tfrac{1}{2}y) + i\frac{\sqrt{11}}{2}y$ identifies $\Norm(z)$ with $|z|^2$, and the condition $\Norm(a - qb) < \Norm(b)$ becomes $|a/b - q| < 1$. The exact minimal constant $C$ such that every $z \in \C$ lies within squared distance $C$ of some lattice point $q \in \OO$ is the squared \emph{Voronoi covering radius} $R^2$ (the Euclidean minimum $M(\Q(\sqrt{-11}))$). The fundamental acute triangle with vertices $0$, $1$, and $\omega = \frac{1}{2} + \frac{\sqrt{11}}{2}i$ has circumcenter
+\[
+  P \;=\; \frac{1}{2} + \frac{5}{22}\sqrt{-11} \;=\; \frac{1}{2} + i\frac{5}{2\sqrt{11}},
+\]
+whose squared distance to all three vertices $0$, $1$, and $\omega$ is
+\[
+  R^2 \;=\; \left(\frac{1}{2}\right)^2 + 11\left(\frac{5}{22}\right)^2 \;=\; \frac{1}{4} + \frac{25}{44} \;=\; \frac{9}{11} \;\approx\; 0.818182 \;<\; 1.
+\]
+Thus Lean's elementary two-step rectangular rounding bound $\frac{15}{16} = 0.9375$ sits strictly between the exact Voronoi covering radius squared $\frac{9}{11} \approx 0.8182$ and the Euclidean threshold $1$. Our independent Python verifier also confirms that the $\frac{15}{16}$ bound is \emph{sharp} for the sequential rounding map \code{euclid_div}: across $13{,}520$ tested lattice pairs, the maximum ratio $\Norm(r)/\Norm(b) = 45/48 = 15/16$ is achieved at $a = -6 - 5\omega$, $b = -4\omega$, $r = -6 + 3\omega$.
+
+Table~\ref{tab:quad-rings} places $\Q(\sqrt{-11})$ in the exact classification of norm-Euclidean imaginary quadratic fields~\cite{lemmermeyer1995euclidean,rolletschek1990shortest}: for $d \equiv 1 \pmod 4$, $R^2 = (|d|+1)^2/(16|d|)$, while for $d \equiv 2, 3 \pmod 4$, $R^2 = (1+|d|)/4$. Precisely five imaginary quadratic fields have $R^2 < 1$, and $d = -11$ has the largest covering radius $R^2 = 9/11$ among all five---creating large overlaps of three unit disks around lattice triangles where greedy nearest-point division can step into an unfavorable basin.
+
+\begin{table}[t]
+\centering
+\caption{Exact squared Voronoi covering radii $R^2$ across all five norm-Euclidean imaginary quadratic rings ($d \in \{-3, -1, -7, -2, -11\}$) and the first non-norm-Euclidean case ($d = -19$), alongside Rolletschek's greedy optimality dichotomy~\cite{rolletschek1990shortest}.}
+\label{tab:quad-rings}
+\small
+\begin{tabular}{@{}clccc@{}}
+\toprule
+$d$ & Ring of integers $\OO_{\Q(\sqrt{d})}$ & Exact $R^2$ & Decimal $R^2$ & Norm-Euclidean / Greedy Optimal \\
+\midrule
+$-3$ & $\Z[(1+\sqrt{-3})/2]$ (Eisenstein) & $1/3$ & $0.333333$ & Yes / Always optimal \\
+$-1$ & $\Z[\sqrt{-1}]$ (Gaussian) & $1/2$ & $0.500000$ & Yes / Always optimal~\cite{rolletschek1986gaussian} \\
+$-7$ & $\Z[(1+\sqrt{-7})/2]$ & $4/7$ & $0.571429$ & Yes / Always optimal \\
+$-2$ & $\Z[\sqrt{-2}]$ & $3/4$ & $0.750000$ & Yes / Always optimal \\
+$-11$ & $\Z[(1+\sqrt{-11})/2]$ (this work) & $9/11$ & $0.818182$ & Yes / \textbf{Fails} (Theorem~\ref{thm:main}) \\
+\midrule
+$-19$ & $\Z[(1+\sqrt{-19})/2]$ & $25/19$ & $1.315789$ & No ($R^2 > 1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete Remainder Characterization and Verified Tree Search}
+\label{sec:architecture}
+
+Proving existential statements such as $\texttt{Chain false A B 5}$ only requires exhibiting a single concrete sequence of divisions. Proving \emph{universally quantified} statements over all arbitrary or greedy chains---namely $\forall k,\; \texttt{Chain false A B}\;k \to 5 \le k$ and $\forall k,\; \texttt{Chain true A B}\;k \to k = 6$---requires certifying that \emph{no} valid remainder $r$ was overlooked at any step of the division tree. Our Lean formalization solves this cleanly in two layers: (1)~a mathematically proved complete $4$-candidate remainder enumerator, and (2)~a verified Boolean reflection engine discharged inside the Lean kernel by \code{decide}.
+
+\subsection{Completeness of the 4-Candidate Quotient List \texorpdfstring{\code{candQs}}{candQs}}
+
+Given $a, b \in \Z \times \Z$ with $b \neq (0,0)$, let $d = \code{pNorm}(b) > 0$ and $c = \code{pMul}(a, \code{pConj}(b)) = (c_1, c_2)$. Define the $4$-element quotient candidate list $\code{candQs}(a, b)$ by setting $q_{2,0} := \lfloor c_2 / d \rfloor$, and for each $q_2 \in \{q_{2,0},\, q_{2,0} + 1\}$, setting $s := c_2 - q_2 d$ and $q_{1,0} := \lfloor (2c_1 + s)/(2d) \rfloor$, collecting the four pairs $(q_{1,0}, q_2)$ and $(q_{1,0} + 1, q_2)$. Filtering the corresponding remainders by strict norm decrease gives the finite list
+\[
+  \code{pRems}(a, b) \;:=\; \bigl[\, a - qb \;\bigm|\; q \in \code{candQs}(a, b),\;\; \code{pNorm}(a - qb) < \code{pNorm}(b) \,\bigr],
+\]
+and filtering further for minimum norm defines the greedy remainder list
+\[
+  \code{pGreedyRems}(a, b) \;:=\; \bigl[\, r \in \code{pRems}(a, b) \;\bigm|\; \forall r' \in \code{pRems}(a, b),\;\; \code{pNorm}(r) \le \code{pNorm}(r') \,\bigr].
+\]
+
+\begin{theorem}[Soundness and Completeness of \code{pRems}, \code{mem_pRems_isRem} \& \code{isRem_mem_pRems}]
+\label{thm:prems}
+For all $a, b \in \Z \times \Z$ with $b \neq (0,0)$ and every $r \in \OO$,
+\[
+  \code{IsRem}(\code{toO}\,a,\, \code{toO}\,b,\, r) \;\iff\; \code{ofO}\,r \in \code{pRems}(a, b).
+\]
+In particular, every division step in $\OO$ admits at most $4$ valid remainders.
+\end{theorem}
+
+\begin{proof}
+Soundness (\code{mem_pRems_isRem}) is immediate: any $r \in \code{pRems}(a, b)$ has the form $a - qb$ with $\code{pNorm}(r) < \code{pNorm}(b)$, so translating via \code{toO_sub}, \code{toO_mul}, and \code{N_toO} gives $\code{IsRem}(\code{toO}\,a, \code{toO}\,b, \code{toO}\,r)$.
+
+For completeness (\code{isRem_mem_pRems}), suppose $a = qb + r$ with $\Norm(r) < \Norm(b) = d$ (identifying pairs with elements of $\OO$). Multiplying by $\bar{b}$ gives $r\bar{b} = \langle c_1 - q_1 d,\, c_2 - q_2 d \rangle$ with $\Norm(r\bar{b}) = \Norm(r)d < d^2$. Applying the sum-of-squares identity $4\Norm(r\bar{b}) < 4d^2$ gives
+\[
+  \bigl(2(c_1 - q_1 d) + (c_2 - q_2 d)\bigr)^2 + 11\,(c_2 - q_2 d)^2 \;<\; 4d^2.
+\]
+From the second term alone, $11(c_2 - q_2 d)^2 < 4d^2 < 11d^2$, so $|c_2 - q_2 d| < d$. Writing $c_2 = d\lfloor c_2 / d \rfloor + (c_2 \bmod d)$ with $0 \le c_2 \bmod d < d$ forces
+\[
+  \lfloor c_2 / d \rfloor \;\le\; q_2 \;\le\; \lfloor c_2 / d \rfloor + 1,
+\]
+so $q_2 \in \{q_{2,0}, q_{2,0}+1\}$. Fixing $q_2$ and setting $s = c_2 - q_2 d$, the first term yields
+\[
+  \bigl((2c_1 + s) - q_1(2d)\bigr)^2 \;<\; 4d^2 \implies \bigl|(2c_1 + s) - q_1(2d)\bigr| < 2d.
+\]
+Writing $2c_1 + s = 2d\lfloor (2c_1+s)/(2d)\rfloor + ((2c_1+s) \bmod 2d)$ similarly forces $q_1 \in \{q_{1,0}, q_{1,0}+1\}$. Hence $(q_1, q_2) \in \code{candQs}(a, b)$, and since $\code{pNorm}(\code{ofO}\,r) = \Norm(r) < d$, we conclude $\code{ofO}\,r \in \code{pRems}(a, b)$.
+\end{proof}
+
+\subsection{Verified Boolean Reflection Without \texorpdfstring{\code{native_decide}}{native\_decide}}
+
+With \code{pRems} and \code{pGreedyRems} proved exact, \code{mo-143065.lean} defines two purely structural Boolean tree-checkers on $\N \times (\Z \times \Z) \times (\Z \times \Z)$:
+\begin{align*}
+  \code{noShortChain}\;0\;a\;b &:= \code{true}, \\
+  \code{noShortChain}\;(n+1)\;a\;b &:= \forall r \in \code{pRems}(a,b),\;\; r \neq (0,0) \;\land\; \code{noShortChain}\;n\;b\;r,
+\end{align*}
+and
+\begin{align*}
+  \code{exactGreedy}\;0\;a\;b &:= \code{false}, \\
+  \code{exactGreedy}\;1\;a\;b &:= \exists r \in \code{pRems}(a,b),\;\; r = (0,0), \\
+  \code{exactGreedy}\;(n+2)\;a\;b &:= \bigl(\forall r \in \code{pRems}(a,b),\; r \neq (0,0)\bigr) \;\land\; \code{pGreedyRems}(a,b) \neq [] \\
+  &\qquad \land\; \bigl(\forall r \in \code{pGreedyRems}(a,b),\;\; r \neq (0,0) \;\land\; \code{exactGreedy}\;(n+1)\;b\;r\bigr).
+\end{align*}
+Three short structural inductions then connect these Boolean checkers directly to the inductive proposition \code{Chain}:
+\begin{itemize}
+  \item \code{noShortChain_sound}: if $b \neq (0,0)$ and $\code{noShortChain}\;n\;a\;b = \code{true}$, then every arbitrary chain $\code{Chain}\;\code{false}\;(\code{toO}\,a)\;(\code{toO}\,b)\;k$ satisfies $n < k$.
+  \item \code{exactGreedy_exists}: if $b \neq (0,0)$ and $\code{exactGreedy}\;m\;a\;b = \code{true}$, then a greedy chain $\code{Chain}\;\code{true}\;(\code{toO}\,a)\;(\code{toO}\,b)\;m$ exists (extracting the head of the nonempty list $\code{pGreedyRems}(a, b)$ at each step and certifying minimality via \code{isRem_mem_pRems}).
+  \item \code{exactGreedy_unique}: if $b \neq (0,0)$ and $\code{exactGreedy}\;m\;a\;b = \code{true}$, then every greedy chain $\code{Chain}\;\code{true}\;(\code{toO}\,a)\;(\code{toO}\,b)\;k$ satisfies $k = m$ (note that in the $m=1$ base case, if $0$ is a valid remainder then any greedy step remainder $r$ must satisfy $0 \le \Norm(r) \le \Norm(0) = 0$, contradicting $r \neq 0$).
+\end{itemize}
+Because the finite search trees for $A = (-3, 4)$ and $B = (-5, 2)$ are tiny (at most $28$ leaves across all arbitrary chains and $2$ leaves across all greedy chains), the two computational certificates
+\begin{align*}
+  \code{noShort4} &: \code{noShortChain}\;4\;(-3, 4)\;(-5, 2) = \code{true}, \\
+  \code{exactGreedy6} &: \code{exactGreedy}\;6\;(-3, 4)\;(-5, 2) = \code{true}
+\end{align*}
+reduce directly inside the Lean~4 trusted kernel via \texttt{by decide}---avoiding \code{native_decide} and trusting no external compiler backend.
+
+\section{The Counterexample $A = -3+4\omega$, $B = -5+2\omega$ and Landscape}
+\label{sec:counterexample}
+
+\subsection{Geometry of the First Division Step}
+
+For $A = -3 + 4\omega$ ($\Norm(A) = 9 - 12 + 48 = 45$) and $B = -5 + 2\omega$ ($\Norm(B) = 25 - 10 + 12 = 27$), we have $\bar{B} = -3 - 2\omega$ and
+\[
+  A\bar{B} = (-3 + 4\omega)(-3 - 2\omega) = 33 - 14\omega, \qquad
+  \frac{A}{B} = \frac{33}{27} - \frac{14}{27}\omega \;\approx\; 0.9630 - 0.8599i \in \C.
+\]
+As illustrated in Figure~\ref{fig:voronoi}, the quotient $A/B$ lies inside the fundamental lattice triangle with vertices $1$, $1 - \omega$, and $2 - \omega$, near its circumcenter $C_\triangle = 1 - \frac{3}{\sqrt{11}}i \approx 1 - 0.9045i$. Because the circumradius is $R = \sqrt{9/11} \approx 0.9045 < 1$, all three vertices of this triangle fall inside the open unit disk $D(A/B, 1)$:
+\begin{enumerate}
+  \item $q = 1$: $|A/B - 1|^2 = \frac{20}{27}$, yielding the \emph{unique} minimal remainder $r_1 = 2 + 2\omega$ of norm $20$;
+  \item $q = 1 - \omega$: $|A/B - (1-\omega)|^2 = \frac{23}{27}$, yielding $r_1 = -4 - \omega$ of norm $23$ (Lean's \code{chain_false_5} witness);
+  \item $q = 2 - \omega$: $|A/B - (2-\omega)|^2 = \frac{25}{27}$, yielding $r_1 = 1 - 3\omega$ of norm $25$ (the second optimal $5$-step witness).
+\end{enumerate}
+Meanwhile, the fourth candidate in $\code{candQs}(A, B) = [(1,-1), (2,-1), (0,0), (1,0)]$ is $q = 0$, which lies outside the unit disk ($|A/B - 0|^2 = 45/27 > 1$) and is filtered out by \code{pRems}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.25,>=Stealth]
+  % Lattice parameters: 1 = (1, 0), omega = (0.5, 1.6583124), -omega = (-0.5, -1.6583124)
+  \def\sqeleven{1.6583124}
+
+  % Subtle background grid
+  \draw[gray!18, very thin] (-0.25,-2.05) grid[step=0.5] (2.15,0.45);
+
+  % Clipped Voronoi cells & circles
+  \begin{scope}
+    \clip (-0.25,-2.05) rectangle (2.15,0.45);
+    % Voronoi cell of q = (1,0)
+    \fill[blue!7] (1.5, 0.7538) -- (1.5, -0.7538) -- (1.0, -0.9045) -- (0.5, -0.7538) -- (0.5, 0.7538) -- (1.0, 0.9045) -- cycle;
+    \draw[blue!45!black, dashed, thick] (1.5, 0.7538) -- (1.5, -0.7538) -- (1.0, -0.9045) -- (0.5, -0.7538) -- (0.5, 0.7538) -- (1.0, 0.9045) -- cycle;
+
+    % Adjacent Voronoi cell of q = (1,-1) at (0.5, -1.6583)
+    \fill[teal!6] (1.0, -0.9045) -- (1.0, -2.4121) -- (0.5, -2.5628) -- (0.0, -2.4121) -- (0.0, -0.9045) -- (0.5, -0.7538) -- cycle;
+    \draw[teal!50!black, dashed, semithick] (1.0, -0.9045) -- (1.0, -2.4121) (0.0, -2.4121) -- (0.0, -0.9045) -- (0.5, -0.7538) -- (1.0, -0.9045);
+
+    % Adjacent Voronoi cell of q = (2,-1) at (1.5, -1.6583)
+    \fill[orange!6] (2.0, -0.9045) -- (2.0, -2.4121) -- (1.5, -2.5628) -- (1.0, -2.4121) -- (1.0, -0.9045) -- (1.5, -0.7538) -- cycle;
+    \draw[orange!60!black, dashed, semithick] (2.0, -0.9045) -- (2.0, -2.4121) (1.0, -0.9045) -- (1.5, -0.7538) -- (2.0, -0.9045);
+
+    % Fundamental triangle (1, 1-omega, 2-omega)
+    \draw[gray!75!black, semithick] (1.0, 0.0) -- (0.5, -\sqeleven) -- (1.5, -\sqeleven) -- cycle;
+
+    % Circumcircle of triangle: center (1.0, -0.904534), radius R = 3/sqrt(11) = 0.904534
+    \draw[purple!70!black, dotted, thick] (1.0, -0.904534) circle[radius=0.904534];
+
+    % Open unit disk around A/B = (0.962963, -0.859866)
+    \fill[red!10, fill opacity=0.35] (0.962963, -0.859866) circle[radius=1.0];
+    \draw[red!75!black, thick] (0.962963, -0.859866) circle[radius=1.0];
+  \end{scope}
+
+  % Frame
+  \draw[black!50, thin] (-0.25,-2.05) rectangle (2.15,0.45);
+
+  % Segments from A/B to valid quotients with clean white-backed labels
+  \draw[blue!70!black, thick] (0.963, -0.860) -- (1.0, 0.0)
+    node[pos=0.52, left=2pt, font=\scriptsize, blue!70!black, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] {$\sqrt{20/27}$};
+  \draw[teal!70!black, thick] (0.963, -0.860) -- (0.5, -\sqeleven)
+    node[pos=0.56, left=2pt, font=\scriptsize, teal!70!black, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] {$\sqrt{23/27}$};
+  \draw[orange!75!black, thick] (0.963, -0.860) -- (1.5, -\sqeleven)
+    node[pos=0.56, right=2pt, font=\scriptsize, orange!75!black, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] {$\sqrt{25/27}$};
+
+  % Lattice points (zero overlaps!)
+  \fill[gray!65!black] (0.0, 0.0) circle[radius=0.032];
+  \node[below=4pt, font=\scriptsize, gray!55!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0.02, -0.02) {$q{=}0$};
+  \fill[gray!65!black] (2.0, 0.0) circle[radius=0.025];
+  \node[above=3pt, font=\scriptsize, gray!65!black] at (2.0, 0.0) {$2$};
+
+  \fill[blue!75!black] (1.0, 0.0) circle[radius=0.04];
+  \node[above=4pt, font=\scriptsize\bfseries, blue!75!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (1.0, 0.02) {$q{=}1$ (greedy, $\Norm{=}20$)};
+
+  \fill[teal!75!black] (0.5, -\sqeleven) circle[radius=0.04];
+  \node[below=4pt, font=\scriptsize\bfseries, teal!75!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0.42, -\sqeleven) {$q{=}1{-}\omega$ ($\Norm{=}23$)};
+
+  \fill[orange!80!black] (1.5, -\sqeleven) circle[radius=0.04];
+  \node[below=4pt, font=\scriptsize\bfseries, orange!80!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (1.58, -\sqeleven) {$q{=}2{-}\omega$ ($\Norm{=}25$)};
+
+  % Circumcenter C_triangle = 1 - (3/sqrt(11)) i = (1, -0.9045)
+  \fill[purple!75!black] (1.0, -0.9045) circle[radius=0.028];
+  \node[right=4pt, font=\scriptsize, purple!75!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.8pt] at (1.03, -0.96) {$C_\triangle$};
+
+  % Point A/B
+  \fill[red!80!black] (0.963, -0.860) circle[radius=0.042];
+  \node[left=5pt, font=\scriptsize\bfseries, red!80!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0.93, -0.80) {$A/B$};
+
+  % Legend box on right
+  \node[draw=black!35, fill=white, rounded corners=2pt, align=left, font=\scriptsize, anchor=north west] at (2.25, 0.45) {%
+    \textbf{Lattice $\OO = \Z[\omega] \subset \C$}\\[3pt]
+    \textcolor{red!75!black}{\rule[0.5ex]{1.2em}{1.1pt}} Unit disk $D(A/B, 1)$\\[2pt]
+    \textcolor{purple!70!black}{\textbf{$\cdots$}} Circumcircle ($R = \sqrt{9/11}$)\\[2pt]
+    \textcolor{blue!45!black}{\textbf{- - -}} Hexagonal Voronoi cells\\[4pt]
+    $A/B = \frac{33}{27} - \frac{14}{27}\omega \approx 0.963 - 0.860i$\\
+    $C_\triangle = 1 - \frac{3}{\sqrt{11}}i$ (triple Voronoi vertex)\\[4pt]
+    \textbf{4 \tcode{candQs} candidates:}\\
+    $\bullet\; q=1 \implies r_1=2+2\omega$ ($\Norm{=}20$)\\
+    \phantom{$\bullet\;$} \emph{greedy; forces $\ge 6$ steps}\\
+    $\bullet\; q=1-\omega \implies r_1=-4-\omega$ ($\Norm{=}23$)\\
+    \phantom{$\bullet\;$} \emph{Lean witness; $5$ steps}\\
+    $\bullet\; q=2-\omega \implies r_1=1-3\omega$ ($\Norm{=}25$)\\
+    \phantom{$\bullet\;$} \emph{alt.\ optimal; $5$ steps}\\
+    $\bullet\; q=0 \implies r_1=A$ ($\Norm{=}45$, rejected)
+  };
+\end{tikzpicture}
+\caption{Geometric anatomy of the first division step for $A = -3+4\omega$, $B = -5+2\omega$ in $\OO = \Z[\omega] \subset \C$. The quotient $A/B$ lies inside the blue Voronoi cell of $q=1$ (making $r_1 = 2+2\omega$, $\Norm=20$, the unique greedy remainder), yet close to the triple Voronoi vertex $C_\triangle = 1 - \frac{3}{\sqrt{11}}i$ of the fundamental triangle $(1, 1-\omega, 2-\omega)$ whose circumradius is $R = \sqrt{9/11} < 1$. Consequently, the open unit disk $D(A/B, 1)$ captures both non-greedy neighbors $1-\omega$ ($\Norm=23$) and $2-\omega$ ($\Norm=25$), each leading to a $5$-step chain, while excluding the fourth \code{candQs} candidate $q=0$ ($\Norm=45$).}
+\label{fig:voronoi}
+\end{figure}
+
+\subsection{Step-by-Step Comparison: Optimal 5-Step vs.\ Greedy 6-Step Chains}
+
+Exhaustive enumeration of all valid Euclidean division chains starting from $(A, B) = (-3+4\omega, -5+2\omega)$ reveals exactly $28$ arbitrary division chains with length distribution
+\[
+  \text{Length } 5: 2 \text{ chains}, \qquad
+  \text{Length } 6: 8 \text{ chains}, \qquad
+  \text{Length } 7: 12 \text{ chains}, \qquad
+  \text{Length } 8: 6 \text{ chains}.
+\]
+Crucially, partitioning these $28$ chains by the Step~$1$ remainder exposes why the greedy choice is irrevocably fatal:
+\begin{itemize}
+  \item Starting with the unique greedy remainder $r_1 = 2 + 2\omega$ ($\Norm = 20$), there are $16$ valid continuations (greedy or non-greedy), with total length distribution $\{6: 4,\; 7: 8,\; 8: 4\}$---not a single $5$-step continuation exists anywhere in this subtree!
+  \item Starting with $r_1 = -4 - \omega$ ($\Norm = 23$), there are $4$ valid continuations with length distribution $\{5: 1,\; 6: 1,\; 7: 2\}$; its unique $5$-step chain is Lean's \code{chain_false_5}.
+  \item Starting with $r_1 = 1 - 3\omega$ ($\Norm = 25$), there are $8$ valid continuations with length distribution $\{5: 1,\; 6: 3,\; 7: 2,\; 8: 2\}$, yielding the second optimal $5$-step chain.
+\end{itemize}
+Moreover, restricting to greedy minimal-remainder steps at every stage ($\texttt{Chain true A B}\;k$) produces \emph{exactly two} greedy chains, which split at Step~$3$ on an equal-norm tie when dividing $2 + 2\omega$ ($\Norm = 20$) by $3$ ($\Norm = 9$):
+\[
+  2 + 2\omega = (1+\omega)\cdot 3 + (-1-\omega) \qquad\text{and}\qquad
+  2 + 2\omega = \omega\cdot 3 + (2-\omega),
+\]
+where $\Norm(-1-\omega) = \Norm(2-\omega) = 5$. Notice the clean algebraic symmetry behind this tie: $2 - \omega = -\overline{(-1-\omega)}$, while the divisor $3$ is fixed by Galois conjugation. Because conjugation preserves norms and divisibility, the two greedy branches G1 and G2 are negative conjugates of each other from Step~$3$ onward, sharing the exact same norm profile $45 \to 27 \to 20 \to 9 \to 5 \to 3 \to 1 \to 0$ and both terminating in exactly $6$ divisions! Table~\ref{tab:chains} lists every division equation explicitly, and Figure~\ref{fig:tree} visualizes the complete optimal vs.\ greedy divergence.
+
+\begin{table}[t]
+\centering
+\caption{Complete step-by-step division equations for Lean's optimal $5$-step witness (\code{chain_false_5}), the second optimal $5$-step chain, and both $6$-step greedy minimal-remainder branches G1 and G2 (which tie at Step~$3$ with conjugate remainders $-1-\omega$ and $2-\omega$ of norm $5$).}
+\label{tab:chains}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+Chain & Step & Exact division $a = q\cdot b + r$ in $\OO = \Z[\omega]$ & Norms $(\Norm(a), \Norm(b) \to \Norm(r))$ & Min $\Norm(r')$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\textbf{Optimal 1}\\(Lean \tcode{chain_false_5})}}
+  & 1 & $(-3+4\omega) = (1-\omega)(-5+2\omega) + (-4-\omega)$ & $(45, 27 \to 23)$ & $20$ (non-greedy) \\
+  & 2 & $(-5+2\omega) = (1-\omega)(-4-\omega) + (2-2\omega)$ & $(27, 23 \to 12)$ & $12$ \\
+  & 3 & $(-4-\omega) = (1-\omega)(2-2\omega) + \omega$ & $(23, 12 \to 3)$ & $3$ \\
+  & 4 & $(2-2\omega) = (-1-\omega)\omega + (-1)$ & $(12, 3 \to 1)$ & $1$ \\
+  & 5 & $\omega = (-\omega)(-1) + 0$ & $(3, 1 \to 0)$ & $0$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\textbf{Optimal 2}\\(alt.\ $5$-step)}}
+  & 1 & $(-3+4\omega) = (2-\omega)(-5+2\omega) + (1-3\omega)$ & $(45, 27 \to 25)$ & $20$ (non-greedy) \\
+  & 2 & $(-5+2\omega) = (-\omega)(1-3\omega) + 4$ & $(27, 25 \to 16)$ & $16$ \\
+  & 3 & $(1-3\omega) = (-\omega)\cdot 4 + (1+\omega)$ & $(25, 16 \to 5)$ & $5$ \\
+  & 4 & $4 = (2-\omega)(1+\omega) + (-1)$ & $(16, 5 \to 1)$ & $1$ \\
+  & 5 & $(1+\omega) = (-1-\omega)(-1) + 0$ & $(5, 1 \to 0)$ & $0$ \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{\textbf{Greedy G1}\\(tie branch 1)}}
+  & 1 & $(-3+4\omega) = 1\cdot(-5+2\omega) + (2+2\omega)$ & $(45, 27 \to 20)$ & $20$ \\
+  & 2 & $(-5+2\omega) = (-1+\omega)(2+2\omega) + 3$ & $(27, 20 \to 9)$ & $9$ \\
+  & 3 & $(2+2\omega) = (1+\omega)\cdot 3 + (-1-\omega)$ & $(20, 9 \to 5)$ & $5$ (tie of $2$) \\
+  & 4 & $3 = (-1+\omega)(-1-\omega) + (-1+\omega)$ & $(9, 5 \to 3)$ & $3$ \\
+  & 5 & $(-1-\omega) = (-1+\omega)(-1+\omega) + 1$ & $(5, 3 \to 1)$ & $1$ \\
+  & 6 & $(-1+\omega) = (-1+\omega)\cdot 1 + 0$ & $(3, 1 \to 0)$ & $0$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{Greedy G2}\\(tie branch 2,\\Steps 1--2 same)}}
+  & 3 & $(2+2\omega) = \omega\cdot 3 + (2-\omega)$ & $(20, 9 \to 5)$ & $5$ (tie of $2$) \\
+  & 4 & $3 = \omega(2-\omega) + (-\omega)$ & $(9, 5 \to 3)$ & $3$ \\
+  & 5 & $(2-\omega) = \omega(-\omega) + (-1)$ & $(5, 3 \to 1)$ & $1$ \\
+  & 6 & $(-\omega) = \omega(-1) + 0$ & $(3, 1 \to 0)$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=0.45cm and 0.65cm,
+  box/.style={draw, rounded corners=2pt, font=\scriptsize, inner sep=3pt, align=center},
+  opt/.style={box, draw=teal!70!black, fill=teal!8},
+  alt/.style={box, draw=orange!75!black, fill=orange!8},
+  grd/.style={box, draw=blue!70!black, fill=blue!7},
+  root/.style={box, draw=black!80, fill=gray!12, font=\scriptsize\bfseries},
+  done5/.style={box, draw=teal!80!black, fill=teal!18, font=\scriptsize\bfseries},
+  done6/.style={box, draw=red!75!black, fill=red!12, font=\scriptsize\bfseries},
+]
+  % Root on left
+  \node[root] (R) {Start\\$(A, B)$\\$\Norm{:}\,45,\,27$};
+
+  % Optimal 1 (top row)
+  \node[opt, right=0.85cm of R, yshift=1.45cm] (O1) {$r_1 = -4-\omega$\\$\Norm = 23$};
+  \node[opt, right=0.55cm of O1] (O2) {$r_2 = 2-2\omega$\\$\Norm = 12$};
+  \node[opt, right=0.55cm of O2] (O3) {$r_3 = \omega$\\$\Norm = 3$};
+  \node[opt, right=0.55cm of O3] (O4) {$r_4 = -1$\\$\Norm = 1$};
+  \node[done5, right=0.55cm of O4] (O5) {$r_5 = 0$\\5 steps};
+
+  % Optimal 2 (second row)
+  \node[alt, right=0.85cm of R, yshift=0.45cm] (A1) {$r_1 = 1-3\omega$\\$\Norm = 25$};
+  \node[alt, right=0.55cm of A1] (A2) {$r_2 = 4$\\$\Norm = 16$};
+  \node[alt, right=0.55cm of A2] (A3) {$r_3 = 1+\omega$\\$\Norm = 5$};
+  \node[alt, right=0.55cm of A3] (A4) {$r_4 = -1$\\$\Norm = 1$};
+  \node[done5, right=0.55cm of A4] (A5) {$r_5 = 0$\\5 steps};
+
+  % Greedy trunk (lower rows)
+  \node[grd, right=0.85cm of R, yshift=-0.95cm] (G1) {$r_1 = 2+2\omega$\\$\Norm = 20$ (min)};
+  \node[grd, right=0.55cm of G1] (G2) {$r_2 = 3$\\$\Norm = 9$};
+
+  % Greedy tie split
+  \node[grd, right=0.65cm of G2, yshift=0.45cm] (G3a) {$r_3 = -1-\omega$\\$\Norm = 5$};
+  \node[grd, right=0.45cm of G3a] (G4a) {$r_4 = -1+\omega$\\$\Norm = 3$};
+  \node[grd, right=0.45cm of G4a] (G5a) {$r_5 = 1$\\$\Norm = 1$};
+  \node[done6, right=0.45cm of G5a] (G6a) {$r_6 = 0$\\6 steps};
+
+  \node[grd, right=0.65cm of G2, yshift=-0.45cm] (G3b) {$r_3 = 2-\omega$\\$\Norm = 5$};
+  \node[grd, right=0.45cm of G3b] (G4b) {$r_4 = -\omega$\\$\Norm = 3$};
+  \node[grd, right=0.45cm of G4b] (G5b) {$r_5 = -1$\\$\Norm = 1$};
+  \node[done6, right=0.45cm of G5b] (G6b) {$r_6 = 0$\\6 steps};
+
+  % Arrows
+  \draw[->, teal!75!black, thick] (R.east) -- ++(0.25,0) |- (O1.west);
+  \draw[->, teal!75!black, thick] (O1) -- (O2);
+  \draw[->, teal!75!black, thick] (O2) -- (O3);
+  \draw[->, teal!75!black, thick] (O3) -- (O4);
+  \draw[->, teal!75!black, thick] (O4) -- (O5);
+
+  \draw[->, orange!75!black, thick] (R.east) -- ++(0.25,0) |- (A1.west);
+  \draw[->, orange!75!black, thick] (A1) -- (A2);
+  \draw[->, orange!75!black, thick] (A2) -- (A3);
+  \draw[->, orange!75!black, thick] (A3) -- (A4);
+  \draw[->, orange!75!black, thick] (A4) -- (A5);
+
+  \draw[->, blue!75!black, thick] (R.east) -- ++(0.25,0) |- (G1.west);
+  \draw[->, blue!75!black, thick] (G1) -- (G2);
+  \draw[->, blue!75!black, thick] (G2.east) -- ++(0.18,0) |- (G3a.west);
+  \draw[->, blue!75!black, thick] (G2.east) -- ++(0.18,0) |- (G3b.west);
+  \draw[->, blue!75!black, thick] (G3a) -- (G4a);
+  \draw[->, blue!75!black, thick] (G4a) -- (G5a);
+  \draw[->, blue!75!black, thick] (G5a) -- (G6a);
+  \draw[->, blue!75!black, thick] (G3b) -- (G4b);
+  \draw[->, blue!75!black, thick] (G4b) -- (G5b);
+  \draw[->, blue!75!black, thick] (G5b) -- (G6b);
+
+  % Annotations
+  \node[font=\scriptsize, teal!70!black, anchor=west] at ($(O5.east)+(0.1,0)$) {(Lean witness)};
+  \node[font=\scriptsize, orange!75!black, anchor=west] at ($(A5.east)+(0.1,0)$) {(alt.\ optimal)};
+  \node[font=\scriptsize\itshape, blue!70!black, fill=white, inner sep=1pt] at ($(G2.east)+(0.35,0)$) {tie};
+\end{tikzpicture}
+\caption{Comparison of the two optimal $5$-step Euclidean division chains (top: Lean's \code{chain_false_5} via $r_1 = -4-\omega$; middle: alternative via $r_1 = 1-3\omega$) against the complete greedy minimal-remainder tree (bottom: unique greedy Step~$1$ remainder $r_1 = 2+2\omega$, splitting at Step~$3$ into conjugate norm-$5$ remainders $-1-\omega$ and $2-\omega$, with both branches terminating in exactly $6$ steps).}
+\label{fig:tree}
+\end{figure}
+
+\subsection{Norm-Minimality Landscape in \texorpdfstring{$\Z[(1+\sqrt{-11})/2]$}{Z[(1+sqrt(-11))/2]}}
+
+To situate $(A, B)$ with norms $(45, 27)$ among all small-norm pairs in $\OO$, our independent Python verifier scans every symmetry-reduced pair $(a, b)$ satisfying $0 < \Norm(b) < \Norm(a) \le 45$ modulo signs $\{\pm 1\}$ and Galois conjugation $z \mapsto \bar{z}$---a total of $515$ inequivalent pairs. For each pair, we compute the exact shortest arbitrary Euclidean chain length $\ell_{\min}(a,b)$ and the exact range $[\ell_{\mathrm{greedy}}^{\min}(a,b),\, \ell_{\mathrm{greedy}}^{\max}(a,b)]$ over all minimal-remainder tie-breaks:
+\begin{itemize}
+  \item \textbf{Weak (tie-dependent) counterexamples} ($\ell_{\mathrm{greedy}}^{\min} = \ell_{\min} < \ell_{\mathrm{greedy}}^{\max}$): exactly $4$ symmetry-reduced pairs occur with $\Norm(a) \le 45$, the smallest being $a = 4 - 2\omega$ ($\Norm = 20$) and $b = -1 + 2\omega$ ($\Norm = 11$), where $\ell_{\min} = 4$ and greedy ties produce lengths in $\{4, 5\}$. For such pairs, a fortunate tie-breaking rule still achieves optimal length.
+  \item \textbf{Strict (tie-independent) counterexamples} ($\ell_{\mathrm{greedy}}^{\min} > \ell_{\min}$): across all $515$ pairs with $0 < \Norm(b) < \Norm(a) \le 45$, there is \emph{exactly one} strict counterexample up to units and conjugation---namely $a = \pm(-3 + 4\omega)$ ($\Norm = 45$) and $b = \pm(-5 + 2\omega)$ ($\Norm = 27$), with $\ell_{\min} = 5$ and $\ell_{\mathrm{greedy}}^{\min} = \ell_{\mathrm{greedy}}^{\max} = 6$!
+\end{itemize}
+Thus the formalization \code{OMA.S_mo_143065.main} does not merely exhibit an arbitrary counterexample: it captures the \emph{unique norm-minimal tie-independent counterexample} in $\Z[(1+\sqrt{-11})/2]$.
+
+\section{Declaration Traceability, Verification, and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Lean~4 Declaration Traceability}
+
+Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical component of Sections~\ref{sec:statement}--\ref{sec:counterexample} to its exact Lean~4 declaration and line number. The two verified Lean~4 source files have the following cryptographic digests and metrics:
+\begin{itemize}
+  \item \code{lean/mo-143065.lean}: $361$ lines, $15{,}506$ bytes, $26$ theorems/lemmas, $11$ definitions, $0$ instances;\\
+        SHA-256: \tcode{bf836ac00360c00efbc9da4842c161ebb573ab28c98939b44aeaac84cfeb7ab0}.
+  \item \code{lean/OMAStatements/S_mo_143065.lean}: $75$ lines, $3{,}885$ bytes, $1$ theorem, $6$ declarations;\\
+        SHA-256: \tcode{bf789021a58a306fadf62883f96347800158e7d464d1108a9234212f5e468da4}.
+\end{itemize}
+Static inspection confirms zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, or \code{extern}) and an exact type signature match via \code{type_of\%} against \code{OMA.S_mo_143065.main}.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table mapping mathematical components to exact definitions and lemmas in \code{lean/mo-143065.lean}.}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical Component & Lean~4 Declaration(s) & Line(s) \\
+\midrule
+Coordinate bridge & \tcode{toO}, \tcode{ofO}, \tcode{pNorm}, \tcode{pMul}, \tcode{pSub}, \tcode{pConj} & L7--L14 \\
+Bridge homomorphisms & \tcode{N_eq}, \tcode{N_toO}, \tcode{pNorm_ofO}, \tcode{toO_mul}, \tcode{toO_sub}, \tcode{toO_ne_zero} & L16--L53 \\
+Norm \& integral domain & \tcode{N_mul}, \tcode{N_nonneg}, \tcode{N_eq_zero}, \tcode{isDomain_O} & L55--L86 \\
+Conjugation identities & \tcode{mul_conj_eq}, \tcode{N_conj} & L88--L94 \\
+Euclidean division ($\le \frac{15}{16}$) & \tcode{euclid_div} & L96--L138 \\
+$4$-candidate remainder lists & \tcode{candQs}, \tcode{pRems}, \tcode{pGreedyRems} & L140--L154 \\
+Soundness \& completeness & \tcode{mem_pRems_isRem}, \tcode{isRem_mem_pRems} & L156--L237 \\
+Lower-bound reflection & \tcode{noShortChain}, \tcode{noShortChain_sound} & L239--L261 \\
+Greedy exactness reflection & \tcode{exactGreedy}, \tcode{exactGreedy_exists}, \tcode{exactGreedy_unique} & L263--L331 \\
+Witness \& kernel \tcode{decide} & \tcode{chain_false_5}, \tcode{noShort4}, \tcode{exactGreedy6} & L333--L343 \\
+Final theorem \& interface & \tcode{main_proved}, \tcode{OMA.solution} & L345--L361 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Python Cross-Verification}
+
+To provide dual verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} (pure Python~3 standard library using exact integer and \code{fractions.Fraction} arithmetic) executes in $0.18\text{ s}$ and verifies:
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} exact SHA-256 checksums, line/byte/declaration counts, zero forbidden tokens, and exact \code{OMA.solution} interface signature.
+  \item \textbf{Ring and Voronoi invariants:} positive-definiteness across $441$ lattice points, norm multiplicativity across $6{,}561$ pairs, unit group $\{\pm 1\}$, exact circumcenter $P = \frac{1}{2} + \frac{5}{22}\sqrt{-11}$ with $R^2 = 9/11$, exact $R^2$ values for $d \in \{-3, -1, -7, -2, -11, -19\}$, and Lean's \code{euclid_div} bound $16\Norm(r) \le 15\Norm(b)$ across $13{,}520$ pairs (attaining $45/48 = 15/16$).
+  \item \textbf{Brute-force remainder cross-check:} independent box search (unrelated to \code{candQs}) confirming identical remainder sets at every node of the division tree, enumerating all $28$ arbitrary chains (length distribution $\{5:2, 6:8, 7:12, 8:6\}$) and both greedy chains (length distribution $\{6:2\}$), and matching Lean's $5$-step witness uniquely.
+  \item \textbf{Norm-minimality scan:} exhaustive evaluation of all $515$ symmetry-reduced pairs with $0 < \Norm(b) < \Norm(a) \le 45$, confirming $1$ strict counterexample (norms $(45, 27)$) and $4$ weak-only counterexamples (smallest norms $(20, 11)$).
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+Before publication, \code{scripts/02_prior_art_audit.py} queried five primary sources directly (results archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} on commit \code{29f946d4efca}, \code{statements/mo-143065.lean} is present, \code{proofs/mo-143065.lean} is absent, and the live pending-PR queue reports zero competing submissions (\code{0-COMP}).
+  \item \textbf{Scholarly databases:} Zenodo and arXiv queries returned zero existing formal proofs or preprints addressing \code{mo-143065}; OpenAlex and Crossref independently verified all cited literature DOIs, confirming Rolletschek's classical non-optimality theorem for $\Q(\sqrt{-11})$~\cite{rolletschek1990shortest} alongside foundational papers by Motzkin~\cite{motzkin1949euclidean}, Goodman--Zaring~\cite{goodman1952euclid}, Samuel~\cite{samuel1971about}, Rolletschek~\cite{rolletschek1986gaussian}, Vaskouski--Kondratyonok~\cite{vaskouski2016shortest}, de~Moura--Ullrich~\cite{moura2021lean4}, and the mathlib Community~\cite{mathlib2020lean}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 proof \code{lean/mo-143065.lean} and the companion verification/typesetting pipeline were developed with AI-assisted formalization and auditing workflows. Mathematical soundness does not rely on any heuristic or language model: every logical inference of Theorem~\ref{thm:main} is mechanically checked by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical, geometric, and combinatorial claim in this manuscript is independently re-verified by deterministic Python code and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank Torsten Schoeneberg for posing MathOverflow Question~143065~\cite{mo143065}, \code{@fabiengrilleau} for formalizing \code{OMA.S_mo_143065.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for maintaining the \code{QuadraticAlgebra} library.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

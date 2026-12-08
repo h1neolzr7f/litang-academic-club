@@ -1,0 +1,113 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:09Z",
+  "proof_file": "lean/mo-514640.lean",
+  "proof_sha256": "aee31ec7201afb2661a057cac7b252619f8f97a8b31fcadcaa7d504169d359ee",
+  "static_hygiene": {
+    "lines": 3720,
+    "bytes": 281218,
+    "forbidden_tokens": {},
+    "clean_kernel_hygiene": true,
+    "theorem_and_lemma_count": 155,
+    "definition_count": 114,
+    "decide_occurrences": 297
+  },
+  "independent_upper_bound": {
+    "vertices_checked": 1296,
+    "pairs_distinguished": 839160,
+    "unique_distance_vectors": 1296,
+    "collisions": 0,
+    "resolves_H46": true,
+    "inclusion_minimal_resolving_set": true,
+    "min_pairwise_hamming_dist_in_W10": 3,
+    "elapsed_sec": 0.0881
+  },
+  "independent_lower_bound_replay": {
+    "total_profiles": 275,
+    "verified_profiles_python_replay": 275,
+    "all_profiles_verified": true,
+    "total_tokens": 7066,
+    "profiles_by_empty_columns": {
+      "0": 4,
+      "1": 92,
+      "2": 111,
+      "3": 53,
+      "4": 15
+    },
+    "tree_stats": {
+      "forced_steps": 372,
+      "branch_steps": 1598,
+      "leaf_collisions": 5096,
+      "max_depth": 12,
+      "max_branching": 21
+    },
+    "chunk_stats": [
+      {
+        "chunk": 0,
+        "profiles": 57,
+        "tokens": 746,
+        "max_profile_tokens": 40
+      },
+      {
+        "chunk": 1,
+        "profiles": 40,
+        "tokens": 691,
+        "max_profile_tokens": 178
+      },
+      {
+        "chunk": 2,
+        "profiles": 34,
+        "tokens": 739,
+        "max_profile_tokens": 72
+      },
+      {
+        "chunk": 3,
+        "profiles": 46,
+        "tokens": 749,
+        "max_profile_tokens": 64
+      },
+      {
+        "chunk": 4,
+        "profiles": 31,
+        "tokens": 739,
+        "max_profile_tokens": 354
+      },
+      {
+        "chunk": 5,
+        "profiles": 7,
+        "tokens": 696,
+        "max_profile_tokens": 233
+      },
+      {
+        "chunk": 6,
+        "profiles": 24,
+        "tokens": 715,
+        "max_profile_tokens": 123
+      },
+      {
+        "chunk": 7,
+        "profiles": 23,
+        "tokens": 679,
+        "max_profile_tokens": 131
+      },
+      {
+        "chunk": 8,
+        "profiles": 2,
+        "tokens": 413,
+        "max_profile_tokens": 303
+      },
+      {
+        "chunk": 9,
+        "profiles": 4,
+        "tokens": 719,
+        "max_profile_tokens": 615
+      },
+      {
+        "chunk": 10,
+        "profiles": 7,
+        "tokens": 180,
+        "max_profile_tokens": 81
+      }
+    ],
+    "elapsed_sec": 0.1075
+  }
+}

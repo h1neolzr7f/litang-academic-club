@@ -164,13 +164,9 @@ def verify_oma_repo(p: dict, dest: str) -> tuple[bool, str]:
 
 def verify_repo(p: dict, workdir: str) -> tuple[bool, str]:
     slug = p["slug"]
-    dest = os.path.join(workdir, slug)
-    clone = subprocess.run(
-        ["git", "clone", "--depth", "1", "--quiet", f"{p['github_url']}.git", dest],
-        capture_output=True, text=True, timeout=90,
-    )
-    if clone.returncode != 0:
-        return False, f"git clone failed: {clone.stderr.strip()[:200]}"
+    dest = os.path.join(ROOT, "papers", slug)
+    if not os.path.isdir(dest):
+        return False, f"missing monorepo directory papers/{slug}"
     if p.get("verification_mode") == "dual_kernel_palomar":
         return verify_dual_kernel_repo(p, dest)
     return verify_oma_repo(p, dest)

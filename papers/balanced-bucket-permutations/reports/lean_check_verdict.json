@@ -1,0 +1,25 @@
+{
+  "file": "proofs/mo-110769.lean",
+  "type": "proof",
+  "problem": "mo-110769",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_mo_110769",
+  "errors": [],
+  "target": "type_of% @OMA.S_mo_110769.main",
+  "decl": "OMA.S_mo_110769.main",
+  "prerequisite": "statements/mo-110769.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "audit_token": "OMA_AUDIT_f32adec1e160e6b2d4c3fad4b2482669",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_sha256": "bb02318e5b62248d0f7c61909278681918a219b81848bb1bece836fc61a6bb92",
+  "statement_sha256": "422bf50939ae82ad29874e3a9ef159544c07deb8b34009dee3990ee51abbeaa2",
+  "log": "OMA_AUDIT_f32adec1e160e6b2d4c3fad4b2482669\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

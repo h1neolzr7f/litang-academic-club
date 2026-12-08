@@ -1,0 +1,182 @@
+{
+  "proof_sha256": "4f76657b00e4291bc65c69910fb7d48e6f396a27c97df3ae5aeb96c0597e0186",
+  "statement_sha256": "c21d9bea33388758510e29e4c79ec754cdfc208835fd65811c845b60fcc9fa4e",
+  "statement_lines": 39,
+  "statement_bytes": 1588,
+  "static_hygiene": {
+    "lines": 1532,
+    "bytes": 71834,
+    "theorem_and_lemma_count": 32,
+    "definition_count": 35,
+    "instance_count": 8,
+    "decide_count": 0,
+    "forbidden_hits": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "extern": 0,
+      "partial": 0,
+      "implemented_by": 0
+    },
+    "all_forbidden_zero": true,
+    "has_oma_solution": true,
+    "imports_exact_statement": true
+  },
+  "generated_at_utc": "2026-12-08T01:50:23Z",
+  "independent_structural_verification": {
+    "elapsed_seconds": 0.1821,
+    "diamond_iff_checks": 28,
+    "diamond_iff_all_pass": true,
+    "threshold_k_ge_3_check": {
+      "diamond0_has_2diamond": false,
+      "diamond0_sq_has_2diamond": true,
+      "diamond0_sq_has_3diamond": false,
+      "explains_k_ge_3_necessity": true
+    },
+    "product_elimination_checks": 24,
+    "subsets_tested": 6,
+    "pairwise_separations_verified": 15,
+    "total_strict_intervals_verified": 6587,
+    "total_convex_subposets_verified": 1750,
+    "total_distributive_triples_checked": 118170,
+    "tail_factorization_intervals_verified": 36,
+    "all_checks_passed": true,
+    "subset_details": [
+      {
+        "label": "S0_empty",
+        "S": [],
+        "allowed_diamond_sizes": [
+          0
+        ],
+        "recovered_spectrum": [],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 112,
+        "poset_size": 8,
+        "lattice_size": 20,
+        "distributive_triples_checked": 8000,
+        "prime_filters_count": 8,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 148,
+        "distinct_convex_diff_posets": 100
+      },
+      {
+        "label": "S1_0",
+        "S": [
+          0
+        ],
+        "allowed_diamond_sizes": [
+          0,
+          3
+        ],
+        "recovered_spectrum": [
+          0
+        ],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 218,
+        "poset_size": 10,
+        "lattice_size": 46,
+        "distributive_triples_checked": 4096,
+        "prime_filters_count": 10,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 523,
+        "distinct_convex_diff_posets": 306
+      },
+      {
+        "label": "S2_1",
+        "S": [
+          1
+        ],
+        "allowed_diamond_sizes": [
+          0,
+          4
+        ],
+        "recovered_spectrum": [
+          1
+        ],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 211,
+        "poset_size": 12,
+        "lattice_size": 116,
+        "distributive_triples_checked": 2197,
+        "prime_filters_count": 12,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 1361,
+        "distinct_convex_diff_posets": 740
+      },
+      {
+        "label": "S3_01",
+        "S": [
+          0,
+          1
+        ],
+        "allowed_diamond_sizes": [
+          0,
+          3,
+          4
+        ],
+        "recovered_spectrum": [
+          0,
+          1
+        ],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 446,
+        "poset_size": 30,
+        "lattice_size": 180,
+        "distributive_triples_checked": 6832,
+        "prime_filters_count": 11,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 134,
+        "distinct_convex_diff_posets": 72
+      },
+      {
+        "label": "S4_2",
+        "S": [
+          2
+        ],
+        "allowed_diamond_sizes": [
+          0,
+          5
+        ],
+        "recovered_spectrum": [
+          2
+        ],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 246,
+        "poset_size": 14,
+        "lattice_size": 310,
+        "distributive_triples_checked": 2197,
+        "prime_filters_count": 14,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 3685,
+        "distinct_convex_diff_posets": 1914
+      },
+      {
+        "label": "S5_02",
+        "S": [
+          0,
+          2
+        ],
+        "allowed_diamond_sizes": [
+          0,
+          3,
+          5
+        ],
+        "recovered_spectrum": [
+          0,
+          2
+        ],
+        "spectrum_exact_match": true,
+        "convex_subposets_checked": 517,
+        "poset_size": 35,
+        "lattice_size": 340,
+        "distributive_triples_checked": 40304,
+        "prime_filters_count": 12,
+        "priestley_duality_iso_ok": true,
+        "strict_intervals_checked": 312,
+        "distinct_convex_diff_posets": 120
+      }
+    ]
+  }
+}

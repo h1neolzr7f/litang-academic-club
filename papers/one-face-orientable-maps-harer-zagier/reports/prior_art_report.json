@@ -1,0 +1,377 @@
+{
+  "generated_at_utc": "2026-12-03T06:10:04Z",
+  "problem_id": "oeis-a035319",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.5281/zenodo.20034395",
+      "title": "SciLib Mathlib Knowledge Graph (asserted-only RDF dump)",
+      "publication_date": "2026-05-05",
+      "creators": [
+        "Khalov, Andrey P.",
+        "Ataeva, Olga M.",
+        "Tuchkova, Natalia P."
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.1038/scientificamerican04041885-7711asupp",
+      "title": "Simple Methods of Calculating Stresses in Girders",
+      "publication_date": "1885-04-04",
+      "creators": [
+        "Lean, Charles"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.1038/041060b0",
+      "title": "A Brilliant Meteor",
+      "publication_date": "1889-11-21",
+      "creators": [
+        "Lean, W.-M. Scarnell"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.1080/14786441808652031",
+      "title": "XXX. On the temperature of the mines in Cornwall",
+      "publication_date": "1818-09-01",
+      "creators": [
+        "Lean, Thomas"
+      ]
+    },
+    {
+      "query": "\"A035319\" \"Lean\"",
+      "doi": "10.5281/zenodo.6259840",
+      "title": "COVRIN WP2 SARS-CoV-2 Characterisation Deliverable D2.3.2 Report on pathology per species and investigative toolboxes",
+      "publication_date": "2022-02-24",
+      "creators": [
+        "Lean, Fabian"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.8313427",
+      "title": "AN INTERSECTION-THEORETIC PROOF OF THE HARER–ZAGIER FORMULA",
+      "publication_date": "2023-09-04",
+      "creators": [
+        "Danilo Lewanski",
+        "Alessandro Giacchetto",
+        "Paul Norbury"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24702177",
+      "title": "Integral balanced-bracket spanning for Harer–Zagier knot transforms",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21062666",
+      "title": "Lean 4 demostration",
+      "publication_date": "2026-06-30",
+      "creators": [
+        "Ortiz, Luis",
+        "Fontalba, Marc",
+        "Guasque, Ana",
+        "Balbastre, Patricia"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22970145",
+      "title": "Almost-Sure Radial Laws for Nested Random Polynomials and Erdős Problem #522",
+      "publication_date": "2026-09-25",
+      "creators": [
+        "Kawada, Sebastien"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17079867",
+      "title": "An introduction to Lean 4",
+      "publication_date": "2025-09-08",
+      "creators": [
+        "Cosme Llópez, Enric",
+        "Gong, Lü"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21074395",
+      "title": "Consistent Histories in Lean 4",
+      "publication_date": "2026-07-15",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.20755695",
+      "title": "Lean 4 Mechanization of CV-Rules",
+      "publication_date": "2026-06-24",
+      "creators": [
+        "Hoshino, Takashi"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17611735",
+      "title": "Heterogeneous Broadcast in Lean 4",
+      "publication_date": "2025-11-14",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24368904",
+      "title": "Generalized Confluence in Lean 4",
+      "publication_date": "2026-11-19",
+      "creators": [
+        "Özdemir, Zafer"
+      ]
+    },
+    {
+      "query": "\"Harer-Zagier\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24000482",
+      "title": "Tusnády's problem in Lean 4",
+      "publication_date": "2026-11-06",
+      "creators": [
+        "Wengiel, Nicola"
+      ]
+    },
+    {
+      "query": "\"unicellular maps\" \"Lean 4\"",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23354927",
+      "title": "Congruence proofs for two self-consistent continued fractions: OEIS A338632 and A158119",
+      "publication_date": "2026-10-13",
+      "creators": [
+        "Chao, Peggy Pei-Yu"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.5808368",
+      "title": "A350044",
+      "publication_date": "2021-12-29",
+      "creators": [
+        "Eduardo Jose Acuña Tarazona"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.5795159",
+      "title": "Comparative plot about two sequences of integers very similar to each other: A348960 vs A127034",
+      "publication_date": "2021-12-21",
+      "creators": [
+        "Paul F. Marrero Romero"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.24724638",
+      "title": "Rank concordance of order statistics and the enumeration of shifted strips",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Anonymous"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23445724",
+      "title": "Congruences for Restricted-Cycle and Pell-Weighted Permutations",
+      "publication_date": "2026-10-18",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23564835",
+      "title": "Congruence Structures and Diagonal Inversion in Formal Generating Functions",
+      "publication_date": "2026-10-23",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.21465793",
+      "title": "Cross-referencing NIST CODATA physical constants against OEIS sequences",
+      "publication_date": "2026-07-21",
+      "creators": [
+        "Imtiaz, Aitzaz"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23143042",
+      "title": "Explicit Infinite Families of Squares, Cubes, and Fourth Powers with No Equal Adjacent Decimal Digits",
+      "publication_date": "2026-10-05",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23355312",
+      "title": "Exact algebraic degrees and finite digit rules for normalized Stieltjes fractions",
+      "publication_date": "2026-10-13",
+      "creators": [
+        "Chao, Peggy Pei-Yu"
+      ]
+    },
+    {
+      "query": "oeis-a035319",
+      "doi": "10.5281/zenodo.23478066",
+      "title": "Divisibility Thresholds, Binomial Counts, and Record Growth in Pascal's Triangle",
+      "publication_date": "2026-10-19",
+      "creators": [
+        "Su, Lien-Hung"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"unicellular maps\" AND all:\"formalization\"",
+      "id": "http://arxiv.org/abs/1407.7960v2",
+      "title": "On $q$-analogs of some integrals over GUE",
+      "published": "2014-07-30",
+      "authors": [
+        "Praveen S. Venkataramana"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "An analogue of the Harer–Zagier formula for unicellular maps on general surfaces",
+      "year": 2011,
+      "doi": "https://doi.org/10.1016/j.aam.2011.06.005",
+      "authors": [
+        "Olivier Bernardi"
+      ]
+    },
+    {
+      "title": "A bijection for covered maps, or a shortcut between Harer–Zagierʼs and Jacksonʼs formulas",
+      "year": 2011,
+      "doi": "https://doi.org/10.1016/j.jcta.2011.02.006",
+      "authors": [
+        "Olivier Bernardi",
+        "Guillaume Chapuy"
+      ]
+    },
+    {
+      "title": "The Harer-Zagier and Jackson formulas and new results for one-face bipartite maps",
+      "year": 2024,
+      "doi": "https://doi.org/10.1090/proc/16929",
+      "authors": [
+        "Ricky Chen"
+      ]
+    },
+    {
+      "title": "A simple model of trees for unicellular maps",
+      "year": 2013,
+      "doi": "https://doi.org/10.1016/j.jcta.2013.08.003",
+      "authors": [
+        "Guillaume Chapuy",
+        "Valentin Féray",
+        "Éric Fusy"
+      ]
+    },
+    {
+      "title": "New formulas counting one-face maps and Chapuy's recursion",
+      "year": 2015,
+      "doi": "https://doi.org/10.48550/arxiv.1510.05038",
+      "authors": [
+        "Ricky X. F. Chen",
+        "Christian M. Reidys"
+      ]
+    },
+    {
+      "title": "The Harer–Zagier recursion for an irregular spectral curve",
+      "year": 2016,
+      "doi": "https://doi.org/10.1016/j.geomphys.2016.07.007",
+      "authors": [
+        "Leonid Olegovich Chekhov"
+      ]
+    },
+    {
+      "title": "A new family of bijections for planar maps",
+      "year": 2019,
+      "doi": "https://doi.org/10.1016/j.jcta.2019.06.006",
+      "authors": [
+        "Baptiste Louf"
+      ]
+    },
+    {
+      "title": "A new combinatorial identity for unicellular maps, via a direct bijective approach",
+      "year": 2011,
+      "doi": "https://doi.org/10.1016/j.aam.2011.04.004",
+      "authors": [
+        "Guillaume Chapuy"
+      ]
+    }
+  ]
+}

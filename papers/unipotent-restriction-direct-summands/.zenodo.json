@@ -1,0 +1,74 @@
+{
+  "title": "A Formally Verified Disproof of the Direct Summand Conjecture for Restrictions to Maximal Unipotent Lie Subalgebras",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, formally verified disproof in Lean 4 of the direct summand question for restrictions to maximal unipotent Lie subalgebras (MathOverflow 443843; formalized as OMA.S_mo_443843.main). Specifically, for the 6-dimensional complex semisimple Lie algebra g = sl_2(C) x sl_2(C) and its 2-dimensional abelian maximal unipotent subalgebra n = span(E_1, E_2), we show that the 3-dimensional nilpotent n-module N = C[x, y]/(x, y)^2 is not a direct summand of the restriction Res^g_n(M) of any finite-dimensional g-module M.</p><p><strong>Proof Method:</strong> Rather than relying on Weyl's complete reducibility theorem or the Casimir operator, our formalization establishes directly from the sl_2 commutation relations and Fitting's lemma that every finite-dimensional complex sl_2-module satisfies M = ker(E) oplus im(F). Whenever an operator E_2 commutes with E_1 and F_1, this decomposition immediately implies the universal splitting identity ker(E_1 E_2) = ker(E_1) + ker(E_2) in every finite-dimensional g-module M. By contrast, in N = C[x, y]/(x, y)^2 the cyclic generator v_0 = (1, 0, 0) satisfies rho(E_1) rho(E_2) v_0 = 0 while lying outside ker(rho(E_1)) + ker(rho(E_2)) = span(e_1, e_2), yielding an immediate contradiction for any n-equivariant section-retraction pair (j, p) with p o j = id_N. Maximality of n as an ad-nilpotent subalgebra is proved from scratch via the explicit sl_2 cubic identity ad(x)^3(v) = 4(h^2 + ef)[x, v].</p><p><strong>Verification:</strong> Complete 996-line (45,473-byte) Lean 4.33.1 + Mathlib disproof (OMA.disproof; 61 theorems/lemmas, 16 definitions/structures, 23 instances; zero sorry, zero axiom, zero native_decide), independently re-verified via exact rational linear algebra (fractions.Fraction) in Python in 0.44 s across the Killing form (det = 16,384), all 216 Jacobi triples, and exact Hom_n basis computations over all 25 irreducible modules V_a x V_b (0 <= a, b <= 4, total dimension 225, 178 equivariant basis pairs).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "semisimple Lie algebras",
+    "maximal unipotent subalgebra",
+    "representation theory",
+    "direct summands",
+    "sl_2 modules",
+    "Fitting lemma",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/unipotent-restriction-direct-summands",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/443843",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Leonid Positselski on MathOverflow 443843 (negative answer noted in comments by Qixian Zhao and confirmed by Leonid Positselski); formalized in Lean 4 by @Aryan-Poonacha as OMA.S_mo_443843.main in lefttosolve2/open-math-agents. Proof SHA-256: 1311ae6999cb606e22326a145b8df259da1d4868016e076a9ab07eac19993123."
+}

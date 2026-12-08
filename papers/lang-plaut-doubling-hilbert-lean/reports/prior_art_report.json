@@ -1,0 +1,38 @@
+{
+  "audit_date": "2026-12-04",
+  "target": "Lang-Plaut (2001) Problem: Doubling Hilbert Subset with No Finite-Dimensional Bi-Lipschitz Embedding",
+  "primary_sources_checked": [
+    {
+      "citation": "Lang & Plaut (2001), Geom. Dedicata 87, 285-307 (Question 2.4)",
+      "status": "original_open_problem",
+      "notes": "Asked whether every doubling subset of Hilbert space bi-Lipschitz embeds into some finite-dimensional Euclidean space."
+    },
+    {
+      "citation": "Gupta, Krauthgamer & Lee (2003), FOCS 2003, Section 6 Question 1",
+      "status": "independent_formulation",
+      "notes": "Independently posed the doubling Hilbert dimension-reduction problem."
+    },
+    {
+      "citation": "Lafforgue & Naor (2014), Geom. Dedicata 172; Bartal-Gottlieb-Neiman (2015); Baudier-Swiecicki-Swift (2021)",
+      "status": "ambient_p_gt_2_only",
+      "notes": "Resolved the non-embeddability problem in L_p / l_p for p > 2, leaving Hilbert space (p = 2) open."
+    },
+    {
+      "citation": "Schioppa (2017), arXiv:1703.10265",
+      "status": "withdrawn",
+      "notes": "Withdrawn on April 22, 2017 due to an issue in the duality step."
+    },
+    {
+      "citation": "OpenAI (September 25, 2026), openai/math preprint",
+      "status": "informal_preprint_no_lean",
+      "notes": "Constructs a 76,800-doubling subset of l_2 via scale ratio 1000 and 2D Rademacher differentiation + Lebesgue points + Fubini; no Lean formalization in openai/math or mathcommunity/oai-math-revised as of 2026-12-04."
+    }
+  ],
+  "novel_contributions": [
+    "First complete, dual-kernel verified Lean 4.34.1 + Mathlib formalization (zero sorry, zero custom axioms, pure-Mathlib Challenge.lean TCB).",
+    "Completely differentiation-free proof architecture replacing 2D Rademacher's theorem, Lebesgue differentiation, Fubini null-set slicing, and absolute continuity with exact continuous-edge rectangle slopes (rectU/rectV) and exact finite-grid telescoping.",
+    "30.9x sharper doubling constant for the fixed l_2 subset S: 2,484 vs 76,800 (exact squared-diameter slack 109/5460 t^2 > 0), plus generalization of the forbidden target to arbitrary finite-dimensional real normed spaces Y.",
+    "Unconditional compact obstruction in every infinite-dimensional real Hilbert space H via Tychonoff compactness, explicit Gram-Schmidt isometric placement, and geometric cluster assembly (universal compact doubling constant 2,484^2 = 6,170,256, zero Dvoretzky axioms)."
+  ],
+  "honest_scope_boundary": "Our compact theorem covers every infinite-dimensional real Hilbert space H unconditionally from Mathlib; extending from Hilbert spaces to arbitrary infinite-dimensional real Banach spaces (Corollary 7 of the September 2026 preprint) additionally relies on Dvoretzky's theorem, which is not yet in Mathlib and is intentionally excluded rather than postulated as an axiom."
+}

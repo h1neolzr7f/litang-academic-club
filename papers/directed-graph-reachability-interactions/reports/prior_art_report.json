@@ -1,0 +1,244 @@
+{
+  "generated_at_utc": "2026-12-03T08:29:13Z",
+  "problem_id": "mo-368779",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T08:23:02.216Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.10298523",
+      "title": "Heterogeneous Directed Graph Neural Network",
+      "publication_date": "2023-12-08",
+      "creators": [
+        "Fan, Mengdan"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.21994219",
+      "title": "A Short Note on HyperFuzzy Directed Graphs",
+      "publication_date": "2026-08-18",
+      "creators": [
+        "Takaaki Fujita"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.16744072",
+      "title": "Directed graph model for concerted ion migration",
+      "publication_date": "2025-08-05",
+      "creators": [
+        "Sato, Ryuhei"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.5772369",
+      "title": "AssayNet: a directed graph for drug discovery",
+      "publication_date": "2021-12-10",
+      "creators": [
+        "Christopher Southan"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.10403711",
+      "title": "ionicf/graph-make-undirected: Convert a directed graph to an undirected graph",
+      "publication_date": "2023-12-19",
+      "creators": [
+        "Subhajit Sahu"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.22377/ajms.v8i03.557",
+      "title": "PAGERANK-INSPIRED APPROACH FOR MODELING LONG-TERM BEHAVIOR IN STOCHASTIC GENE REGULATORY NETWORKS",
+      "publication_date": "2025-03-28",
+      "creators": [
+        "Ugbene Ifeanyichukwu Jeff"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.18653/v1/2020.acl-main.342",
+      "title": "Transition-based Directed Graph Construction for Emotion-Cause Pair Extraction",
+      "publication_date": "2020-07-05",
+      "creators": [
+        "Chuang Fan",
+        "Chaofa Yuan",
+        "Jiachen Du",
+        "Lin Gui"
+      ]
+    },
+    {
+      "query": "\"directed graph\" \"interactions\" \"Lean\"",
+      "doi": "10.5281/zenodo.13785639",
+      "title": "On the shortest arborescence of a directed graph.",
+      "publication_date": "2024-09-18",
+      "creators": [
+        "guo, jianyu"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.16487876",
+      "title": "Brief Notes on the Prevalence of Certain Birds in British Columbia",
+      "publication_date": "1918-02",
+      "creators": [
+        "Brooks, Allan"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-368779",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.2140/pjm.1955.5.285",
+      "status": "VERIFIED",
+      "title": "A lattice-theoretical fixpoint theorem and its applications",
+      "container": "Pacific Journal of Mathematics",
+      "volume": "5",
+      "issue": "2",
+      "page": "285-309",
+      "year": 1955
+    },
+    {
+      "doi": "10.1145/321105.321107",
+      "status": "VERIFIED",
+      "title": "A Theorem on Boolean Matrices",
+      "container": "Journal of the ACM",
+      "volume": "9",
+      "issue": "1",
+      "page": "11-12",
+      "year": 1962
+    },
+    {
+      "doi": "10.1137/0201010",
+      "status": "VERIFIED",
+      "title": "Depth-First Search and Linear Graph Algorithms",
+      "container": "SIAM Journal on Computing",
+      "volume": "1",
+      "issue": "2",
+      "page": "146-160",
+      "year": 1972
+    },
+    {
+      "doi": "10.1007/978-1-84800-998-1",
+      "status": "VERIFIED",
+      "title": "Digraphs",
+      "container": "Springer Monographs in Mathematics",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2009
+    },
+    {
+      "doi": "10.1017/CBO9780511809088",
+      "status": "VERIFIED",
+      "title": "Introduction to Lattices and Order",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2002
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

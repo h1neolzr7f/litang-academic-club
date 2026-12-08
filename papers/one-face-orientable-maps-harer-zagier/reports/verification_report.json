@@ -1,0 +1,247 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:23Z",
+  "problem_id": "oeis-a035319",
+  "proof_file": "lean/oeis-a035319.lean",
+  "proof_sha256": "8c71ed463a4ab4699ecd68d0bad6dbd2854b480137044f2368f889bfcb0c17e9",
+  "statement_file": "lean/OMAStatements/S_oeis_a035319.lean",
+  "statement_sha256": "7aa0790d39ee04d70c2c3033312900bf36fbf84a79a343dcc5da88ddacd031ca",
+  "static_hygiene": {
+    "lines": 3344,
+    "bytes": 163113,
+    "forbidden_tokens": {},
+    "clean_kernel_hygiene": true,
+    "theorem_and_lemma_count": 116,
+    "definition_count": 36,
+    "decide_occurrences": 1
+  },
+  "exhaustive_bijection_verification": {
+    "genera_exhaustively_verified": [
+      1,
+      2,
+      3
+    ],
+    "total_fpf_involutions_checked": 10503,
+    "total_unicellular_maps_checked": 1507,
+    "total_non_unicellular_checked": 8996,
+    "total_chapuy_bijection_pairs_verified": 8996,
+    "all_orbit_counts_odd": true,
+    "all_drop_counts_exact_2n": true,
+    "chapuy_bijection_exact_on_all_pairs": true,
+    "per_genus_results": [
+      {
+        "n_genus": 1,
+        "g_param": 0,
+        "edges": 2,
+        "darts": 4,
+        "total_fpf_involutions": 3,
+        "unicellular_maps": 1,
+        "non_unicellular_involutions": 2,
+        "drops_per_unicellular_map": 2,
+        "bijection_pairs_verified": 2,
+        "face_count_distribution": {
+          "1": 1,
+          "3": 2
+        },
+        "chapuy_loop_steps_distribution": {
+          "1": 2
+        }
+      },
+      {
+        "n_genus": 2,
+        "g_param": 1,
+        "edges": 4,
+        "darts": 8,
+        "total_fpf_involutions": 105,
+        "unicellular_maps": 21,
+        "non_unicellular_involutions": 84,
+        "drops_per_unicellular_map": 4,
+        "bijection_pairs_verified": 84,
+        "face_count_distribution": {
+          "1": 21,
+          "3": 70,
+          "5": 14
+        },
+        "chapuy_loop_steps_distribution": {
+          "1": 70,
+          "2": 14
+        }
+      },
+      {
+        "n_genus": 3,
+        "g_param": 2,
+        "edges": 6,
+        "darts": 12,
+        "total_fpf_involutions": 10395,
+        "unicellular_maps": 1485,
+        "non_unicellular_involutions": 8910,
+        "drops_per_unicellular_map": 6,
+        "bijection_pairs_verified": 8910,
+        "face_count_distribution": {
+          "1": 1485,
+          "3": 6468,
+          "5": 2310,
+          "7": 132
+        },
+        "chapuy_loop_steps_distribution": {
+          "1": 6468,
+          "2": 2310,
+          "3": 132
+        }
+      }
+    ],
+    "elapsed_sec": 1.0598
+  },
+  "closed_form_and_harer_zagier_verification": {
+    "closed_form_range": [
+      0,
+      50
+    ],
+    "all_closed_forms_and_divisibility_verified": true,
+    "harer_zagier_recurrence_range_n": [
+      1,
+      10
+    ],
+    "harer_zagier_all_exact": true,
+    "first_terms_n_0_to_10": [
+      {
+        "n": 0,
+        "edges": 0,
+        "darts": 0,
+        "mapCount": 1,
+        "oddDoubleFact_4n_minus_1": 1
+      },
+      {
+        "n": 1,
+        "edges": 2,
+        "darts": 4,
+        "mapCount": 1,
+        "oddDoubleFact_4n_minus_1": 3
+      },
+      {
+        "n": 2,
+        "edges": 4,
+        "darts": 8,
+        "mapCount": 21,
+        "oddDoubleFact_4n_minus_1": 105
+      },
+      {
+        "n": 3,
+        "edges": 6,
+        "darts": 12,
+        "mapCount": 1485,
+        "oddDoubleFact_4n_minus_1": 10395
+      },
+      {
+        "n": 4,
+        "edges": 8,
+        "darts": 16,
+        "mapCount": 225225,
+        "oddDoubleFact_4n_minus_1": 2027025
+      },
+      {
+        "n": 5,
+        "edges": 10,
+        "darts": 20,
+        "mapCount": 59520825,
+        "oddDoubleFact_4n_minus_1": 654729075
+      },
+      {
+        "n": 6,
+        "edges": 12,
+        "darts": 24,
+        "mapCount": 24325703325,
+        "oddDoubleFact_4n_minus_1": 316234143225
+      },
+      {
+        "n": 7,
+        "edges": 14,
+        "darts": 28,
+        "mapCount": 14230536445125,
+        "oddDoubleFact_4n_minus_1": 213458046676875
+      },
+      {
+        "n": 8,
+        "edges": 16,
+        "darts": 32,
+        "mapCount": 11288163762500625,
+        "oddDoubleFact_4n_minus_1": 191898783962510625
+      },
+      {
+        "n": 9,
+        "edges": 18,
+        "darts": 36,
+        "mapCount": 11665426077721040625,
+        "oddDoubleFact_4n_minus_1": 221643095476699771875
+      },
+      {
+        "n": 10,
+        "edges": 20,
+        "darts": 40,
+        "mapCount": 15230046989184655753125,
+        "oddDoubleFact_4n_minus_1": 319830986772877770815625
+      }
+    ],
+    "harer_zagier_checks": [
+      {
+        "n": 1,
+        "edges": 2,
+        "eps_n_2n": 1,
+        "sum_over_genera": 3
+      },
+      {
+        "n": 2,
+        "edges": 4,
+        "eps_n_2n": 21,
+        "sum_over_genera": 105
+      },
+      {
+        "n": 3,
+        "edges": 6,
+        "eps_n_2n": 1485,
+        "sum_over_genera": 10395
+      },
+      {
+        "n": 4,
+        "edges": 8,
+        "eps_n_2n": 225225,
+        "sum_over_genera": 2027025
+      },
+      {
+        "n": 5,
+        "edges": 10,
+        "eps_n_2n": 59520825,
+        "sum_over_genera": 654729075
+      },
+      {
+        "n": 6,
+        "edges": 12,
+        "eps_n_2n": 24325703325,
+        "sum_over_genera": 316234143225
+      },
+      {
+        "n": 7,
+        "edges": 14,
+        "eps_n_2n": 14230536445125,
+        "sum_over_genera": 213458046676875
+      },
+      {
+        "n": 8,
+        "edges": 16,
+        "eps_n_2n": 11288163762500625,
+        "sum_over_genera": 191898783962510625
+      },
+      {
+        "n": 9,
+        "edges": 18,
+        "eps_n_2n": 11665426077721040625,
+        "sum_over_genera": 221643095476699771875
+      },
+      {
+        "n": 10,
+        "edges": 20,
+        "eps_n_2n": 15230046989184655753125,
+        "sum_over_genera": 319830986772877770815625
+      }
+    ]
+  }
+}

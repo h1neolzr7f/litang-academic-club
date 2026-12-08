@@ -1,0 +1,965 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:36Z",
+  "problem_id": "mo-182129",
+  "verdict_kind": "OMA.disproof",
+  "proof_sha256": "fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336",
+  "statement_sha256": "6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490",
+  "elapsed_seconds": 0.2364,
+  "all_checks_passed": true,
+  "static_hygiene": {
+    "proof_sha256": "fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336",
+    "statement_sha256": "6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490",
+    "proof_lines": 279,
+    "proof_bytes": 12109,
+    "statement_lines": 33,
+    "statement_bytes": 1130,
+    "theorem_and_lemma_count": 5,
+    "definition_count": 6,
+    "abbrev_count": 2,
+    "instance_count": 0,
+    "total_declaration_count": 13,
+    "theorems_and_lemmas": [
+      "ofR_toR",
+      "analyticAt_g_comp",
+      "pullback_analytic",
+      "not_contDiffOn_omegaForm",
+      "OMA.disproof"
+    ],
+    "definitions": [
+      "g",
+      "dxForm",
+      "omegaForm",
+      "pullbackDx",
+      "toR",
+      "ofR"
+    ],
+    "abbrevs": [
+      "Coord",
+      "Form"
+    ],
+    "forbidden_token_hits": {},
+    "imports_target_statement": true,
+    "exact_oma_disproof_signature": true
+  },
+  "counterexample_geometry": {
+    "homogeneity_rational_checks": 2541,
+    "directional_deriv_e0": "1",
+    "directional_deriv_e1": "0",
+    "directional_deriv_e0_plus_e1": "1/2",
+    "frechet_additivity_defect": "-1/2",
+    "direction_pairs_tested": 2304,
+    "non_additive_direction_pairs": 2036,
+    "optimal_lipschitz_sq_exact": "27/16",
+    "optimal_lipschitz_float": 1.299038105677,
+    "gradient_grid_samples": 120000,
+    "gradient_grid_max": 1.299038105677,
+    "gradient_grid_error": 0.0,
+    "gradient_argmax_theta_rad": 0.52359878
+  },
+  "arc_analytic_pullback_verification": {
+    "curves_verified": 26,
+    "exact_series_order": 12,
+    "branch_counts": {
+      "nonzero": 2,
+      "x_zero": 2,
+      "y_zero": 2,
+      "factor_a=b": 5,
+      "factor_a<b": 8,
+      "factor_a>b": 7
+    },
+    "all_exact_series_identities_passed": true,
+    "max_numerical_pullback_error": 2.2116118110867676e-16,
+    "sample_curves": [
+      {
+        "name": "non_origin_line",
+        "branch": "nonzero",
+        "val_x": 0,
+        "val_y": 0,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": "2",
+        "g_comp_first5": [
+          "1/2",
+          "5/2",
+          "-1/4",
+          "-21/2",
+          "137/8"
+        ],
+        "pullback_first5": [
+          "1",
+          "4",
+          "-11/2",
+          "-41/2",
+          "221/4"
+        ],
+        "max_numerical_error": 2.2116118110867676e-16
+      },
+      {
+        "name": "non_origin_x_only",
+        "branch": "nonzero",
+        "val_x": 1,
+        "val_y": 0,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": "4",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "3/4"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "5/4"
+        ],
+        "max_numerical_error": 4.235164736271502e-22
+      },
+      {
+        "name": "x_zero_linear_y",
+        "branch": "x_zero",
+        "val_x": null,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 0.0
+      },
+      {
+        "name": "x_zero_cubic_y",
+        "branch": "x_zero",
+        "val_x": null,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 0.0
+      },
+      {
+        "name": "y_zero_linear_x",
+        "branch": "y_zero",
+        "val_x": 1,
+        "val_y": null,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "10",
+          "-10"
+        ],
+        "max_numerical_error": 2.168404344971009e-19
+      },
+      {
+        "name": "y_zero_quad_x",
+        "branch": "y_zero",
+        "val_x": 2,
+        "val_y": null,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "2",
+          "1",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "8",
+          "10"
+        ],
+        "max_numerical_error": 1.6543612251060553e-24
+      },
+      {
+        "name": "order_a1_b1",
+        "branch": "factor_a=b",
+        "val_x": 1,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "1/5",
+          "9/25",
+          "301/750",
+          "347/1875"
+        ],
+        "pullback_first5": [
+          "0",
+          "1/5",
+          "19/25",
+          "533/375",
+          "5729/3750"
+        ],
+        "max_numerical_error": 8.673617379884035e-19
+      },
+      {
+        "name": "order_a1_b2",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "-1/2",
+          "-3"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "3",
+          "-7/2"
+        ],
+        "max_numerical_error": 1.734723475976807e-18
+      },
+      {
+        "name": "order_a1_b3",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "1",
+          "1/2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "3",
+          "4",
+          "5/2"
+        ],
+        "max_numerical_error": 2.168404344971009e-19
+      },
+      {
+        "name": "order_a1_b4",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 4,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "1/2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "4",
+          "-5/2"
+        ],
+        "max_numerical_error": 3.469446951953614e-18
+      }
+    ],
+    "all_curves": [
+      {
+        "name": "non_origin_line",
+        "branch": "nonzero",
+        "val_x": 0,
+        "val_y": 0,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": "2",
+        "g_comp_first5": [
+          "1/2",
+          "5/2",
+          "-1/4",
+          "-21/2",
+          "137/8"
+        ],
+        "pullback_first5": [
+          "1",
+          "4",
+          "-11/2",
+          "-41/2",
+          "221/4"
+        ],
+        "max_numerical_error": 2.2116118110867676e-16
+      },
+      {
+        "name": "non_origin_x_only",
+        "branch": "nonzero",
+        "val_x": 1,
+        "val_y": 0,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": "4",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "3/4"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "5/4"
+        ],
+        "max_numerical_error": 4.235164736271502e-22
+      },
+      {
+        "name": "x_zero_linear_y",
+        "branch": "x_zero",
+        "val_x": null,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 0.0
+      },
+      {
+        "name": "x_zero_cubic_y",
+        "branch": "x_zero",
+        "val_x": null,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 0.0
+      },
+      {
+        "name": "y_zero_linear_x",
+        "branch": "y_zero",
+        "val_x": 1,
+        "val_y": null,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "10",
+          "-10"
+        ],
+        "max_numerical_error": 2.168404344971009e-19
+      },
+      {
+        "name": "y_zero_quad_x",
+        "branch": "y_zero",
+        "val_x": 2,
+        "val_y": null,
+        "factored_exponent_3a_minus_2c": null,
+        "w0_exact": null,
+        "g_comp_first5": [
+          "0",
+          "0",
+          "2",
+          "1",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "8",
+          "10"
+        ],
+        "max_numerical_error": 1.6543612251060553e-24
+      },
+      {
+        "name": "order_a1_b1",
+        "branch": "factor_a=b",
+        "val_x": 1,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "1/5",
+          "9/25",
+          "301/750",
+          "347/1875"
+        ],
+        "pullback_first5": [
+          "0",
+          "1/5",
+          "19/25",
+          "533/375",
+          "5729/3750"
+        ],
+        "max_numerical_error": 8.673617379884035e-19
+      },
+      {
+        "name": "order_a1_b2",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "-1/2",
+          "-3"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "3",
+          "-7/2"
+        ],
+        "max_numerical_error": 1.734723475976807e-18
+      },
+      {
+        "name": "order_a1_b3",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "1",
+          "1/2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "3",
+          "4",
+          "5/2"
+        ],
+        "max_numerical_error": 2.168404344971009e-19
+      },
+      {
+        "name": "order_a1_b4",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 4,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "-1",
+          "1/2",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "-3",
+          "4",
+          "-5/2"
+        ],
+        "max_numerical_error": 3.469446951953614e-18
+      },
+      {
+        "name": "order_a2_b1",
+        "branch": "factor_a>b",
+        "val_x": 2,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 4,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 2.2581534414330124e-19
+      },
+      {
+        "name": "order_a2_b2",
+        "branch": "factor_a=b",
+        "val_x": 2,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 2,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "1/5",
+          "9/25",
+          "301/750"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "2/5",
+          "33/25"
+        ],
+        "max_numerical_error": 3.1763735522036263e-22
+      },
+      {
+        "name": "order_a2_b3",
+        "branch": "factor_a<b",
+        "val_x": 2,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 2,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "1",
+          "-1",
+          "-1/2"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "2",
+          "-5"
+        ],
+        "max_numerical_error": 6.776263578034403e-21
+      },
+      {
+        "name": "order_a2_b4",
+        "branch": "factor_a<b",
+        "val_x": 2,
+        "val_y": 4,
+        "factored_exponent_3a_minus_2c": 2,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "1/2"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "2",
+          "5"
+        ],
+        "max_numerical_error": 1.6940658945086007e-21
+      },
+      {
+        "name": "order_a3_b1",
+        "branch": "factor_a>b",
+        "val_x": 3,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 7,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 7.176817023446397e-22
+      },
+      {
+        "name": "order_a3_b2",
+        "branch": "factor_a>b",
+        "val_x": 3,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 5,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 6.917824796218413e-20
+      },
+      {
+        "name": "order_a3_b3",
+        "branch": "factor_a=b",
+        "val_x": 3,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 3,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "1/5",
+          "9/25"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 2.5849394142282115e-26
+      },
+      {
+        "name": "order_a3_b4",
+        "branch": "factor_a<b",
+        "val_x": 3,
+        "val_y": 4,
+        "factored_exponent_3a_minus_2c": 3,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 8.139457227521792e-21
+      },
+      {
+        "name": "order_a4_b1",
+        "branch": "factor_a>b",
+        "val_x": 4,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 10,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 3.7155480489459047e-22
+      },
+      {
+        "name": "order_a4_b2",
+        "branch": "factor_a>b",
+        "val_x": 4,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 8,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 1.3430281428903639e-21
+      },
+      {
+        "name": "order_a4_b3",
+        "branch": "factor_a>b",
+        "val_x": 4,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 6,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 1.5345857874005364e-20
+      },
+      {
+        "name": "order_a4_b4",
+        "branch": "factor_a=b",
+        "val_x": 4,
+        "val_y": 4,
+        "factored_exponent_3a_minus_2c": 4,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/5"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 1.9393104058463684e-24
+      },
+      {
+        "name": "trans_sin_1minuscos",
+        "branch": "factor_a<b",
+        "val_x": 1,
+        "val_y": 2,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "1",
+          "0",
+          "-5/12",
+          "0"
+        ],
+        "pullback_first5": [
+          "0",
+          "1",
+          "0",
+          "-11/12",
+          "0"
+        ],
+        "max_numerical_error": 0.0
+      },
+      {
+        "name": "trans_1minuscos_sin",
+        "branch": "factor_a>b",
+        "val_x": 2,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 4,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/8"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "max_numerical_error": 3.2311742677852644e-27
+      },
+      {
+        "name": "trans_exp_sin2",
+        "branch": "factor_a=b",
+        "val_x": 1,
+        "val_y": 1,
+        "factored_exponent_3a_minus_2c": 1,
+        "w0_exact": "5",
+        "g_comp_first5": [
+          "0",
+          "1/5",
+          "13/50",
+          "97/250",
+          "1547/5000"
+        ],
+        "pullback_first5": [
+          "0",
+          "1/5",
+          "23/50",
+          "187/250",
+          "12911/15000"
+        ],
+        "max_numerical_error": 8.673617379884035e-19
+      },
+      {
+        "name": "trans_sin2_cubic",
+        "branch": "factor_a<b",
+        "val_x": 2,
+        "val_y": 3,
+        "factored_exponent_3a_minus_2c": 2,
+        "w0_exact": "1",
+        "g_comp_first5": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "-4/3"
+        ],
+        "pullback_first5": [
+          "0",
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        "max_numerical_error": 3.3881317890172014e-21
+      }
+    ]
+  },
+  "smooth_vs_analytic_dichotomy": {
+    "F_taylor_coeffs_0_to_6": [
+      "1/2",
+      "1",
+      "1/4",
+      "-1/4",
+      "1/8",
+      "0",
+      "-1/16"
+    ],
+    "F_second_deriv_at_0": "1/2",
+    "blowup_formula": "(gamma_inf^* omega)''(2^{-n}) = 2^{n^2 - 1}",
+    "samples": [
+      {
+        "n": 1,
+        "t_n": "2^(-1)",
+        "w_n": "2^(-1)",
+        "r_n": "2^(-4)",
+        "exact_pullback_second_deriv": "1",
+        "exact_exponent_log2": 0,
+        "rational_fd2_rel_error": 4.999999975e-09
+      },
+      {
+        "n": 2,
+        "t_n": "2^(-2)",
+        "w_n": "2^(-4)",
+        "r_n": "2^(-16)",
+        "exact_pullback_second_deriv": "8",
+        "exact_exponent_log2": 3,
+        "rational_fd2_rel_error": 4.999999975e-09
+      },
+      {
+        "n": 3,
+        "t_n": "2^(-3)",
+        "w_n": "2^(-9)",
+        "r_n": "2^(-36)",
+        "exact_pullback_second_deriv": "256",
+        "exact_exponent_log2": 8,
+        "rational_fd2_rel_error": 4.999999975e-09
+      },
+      {
+        "n": 4,
+        "t_n": "2^(-4)",
+        "w_n": "2^(-16)",
+        "r_n": "2^(-64)",
+        "exact_pullback_second_deriv": "32768",
+        "exact_exponent_log2": 15,
+        "rational_fd2_rel_error": 4.999999975e-09
+      },
+      {
+        "n": 5,
+        "t_n": "2^(-5)",
+        "w_n": "2^(-25)",
+        "r_n": "2^(-100)",
+        "exact_pullback_second_deriv": "16777216",
+        "exact_exponent_log2": 24,
+        "rational_fd2_rel_error": 4.999999975e-09
+      }
+    ]
+  }
+}

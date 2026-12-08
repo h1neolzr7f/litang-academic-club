@@ -1,0 +1,14 @@
+schema_version: 1
+title: "Metric Markov Cotype Two of l1 (openai/math Family 332 + Sharpened Constants)"
+toolchain: "leanprover/lean4:v4.34.1"
+challenge_file: Challenge.lean
+solution_file: Solution.lean
+theorem_names:
+  - Solution.theorem_1_2_l1_real
+  - Solution.metric_markov_cotype_two_l1_real_sharp
+  - Solution.corollary_5_1_l1_complex
+  - Solution.metric_markov_cotype_two_l1_complex_sharp
+automation_disclosed: true
+dual_kernel_verified:
+  comparator: true
+  nanoda: true

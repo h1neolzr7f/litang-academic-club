@@ -1,0 +1,409 @@
+{
+  "generated_at_utc": "2026-12-03T06:59:49Z",
+  "problem_id": "mo-156682",
+  "proof_sha256": "845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0",
+  "statement_sha256": "d12aad5d35ba2c172fc5330024de1f36456c8f5b02a98c6ab10b28c36151f8e0",
+  "elapsed_seconds": 0.0852,
+  "all_checks_passed": true,
+  "static_hygiene": {
+    "lines": 706,
+    "bytes": 31981,
+    "statement_lines": 36,
+    "statement_bytes": 1622,
+    "theorem_and_lemma_count": 22,
+    "definition_and_abbrev_count": 6,
+    "instance_count": 1,
+    "forbidden_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "extern": 0,
+      "partial": 0
+    },
+    "has_oma_solution_signature": true
+  },
+  "group_and_fusion_verification": {
+    "field_prime": 17,
+    "dimension": 5,
+    "gcd_n_q_minus_1": 1,
+    "fifth_roots_of_unity_in_F17": [
+      1
+    ],
+    "trivial_center_sl5_equals_psl5": true,
+    "sl5_order": 338200968038818404584356577280,
+    "sl5_order_str": "338200968038818404584356577280",
+    "sl5_order_prime_factorization": {
+      "2": 19,
+      "3": 4,
+      "5": 1,
+      "17": 10,
+      "29": 1,
+      "307": 1,
+      "88741": 1
+    },
+    "sylow_2_exponent": 19,
+    "sylow_2_order": 524288,
+    "witness_diagonal": [
+      2,
+      2,
+      8,
+      9,
+      16
+    ],
+    "witness_det": 1,
+    "witness_order": 8,
+    "conjugator_permutation": [
+      2,
+      3,
+      0,
+      1,
+      4
+    ],
+    "conjugator_sign": 1,
+    "conjugator_det": 1,
+    "conjugator_order": 2,
+    "x2_conjugate_to_x6_verified": true,
+    "odd_power_traces_mod_17": {
+      "1": 3,
+      "3": 15,
+      "5": 12,
+      "7": 0
+    },
+    "odd_power_traces_all_distinct": true,
+    "c8_fusion_partition_exponents": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "c8_conjugacy_class_count": 7,
+    "aut_G_C8_order": 1,
+    "aut_G_C4_order": 2,
+    "c8_powers_table": [
+      {
+        "k": 0,
+        "diagonal": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "eigenvalue_multiset": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trace_mod_17": 5,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          5,
+          7,
+          10,
+          12,
+          1
+        ]
+      },
+      {
+        "k": 1,
+        "diagonal": [
+          2,
+          2,
+          8,
+          9,
+          16
+        ],
+        "eigenvalue_multiset": [
+          2,
+          2,
+          8,
+          9,
+          16
+        ],
+        "trace_mod_17": 3,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          0,
+          9,
+          4,
+          14,
+          1
+        ]
+      },
+      {
+        "k": 2,
+        "diagonal": [
+          4,
+          4,
+          13,
+          13,
+          1
+        ],
+        "eigenvalue_multiset": [
+          1,
+          4,
+          4,
+          13,
+          13
+        ],
+        "trace_mod_17": 1,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          1,
+          15,
+          2,
+          16,
+          1
+        ]
+      },
+      {
+        "k": 3,
+        "diagonal": [
+          8,
+          8,
+          2,
+          15,
+          16
+        ],
+        "eigenvalue_multiset": [
+          2,
+          8,
+          8,
+          15,
+          16
+        ],
+        "trace_mod_17": 15,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          12,
+          5,
+          10,
+          2,
+          1
+        ]
+      },
+      {
+        "k": 4,
+        "diagonal": [
+          16,
+          16,
+          16,
+          16,
+          1
+        ],
+        "eigenvalue_multiset": [
+          1,
+          16,
+          16,
+          16,
+          16
+        ],
+        "trace_mod_17": 14,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          14,
+          15,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "k": 5,
+        "diagonal": [
+          15,
+          15,
+          9,
+          8,
+          16
+        ],
+        "eigenvalue_multiset": [
+          8,
+          9,
+          15,
+          15,
+          16
+        ],
+        "trace_mod_17": 12,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          15,
+          7,
+          12,
+          5,
+          1
+        ]
+      },
+      {
+        "k": 6,
+        "diagonal": [
+          13,
+          13,
+          4,
+          4,
+          1
+        ],
+        "eigenvalue_multiset": [
+          1,
+          4,
+          4,
+          13,
+          13
+        ],
+        "trace_mod_17": 1,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          1,
+          15,
+          2,
+          16,
+          1
+        ]
+      },
+      {
+        "k": 7,
+        "diagonal": [
+          9,
+          9,
+          15,
+          2,
+          16
+        ],
+        "eigenvalue_multiset": [
+          2,
+          9,
+          9,
+          15,
+          16
+        ],
+        "trace_mod_17": 0,
+        "char_poly_coeffs_low_to_high": [
+          16,
+          3,
+          13,
+          8,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "simplicity_identities_verification": {
+    "diagPair_transvection_identities_verified": 320,
+    "transvection_scaling_checks_verified": 16,
+    "a5_conjugation_transvections_verified": 320,
+    "double_commutator_sl5_matrices_verified": 64,
+    "all_simplicity_identities_passed": true
+  },
+  "diagonal_dimension_minimality_F17": {
+    "n=2": {
+      "dimension": 2,
+      "center_order": 2,
+      "multisets_checked": 36,
+      "sl_n_diagonal_witnesses": 0,
+      "psl_n_surviving_witnesses": 0,
+      "sample_witnesses": []
+    },
+    "n=3": {
+      "dimension": 3,
+      "center_order": 1,
+      "multisets_checked": 120,
+      "sl_n_diagonal_witnesses": 0,
+      "psl_n_surviving_witnesses": 0,
+      "sample_witnesses": []
+    },
+    "n=4": {
+      "dimension": 4,
+      "center_order": 4,
+      "multisets_checked": 330,
+      "sl_n_diagonal_witnesses": 4,
+      "psl_n_surviving_witnesses": 0,
+      "sample_witnesses": [
+        [
+          2,
+          4,
+          4,
+          8
+        ],
+        [
+          2,
+          8,
+          13,
+          13
+        ],
+        [
+          4,
+          4,
+          15,
+          9
+        ],
+        [
+          15,
+          13,
+          13,
+          9
+        ]
+      ]
+    },
+    "n=5": {
+      "dimension": 5,
+      "center_order": 1,
+      "multisets_checked": 792,
+      "sl_n_diagonal_witnesses": 12,
+      "psl_n_surviving_witnesses": 12,
+      "sample_witnesses": [
+        [
+          1,
+          2,
+          4,
+          4,
+          8
+        ],
+        [
+          1,
+          2,
+          8,
+          13,
+          13
+        ],
+        [
+          1,
+          4,
+          4,
+          15,
+          9
+        ],
+        [
+          1,
+          15,
+          13,
+          13,
+          9
+        ]
+      ]
+    }
+  }
+}

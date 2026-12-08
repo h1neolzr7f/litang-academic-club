@@ -1,0 +1,105 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: SHA-256 digest (6a60d7748659fb23c1c68097dff741054b649632be20166c9f207e27754a958a)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 prefix (3af20d071a80)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (1{,}109)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (65{,}273)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (30)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (7)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Joint limit points (64)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exact a=0 checks (20)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Algebraic trials (5{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (35 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero spaces inside \\code{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 474799
+      }
+    }
+  }
+}

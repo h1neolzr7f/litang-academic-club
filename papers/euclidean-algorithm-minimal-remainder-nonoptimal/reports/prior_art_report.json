@@ -1,0 +1,292 @@
+{
+  "generated_at_utc": "2026-12-03T07:23:37Z",
+  "problem_id": "mo-143065",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "zenodo_records": [
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.32182.20800",
+      "title": "Dynamical System of Folding Convergence Criterion Is Isomorphic to Euclidean Algorithm",
+      "publication_date": "2025-08-04",
+      "creators": [
+        "Zhang, Sulin"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.5281/zenodo.17015675",
+      "title": "Dynamical System of Folding Convergence Criterion Is Isomorphic to Euclidean Algorithm",
+      "publication_date": "2025-09-01",
+      "creators": [
+        "Sulin, Zhang"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.5281/zenodo.18091795",
+      "title": "A Dynamical System of Folding Convergence and Its Isomorphism to the Euclidean Algorithm: Invariant Measures, Periodic Points, and Hyperbolic Geometry",
+      "publication_date": "2025-12-30",
+      "creators": [
+        "Sulin, Zhang"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.5281/zenodo.15212743",
+      "title": "FINDING THE GREATEST COMMON DIVISOR OF POLYNUMBERS USING MODERN PROGRAMMING LANGUAGES",
+      "publication_date": "2025-04-14",
+      "creators": [
+        "Jumanazarova Shodiya Otojon qizi"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.5281/zenodo.10776552",
+      "title": "On a Symmetricity Property Connected to the Euclidean Algorithm",
+      "publication_date": "2020-05-08",
+      "creators": [
+        "Cherukupally, S."
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"minimal remainder\" \"Euclidean algorithm\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-143065",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Shortest division chains in imaginary quadratic number fields",
+      "year": 1989,
+      "doi": "https://doi.org/10.1007/3-540-51084-2_21",
+      "authors": [
+        "Heinrich Rolletschek"
+      ]
+    },
+    {
+      "title": "Shortest division chains in imaginaryquadratic number fields",
+      "year": 1990,
+      "doi": "https://doi.org/10.1016/s0747-7171(08)80016-8",
+      "authors": [
+        "Heinrich Rolletschek"
+      ]
+    },
+    {
+      "title": "Euclidean algorithms are Gaussian over imaginary quadratic fields",
+      "year": 2025,
+      "doi": "https://doi.org/10.1112/jlms.70333",
+      "authors": [
+        "Dohyeong Kim",
+        "Jungwon Lee",
+        "Seonhee Lim"
+      ]
+    },
+    {
+      "title": "On the Number of Divisions of the Euclidean Algorithm Applied to Gaussian Integers",
+      "year": 1986,
+      "doi": "https://doi.org/10.1016/s0747-7171(86)80027-x",
+      "authors": [
+        "Heinrich Rolletschek"
+      ]
+    },
+    {
+      "title": "Shortest division chains in unique factorization domains",
+      "year": 2016,
+      "doi": "https://doi.org/10.1016/j.jsc.2016.02.003",
+      "authors": [
+        "Maksim M. Vaskouski",
+        "Nikita Kondratyonok"
+      ]
+    },
+    {
+      "title": "Improved Arithmetic in the Ideal Class Group of Imaginary Quadratic Number Fields with an Application to Integer Factoring",
+      "year": 2013,
+      "doi": "https://doi.org/10.11575/prism/26473",
+      "authors": [
+        "Maxwell Sayles"
+      ]
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1090/S0002-9904-1949-09344-8",
+      "status": "VERIFIED",
+      "title": "The Euclidean algorithm",
+      "container": "Bulletin of the American Mathematical Society",
+      "volume": "55",
+      "issue": "12",
+      "page": "1142-1146",
+      "year": 1949
+    },
+    {
+      "doi": "10.1080/00029890.1952.11988092",
+      "status": "VERIFIED",
+      "title": "Euclid's Algorithm and the Least-Remainder Algorithm",
+      "container": "The American Mathematical Monthly",
+      "volume": "59",
+      "issue": "3",
+      "page": "156-159",
+      "year": 1952
+    },
+    {
+      "doi": "10.1016/0021-8693(71)90110-4",
+      "status": "VERIFIED",
+      "title": "About Euclidean rings",
+      "container": "Journal of Algebra",
+      "volume": "19",
+      "issue": "2",
+      "page": "282-301",
+      "year": 1971
+    },
+    {
+      "doi": "10.1016/S0747-7171(86)80027-X",
+      "status": "VERIFIED",
+      "title": "On the Number of Divisions of the Euclidean Algorithm Applied to Gaussian Integers",
+      "container": "Journal of Symbolic Computation",
+      "volume": "2",
+      "issue": "3",
+      "page": "261-291",
+      "year": 1986
+    },
+    {
+      "doi": "10.1016/S0747-7171(08)80016-8",
+      "status": "VERIFIED",
+      "title": "Shortest division chains in imaginaryquadratic number fields",
+      "container": "Journal of Symbolic Computation",
+      "volume": "9",
+      "issue": "3",
+      "page": "321-354",
+      "year": 1990
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

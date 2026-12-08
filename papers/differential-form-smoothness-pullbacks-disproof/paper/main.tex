@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.66in,bottom=0.66in,left=0.80in,right=0.80in]{geometry}
+\linespread{0.95}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\Large\textbf{Formally Verified Counterexample to Detecting Real-Analyticity\\ of Differential Forms by Low-Dimensional Pullbacks}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof}{\code{github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A foundational principle of convenient calculus, rooted in Boman's theorem, states that $C^\infty$ smoothness of a real-valued function on $\R^n$ is completely detected by composing with $C^\infty$ curves $\R \to \R^n$. In MathOverflow Question~182129, Ulrich Bunke asked whether smoothness of a differential $k$-form is analogously detected by pulling back along smooth maps from manifolds of dimension $m \le k$. When this question was formalized in Lean~4 by \code{@romechenko} as \code{OMA.S_mo_182129.main}, the statement encoded smoothness using Mathlib's \code{ContDiffOn} with regularity index $\top : \texttt{WithTop}\;\N_\infty$, which in Mathlib denotes \emph{real-analyticity} ($C^\omega$) rather than $C^\infty$ smoothness (denoted $\infty$). We present a self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) showing that the formalized real-analytic pullback-detection principle is \emph{false} already at $n = 2$, $k = 1$. Using the classical arc-analytic function $g(x, y) = x^3 / (x^2 + y^2)$ (with $g(0, 0) = 0$), we construct the $1$-form $\omega(x, y) = g(x, y)\,dx$ on $\R^2$. Our $279$-line ($12{,}109$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($5$ theorems/lemmas, $6$ definitions, $2$ abbreviations, $0$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) proves via local valuation factorization (\code{analyticAt_g_comp}) that $f^*\omega$ is real-analytic for every real-analytic map $f : U \subset \R^m \to \R^2$ with $m \le 1$ (\code{pullback_analytic}), yet $\omega$ is not even Fr\'echet differentiable at $(0, 0)$ because its directional derivatives along $e_0 = (1, 0)$, $e_1 = (0, 1)$, and $e_0 + e_1 = (1, 1)$ evaluate to $1$, $0$, and $1/2 \neq 1 + 0$ (\code{not_contDiffOn_omegaForm}). An independent pure-Python verifier re-validates all static, geometric, and algebraic invariants in $0.22\text{ s}$---including $2{,}541$ rational homogeneity checks, $2{,}304$ direction pairs ($2{,}036$ non-additive), the exact optimal global Lipschitz constant $L = 3\sqrt{3}/4$ ($L^2 = 27/16$, checked on $120{,}000$ angles), exact truncated formal power-series identities modulo $t^{13}$ across $26$ real-analytic curves (numerical error $\le 2.21 \times 10^{-16}$), and an explicit $C^\infty$ bump-train curve $\gamma_\infty$ satisfying $(\gamma_\infty^*\omega)''(2^{-n}) = 2^{n^2 - 1} \to +\infty$ that illuminates the sharp $C^\infty$ versus $C^\omega$ dichotomy of Boman and Kriegl--Michor.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Differential forms; Pullback; Arc-analytic functions; Real-analytic geometry; Boman's theorem; Convenient calculus; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 58A10 (Primary); 26E05, 32B20, 58C20, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Testing global regularity of multivariable maps or tensor fields by restricting them to low-dimensional probe manifolds is a recurring theme in differential geometry and infinite-dimensional global analysis. For scalar functions ($0$-forms), Jan Boman~\cite{boman1967differentiability} proved in 1967 that a function $f : \R^n \to \R$ is $C^\infty$ if and only if $f \circ \gamma \in C^\infty(\R, \R)$ for every smooth curve $\gamma \in C^\infty(\R, \R^n)$. Boman's theorem became the cornerstone of the Fr\"olicher--Kriegl--Michor \emph{convenient setting of global analysis}~\cite{kriegl1997convenient}, in which smoothness on arbitrary locally convex spaces is defined directly via preservation of smooth curves.
+
+In September 2014, motivated by understanding the sheaf $i_* i^* \Omega$ induced by restricting the de Rham complex $\Omega$ to the full subcategory of smooth manifolds of dimension at most $k$, Ulrich Bunke posed MathOverflow Question~182129~\cite{mo182129}:
+\begin{quote}\itshape
+  Is a differential $k$-form $\omega$ on a smooth manifold $X$ guaranteed to be smooth whenever its pullback $f^*\omega$ along every smooth map $f : M \to X$ from a manifold $M$ of dimension $m \le k$ is smooth?
+\end{quote}
+Because the question is local, it reduces in coordinate charts to open subsets $V \subseteq \R^n$ and smooth test maps $f : U \subseteq \R^m \to V$ with $m \le k$. In the $C^\infty$ category, Boman's theorem~\cite{boman1967differentiability} and its extensions in convenient calculus~\cite{kriegl1997convenient} strongly support curve- and submanifold-based detection of $C^\infty$ regularity.
+
+In the \emph{real-analytic} ($C^\omega$) category, however, the landscape changes dramatically. Following early investigations of separately analytic and curve-analytic maps by Bochnak and Siciak~\cite{bochnak1971analytic}, Krzysztof Kurdyka~\cite{kurdyka1988ensembles} introduced \emph{arc-symmetric sets} and \emph{arc-analytic functions}---functions $g : \R^n \to \R$ whose composition $g \circ \gamma$ with every real-analytic arc $\gamma : (-1, 1) \to \R^n$ is real-analytic---and Edward Bierstone and Pierre Milman~\cite{bierstone1990arc} developed their systematic resolution-of-singularities theory (see also Rainer~\cite{rainer2019arcsmooth} for modern extensions to closed sets). Strikingly, an arc-analytic function need not be real-analytic, nor smooth, nor even Fr\'echet differentiable: the canonical rational example
+\begin{equation}
+  \label{eq:g-def}
+  g(x, y) \;=\; \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x, y) \neq (0, 0), \\[8pt] 0, & (x, y) = (0, 0) \end{cases}
+\end{equation}
+is continuous, globally Lipschitz, $C^\omega$ away from $(0, 0)$, and real-analytic along every real-analytic curve in $\R^2$, yet fails to be differentiable at the origin! For the same reason, Andreas Kriegl and Peter Michor~\cite{kriegl1990convenient,kriegl1997convenient} proved that real-analyticity of a mapping $f : U \subseteq \R^n \to \R$ is characterized by preserving \emph{both} $C^\infty$ curves \emph{and} $C^\omega$ curves simultaneously: testing along $C^\omega$ curves alone is strictly insufficient.
+
+When MathOverflow Question~182129 was formalized in Lean~4 by \code{@romechenko} as \code{OMA.S_mo_182129.main} in \code{lefttosolve2/open-math-agents}, the statement represented smoothness using Mathlib's predicate \texttt{ContDiffOn}\;$\R$\;$\top$. In Mathlib~4~\cite{mathlib2020lean}, the smoothness order takes values in \texttt{WithTop}\;$\N_\infty$, where $\infty = (\top : \N_\infty)$ denotes $C^\infty$ smoothness while the \emph{overall top element} $\top = \omega : \texttt{WithTop}\;\N_\infty$ denotes \emph{real-analyticity} ($C^\omega$). Consequently, the formal theorem \code{OMA.S_mo_182129.main} asserts that real-analyticity of a differential $k$-form is detected by real-analytic pullbacks from dimensions $m \le k$. In this paper, we present a compact, completely self-contained, kernel-verified Lean~4~\cite{moura2021lean4} disproof (\code{OMA.disproof}) refuting \code{OMA.S_mo_182129.main} via the $1$-form $\omega(x, y) = g(x, y)\,dx$ on $\R^2$.
+
+\begin{theorem}[Main Disproof, \code{OMA.disproof}]
+\label{thm:main}
+The formal statement \code{OMA.S_mo_182129.main} is false in Lean~4 + Mathlib. Specifically, taking $n = 2$, $k = 1$, $V = \R^2$ (\code{Set.univ}), and the differential $1$-form
+\[
+  \omega(x, y) \;:=\; g(x, y)\,dx, \qquad g(x, y) \;:=\; \frac{x^3}{x^2 + y^2} \quad (\text{with } g(0, 0) = 0),
+\]
+represented as \code{omegaForm} $: \code{Coord}\;2 \to \code{Form}\;2\;1$:
+\begin{enumerate}
+  \item For every integer $m \le 1$, every open set $U \subseteq \R^m$, and every real-analytic map $f : U \to \R^2$ (\texttt{ContDiffOn}\;$\R$\;$\top$\;$f$\;$U$), the pullback $1$-form
+    \[
+      p \;\longmapsto\; (\omega(f(p))) \circ D_U f(p)
+    \]
+    is real-analytic on $U$ (\code{pullback_analytic});
+  \item Yet $\omega$ itself is \emph{not} real-analytic on $\R^2$ (\code{not_contDiffOn_omegaForm}): in fact, $\omega$ fails to be Fr\'echet differentiable at $0 \in \R^2$.
+\end{enumerate}
+Hence $\neg\,(\texttt{type\_of\%}\;\code{@OMA.S_mo_182129.main})$ holds inside the Lean~4 kernel using only standard axioms.
+\end{theorem}
+
+\begin{remark}[Scope, Historical Attribution, and Formalization Diagnostic]
+\label{rem:scope}
+Three aspects of scope and attribution deserve transparent statement:
+\begin{enumerate}
+  \item \textbf{Problem and formalization credit:} The mathematical question originates with Ulrich Bunke's MathOverflow Question~182129~\cite{mo182129} (asked September 30, 2014). Its Lean~4 formalization \code{OMA.S_mo_182129.main} was authored by \code{@romechenko} in \code{lefttosolve2/open-math-agents}.
+  \item \textbf{Mathematical priority vs.\ formal certification:} The scalar arc-analytic counterexample $g(x, y) = x^3 / (x^2 + y^2)$ is classical in real-analytic geometry~\cite{kurdyka1988ensembles,bierstone1990arc,kriegl1990convenient}. Our contribution is (a)~lifting $g$ to a differential $1$-form $\omega = g\,dx$ and proving \code{OMA.disproof} completely inside the Lean~4 kernel without \code{sorry}, custom axioms, or \code{native_decide}, (b)~pinpointing the exact \texttt{WithTop}\;$\N_\infty$ specification mechanism ($\top = \omega$ vs.\ $\infty = C^\infty$) that separates the formalized statement from Bunke's original $C^\infty$ question, and (c)~exhibiting an explicit $C^\infty$ bump-train curve $\gamma_\infty$ whose pullback violates $C^2$ regularity (Section~\ref{sec:dichotomy}), quantifying why Boman's smooth-curve test succeeds precisely where real-analytic curves fail.
+  \item \textbf{Status of the repaired $C^\infty$ statement:} Replacing $\top$ by $\infty$ (\texttt{ContDiffOn}\;$\R$\;$\infty$) in \code{OMA.S_mo_182129.main} restores the genuine $C^\infty$ question of Bunke~\cite{mo182129}. Our counterexample $\omega = g\,dx$ does \emph{not} refute the $C^\infty$ version precisely because $\gamma_\infty^*\omega \notin C^2(\R)$ (Theorem~\ref{thm:bump-train}).
+\end{enumerate}
+\end{remark}
+
+\section{Formal Statement and Mathlib's Smoothness Hierarchy}
+\label{sec:statement}
+
+\subsection{Anatomy of \texorpdfstring{\code{OMAStatements/S_mo_182129.lean}}{OMAStatements/S\_mo\_182129.lean}}
+
+The upstream target file \code{OMAStatements/S_mo_182129.lean} ($33$ lines, $1{,}130$ bytes; SHA-256 digest \tcode{6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490}) defines finite-dimensional coordinate spaces and alternating $k$-forms in Mathlib~4:
+\begin{align*}
+  \code{Coord}(n) &\;:=\; \texttt{Fin}\;n \to \R, \\
+  \code{Form}(n, k) &\;:=\; \texttt{ContinuousAlternatingMap}\;\R\;(\code{Coord}\;n)\;\R\;(\texttt{Fin}\;k).
+\end{align*}
+Given an open subset $V \subseteq \R^n$, a differential $k$-form $\omega : \code{Coord}\;n \to \code{Form}\;n\;k$, an open subset $U \subseteq \R^m$, and a map $f : \code{Coord}\;m \to \code{Coord}\;n$ mapping $U$ into $V$, the pointwise pullback $(f^*\omega)(p) \in \code{Form}\;m\;k$ at $p \in U$ is expressed as
+\[
+  (f^*\omega)(p) \;:=\; (\omega(f(p))).\code{compContinuousLinearMap}\;(\texttt{fderivWithin}\;\R\;f\;U\;p),
+\]
+which evaluates $(f^*\omega)(p)(v_1, \dots, v_k) = \omega(f(p))(D_U f(p)(v_1), \dots, D_U f(p)(v_k))$. The statement \code{OMA.S_mo_182129.main} then asserts that for all $n, k \in \N$ with $1 \le k$, every open $V \subseteq \R^n$, and every $\omega : \code{Coord}\;n \to \code{Form}\;n\;k$,
+\begin{equation}
+  \label{eq:formal-stmt}
+  \begin{aligned}
+    \Bigl(\forall m \le k,\;\forall U \text{ open},\;\forall f \in \texttt{ContDiffOn}\;\R\;\top\;U,\; f(U) \subseteq V
+    &\implies f^*\omega \in \texttt{ContDiffOn}\;\R\;\top\;U\Bigr) \\
+    &\implies \omega \in \texttt{ContDiffOn}\;\R\;\top\;V.
+  \end{aligned}
+\end{equation}
+
+\subsection{The \texorpdfstring{\texttt{WithTop}\;$\N_\infty$}{WithTop ENat} Regularity Order in Mathlib~4}
+
+A key design feature of modern Mathlib~4 is that \code{ContDiffOn} is indexed by $r \in \texttt{WithTop}\;\N_\infty$, unifying finite differentiability $C^r$ ($r \in \N$), infinite differentiability $C^\infty$ ($r = \infty = \uparrow(\top : \N_\infty)$), and real-analyticity $C^\omega$ ($r = \top = \omega$) within a single linear order $0 < 1 < \cdots < \infty < \omega = \top$. Historically, prior to the introduction of analyticity into \code{ContDiff}, $\top : \N_\infty$ meant $C^\infty$; after the refactor to \texttt{WithTop}\;$\N_\infty$, writing $\top$ silently shifted the meaning from $C^\infty$ to $C^\omega$! In our Lean proof, line~168 invokes the definitional equality
+\[
+  \texttt{have htop : (}\top\texttt{ : WithTop }\N_\infty\texttt{) = }\omega\texttt{ := rfl}
+\]
+together with Mathlib's lemmas \tcode{contDiffOn_omega_iff_analyticOn} and \tcode{IsOpen.analyticOn_iff_analyticOnNhd}, translating \texttt{ContDiffOn}\;$\R$\;$\top$\;$f$\;$U$ directly into pointwise real-analyticity \texttt{AnalyticAt}\;$\R$\;$f$\;$p_0$ at every $p_0 \in U$. Table~\ref{tab:smoothness-hierarchy} summarizes how curve- and pullback-detection behaves across the levels of \texttt{WithTop}\;$\N_\infty$.
+
+\begin{table}[t]
+\centering
+\caption{Mathlib~4 smoothness order \texttt{WithTop}\;$\N_\infty$ and curve/pullback detection of regularity on open subsets of $\R^n$.}
+\label{tab:smoothness-hierarchy}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}l@{\hspace{8pt}}c@{\hspace{8pt}}l@{\hspace{8pt}}l@{}}
+\toprule
+\textbf{Index in \texttt{WithTop}\;$\N_\infty$} & \textbf{Class} & \textbf{Detected by Same-Class Curves?} & \textbf{Reference / Witness} \\
+\midrule
+$(r : \N)$, $r \ge 1$ & $C^r$ & No (loses derivatives / non-Fr\'echet) & $g(x,y)=x^3/(x^2+y^2)$ ($r=1$) \\
+$\infty = \uparrow(\top : \N_\infty)$ & $C^\infty$ & \textbf{Yes} ($0$-forms); MO~182129 ($k$-forms) & Boman~\cite{boman1967differentiability}, Kriegl--Michor~\cite{kriegl1997convenient} \\
+$\top = \omega$ & $C^\omega$ & \textbf{No} (fails at $n=2, k=1$) & \tcode{OMA.disproof} (Thm.~\ref{thm:main});~\cite{kurdyka1988ensembles,bierstone1990arc,kriegl1990convenient} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Geometry of the Counterexample Form \texorpdfstring{$\omega = \frac{x^3}{x^2+y^2}\,dx$}{omega = x^3/(x^2+y^2) dx}}
+\label{sec:geometry}
+
+Let $g : \R^2 \to \R$ be defined by~\eqref{eq:g-def}. Notice that in Lean~4, real division satisfies $0 / 0 = 0$ by convention, so \code{g} is defined in a single branchless expression (lines~13--14 of \code{mo-182129.lean}):
+\[
+  \texttt{def g (p : Coord 2) : }\R\texttt{ := (p 0) \^{} 3 / ((p 0) \^{} 2 + (p 1) \^{} 2).}
+\]
+We pair $g$ with the constant coordinate $1$-form $\code{dxForm} \in \code{Form}\;2\;1$, sending a $1$-tuple $(v_0) \in (\R^2)^{\text{Fin }1}$ to its first coordinate $v_0(0)$, and form the scalar multiple
+\[
+  \code{omegaForm}(p) \;:=\; g(p) \cdot \code{dxForm}, \qquad \text{i.e.,} \qquad \omega(x, y) \;=\; \frac{x^3}{x^2 + y^2}\,dx.
+\]
+Despite failing to be Fr\'echet differentiable at the origin, $g$ (and hence $\omega$) is remarkably regular in every other sense: it is real-analytic on $\R^2 \setminus \{(0, 0)\}$, homogeneous of degree $1$, continuous everywhere, directionally differentiable in every direction at $(0, 0)$, and globally Lipschitz on $\R^2$.
+
+\begin{proposition}[Homogeneity, Directional Derivatives, and Exact Global Lipschitz Constant]
+\label{prop:geom}
+The scalar function $g : \R^2 \to \R$ of~\eqref{eq:g-def} satisfies:
+\begin{enumerate}
+  \item \textbf{Global degree-$1$ homogeneity:} $g(tx, ty) = t\,g(x, y)$ for all $(x, y) \in \R^2$ and $t \in \R$; in polar coordinates $(x, y) = (r\cos\theta, r\sin\theta)$ with $r \ge 0$, $g(r\cos\theta, r\sin\theta) = r\cos^3\theta$.
+  \item \textbf{Directional derivatives at the origin:} For every $v \in \R^2$, the directional derivative $D_v g(0) = \left.\frac{d}{dt}\right|_{t=0} g(tv)$ exists and equals $g(v)$. In particular,
+    \[
+      D_{e_0} g(0) = 1, \qquad D_{e_1} g(0) = 0, \qquad D_{e_0 + e_1} g(0) = \frac{1}{2},
+    \]
+    yielding an additivity defect $D_{e_0 + e_1} g(0) - (D_{e_0} g(0) + D_{e_1} g(0)) = -\frac{1}{2} \neq 0$.
+  \item \textbf{Exact optimal Euclidean Lipschitz constant:} $g$ is globally Lipschitz on $\R^2$ with optimal Euclidean Lipschitz constant
+    \[
+      L \;=\; \sup_{(x,y) \neq (0,0)} \|\nabla g(x, y)\|_2 \;=\; \frac{3\sqrt{3}}{4} \;\approx\; 1.299038105677, \qquad L^2 = \frac{27}{16},
+    \]
+    attained precisely along the four rays $x^2 = 3y^2$ ($\theta \in \{\pm\pi/6, \pm 5\pi/6\}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items~(1) and~(2) follow immediately from substituting $(tx, ty)$ into~\eqref{eq:g-def}: for $t = 0$ both sides vanish, and for $t \neq 0$ the factor $t^2$ cancels between numerator $t^3 x^3$ and denominator $t^2(x^2 + y^2)$. Thus $t \mapsto g(tv) = t\,g(v)$ is linear in $t$, with derivative $g(v)$ at $t = 0$.
+
+For~(3), differentiating $g(x, y) = x^3 / (x^2 + y^2)$ away from $(0, 0)$ yields
+\[
+  \partial_x g(x, y) = \frac{x^4 + 3x^2 y^2}{(x^2 + y^2)^2}, \qquad
+  \partial_y g(x, y) = \frac{-2x^3 y}{(x^2 + y^2)^2}.
+\]
+Summing squares and factoring out $(x^2 + y^2)$ gives
+\[
+  \|\nabla g(x, y)\|_2^2
+  = \frac{x^4(x^4 + 10x^2 y^2 + 9y^4)}{(x^2 + y^2)^4}
+  = \frac{x^4(x^2 + 9y^2)}{(x^2 + y^2)^3}
+  = \cos^4\theta\,(\cos^2\theta + 9\sin^2\theta)
+  = (1 - u)^2(1 + 8u),
+\]
+where $u = \sin^2\theta \in [0, 1]$. Setting $h(u) = (1 - u)^2(1 + 8u)$, we have $h'(u) = 6(1 - u)(1 - 4u)$, which is positive on $(0, 1/4)$ and negative on $(1/4, 1)$. Hence $h$ attains its unique global maximum on $[0, 1]$ at $u = \frac{1}{4}$ ($\sin^2\theta = \frac{1}{4}$, i.e., $x^2 = 3y^2$), with maximum value $h(1/4) = \left(\frac{3}{4}\right)^2 \cdot 3 = \frac{27}{16}$. Because $g$ is continuous at $(0, 0)$ and $C^1$ on $\R^2 \setminus \{(0, 0)\}$ with $\|\nabla g\|_2 \le \frac{3\sqrt{3}}{4}$, integrating $\nabla g$ along any line segment (perturbing slightly around $(0,0)$ if the segment passes through the origin) shows $|g(p) - g(q)| \le \frac{3\sqrt{3}}{4}\|p - q\|_2$ for all $p, q \in \R^2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % ===== Panel (a): Polar profile of D_{u_theta} g(0) = cos^3(theta) vs linear functional cos(theta) =====
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries\footnotesize, anchor=center] at (0.0, 3.05) {(a) Directional profile at $(0,0)$};
+    % Axes
+    \draw[->, gray!70, thin] (-2.25, 0) -- (2.35, 0) node[right, black, font=\scriptsize] {$x$};
+    \draw[->, gray!70, thin] (0, -1.95) -- (0, 2.15) node[above, black, font=\scriptsize] {$y$};
+    % Unit circle reference (dashed light gray)
+    \draw[gray!35, dashed, thin] (0,0) circle (1.75);
+    % Linear functional r = |cos(theta)| -> two circles of diameter 1.75
+    \draw[blue!55!black, dashed, thick] (0.875, 0) circle (0.875);
+    \draw[blue!55!black, dashed, thick] (-0.875, 0) circle (0.875);
+    % Polar curve r = 1.75 * |cos^3(theta)|
+    \draw[red!75!black, very thick, domain=-89:89, samples=120, smooth]
+      plot ({1.75*(cos(\x))^4}, {1.75*(cos(\x))^3*sin(\x)});
+    \draw[red!75!black, very thick, domain=91:269, samples=120, smooth]
+      plot ({-1.75*(cos(\x))^4}, {-1.75*(cos(\x))^3*sin(\x)});
+    % Highlight 45 deg ray
+    \draw[teal!60!black, dotted, thick] (0,0) -- (1.55, 1.55);
+    \fill[black] (1.75, 0) circle (1.7pt) node[below right, font=\scriptsize] {$e_0$: $1$};
+    \fill[black] (0, 0) circle (1.7pt);
+    % Point on linear functional at theta = 45 deg
+    \fill[blue!60!black] (0.875, 0.875) circle (1.9pt);
+    % Point on actual D g(0) at theta = 45 deg
+    \fill[red!75!black] (0.4375, 0.4375) circle (1.9pt);
+    % Arrow showing defect
+    \draw[<->, orange!85!black, thick] (0.49, 0.49) -- (0.82, 0.82);
+    \node[orange!75!black, font=\scriptsize, align=left, anchor=west] (defnote) at (1.08, 1.55) {Defect $-\tfrac{1}{2}$\\at $e_0{+}e_1$};
+    \draw[->, orange!75!black, thin] (defnote.south west) -- (0.70, 0.70);
+    % Max gradient ray theta = -30 deg
+    \draw[violet!70!black, dash dot, thick] (0,0) -- ({1.95*cos(-30)}, {1.95*sin(-30)});
+    \node[violet!70!black, font=\scriptsize, anchor=center] at (0.35, -1.55) {$\theta = -\tfrac{\pi}{6}$: $\|\nabla g\|_2 = \tfrac{3\sqrt{3}}{4}$};
+    % Legend
+    \draw[red!75!black, very thick] (-2.35, -2.08) -- (-1.85, -2.08);
+    \node[anchor=west, font=\scriptsize] at (-1.8, -2.08) {$|D_{u_\theta}g(0)| = |\cos^3\theta|$};
+    \draw[blue!55!black, dashed, thick] (-2.35, -2.42) -- (-1.85, -2.42);
+    \node[anchor=west, font=\scriptsize] at (-1.8, -2.42) {Linear fit $|\cos\theta|$};
+  \end{scope}
+
+  % ===== Panel (b): Valuation factorization schematic (relative positioning -> zero overlap) =====
+  \begin{scope}[shift={(3.55, 0)}]
+    \node[font=\bfseries\footnotesize, anchor=center] at (3.65, 3.05) {(b) Valuation cancellation in \tcode{analyticAt_g_comp}};
+
+    \node[draw=blue!55!black, fill=blue!6, rounded corners=3pt, align=center, font=\scriptsize, minimum width=6.95cm, inner sep=4.5pt] (inp) at (3.65, 1.92)
+      {\textbf{Real-analytic curve through $(0,0)$ at $t_0$}\\[1.5pt]
+       $x(t) = (t-t_0)^a u(t),\quad y(t) = (t-t_0)^b v(t)$\\[1.5pt]
+       $a, b \ge 1,\;\; u_0 := u(t_0) \neq 0,\;\; v_0 := v(t_0) \neq 0,\;\; c := \min(a,b)$};
+
+    \node[draw=teal!65!black, fill=teal!7, rounded corners=3pt, align=center, font=\scriptsize, minimum width=2.22cm, inner sep=3.5pt, below=0.48cm of inp] (c2)
+      {\textbf{$a = b$ ($c=a$)}\\[1pt]
+       $3a{-}2c = a \ge 1$\\
+       $w(t_0) = u_0^2{+}v_0^2 > 0$};
+
+    \node[draw=teal!65!black, fill=teal!7, rounded corners=3pt, align=center, font=\scriptsize, minimum width=2.22cm, inner sep=3.5pt, left=0.14cm of c2] (c1)
+      {\textbf{$a < b$ ($c=a$)}\\[1pt]
+       $3a{-}2c = a \ge 1$\\
+       $w(t_0) = u_0^2 > 0$};
+
+    \node[draw=teal!65!black, fill=teal!7, rounded corners=3pt, align=center, font=\scriptsize, minimum width=2.22cm, inner sep=3.5pt, right=0.14cm of c2] (c3)
+      {\textbf{$a > b$ ($c=b$)}\\[1pt]
+       $3a{-}2c \ge a{+}2$\\
+       $w(t_0) = v_0^2 > 0$};
+
+    \node[draw=red!65!black, fill=red!6, rounded corners=3pt, align=center, font=\scriptsize, minimum width=6.95cm, inner sep=4.5pt, below=0.48cm of c2] (res)
+      {\textbf{Cancel common factor $(t-t_0)^{2c}$ to get $g(x(t),y(t)) = q(t)$}\\[3pt]
+       $q(t) := \dfrac{(t-t_0)^{3a-2c}\,u(t)^3}{(t-t_0)^{2(a-c)}u(t)^2 + (t-t_0)^{2(b-c)}v(t)^2}$\\[4pt]
+       Denominator $w(t_0) > 0 \implies q$ is \textbf{real-analytic at $t_0$}};
+
+    \draw[->, thick, gray!70!black] (inp.south -| c1.north) -- (c1.north);
+    \draw[->, thick, gray!70!black] (inp.south) -- (c2.north);
+    \draw[->, thick, gray!70!black] (inp.south -| c3.north) -- (c3.north);
+    \draw[->, thick, gray!70!black] (c1.south) -- (res.north -| c1.south);
+    \draw[->, thick, gray!70!black] (c2.south) -- (res.north);
+    \draw[->, thick, gray!70!black] (c3.south) -- (res.north -| c3.south);
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric and algebraic mechanism of the counterexample $\omega = g\,dx$. \textbf{(a)}~Polar plot of $|D_{u_\theta}g(0)| = |\cos^3\theta|$ (solid red) versus the unique linear functional agreeing on $e_0$ and $e_1$, namely $|x| = |\cos\theta|$ (dashed blue); the gap at $\theta = \pi/4$ exhibits the Fr\'echet additivity defect $-1/2$, while the rays $\theta = \pm\pi/6$ realize the sharp global Lipschitz constant $L = 3\sqrt{3}/4$. \textbf{(b)}~Three-regime valuation cancellation in \code{analyticAt_g_comp} guaranteeing that $g(x(t), y(t))$ is real-analytic along every real-analytic arc.}
+\label{fig:geom-val}
+\end{figure}
+
+Panel~(a) of Figure~\ref{fig:geom-val} visualizes the tension at $(0, 0)$: any Fr\'echet derivative $L$ of $g$ at $(0, 0)$ would have to agree with $D_{e_0} g(0) = 1$ and $D_{e_1} g(0) = 0$, forcing $L(x, y) = x$ (whose unit-circle profile is the dashed blue figure-eight $|\cos\theta|$), yet the true directional derivative profile $|\cos^3\theta|$ (solid red) is strictly pinched inside $|\cos\theta|$ along every oblique direction, opening a gap of $-\frac{1}{2}$ at $e_0 + e_1$.
+
+\section{Kernel-Verified Proof Architecture of \texorpdfstring{\code{OMA.disproof}}{OMA.disproof}}
+\label{sec:proof}
+
+Our Lean~4 formalization \code{lean/mo-182129.lean} ($279$ lines, $12{,}109$ bytes) is organized into three modular layers: (1)~the one-dimensional arc-analyticity theorem (\code{analyticAt_g_comp}), (2)~the pullback analyticity theorem for dimensions $m \le 1$ (\code{pullback_analytic}), and (3)~the non-differentiability refutation at the origin (\code{not_contDiffOn_omegaForm}) followed by the top-level instantiation (\code{OMA.disproof}). Figure~\ref{fig:dag} depicts the complete dependency graph of all $13$ declarations.
+
+\subsection{One-Dimensional Arc-Analyticity (\texorpdfstring{\code{analyticAt_g_comp}}{analyticAt\_g\_comp})}
+\label{subsec:arc-analytic}
+
+\begin{lemma}[Arc-Analyticity of $g$, \code{analyticAt_g_comp}]
+\label{lem:arc-analytic}
+Let $x, y : \R \to \R$ be real-analytic at $t_0 \in \R$ (\texttt{AnalyticAt}\;$\R$\;$x$\;$t_0$ and \texttt{AnalyticAt}\;$\R$\;$y$\;$t_0$). Then the composition
+\[
+  t \;\longmapsto\; \frac{x(t)^3}{x(t)^2 + y(t)^2}
+\]
+is real-analytic at $t_0$.
+\end{lemma}
+
+\begin{proof}
+We follow the exact four-branch case split formalized in lines~52--140 of \code{mo-182129.lean}:
+\begin{enumerate}
+  \item \textbf{Non-origin case ($x(t_0) \neq 0 \lor y(t_0) \neq 0$):} Then $x(t_0)^2 + y(t_0)^2 > 0$, so $x^3 / (x^2 + y^2)$ is a quotient of real-analytic functions with non-vanishing denominator at $t_0$, immediately closed by \code{AnalyticAt.div}.
+  \item \textbf{Locally vanishing $x$ ($\forall^f t \in \mathcal{N}(t_0),\; x(t) = 0$):} On this neighborhood, $x(t)^3 / (x(t)^2 + y(t)^2) = 0$ identically (using $0 / 0 = 0$ if $y(t) = 0$), which agrees locally with the constant function $0$ (\code{analyticAt_const.congr}).
+  \item \textbf{Locally vanishing $y$ ($\forall^f t \in \mathcal{N}(t_0),\; y(t) = 0$):} On this neighborhood, $x(t)^3 / (x(t)^2 + 0^2) = x(t)$ for every $t$ (both when $x(t) = 0$ and when $x(t) \neq 0$), so the composition agrees locally with $x$ itself (\code{hx.congr}).
+  \item \textbf{Generic origin crossing ($x(t_0) = y(t_0) = 0$, neither locally zero):} By the Weierstrass factorization / isolated-zeros characterization of real-analytic functions in Mathlib (\code{AnalyticAt.exists_eventuallyEq_pow_smul_nonzero_iff}), there exist integers $a, b \in \N$ and functions $u, v : \R \to \R$ analytic at $t_0$ with $u(t_0) \neq 0$, $v(t_0) \neq 0$, such that near $t_0$,
+    \[
+      x(t) = (t - t_0)^a u(t), \qquad y(t) = (t - t_0)^b v(t).
+    \]
+    Since $x(t_0) = y(t_0) = 0$ while $u(t_0), v(t_0) \neq 0$, we must have $a \ge 1$ and $b \ge 1$. Set $c := \min(a, b) \ge 1$ and define
+    \[
+      w(t) \;:=\; (t - t_0)^{2(a - c)} u(t)^2 + (t - t_0)^{2(b - c)} v(t)^2, \qquad
+      q(t) \;:=\; \frac{(t - t_0)^{3a - 2c}\,u(t)^3}{w(t)}.
+    \]
+    Both $w$ and the numerator of $q$ are analytic at $t_0$. Moreover, $w(t_0) > 0$: if $a \le b$ then $c = a$, so $2(a - c) = 0$ and $w(t_0) \ge u(t_0)^2 > 0$; symmetrically, if $b \le a$ then $c = b$ and $w(t_0) \ge v(t_0)^2 > 0$. Thus $w(t_0) \neq 0$ and $q$ is real-analytic at $t_0$.
+
+    Finally, we verify $q(t) = x(t)^3 / (x(t)^2 + y(t)^2)$ on the common neighborhood where the factorizations hold. At $t = t_0$, since $a \ge c \ge 1$, we have $3a - 2c \ge a \ge 1$, so $(t_0 - t_0)^{3a - 2c} = 0$, giving $q(t_0) = 0 = g(0, 0)$. For $t \neq t_0$, $(t - t_0)^{2c} \neq 0$ and exact exponent arithmetic yields
+    \begin{align*}
+      \bigl((t - t_0)^a u(t)\bigr)^3 &= (t - t_0)^{2c} \cdot \bigl((t - t_0)^{3a - 2c} u(t)^3\bigr), \\
+      \bigl((t - t_0)^a u(t)\bigr)^2 + \bigl((t - t_0)^b v(t)\bigr)^2 &= (t - t_0)^{2c} \cdot w(t).
+    \end{align*}
+    Canceling $(t - t_0)^{2c}$ via \code{mul_div_mul_left} gives $q(t) = x(t)^3 / (x(t)^2 + y(t)^2)$ on the entire neighborhood, concluding the proof by \code{hq.congr}. \qedhere
+\end{enumerate}
+\end{proof}
+
+Notice how crucial the real-analyticity of $x$ and $y$ is in Branch~4: the dichotomy ``either locally identically zero, or factored as $(t - t_0)^a u(t)$ with $u(t_0) \neq 0$'' is a direct consequence of the real-analytic identity principle and fails for flat $C^\infty$ functions.
+
+\subsection{Real-Analyticity of Pullbacks from Dimensions \texorpdfstring{$m \le 1$}{m <= 1} (\texorpdfstring{\code{pullback_analytic}}{pullback\_analytic})}
+\label{subsec:pullback}
+
+To lift Lemma~\ref{lem:arc-analytic} from $\R$-valued curves to alternating $1$-forms on $\code{Coord}\;m = (\texttt{Fin}\;m \to \R)$, we introduce three lightweight continuous linear maps:
+\begin{itemize}
+  \item \code{pullbackDx} $: (\code{Coord}\;1 \to_L \code{Coord}\;2) \to_L \code{Form}\;1\;1$, sending a linear map $L$ to $\code{dxForm} \circ L$ (bounded automatically because the domain is finite-dimensional, via \code{LinearMap.toContinuousLinearMap});
+  \item \code{toR} $: \code{Coord}\;1 \to_L \R$, projection onto the unique coordinate $0 : \texttt{Fin}\;1$;
+  \item \code{ofR} $: \R \to_L \code{Coord}\;1$, embedding $t \mapsto (\lambda \_.\, t)$, satisfying the round-trip identity $\code{ofR}(\code{toR}\;p) = p$ (\code{ofR_toR}).
+\end{itemize}
+
+\begin{proposition}[Analyticity of Low-Dimensional Pullbacks, \code{pullback_analytic}]
+\label{prop:pullback}
+For every $m \le 1$, every open set $U \subseteq \code{Coord}\;m$, and every real-analytic map $f : \code{Coord}\;m \to \code{Coord}\;2$ (\texttt{ContDiffOn}\;$\R$\;$\top$\;$f$\;$U$), the pullback $1$-form
+\[
+  p \;\longmapsto\; (\code{omegaForm}(f(p))).\code{compContinuousLinearMap}\;(\texttt{fderivWithin}\;\R\;f\;U\;p)
+\]
+is real-analytic on $U$ (\texttt{ContDiffOn}\;$\R$\;$\top$ on $U$).
+\end{proposition}
+
+\begin{proof}
+Since $m \le 1$, either $m = 0$ or $m = 1$:
+\begin{itemize}
+  \item \textbf{Case $m = 0$:} Every vector $v \in (\texttt{Fin}\;1 \to \code{Coord}\;0)$ is identically $0$ because $\texttt{Fin}\;0$ is empty (\code{Fin.elim0}). By multilinearity of alternating maps, $(f^*\omega)(p)(v) = (f^*\omega)(p)(0) = 0$ for all $p$ and $v$, so $f^*\omega \equiv 0$, which is constant and hence \code{contDiffOn_const}.
+  \item \textbf{Case $m = 1$:} By scalar linearity of \code{compContinuousLinearMap}, the pullback factors cleanly as
+    \[
+      (f^*\omega)(p) \;=\; g(f(p)) \cdot \code{pullbackDx}\bigl(\texttt{fderivWithin}\;\R\;f\;U\;p\bigr).
+    \]
+    For the scalar factor $p \mapsto g(f(p))$, converting \texttt{ContDiffOn}\;$\R$\;$\top$\;$f$\;$U$ to pointwise analyticity \texttt{AnalyticOnNhd}\;$\R$\;$f$\;$U$ and precomposing with \code{ofR} gives an analytic curve $\gamma(t) := f(\code{ofR}\;t)$ at $t_0 := \code{toR}\;p_0$. Projecting $\gamma$ onto coordinates $0$ and $1$ and applying Lemma~\ref{lem:arc-analytic} (\code{analyticAt_g_comp}) shows $t \mapsto g(\gamma(t))$ is analytic at $\code{toR}\;p_0$; precomposing with \code{toR} and rewriting $\code{ofR}(\code{toR}\;p) = p$ (\code{ofR_toR}) establishes \texttt{AnalyticOnNhd}\;$\R$\;$(g \circ f)$\;$U$, hence \texttt{ContDiffOn}\;$\R$\;$\top$\;$(g \circ f)$\;$U$.
+
+    For the form factor, the Fr\'echet derivative of a $C^\omega$ map on an open set is itself $C^\omega$ (\code{hf.fderivWithin} with $\top - 1 = \top$), and postcomposing with the continuous linear map \code{pullbackDx} preserves $C^\omega$ regularity (\code{pullbackDx.contDiff.comp_contDiffOn}). Finally, scalar multiplication of two $C^\omega$ maps is $C^\omega$ (\code{hg_cd.smul}\;\code{hpull_cd}). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Non-Differentiability at the Origin and Closing \texorpdfstring{\code{OMA.disproof}}{OMA.disproof}}
+\label{subsec:non-diff}
+
+\begin{proposition}[Failure of Analyticity and Differentiability, \code{not_contDiffOn_omegaForm}]
+\label{prop:non-diff}
+The $1$-form $\code{omegaForm}$ is not \texttt{ContDiffOn}\;$\R$\;$\top$ on \code{Set.univ}.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that \texttt{ContDiffOn}\;$\R$\;$\top$\;\code{omegaForm}\;\code{Set.univ}. Since $1 \le \top$, $\code{omegaForm}$ is Fr\'echet differentiable at $0 \in \R^2$. Let $e_0 = (1, 0)$ and $e_1 = (0, 1)$, and define the continuous linear evaluation functional $\code{evalE0} : \code{Form}\;2\;1 \to_L \R$ by $\code{evalE0}(\alpha) := \alpha(\lambda \_.\, e_0)$, bounded in operator norm by $\|e_0\|$ via \code{ContinuousAlternatingMap.le_opNorm}. Then for every $p \in \R^2$,
+\[
+  \code{evalE0}(\code{omegaForm}(p)) \;=\; g(p) \cdot e_0(0) \;=\; g(p),
+\]
+so $g = \code{evalE0} \circ \code{omegaForm}$ is Fr\'echet differentiable at $0$, with continuous linear derivative $L := \texttt{fderiv}\;\R\;g\;0 : \R^2 \to_L \R$.
+
+By the chain rule (\code{HasFDerivAt.comp_hasDerivAt}) applied to the ray $t \mapsto t \cdot v$, every directional derivative satisfies $\texttt{HasDerivAt}\;(\lambda t.\, g(t \cdot v))\;(L(v))\;0$. Evaluating along the three directions $e_0$, $e_1$, and $e_0 + e_1$ yields exact identities on all of $\R$:
+\[
+  g(t \cdot e_0) = t, \qquad g(t \cdot e_1) = 0, \qquad g(t \cdot (e_0 + e_1)) = \frac{t}{2}.
+\]
+By uniqueness of 1D derivatives (\code{HasDerivAt.unique}), we obtain $L(e_0) = 1$, $L(e_1) = 0$, and $L(e_0 + e_1) = \frac{1}{2}$. Yet linearity of the Fr\'echet derivative (\code{map_add}) forces $L(e_0 + e_1) = L(e_0) + L(e_1) = 1 + 0 = 1$, contradicting $\frac{1}{2} = 1$ (closed by \code{linarith}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.disproof})]
+Assuming $h : \texttt{type\_of\%}\;\code{@OMA.S_mo_182129.main}$, instantiate $h$ at $n = 2$, $k = 1$ (with $1 \le 1$ by \code{le_refl}), $V = \code{Set.univ}$ (\code{isOpen_univ}), and $\omega = \code{omegaForm}$, supplying Proposition~\ref{prop:pullback} (\code{pullback_analytic}) for the pullback hypothesis. This yields \texttt{ContDiffOn}\;$\R$\;$\top$\;\code{omegaForm}\;\code{Set.univ}, directly contradicting Proposition~\ref{prop:non-diff} (\code{not_contDiffOn_omegaForm}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=0.55cm and 0.65cm,
+  defnode/.style={draw=blue!55!black, fill=blue!7, rounded corners=3pt, font=\scriptsize, inner sep=4pt, align=center},
+  lemnode/.style={draw=teal!65!black, fill=teal!8, rounded corners=3pt, font=\scriptsize, inner sep=4pt, align=center},
+  thmnode/.style={draw=red!70!black, fill=red!8, rounded corners=3pt, font=\scriptsize\bfseries, inner sep=5pt, align=center},
+  stmtnode/.style={draw=gray!70!black, fill=gray!10, rounded corners=3pt, font=\scriptsize, inner sep=4pt, align=center}
+]
+  \node[stmtnode] (stmt) at (0, 3.15) {\code{S_mo_182129.lean}\\(\code{Coord}, \code{Form}, \code{main})};
+  \node[defnode] (gdef) at (-4.85, 1.85) {\code{g}, \code{dxForm},\\\code{omegaForm} (L13--23)};
+  \node[defnode] (pbdx) at (-1.55, 1.85) {\code{pullbackDx}\\(L26--36)};
+  \node[defnode] (toof) at (1.55, 1.85) {\code{toR}, \code{ofR},\\\code{ofR_toR} (L39--49)};
+  \node[lemnode] (arc) at (5.05, 1.85) {\code{analyticAt_g_comp}\\(L52--140, 4-way split)};
+
+  \node[lemnode] (pban) at (2.4, 0.48) {\code{pullback_analytic}\\(L143--200: $m=0$ \& $m=1$)};
+  \node[lemnode] (notcd) at (-2.7, 0.48) {\code{not_contDiffOn_omegaForm}\\(L203--269: \code{evalE0} \& $e_0, e_1, e_0{+}e_1$)};
+
+  \node[thmnode] (disproof) at (0, -0.88) {\code{OMA.disproof} (L275--279): $\neg(\texttt{type\_of\%}\;\code{@OMA.S_mo_182129.main})$};
+
+  \draw[->, thick, gray!65!black] (stmt) -- (gdef);
+  \draw[->, thick, gray!65!black] (stmt) -- (pbdx);
+  \draw[->, thick, gray!65!black] (stmt) -- (toof);
+  \draw[->, thick, gray!65!black] (gdef) -- (pban);
+  \draw[->, thick, gray!65!black] (pbdx) -- (pban);
+  \draw[->, thick, gray!65!black] (toof) -- (pban);
+  \draw[->, thick, gray!65!black] (arc) -- (pban);
+  \draw[->, thick, gray!65!black] (gdef) -- (notcd);
+  \draw[->, thick, red!65!black] (pban) -- (disproof);
+  \draw[->, thick, red!65!black] (notcd) -- (disproof);
+\end{tikzpicture}
+\caption{Acyclic dependency DAG of all $13$ declarations in \code{lean/mo-182129.lean} ($279$ lines, $0$ \code{sorry}, $0$ custom axioms). Blue boxes denote helper definitions/abbreviations, teal boxes denote core lemmas, and the crimson box marks the final kernel-verified disproof \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+\section{The \texorpdfstring{$C^\infty$}{C-infinity} versus \texorpdfstring{$C^\omega$}{C-omega} Dichotomy: An Explicit Smooth Curve Witness}
+\label{sec:dichotomy}
+
+A natural question raised by Theorem~\ref{thm:main} is whether the same $1$-form $\omega = \frac{x^3}{x^2 + y^2}\,dx$ could also refute the genuine $C^\infty$ version of Bunke's question~\cite{mo182129}. By Boman's theorem~\cite{boman1967differentiability} and Kriegl--Michor's theorem~\cite{kriegl1990convenient,kriegl1997convenient}, the answer must be \emph{no}: since $g \notin C^\infty(\R^2)$, there must exist a $C^\infty$ curve $\gamma_\infty : \R \to \R^2$ whose composition $g \circ \gamma_\infty$---and in fact whose pullback $1$-form $\gamma_\infty^*\omega$---fails to be $C^\infty$. To illuminate this dichotomy concretely, we construct an explicit elementary $C^\infty$ bump-train curve $\gamma_\infty$ whose pullback $\gamma_\infty^*\omega$ fails to be even $C^2$ at $t = 0$.
+
+\begin{theorem}[Explicit $C^\infty$ Curve Detecting Non-Smoothness of $\omega$]
+\label{thm:bump-train}
+Fix smooth compactly supported bump functions $\beta, \tilde{\beta} \in C_c^\infty((-1, 1))$ such that:
+\begin{enumerate}
+  \item $\beta(s) \ge 0$ everywhere and $\beta(s) = 1$ for $|s| \le \frac{1}{2}$;
+  \item $\operatorname{supp}(\tilde{\beta}) \subseteq (-\frac{1}{2}, \frac{1}{2})$ and $\tilde{\beta}(s) = s$ for $|s| \le \frac{1}{4}$.
+\end{enumerate}
+For each integer $n \ge 1$, set
+\[
+  t_n := 2^{-n}, \qquad \delta_n := 2^{-n - 2}, \qquad w_n := 2^{-n^2}, \qquad r_n := 2^{-4n^2},
+\]
+and define $\gamma_\infty = (x_\infty, y_\infty) : \R \to \R^2$ on the pairwise disjoint intervals $I_n := [t_n - \delta_n, t_n + \delta_n]$ by
+\begin{equation}
+  \label{eq:bump-train}
+  \gamma_\infty(t) \;:=\; \sum_{n=1}^{\infty} \left[
+    r_n\,\beta\!\left(\frac{t - t_n}{\delta_n}\right)(1, 1)
+    \;+\; w_n \delta_n\,\tilde{\beta}\!\left(\frac{t - t_n}{\delta_n}\right)(1, 0)
+  \right].
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\gamma_\infty \in C^\infty(\R, \R^2)$ (with $\gamma_\infty^{(k)}(0) = 0$ for every $k \ge 0$);
+  \item For every $n \ge 1$ and $|s| \le \delta_n / 4$, the pullback $1$-form coefficient $h_n(s) := (\gamma_\infty^*\omega)(t_n + s) = g(x_\infty(t_n + s), y_\infty(t_n + s))\,x'_\infty(t_n + s)$ equals
+    \[
+      h_n(s) \;=\; w_n r_n\,F\!\left(\frac{w_n s}{r_n}\right), \qquad
+      F(u) \;:=\; \frac{(1 + u)^3}{(1 + u)^2 + 1} \;=\; \frac{1}{2} + u + \frac{1}{4}u^2 - \frac{1}{4}u^3 + \frac{1}{8}u^4 + O(u^6);
+    \]
+  \item Consequently, at the sequence of points $t_n = 2^{-n} \to 0$,
+    \[
+      (\gamma_\infty^*\omega)''(t_n) \;=\; \frac{w_n^3}{2 r_n} \;=\; 2^{n^2 - 1} \;\longrightarrow\; +\infty \qquad (n \to \infty),
+    \]
+    so $\gamma_\infty^*\omega \notin C^2(\R)$ (and a fortiori $\gamma_\infty^*\omega \notin C^\infty(\R)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $t_{n+1} + \delta_{n+1} = \frac{5}{8}\cdot 2^{-n} < \frac{3}{4}\cdot 2^{-n} = t_n - \delta_n$, the closed intervals $I_n$ are pairwise disjoint and accumulate only at $0$. For any derivative order $k \ge 0$, the $k$-th derivative of the $n$-th summand in~\eqref{eq:bump-train} is bounded on $I_n$ by
+\begin{align*}
+  \sup_{t \in I_n} \bigl\|\gamma_\infty^{(k)}(t)\bigr\|_\infty
+  &\;\le\; r_n \delta_n^{-k} \|\beta^{(k)}\|_\infty + w_n \delta_n^{1-k} \|\tilde{\beta}^{(k)}\|_\infty \\
+  &\;=\; 2^{-4n^2 + k(n+2)} \|\beta^{(k)}\|_\infty + 2^{-n^2 + (k-1)(n+2)} \|\tilde{\beta}^{(k)}\|_\infty.
+\end{align*}
+For every fixed $k \ge 0$, the quadratic negative exponent $-n^2$ dominates the linear positive exponent $kn$ as $n \to \infty$, so $\sup_{I_n} \|\gamma_\infty^{(k)}\|_\infty \to 0$. Hence $\gamma_\infty \in C^\infty(\R, \R^2)$ and all derivatives vanish at $t = 0$.
+
+On the subinterval $|s| \le \delta_n / 4$, we have $\beta(s / \delta_n) = 1$ and $\tilde{\beta}(s / \delta_n) = s / \delta_n$, so $\gamma_\infty(t_n + s) = (r_n + w_n s,\; r_n)$ is an affine segment with constant velocity $(w_n, 0)$ passing through $(r_n, r_n)$ at $s = 0$. Substituting $u = w_n s / r_n$ gives
+\[
+  h_n(s) \;=\; w_n\,\frac{(r_n + w_n s)^3}{(r_n + w_n s)^2 + r_n^2} \;=\; w_n r_n\,\frac{(1 + u)^3}{(1 + u)^2 + 1} \;=\; w_n r_n\,F(u).
+\]
+Expanding $(2 + 2u + u^2)^{-1} = \frac{1}{2}(1 - u + \frac{1}{2}u^2 - \frac{1}{4}u^4 + \cdots)$ and multiplying by $(1 + u)^3 = 1 + 3u + 3u^2 + u^3$ yields the exact Maclaurin expansion
+\[
+  F(u) \;=\; \frac{1}{2} + u + \frac{1}{4}u^2 - \frac{1}{4}u^3 + \frac{1}{8}u^4 + 0\cdot u^5 - \frac{1}{16}u^6 + O(u^7),
+\]
+so $F''(0) = \frac{1}{2}$. Applying the chain rule twice at $s = 0$ gives
+\[
+  (\gamma_\infty^*\omega)''(t_n) \;=\; h_n''(0) \;=\; w_n r_n \left(\frac{w_n}{r_n}\right)^2 F''(0) \;=\; \frac{w_n^3}{2 r_n} \;=\; \frac{2^{-3n^2}}{2 \cdot 2^{-4n^2}} \;=\; 2^{n^2 - 1} \;\longrightarrow\; +\infty.
+\]
+Thus $(\gamma_\infty^*\omega)''$ is unbounded in every neighborhood of $0$, proving $\gamma_\infty^*\omega \notin C^2(\R)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact second-derivative blowup of $(\gamma_\infty^*\omega)''(t_n) = 2^{n^2-1}$ along the $C^\infty$ bump-train curve $\gamma_\infty$ of Theorem~\ref{thm:bump-train}, verified in exact rational arithmetic via central finite differences at step $\varepsilon_n = 10^{-4} r_n / w_n$.}
+\label{tab:bump-blowup}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $t_n = 2^{-n}$ & $w_n = 2^{-n^2}$ & $r_n = 2^{-4n^2}$ & Exact $(\gamma_\infty^*\omega)''(t_n)$ & Exact-$\Q$ FD2 Rel.\ Error \\
+\midrule
+$1$ & $2^{-1}$ & $2^{-1}$  & $2^{-4}$   & $1$            & $5.00 \times 10^{-9}$ \\
+$2$ & $2^{-2}$ & $2^{-4}$  & $2^{-16}$  & $8$            & $5.00 \times 10^{-9}$ \\
+$3$ & $2^{-3}$ & $2^{-9}$  & $2^{-36}$  & $256$          & $5.00 \times 10^{-9}$ \\
+$4$ & $2^{-4}$ & $2^{-16}$ & $2^{-64}$  & $32{,}768$     & $5.00 \times 10^{-9}$ \\
+$5$ & $2^{-5}$ & $2^{-25}$ & $2^{-100}$ & $16{,}777{,}216$ & $5.00 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:bump-blowup} records the exact blowup verified by our independent script. The contrast with Lemma~\ref{lem:arc-analytic} is conceptually crystal clear: a $C^\infty$ curve can deploy infinitely many compactly supported affine probes whose distance $r_n = 2^{-4n^2}$ to the singularity shrinks much faster than the cube of their velocity $w_n^3 = 2^{-3n^2}$, allowing the $O(1/r)$ Hessian blowup of $g$ to overwhelm the super-exponential decay required for $C^\infty$ convergence of $\gamma_\infty$. Real-analytic curves are forbidden from mimicking this mechanism by the identity principle: any real-analytic curve entering $(0, 0)$ has rigid finite vanishing orders $(a, b)$, forcing exact algebraic cancellation of $(t - t_0)^{2\min(a,b)}$. This precisely explains Kriegl and Michor's theorem~\cite{kriegl1990convenient,kriegl1997convenient} that a map is real-analytic if and only if it maps \emph{both} $C^\infty$ curves to $C^\infty$ curves \emph{and} $C^\omega$ curves to $C^\omega$ curves.
+
+\section{Formalization Engineering, Traceability, and Independent Verification}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Hygiene and Declaration Traceability}
+
+The verified disproof \code{lean/mo-182129.lean} targets Lean~\code{v4.33.1} and Mathlib (pinned to commit \tcode{0df444a360eaa60ab8c11dca51a86af692955474} in \code{lean/lakefile.toml}) and compiles against the verbatim statement \code{lean/OMAStatements/S_mo_182129.lean}. Static auditing confirms:
+\begin{itemize}
+  \item \textbf{Proof file:} $279$ lines, $12{,}109$ bytes.\\
+    SHA-256: \tcode{fb78d72e299c19389b47188708e9b95a7921cd5ff40d4f5dabd0a40a1ddf8336}.
+  \item \textbf{Statement file:} $33$ lines, $1{,}130$ bytes.\\
+    SHA-256: \tcode{6047a4d616c2ee092f355cacc19d5f073ec6e03bcfa5ca76464be0ea0dc85490}.
+  \item \textbf{Declaration inventory:} $13$ total declarations consisting of $5$ theorems/lemmas, $6$ definitions, $2$ abbreviations, and $0$ typeclass instances.
+  \item \textbf{Zero trust escapes:} $0$ occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, \code{partial}, or kernel-skipping options outside comments; standard Lean~4 axioms only (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+\end{itemize}
+Table~\ref{tab:traceability} provides a complete \code{leanblueprint}-style traceability map from every declaration in \code{mo-182129.lean} to its exact line range and mathematical role in this paper.
+
+\begin{table}[t]
+\centering
+\caption{Complete declaration traceability matrix for \code{lean/mo-182129.lean} ($13$ declarations: $2$ abbreviations, $6$ definitions, $5$ theorems/lemmas).}
+\label{tab:traceability}
+\renewcommand{\arraystretch}{1.10}
+\footnotesize
+\begin{tabular}{@{}l@{\hspace{8pt}}l@{\hspace{8pt}}l@{\hspace{8pt}}l@{}}
+\toprule
+\textbf{Lean~4 Declaration} & \textbf{Kind} & \textbf{Lines} & \textbf{Mathematical Role / Paper Ref.} \\
+\midrule
+\tcode{Coord}                    & \tcode{abbrev}  & 9        & Alias for \tcode{OMA.S_mo_182129.Coord} (Sec.~\ref{sec:statement}) \\
+\tcode{Form}                     & \tcode{abbrev}  & 10       & Alias for \tcode{OMA.S_mo_182129.Form} (Sec.~\ref{sec:statement}) \\
+\tcode{g}                        & \tcode{def}     & 13--14   & Arc-analytic scalar $g(x,y) = x^3/(x^2+y^2)$ (Eq.~\eqref{eq:g-def}) \\
+\tcode{dxForm}                   & \tcode{def}     & 17--19   & Constant coordinate $1$-form $dx \in \tcode{Form}\;2\;1$ (Sec.~\ref{sec:geometry}) \\
+\tcode{omegaForm}                & \tcode{def}     & 22--23   & Counterexample $1$-form $\omega(p) = g(p)\,dx$ (Sec.~\ref{sec:geometry}) \\
+\tcode{pullbackDx}               & \tcode{def}     & 26--36   & Continuous linear pullback map $L \mapsto dx \circ L$ (Sec.~\ref{subsec:pullback}) \\
+\tcode{toR}                      & \tcode{def}     & 39--40   & Coordinate projection $\tcode{Coord}\;1 \to_L \R$ (Sec.~\ref{subsec:pullback}) \\
+\tcode{ofR}                      & \tcode{def}     & 43--44   & Constant embedding $\R \to_L \tcode{Coord}\;1$ (Sec.~\ref{subsec:pullback}) \\
+\tcode{ofR_toR}                  & \tcode{lemma}   & 46--49   & Round-trip identity $\tcode{ofR}(\tcode{toR}\;p) = p$ (Sec.~\ref{subsec:pullback}) \\
+\tcode{analyticAt_g_comp}        & \tcode{lemma}   & 52--140  & 1D arc-analyticity via valuation cancellation (Lemma~\ref{lem:arc-analytic}) \\
+\tcode{pullback_analytic}        & \tcode{lemma}   & 143--200 & Pullbacks from $m \le 1$ are $C^\omega$ (Prop.~\ref{prop:pullback}) \\
+\tcode{not_contDiffOn_omegaForm} & \tcode{lemma}   & 203--269 & Non-differentiability of $\omega$ at $0$ via \tcode{evalE0} (Prop.~\ref{prop:non-diff}) \\
+\tcode{OMA.disproof}             & \tcode{theorem} & 275--279 & Top-level refutation of \tcode{OMA.S_mo_182129.main} (Thm.~\ref{thm:main}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Pure-Python Verification}
+
+To provide an independent cross-check sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} implements a pure-stdlib Python verifier (using exact rational arithmetic \code{fractions.Fraction} and a self-contained truncated formal power-series ring $\Q[[t]]/(t^{N+1})$). Running in $0.22\text{ s}$ and writing \code{reports/verification_report.json}, it independently certifies four layers:
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} Exact SHA-256 digests, line/byte counts, declaration counts, exact signature of \code{OMA.disproof}, and zero forbidden tokens.
+  \item \textbf{Scalar and form geometry:} Degree-$1$ homogeneity $g(tx, ty) = t\,g(x, y)$ across $2{,}541$ rational test points; exact directional derivatives $D_{e_0}g(0) = 1$, $D_{e_1}g(0) = 0$, $D_{e_0+e_1}g(0) = 1/2$ (defect $-1/2$); systematic testing of $2{,}304$ nonzero rational direction pairs $(u, v) \in ([-3,3]^2 \setminus \{0\})^2$, finding $2{,}036$ non-additive pairs ($88.37\%$); and both exact algebraic and $120{,}000$-angle numerical verification of $L^2 = 27/16$ ($L = 3\sqrt{3}/4 \approx 1.299038105677$, error $0.0$ at $\theta = \pi/6$).
+  \item \textbf{Symbolic and numerical arc-analyticity across $26$ real-analytic curves:} Covering all six branches of \code{analyticAt_g_comp} ($2$ non-origin, $2$ with $x \equiv 0$, $2$ with $y \equiv 0$, $16$ polynomial curves spanning the full $4 \times 4$ valuation grid $(a, b) \in \{1, 2, 3, 4\}^2$, and $4$ transcendental real-analytic curves built from $\sin t$, $1 - \cos t$, $e^t - 1$, and $\sin^2 t$). For every curve, the verifier computes the factored series $q(t) = t^{3a-2c} u(t)^3 / w(t) \in \Q[[t]]/(t^{13})$ (exact series order $12$), certifies $w(0) > 0$, $3a - 2c \ge 1$, and the exact polynomial identity $q(t)(x(t)^2 + y(t)^2) \equiv x(t)^3 \pmod{t^{13}}$, and cross-checks the resulting pullback $1$-form $q(t) x'(t)$ against direct floating-point evaluation at $t \in \{10^{-3}, 10^{-2}, -2 \times 10^{-2}\}$, achieving a maximum relative error of $2.21 \times 10^{-16}$ (IEEE-754 double-precision machine epsilon). Table~\ref{tab:curves} displays representative curves from this suite.
+  \item \textbf{Smooth vs.\ analytic dichotomy:} Exact Maclaurin verification of $F(u) = (1+u)^3 / (2 + 2u + u^2)$ and exact rational finite-difference confirmation of $(\gamma_\infty^*\omega)''(2^{-n}) = 2^{n^2 - 1}$ for $n = 1, \dots, 5$ (Table~\ref{tab:bump-blowup}).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Representative curves from the $26$-curve exact formal power-series verification suite (exact modulo $t^{13}$, order $12$). Here $a = \operatorname{ord}_0(x)$, $b = \operatorname{ord}_0(y)$, $c = \min(a,b)$, and numerical error is the max relative discrepancy against direct evaluation at $t \in \{10^{-3}, 10^{-2}, -2\times 10^{-2}\}$.}
+\label{tab:curves}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Curve $(x(t), y(t))$} & \textbf{$(a, b)$} & \textbf{$3a{-}2c$} & \textbf{$w(0)$} & \textbf{Pullback $(f^*\omega)(t)$ up to $O(t^5)$} & \textbf{Num.\ Err.} \\
+\midrule
+$(1 + 2t - t^2,\; 1 - t + 3t^2)$ & $(0, 0)$ & --- & $2$ & $1 + 4t - \tfrac{11}{2}t^2 - \tfrac{41}{2}t^3 + \tfrac{221}{4}t^4$ & $2.21 \times 10^{-16}$ \\
+$(0,\; t + 2t^2)$ & $(\infty, 1)$ & --- & --- & $0$ & $0$ \\
+$(t - t^2 + 2t^3,\; 0)$ & $(1, \infty)$ & --- & --- & $t - 3t^2 + 8t^3 - 10t^4$ & $0$ \\
+$(\sin t,\; 1 - \cos t)$ & $(1, 2)$ & $1$ & $1$ & $t - \tfrac{11}{12}t^3 + O(t^5)$ & $0$ \\
+$(1 - \cos t,\; \sin t)$ & $(2, 1)$ & $4$ & $1$ & $\tfrac{1}{8}t^5 + O(t^7)$ & $3.23 \times 10^{-27}$ \\
+$(e^t - 1,\; \sin 2t)$ & $(1, 1)$ & $1$ & $5$ & $\tfrac{1}{5}t + \tfrac{23}{50}t^2 + \tfrac{187}{250}t^3 + \tfrac{12911}{15000}t^4$ & $8.67 \times 10^{-19}$ \\
+$(\sin^2 t,\; t^3 - t^4)$ & $(2, 3)$ & $2$ & $1$ & $2t^3 + O(t^5)$ & $3.39 \times 10^{-21}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+To ensure bibliographic integrity and verify problem status without relying on secondary summaries, \code{scripts/02_prior_art_audit.py} queried five primary APIs on December 3, 2026 (\code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left to Solve upstream repository:} On commit \tcode{29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3}, \code{statements/mo-182129.lean} is present while \code{proofs/mo-182129.lean} is absent, and \code{/api/pending} reports zero competing pending pull requests.
+  \item \textbf{Scholarly repositories (Zenodo, arXiv, OpenAlex):} Queries across all three indexes return zero prior Lean~4 formalizations or disproofs of \code{mo-182129} (while confirming the classical literature on arc-analytic and arc-smooth functions~\cite{kurdyka1988ensembles,bierstone1990arc,kriegl1990convenient,rainer2019arcsmooth}).
+  \item \textbf{Crossref DOI verification:} Every scholarly DOI cited in our bibliography ($9/9$ DOIs across~\cite{boman1967differentiability,bochnak1971analytic,kurdyka1988ensembles,bierstone1990arc,kriegl1990convenient,kriegl1997convenient,rainer2019arcsmooth,moura2021lean4,mathlib2020lean}) was resolved directly against the Crossref REST API to confirm exact titles, journals, volumes, page ranges, and publication years.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+In accordance with transparent reporting standards for formally verified mathematics, we disclose that AI-assisted proof engineering and automated verification tooling were used to draft the Lean~4 formalization, build the independent Python verifier, and audit the LaTeX manuscript. Every mathematical claim in Theorem~\ref{thm:main} is mechanically checked by the Lean~4 kernel (\code{v4.33.1}) with zero \code{sorry} and zero non-standard axioms; every numerical, symbolic, and bibliographic claim in this paper is independently validated by the deterministic scripts archived in the companion repository.
+
+\section{Conclusion and Open Directions}
+\label{sec:conclusion}
+
+We have established a concise, self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) of \code{OMA.S_mo_182129.main}, demonstrating that the differential $1$-form $\omega(x, y) = \frac{x^3}{x^2 + y^2}\,dx$ on $\R^2$ pulls back to a real-analytic $1$-form along every real-analytic map from dimension $m \le 1$, yet fails to be even Fr\'echet differentiable at the origin. Beyond certifying a clean differential-form instance of arc-analyticity inside Mathlib~4, our analysis highlights two broader lessons:
+\begin{enumerate}
+  \item \textbf{Formalization hygiene for Mathlib's \texttt{WithTop}\;$\N_\infty$ API:} Because $\top : \texttt{WithTop}\;\N_\infty$ denotes $C^\omega$ rather than $C^\infty$, benchmark formalizers translating ``smooth'' from differential geometry must explicitly write $\infty$ (\texttt{ContDiffOn}\;$\R$\;$\infty$) rather than $\top$. Automated disproofs provide a rapid, kernel-trustworthy safeguard against precisely such subtle specification shifts.
+  \item \textbf{Higher-degree forms and the repaired $C^\infty$ problem:} The same valuation-cancellation architecture generalizes immediately to higher-degree real-analytic counterexamples on $\R^{k+1}$, such as $\omega_k(x_0, \dots, x_k) = \frac{x_0^{2m+1}}{x_0^2 + x_1^2}\,dx_0 \wedge dx_2 \wedge \dots \wedge dx_k$ (or higher-regularity $C^{m-1}$ arc-analytic functions $x^p / (x^2 + y^2)^q$). Meanwhile, formalizing Boman's theorem~\cite{boman1967differentiability} in Mathlib and settling the repaired $C^\infty$ version of Ulrich Bunke's MathOverflow Question~182129~\cite{mo182129} remains an appealing next milestone for formal differential geometry.
+\end{enumerate}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

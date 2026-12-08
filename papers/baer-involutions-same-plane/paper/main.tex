@@ -1,0 +1,633 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.82in,right=0.82in]{geometry}
+\linespread{0.95}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PGammaL}{\mathrm{P}\Gamma\mathrm{L}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Distinct Baer Involutions Fixing the Same Subplane:\\ A Formally Verified Construction via the Hall Plane\\ of Order~9}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/baer-involutions-same-plane}{\code{github.com/h1neolzr7f/baer-involutions-same-plane}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In any classical Desarguesian finite projective plane $\PG(2, q^2)$, every Baer subplane isomorphic to $\PG(2, q)$ is fixed pointwise by a \emph{unique} Baer involution, namely the collineation induced by the Frobenius automorphism $x \mapsto x^q$ generating $\Gal(\F_{q^2}/\F_q) \cong C_2$. MathOverflow Question~433260 (posed by \code{THC} in October~2022 and formalized in Lean~4 by \code{@Aryan-Poonacha} as \code{OMA.S_mo_433260.main}) asks whether an arbitrary finite projective plane of square order $q^2$ can admit two \emph{distinct} Baer involutions $\sigma \neq \alpha$ fixing the exact same Baer subplane of order $q$ pointwise. We answer this question affirmatively by presenting a completely self-contained, machine-checked proof (\code{OMA.solution}) inside the Lean~4 kernel at the strictly minimal non-Desarguesian square order $q^2 = 9$ ($q = 3$). Specifically, we construct the $91$-point Hall plane $\Pi(H_9)$ over the $9$-element Hall right quasifield (equivalently, the unique non-field finite right nearfield) $H_9 = \F_3 \times \F_3$, embed the $13$-point prime plane $\Pi(\F_3) \cong \PG(2, 3)$ as a Baer subplane via $a \mapsto (a, 0)$, and lift two distinct involutory quasifield automorphisms of $H_9$ fixing $\F_3 \times \{0\}$ pointwise---$\phi_0(a, b) = (a, -b)$ and $\phi_1(a, b) = (a + b, -b)$---to two distinct Baer involutions $\sigma \neq \alpha$ of $\Pi(H_9)$, separated at the slope point at infinity $(0, 1)$. Architecturally, our formalization introduces a minimalist $7$-axiom finite right-quasifield plane builder (\code{QuasiField}) that leverages Mathlib's finite double-counting theorem (\texttt{\small HasLines.hasPoints rfl}) to construct \code{Configuration.ProjectivePlane} without solving right-linear intersection equations explicitly. Beyond the formal proof, we classify the full pointwise stabilizer $\Aut(\Pi(H_9))_{(\Pi(\F_3))} \cong \Aut(H_9) \cong S_3$, showing that it contains precisely three pairwise non-commuting Baer involutions. The complete $664$-line ($25{,}834$-byte) Lean~\code{v4.33.1} + Mathlib artifact ($16$ theorems/lemmas, $19$ definitions/structures/abbreviations, $0$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked by a pure-Python verifier in $0.68\text{ s}$ across all $729$ right-distributivity/associativity triples of $H_9$, all $5{,}040$ candidate automorphisms, all $4{,}095$ point-pair and $4{,}095$ line-pair incidence axioms of $\Pi(H_9)$, an explicit non-Desarguesian certificate, $8{,}281$ collineation checks per involution, and the contrasting Galois uniqueness on $\PG(2, q^2)$ for $q \in \{2, 3, 4\}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Finite projective planes; Baer involutions; Baer subplanes; Hall plane of order~9; Right quasifield; Nearfield; Non-Desarguesian geometry; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 51E15 (Primary); 51A40, 12K05, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A central theorem of Reinhold Baer~\cite{baer1946projectivities} classifies the fixed-element configurations of involutory collineations (automorphisms of order~$2$) in a finite projective plane $\Gamma$ of order $N$: every involution $\sigma \in \Aut(\Gamma)$ is either a \emph{perspectivity} (fixing a line pointwise and a point linewise---an elation when $N$ is even, or a homology when $N$ is odd) or a \emph{Baer involution}, in which case $N = q^2$ is a perfect square and the fixed points and fixed lines of $\sigma$ form a \emph{Baer subplane} $\Gamma_\sigma \subset \Gamma$ of order $q$ (with $q^2 + q + 1$ points and lines, such that every line of $\Gamma$ meets $\Gamma_\sigma$ in either $q+1$ or $1$ point, and dually every point of $\Gamma$ lies on either $q+1$ or $1$ line of $\Gamma_\sigma$; see~\cite{dembowski1968finite,hughes1973projective}).
+
+In the classical Desarguesian finite projective plane $\PG(2, q^2)$ over the finite field $\F_{q^2}$, every ordered quadrangle determines a unique projective frame, so any collineation fixing a Baer subplane $\PG(2, q) \subset \PG(2, q^2)$ pointwise must lie in the Galois group $\Gal(\F_{q^2}/\F_q) \cong C_2$. Consequently, for each Baer subplane $\Gamma_0 \subset \PG(2, q^2)$, there is a \emph{unique} Baer involution $\sigma$ with $\Gamma_\sigma = \Gamma_0$, induced coordinatewise by the Frobenius involution $x \mapsto x^q$.
+
+In October~2022, user \code{THC} posed MathOverflow Question~433260~\cite{mo433260}, asking whether this rigidity breaks down in \emph{non-Desarguesian} finite projective planes: given an arbitrary finite projective plane $\Gamma$ of order $N = q^2$ admitting a Baer involution $\sigma$ with fixed subplane $\Gamma_\sigma$ of order $q$, can there exist a second Baer involution $\alpha \neq \sigma$ fixing the \emph{exact same} subplane $\Gamma_\alpha = \Gamma_\sigma$ elementwise? As of our primary-source audit on December~3, 2026, Question~433260 had received zero answers and zero comments on MathOverflow. The core existence question was formalized in Lean~4 by \code{@Aryan-Poonacha} as \code{OMA.S_mo_433260.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we provide an affirmative, completely elementary, and fully machine-checked proof of \code{OMA.S_mo_433260.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}, using the classical non-Desarguesian Hall plane of order~$9$~\cite{veblen1907nondesarguesian,hall1943projective,andre1954nichtdesarguessche,ostrom1964semitranslation,luneburg1980translation}.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+There exists an integer $q \ge 2$---explicitly $q = 3$---together with finite projective planes $\Gamma = \Pi(H_9)$ of order $q^2 = 9$ ($91$ points and $91$ lines) and $\Gamma_0 = \Pi(\F_3) \cong \PG(2, 3)$ of order $q = 3$ ($13$ points and $13$ lines), an incidence-preserving subplane embedding $\iota : \Gamma_0 \hookrightarrow \Gamma$, and two distinct involutory collineations $\sigma, \alpha \in \Aut(\Gamma)$ such that:
+\begin{enumerate}
+  \item $\sigma \neq \alpha$, explicitly separated at the slope point at infinity $\mathrm{inr}(\mathrm{inl}(0, 1)) \in \Pi(H_9)$;
+  \item $\sigma^2 = \alpha^2 = \id$;
+  \item $\{p \in \Gamma \mid \sigma(p) = p\} = \{p \in \Gamma \mid \alpha(p) = p\} = \iota(\Gamma_0)$.
+\end{enumerate}
+Hence the existential statement \code{OMA.S_mo_433260.main} holds.
+\end{theorem}
+
+\begin{remark}[Minimal Order Sharpness, Full Stabilizer $S_3$, and Scope]
+\label{rem:sharpness}
+Three structural facts sharpen the mathematical meaning of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \textbf{Strictly minimal order ($q = 3$, $N = 9$):} The only smaller integer $q \ge 2$ is $q = 2$, corresponding to order $N = 4$. By the classical uniqueness of projective planes of order $4$~\cite{dembowski1968finite,hughes1973projective}, every projective plane of order $4$ is isomorphic to the Desarguesian plane $\PG(2, 4)$, where every Baer subplane $\PG(2, 2)$ (Fano plane) has pointwise stabilizer $\Gal(\F_4/\F_2) \cong C_2$ and hence a \emph{unique} Baer involution. Thus $q = 3$ ($N = 9$, $91$ points) is the smallest possible order for a witness to \code{OMA.S_mo_433260.main}.
+  \item \textbf{Exact pointwise stabilizer $\Aut(\Pi(H_9))_{(\Pi(\F_3))} \cong S_3$:} As we prove in Proposition~\ref{prop:stabilizer} and cross-check computationally, the full pointwise stabilizer of $\Pi(\F_3)$ in $\Aut(\Pi(H_9))$ coincides with the image of $\Aut(H_9) \cong S_3$ under \code{liftAut}. It has order~$6$ and consists of the identity, \emph{three} distinct Baer involutions ($\sigma = \mathrm{liftAut}(\phi_0)$, $\alpha = \mathrm{liftAut}(\phi_1)$, and $\tau = \mathrm{liftAut}(\phi_2)$ with $\phi_2(a, b) = (a + 2b, -b)$), and two order-$3$ Baer collineations. Any two distinct Baer involutions in this stabilizer fail to commute: their product has order~$3$ and generates the full $S_3$.
+  \item \textbf{Follow-up scope:} As noted explicitly in the header of \code{S_mo_433260.lean}, MathOverflow Question~433260 also posed two subsequent questions---whether two distinct Baer involutions fixing the same subplane can \emph{commute}, and what can be said in general about the group $H$ generated by all Baer involutions fixing a given Baer subplane pointwise. Those subsequent questions are deliberately omitted from \code{OMA.S_mo_433260.main} and lie outside the scope of Theorem~\ref{thm:main} (indeed, our minimal $q = 3$ witness exhibits non-commuting involutions generating $S_3$).
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Quasifield Plane Builder}
+\label{sec:statement}
+
+\subsection{The Formal Target \texorpdfstring{\code{OMA.S_mo_433260.main}}{OMA.S\_mo\_433260.main}}
+
+In \code{OMAStatements/S_mo_433260.lean} ($45$ lines, $1{,}716$ bytes, formalized by \code{@Aryan-Poonacha}), a finite projective plane of order $r$ is encoded over the canonical index type $\mathrm{Fin}(\mathrm{size}(r))$ with $\mathrm{size}(r) = r^2 + r + 1$ via a Boolean incidence table \texttt{\small Inc n := Fin n -> Fin n -> Bool} (line index first, point index second):
+\begin{align*}
+  \mathrm{isPlane}(\mathrm{inc}) &\;:\!\!\iff\; \mathrm{Nonempty}\bigl(\mathrm{Configuration.ProjectivePlane}\;(\mathrm{Fin}\;n)\;(\mathrm{Fin}\;n)\bigr), \\
+  \mathrm{fixes}(\mathrm{inc}, \mathrm{points}, f) &\;:\!\!\iff\; \mathrm{Function.Involutive}(f) \\
+  &\qquad\land\; \bigl(\exists g \in \mathrm{Equiv.Perm}(\mathrm{Fin}\;n),\;\forall l\,p,\;\mathrm{inc}(g\,l)(f\,p) = \mathrm{inc}(l)(p)\bigr) \\
+  &\qquad\land\; \bigl(\forall p,\; f(p) = p \iff p \in \mathrm{Set.range}(\mathrm{points})\bigr),
+\end{align*}
+where the membership instance for Mathlib's \code{Configuration.ProjectivePlane} is defined by $p \in l \iff \mathrm{inc}\;l\;p = \mathrm{true}$. The target theorem \code{OMA.S_mo_433260.main} asserts:
+\begin{align*}
+  &\exists q : \N,\; 2 \le q \;\land\;
+  \exists (\mathrm{big} : \mathrm{Inc}(\mathrm{size}(q^2)))\;(\mathrm{small} : \mathrm{Inc}(\mathrm{size}(q))) \\
+  &\quad (\mathrm{points}\;\mathrm{lines} : \mathrm{Fin}(\mathrm{size}(q)) \to \mathrm{Fin}(\mathrm{size}(q^2)))\;
+         (\sigma\;\alpha : \mathrm{Equiv.Perm}(\mathrm{Fin}(\mathrm{size}(q^2)))), \\
+  &\quad \mathrm{isPlane}(\mathrm{big}) \;\land\; \mathrm{isPlane}(\mathrm{small}) \;\land\;
+         \mathrm{Injective}(\mathrm{points}) \;\land\; \mathrm{Injective}(\mathrm{lines}) \\
+  &\quad \land\; (\forall l\,p,\; \mathrm{small}\;l\;p = \mathrm{big}(\mathrm{lines}\;l)(\mathrm{points}\;p)) \\
+  &\quad \land\; \sigma \neq \alpha \;\land\; \mathrm{fixes}(\mathrm{big}, \mathrm{points}, \sigma) \;\land\; \mathrm{fixes}(\mathrm{big}, \mathrm{points}, \alpha).
+\end{align*}
+Our formal proof proves \code{OMA.solution} (typed via \texttt{\small type\_of\% @OMA.S\_mo\_433260.main}) by building a reusable plane constructor over any finite right quasifield, instantiating it on both $\F_3$ and $H_9$, transporting both planes to $\mathrm{Fin}\;13$ and $\mathrm{Fin}\;91$, and lifting two involutory automorphisms of $H_9$.
+
+\subsection{A 7-Axiom Finite Right-Quasifield Plane Builder}
+
+Standard textbooks~\cite{hall1943projective,hughes1973projective,luneburg1980translation} define a finite right quasifield $(Q, +, \circ)$ via additive group axioms, right distributivity, a multiplicative identity, unique solvability of $a \circ x = b$ ($a \neq 0$), and unique solvability of $x \circ m_1 - x \circ m_2 = c$ ($m_1 \neq m_2$)---the latter being required to intersect two non-parallel affine lines $y = x \circ m_1 + k_1$ and $y = x \circ m_2 + k_2$.
+
+A notable engineering simplification in \code{mo-433260.lean} is that the intersection equation $x \circ m_1 - x \circ m_2 = k_2 - k_1$ is \emph{never needed at all} for finite quasifields! Instead, \texttt{\small QuasiField Q} (lines~12--19) requires only \texttt{\small AddCommGroup Q}, \texttt{\small Fintype Q}, \texttt{\small DecidableEq Q}, and seven lightweight fields:
+\begin{definition}[\code{QuasiField}]
+\label{def:qf}
+A \emph{minimal finite right quasifield} structure on a finite additive abelian group $(Q, +)$ consists of a distinguished element $\mathrm{one} \in Q$ and binary operations $\mathrm{mul}, \mathrm{ldiv} : Q \to Q \to Q$ satisfying:
+\begin{enumerate}
+  \item $\mathrm{one} \neq 0$ (\code{one_ne_zero});
+  \item $(x + y) \cdot z = x \cdot z + y \cdot z$ for all $x, y, z \in Q$ (\code{right_distrib});
+  \item $a \cdot \mathrm{ldiv}(a, b) = b$ and $\mathrm{ldiv}(a, a \cdot b) = b$ for all $a \neq 0$ and $b \in Q$ (\code{mul_ldiv}, \code{ldiv_mul}).
+\end{enumerate}
+\end{definition}
+
+Neither associativity, commutativity, left distributivity, nor even a multiplicative identity law $1 \cdot x = x$ is assumed in Definition~\ref{def:qf}. Immediately from \code{right_distrib} and \code{ldiv_mul}, four short lemmas (\code{zero_mul}, \code{neg_mul}, \code{sub_mul}, \code{mul_left_cancel}, lines~25--40) establish $0 \cdot z = 0$, $(-x) \cdot z = -(x \cdot z)$, $(x - y) \cdot z = x \cdot z - y \cdot z$, and left cancellation ($a \neq 0 \land a \cdot b = a \cdot c \implies b = c$).
+
+Both points and lines of the projective plane $\Pi(Q)$ are represented by the same finite disjoint-sum type (line~46):
+\[
+  \mathrm{Pt}(Q) \;:\!=\; (Q \times Q) \oplus Q \oplus \mathrm{Unit},
+  \qquad |\mathrm{Pt}(Q)| = |Q|^2 + |Q| + 1,
+\]
+with geometric interpretation:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constructor in \texttt{\footnotesize Pt Q} & Point interpretation & Line interpretation \\
+\midrule
+\texttt{\footnotesize Sum.inl (x, y)} / \texttt{\footnotesize Sum.inl (m, k)} & Affine point $(x, y) \in Q^2$ & Non-vertical line $y = x \cdot m + k$ \\
+\texttt{\footnotesize Sum.inr (Sum.inl m)} / \texttt{\footnotesize Sum.inr (Sum.inl c)} & Slope point at infinity $(m)$ & Vertical line $x = c$ \\
+\texttt{\footnotesize Sum.inr (Sum.inr ())} & Vertical point at infinity $\infty$ & Line at infinity $\ell_\infty$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The Boolean incidence predicate \texttt{\small inc qf l p : Bool} (lines~48--57) encodes the standard Hall incidence rules:
+\[
+  \mathrm{inc}(\ell, p) = \mathrm{true} \iff
+  \begin{cases}
+    y = x \cdot m + k & \text{if } \ell = (m, k),\; p = (x, y), \\
+    m' = m & \text{if } \ell = (m, k),\; p = (m'), \\
+    x = c & \text{if } \ell = [x = c],\; p = (x, y), \\
+    p = \infty & \text{if } \ell = [x = c],\; p \in \ell_\infty, \\
+    p \in \ell_\infty & \text{if } \ell = \ell_\infty.
+  \end{cases}
+\]
+Given two distinct points $p_1 \neq p_2$, \code{mkLineFun} (lines~59--70) computes their joining line directly using \code{ldiv}: for two affine points $(x_1, y_1), (x_2, y_2)$ with $x_1 \neq x_2$, it sets $m = \mathrm{ldiv}(x_1 - x_2,\, y_1 - y_2)$ and $k = y_1 - x_1 \cdot m$, which satisfies both incidence equations by \code{mul_ldiv} and \code{sub_mul}. Exhaustive case analysis across all point/line constructor combinations proves the uniqueness axiom \code{eq_or_eq_aux} ($p_1, p_2 \in \ell_1 \cap \ell_2 \implies p_1 = p_2 \lor \ell_1 = \ell_2$, lines~72--260), assembling a Mathlib \texttt{\small Configuration.HasLines (Pt Q) (Pt Q)} instance \code{mkHasLines} (lines~262--323).
+
+\begin{theorem}[Double-Counting Plane Construction, \code{mkProjectivePlane}]
+\label{thm:mkplane}
+For every finite right quasifield \texttt{\small qf : QuasiField Q}, the incidence structure $(\mathrm{Pt}(Q), \mathrm{Pt}(Q), \mathrm{inc})$ is a projective plane (\texttt{\small Configuration.ProjectivePlane (Pt Q) (Pt Q)}).
+\end{theorem}
+
+\begin{proof}
+Because points and lines share the identical finite carrier type \texttt{\small Pt Q}, the cardinality hypothesis $|\mathrm{Pt}(Q)| = |\mathrm{Pt}(Q)|$ holds by reflexivity (\code{rfl}). Invoking Mathlib's finite double-counting theorem \texttt{\small HasLines.hasPoints rfl} (line~330) upgrades \texttt{\small mkHasLines qf} directly to a \code{HasPoints} instance---certifying that every two distinct lines meet in a point without explicitly solving the right-linear equation $x \cdot m_1 + k_1 = x \cdot m_2 + k_2$. Finally, the nondegeneracy axiom \code{exists_config} is witnessed explicitly by the three points $p_1 = (1) \in \ell_\infty$, $p_2 = (0, 0)$, $p_3 = (0, 1)$ and three lines $\ell_1 = \ell_\infty$, $\ell_2 = [x = 0]$, $\ell_3 = [y = 0]$ (lines~331--334), whose eight incidence/non-incidence requirements follow immediately from \code{zero_mul} and \code{qf.one_ne_zero}.
+\end{proof}
+
+Transporting a \code{ProjectivePlane} along any bijection $e : P \simeq \mathrm{Fin}\;n$ yields \code{planeOfEquiv} (lines~338--386) and \code{isPlane_of_equiv} (lines~388--391), bridging our structured coordinate carrier \texttt{\small Pt Q} to the flat \texttt{\small Fin n} incidence tables expected by \code{OMA.S_mo_433260.isPlane}.
+
+\section{The Hall Quasifield \texorpdfstring{$H_9$}{H9} and the Hall Plane \texorpdfstring{$\Pi(H_9)$}{Pi(H9)} of Order~9}
+\label{sec:hall}
+
+\subsection{Explicit Algebraic Structure of \texorpdfstring{$\F_3$}{F3} and \texorpdfstring{$H_9$}{H9}}
+
+Set $\F_3 = \Z/3\Z$ (\texttt{\small F3 := ZMod 3}, line~395) and $H_9 = \F_3 \times \F_3$ (\code{H9}, line~396) with coordinatewise addition. On $\F_3$, every nonzero element satisfies $a^2 = 1$, so setting $\mathrm{ldiv}(a, b) = a \cdot b$ defines \texttt{\small qfF3 : QuasiField F3} (lines~398--405).
+
+On $H_9 = \F_3 \times \F_3$, we define the Hall multiplication \code{h9Mul} (lines~407--409) for $x = (x_1, x_2)$ and $y = (y_1, y_2)$ by:
+\begin{equation}
+\label{eq:h9mul}
+  x \circ y \;=\;
+  \begin{cases}
+    (x_1 y_1,\; x_2 y_1) & \text{if } y_2 = 0, \\[4pt]
+    \bigl(x_1 y_1 - x_2 y_2 (y_1^2 + 1),\;\; x_1 y_2 - x_2 y_1\bigr) & \text{if } y_2 \neq 0.
+  \end{cases}
+\end{equation}
+Because $y_1^2 + 1 \in \{1, 2\} \subset \F_3^\times$ is never zero over $\F_3$ (equivalently, $t^2 + 1$ is irreducible over $\F_3$), the inversion map \code{h9Inv} (lines~411--412) and left division \code{h9Ldiv} (line~414) take the remarkably simple closed form
+\begin{equation}
+\label{eq:h9inv}
+  \mathrm{h9Inv}(a_1, a_2) \;=\;
+  \begin{cases}
+    (a_1, 0) & \text{if } a_2 = 0, \\
+    (-a_1, -a_2) & \text{if } a_2 \neq 0,
+  \end{cases}
+  \qquad
+  \mathrm{h9Ldiv}(a, b) \;=\; \mathrm{h9Inv}(a) \circ b.
+\end{equation}
+Indeed, whenever $a_2 \neq 0$, we have $a_2^2 = 1$ in $\F_3$, so equation~\eqref{eq:h9mul} yields
+\[
+  a \circ a \;=\; \bigl(a_1^2 - a_2^2(a_1^2 + 1),\; a_1 a_2 - a_2 a_1\bigr) \;=\; (-1, 0) \;=\; -\mathbf{1}
+\]
+for \emph{every} non-scalar element $a \in H_9 \setminus (\F_3 \times \{0\})$! Consequently $(-a) \circ a = \mathbf{1} = (1, 0)$ for all $a \notin \F_3 \times \{0\}$. Right distributivity in \code{qfH9} (lines~416--426) is proved uniformly by splitting on $z_2 = 0$ and invoking \code{ring}, while \code{one_ne_zero}, \code{mul_ldiv}, and \code{ldiv_mul} close by \code{decide} over the finite $9$-element carrier.
+
+\begin{proposition}[Algebraic Invariants of $H_9$; Independently Verified in Stage~1]
+\label{prop:h9-alg}
+The binary operation $\circ$ on $H_9 = \F_3 \times \F_3$ defined in~\eqref{eq:h9mul} makes $(H_9, +, \circ)$ the unique non-field finite right nearfield of order~$9$ (Dickson--Hall nearfield):
+\begin{enumerate}
+  \item \textbf{Right distributivity and associativity:} $(x + y) \circ z = x \circ z + y \circ z$ and $(x \circ y) \circ z = x \circ (y \circ z)$ hold across all $9^3 = 729$ triples in $H_9^3$, with two-sided identity $\mathbf{1} = (1, 0)$ and left-division cancellation across all $8 \times 9 = 72$ pairs with $a \neq (0, 0)$.
+  \item \textbf{Failure of left distributivity and commutativity:} Left distributivity fails on exactly $288$ of the $729$ triples---explicitly, for $x = (0, 1)$, $y = (0, 1)$, $z = (1, 0)$ we have
+  \[
+    x \circ (y + z) = (0, 1) \circ (1, 1) = (1, 2) \;\neq\; (2, 1) = (2, 0) + (0, 1) = x \circ y + x \circ z.
+  \]
+  Commutativity fails on exactly $24$ of the $81$ pairs in $H_9^2$.
+  \item \textbf{Quaternion multiplicative group:} $(H_9^\times, \circ) \cong Q_8$ (one element $(1, 0)$ of order~$1$, one element $(2, 0)$ of order~$2$, and six elements $(a, b)$ with $b \neq 0$, each of order~$4$ satisfying $x^2 = (2, 0)$).
+  \item \textbf{Full automorphism group $\Aut(H_9) \cong S_3$:} Exhaustive verification over all $7! = 5{,}040$ bijections fixing $(0, 0)$ and $(1, 0)$ confirms $|\Aut(H_9)| = 6$. Every automorphism in $\Aut(H_9)$ fixes the prime subfield $\F_3 \times \{0\}$ pointwise; $\Aut(H_9)$ consists of the identity, precisely $3$ involutions
+  \[
+    \phi_0(a, b) = (a, -b), \qquad \phi_1(a, b) = (a + b, -b), \qquad \phi_2(a, b) = (a + 2b, -b),
+  \]
+  and $2$ automorphisms of order~$3$, namely $\psi_{\pm}(a, b) = (a \pm b, b)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Explicit multiplication table of the Hall right nearfield $(H_9, \circ)$ over $\F_3 \times \F_3$, with compact notation $ab$ for $(a, b) \in \F_3^2$. Note the embedded subfield $\F_3 \times \{0\} = \{00, 10, 20\}$ (separated left columns), the constant diagonal $x \circ x = 20 = -\mathbf{1}$ on all six non-scalar elements ($b \neq 0$), and the $S_3$-symmetry permuting the three non-scalar pairs $\{01,02\}$, $\{11,22\}$, $\{21,12\}$ under $\Aut(H_9)$.}
+\label{tab:h9-mul}
+\vspace{4pt}
+\small
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}c|ccc|cccccc@{}}
+\toprule
+$x \circ y$ & $00$ & $10$ & $20$ & $01$ & $02$ & $11$ & $12$ & $21$ & $22$ \\
+\midrule
+$00$ & $00$ & $00$ & $00$ & $00$ & $00$ & $00$ & $00$ & $00$ & $00$ \\
+$10$ & $00$ & $10$ & $20$ & $01$ & $02$ & $11$ & $12$ & $21$ & $22$ \\
+$20$ & $00$ & $20$ & $10$ & $02$ & $01$ & $22$ & $21$ & $12$ & $11$ \\
+\midrule
+$01$ & $00$ & $01$ & $02$ & $20$ & $10$ & $12$ & $22$ & $11$ & $21$ \\
+$02$ & $00$ & $02$ & $01$ & $10$ & $20$ & $21$ & $11$ & $22$ & $12$ \\
+$11$ & $00$ & $11$ & $22$ & $21$ & $12$ & $20$ & $01$ & $02$ & $10$ \\
+$12$ & $00$ & $12$ & $21$ & $11$ & $22$ & $02$ & $20$ & $10$ & $01$ \\
+$21$ & $00$ & $21$ & $12$ & $22$ & $11$ & $01$ & $10$ & $20$ & $02$ \\
+$22$ & $00$ & $22$ & $11$ & $12$ & $21$ & $10$ & $02$ & $01$ & $20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Non-Desarguesianness of \texorpdfstring{$\Pi(H_9)$}{Pi(H9)} and Geometric Overview}
+
+Because $H_9$ is a right nearfield failing left distributivity (Proposition~\ref{prop:h9-alg}), the projective plane $\Pi(H_9)$ is the classical non-Desarguesian Hall translation plane of order~$9$~\cite{hall1943projective,andre1954nichtdesarguessche}. While \code{OMA.S_mo_433260.main} does not require certifying non-Desarguesianness inside Lean, our independent Stage~1 verifier explicitly certifies that Desargues's theorem fails in $\Pi(H_9)$ via the perspective center $O = ((0,0),(0,0))$ and the two non-degenerate triangles
+\begin{align*}
+  \triangle_1 &= \bigl(((0,1),(0,0)),\; ((0,1),(2,0)),\; ((0,2),(2,0))\bigr), \\
+  \triangle_2 &= \bigl(((0,2),(0,0)),\; ((0,2),(1,0)),\; ((1,0),(0,2))\bigr),
+\end{align*}
+whose corresponding side intersections are
+\[
+  P = \infty, \qquad Q = \bigl((2, 2), (2, 0)\bigr), \qquad R = \bigl((1, 2), (2, 1)\bigr).
+\]
+Since the unique line through $P = \infty$ and $Q = ((2,2),(2,0))$ is the vertical line $x = (2,2)$ while $R$ has $x$-coordinate $(1, 2) \neq (2, 2)$, the three intersection points $P, Q, R$ are manifestly non-collinear.
+
+Figure~\ref{fig:baer-geom} illustrates the Baer subplane geometry of $\Pi(\F_3) \subset \Pi(H_9)$ together with the $S_3$ action of the three Baer involutions on the six non-scalar slope points at infinity.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  subpt/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.5pt, minimum size=17pt, font=\scriptsize\bfseries},
+  extpt/.style={circle, draw=orange!80!black, fill=orange!15, inner sep=1.2pt, minimum size=17pt, font=\scriptsize\bfseries}
+]
+  % Left panel: Incidence partition of Pi(H_9) around Baer subplane Pi(F_3)
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries, align=center] at (3.25, 4.65) {(a) Baer Partition of $\Pi(H_9)$};
+    % Outer plane box
+    \draw[rounded corners=8pt, draw=teal!65!black, fill=teal!4, thick] (-0.25, -0.55) rectangle (6.75, 4.20);
+    \node[anchor=north east, text=teal!60!black, font=\scriptsize\bfseries] at (6.58, 4.08) {$\Pi(H_9)$: $91$ points, $91$ lines};
+
+    % Inner Baer subplane box
+    \draw[rounded corners=6pt, draw=blue!70!black, fill=blue!8, thick] (0.05, 1.80) rectangle (6.45, 3.62);
+    \node[anchor=north west, text=blue!70!black, font=\scriptsize\bfseries] at (0.20, 3.52) {Fixed Baer subplane $\Pi(\F_3) \cong \PG(2,3)$};
+    \node[align=left, font=\scriptsize, anchor=north west] at (0.20, 3.10) {
+      $\bullet$ $13$ fixed points ($9$ affine $+$ $3$ slopes $+$ $\infty$)\\[2pt]
+      $\bullet$ $13$ secant lines (each meets $\Pi(\F_3)$ in $4$ pts\\
+      \phantom{$\bullet$ }and $\Pi(H_9)\setminus\Pi(\F_3)$ in $6$ exterior pts)
+    };
+
+    % Exterior points region
+    \draw[rounded corners=5pt, draw=orange!75!black, fill=orange!8, dashed, thick] (0.05, -0.32) rectangle (6.45, 1.55);
+    \node[anchor=north west, text=orange!75!black, font=\scriptsize\bfseries] at (0.20, 1.46) {Exterior region $\Pi(H_9) \setminus \Pi(\F_3)$};
+    \node[align=left, font=\scriptsize, anchor=north west] at (0.20, 1.04) {
+      $\bullet$ $78$ exterior points ($39$ disjoint $2$-cycles)\\[2pt]
+      $\bullet$ $78$ exterior lines (each meets $\Pi(\F_3)$ in $1$ pt)\\[2pt]
+      $\bullet$ $\sigma \circ \alpha$ has $13$ fixed pts $+$ $26$ disjoint $3$-cycles
+    };
+  \end{scope}
+
+  % Right panel: Action of phi_0, phi_1 on the line at infinity l_infty
+  \begin{scope}[xshift=7.65cm]
+    \node[font=\small\bfseries, align=center] at (3.25, 4.65) {(b) Action on $\ell_\infty$ ($4$ fixed, $6$ non-scalar)};
+
+    % Line at infinity bar (fixed part)
+    \node[anchor=west, font=\scriptsize\bfseries, text=blue!70!black] at (0.1, 4.00) {Fixed $\F_3$-points on $\ell_\infty$ (under all $\sigma,\alpha,\tau$):};
+    \draw[thick, blue!70!black] (0.15, 3.30) -- (6.35, 3.30);
+    \node[subpt] (f0) at (1.0, 3.30) {$00$};
+    \node[subpt] (f1) at (2.5, 3.30) {$10$};
+    \node[subpt] (f2) at (4.0, 3.30) {$20$};
+    \node[subpt] (fi) at (5.5, 3.30) {$\infty$};
+
+    % Six non-scalar slope points arranged as 3 columns (b=1 top, b=2 bottom)
+    \node[anchor=west, font=\scriptsize\bfseries, text=orange!75!black] at (0.1, 2.52) {Non-scalar slope points $(a, b) \in \ell_\infty$ ($b \neq 0$):};
+    \node[extpt, draw=red!75!black, fill=red!10, line width=1pt] (p01) at (1.1, 1.85) {$01$};
+    \node[extpt] (p11) at (3.25, 1.85) {$11$};
+    \node[extpt] (p21) at (5.4, 1.85) {$21$};
+
+    \node[extpt] (p02) at (1.1, 0.15) {$02$};
+    \node[extpt] (p12) at (3.25, 0.15) {$12$};
+    \node[extpt] (p22) at (5.4, 0.15) {$22$};
+
+    % phi_0 arrows: vertical swaps (a,1) <-> (a,2)
+    \draw[<->, thick, blue!75!black] (p01) -- node[left, font=\scriptsize] {$\sigma$} (p02);
+    \draw[<->, thick, blue!75!black] (p11) -- node[left, pos=0.68, font=\scriptsize] {$\sigma$} (p12);
+    \draw[<->, thick, blue!75!black] (p21) -- node[right, font=\scriptsize] {$\sigma$} (p22);
+
+    % phi_1 arrows: (0,1)<->(1,2), (1,1)<->(2,2), (2,1)<->(0,2)
+    \draw[<->, thick, teal!75!black, dashed] (p01) -- node[pos=0.25, above right=-2pt, font=\scriptsize] {$\alpha$} (p12);
+    \draw[<->, thick, teal!75!black, dashed] (p11) -- node[pos=0.25, above right=-2pt, font=\scriptsize] {$\alpha$} (p22);
+    \draw[<->, thick, teal!75!black, dashed] (p21) to[out=-155, in=25] node[pos=0.72, below=1pt, font=\scriptsize] {$\alpha$} (p02);
+
+    % Legend box
+    \node[font=\scriptsize, anchor=north west, align=left] at (0.1, -0.25) {
+      \textcolor{blue!75!black}{\textbf{Solid}} $\sigma = \mathrm{liftAut}(\phi_0)$: $01 \leftrightarrow 02$ \quad
+      \textcolor{teal!75!black}{\textbf{Dashed}} $\alpha = \mathrm{liftAut}(\phi_1)$: $01 \leftrightarrow 12$
+    };
+  \end{scope}
+\end{tikzpicture}}
+\caption{Geometric structure of the Hall plane construction in \code{mo-433260.lean}. (a)~The $91$-point Hall plane $\Pi(H_9)$ splits relative to the $13$-point Baer subplane $\Pi(\F_3)$ into $13$ secant lines (size~$4$ in $\Pi(\F_3)$) and $78$ exterior lines (size~$1$ in $\Pi(\F_3)$). (b)~On the line at infinity $\ell_\infty$, all four subplane points $(00), (10), (20), \infty$ are fixed, while the six non-scalar slope points are swapped differently by $\sigma = \mathrm{liftAut}(\phi_0)$ and $\alpha = \mathrm{liftAut}(\phi_1)$, giving the separation witness $\sigma(01) = 02 \neq 12 = \alpha(01)$ (highlighted in red).}
+\label{fig:baer-geom}
+\end{figure}
+
+\section{Baer Subplane Embedding, Lifted Involutions, and Stabilizer Classification}
+\label{sec:baer}
+
+\subsection{Subplane Embedding \texorpdfstring{$\Pi(\F_3) \hookrightarrow \Pi(H_9)$}{Pi(F3) -> Pi(H9)}}
+
+The scalar inclusion $\mathrm{emb}(a) = (a, 0) : \F_3 \to H_9$ (line~430) is trivially injective (\code{emb_injective}) and lifts coordinatewise to \code{embPt} ($\mathrm{Pt}(\F_3) \to \mathrm{Pt}(H_9)$, lines~434--437):
+\[
+  \mathrm{embPt}(\mathrm{inl}(x, y)) = \mathrm{inl}((x, 0), (y, 0)), \quad
+  \mathrm{embPt}(\mathrm{inr}(\mathrm{inl}\;m)) = \mathrm{inr}(\mathrm{inl}(m, 0)), \quad
+  \mathrm{embPt}(\infty) = \infty.
+\]
+Injectivity of \code{embPt} (\code{embPt_injective}, lines~439--466) follows directly from \code{emb_injective}. Because the first branch of~\eqref{eq:h9mul} applies whenever $y_2 = 0$, we have $(x, 0) \circ (m, 0) + (k, 0) = (x m + k, 0)$, so \code{embPt} simultaneously embeds both points and lines while strictly preserving and reflecting incidence (\code{inc_embPt}, lines~468--492):
+\[
+  \forall \ell, p \in \mathrm{Pt}(\F_3),\qquad \mathrm{inc}_{\F_3}(\ell, p) = \mathrm{inc}_{H_9}(\mathrm{embPt}(\ell),\, \mathrm{embPt}(p)).
+\]
+
+\subsection{Lifting Involutory Automorphisms of \texorpdfstring{$H_9$}{H9} to Baer Involutions}
+
+Consider the two explicit maps $\phi_0, \phi_1 : H_9 \to H_9$ (lines~496--497):
+\[
+  \phi_0(a, b) = (a, -b), \qquad \phi_1(a, b) = (a + b, -b).
+\]
+Both maps are involutive, additive, multiplicative with respect to \code{h9Mul}, and fix precisely $\F_3 \times \{0\}$:
+\begin{lemma}[Involutory Automorphisms Fixing $\F_3$]
+\label{lem:phi01}
+For each $\varphi \in \{\phi_0, \phi_1\}$:
+\begin{enumerate}
+  \item $\varphi(\varphi(x)) = x$ for all $x \in H_9$;
+  \item $\varphi(x + y) = \varphi(x) + \varphi(y)$ and $\varphi(x \circ y) = \varphi(x) \circ \varphi(y)$ for all $x, y \in H_9$;
+  \item $\varphi(x) = x \iff x_2 = 0$ for all $x = (x_1, x_2) \in H_9$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In Lean~4 (lines~637--644), all eight assertions are verified directly by the kernel via \code{decide} over the finite $9$-element type $H_9$. Analytically, additivity and involutivity are immediate in characteristic~$3$, and for $x = (a, b)$ we have $\phi_0(a, b) = (a, b) \iff 2b = 0 \iff b = 0$, while $\phi_1(a, b) = (a, b) \iff (b = 0 \land 2b = 0) \iff b = 0$. To check multiplicativity of $\phi_1$ when $y_2 \neq 0$, write $x = (x_1, x_2)$, $y = (y_1, y_2)$; since $(y_1 + y_2)^2 + 1 \equiv y_1^2 + 2 y_1 y_2 + y_2^2 + 1 \equiv y_1^2 - y_1 y_2 - 1 \pmod 3$ (using $y_2^2 = 1$), direct expansion in $\F_3$ gives
+\begin{align*}
+  \phi_1(x) \circ \phi_1(y)
+  &= (x_1 + x_2, -x_2) \circ (y_1 + y_2, -y_2) \\
+  &= \bigl((x_1 + x_2)(y_1 + y_2) - x_2 y_2((y_1 + y_2)^2 + 1),\;\; -(x_1 + x_2)y_2 + x_2(y_1 + y_2)\bigr) \\
+  &= \bigl(x_1 y_1 - x_2 y_2(y_1^2 + 1) + x_1 y_2 - x_2 y_1,\;\; -(x_1 y_2 - x_2 y_1)\bigr) \\
+  &= \phi_1(x \circ y),
+\end{align*}
+and the case $y_2 = 0$ is immediate since $\phi_1(y_1, 0) = (y_1, 0)$ acts as scalar multiplication. The verification for $\phi_0$ is even simpler because $(-y_1)^2 + 1 = y_1^2 + 1$ and $(-x_2)(-y_2) = x_2 y_2$.
+\end{proof}
+
+Any involutive map $\varphi : H_9 \to H_9$ lifts functorially to an involutive permutation \code{liftAut} ($\in \mathrm{Equiv.Perm}(\mathrm{Pt}(H_9))$, lines~499--522) acting coordinatewise on $(x, y) \mapsto (\varphi(x), \varphi(y))$, $(m) \mapsto (\varphi(m))$, and $\infty \mapsto \infty$. Three clean lemmas establish the Baer involution properties:
+\begin{itemize}
+  \item \code{liftAut_involutive} (lines~521--522): $(\mathrm{liftAut}\,\varphi)^2 = \id$.
+  \item \code{liftAut_preserves_inc} (lines~524--556): whenever $\varphi$ is additive and multiplicative,
+  \[
+    \mathrm{inc}_{H_9}\bigl(\mathrm{liftAut}\,\varphi(\ell),\, \mathrm{liftAut}\,\varphi(p)\bigr) \;=\; \mathrm{inc}_{H_9}(\ell, p)
+    \qquad (\forall \ell, p \in \mathrm{Pt}(H_9)),
+  \]
+  so $\mathrm{liftAut}\,\varphi$ is a self-dual collineation (with line permutation $g = f$).
+  \item \code{liftAut_fixes_iff} (lines~558--595): whenever $\forall x,\;\varphi(x) = x \iff x_2 = 0$, the exact fixed-point set of $\mathrm{liftAut}\,\varphi$ equals $\mathrm{Set.range}(\mathrm{embPt})$.
+\end{itemize}
+
+\subsection{Assembly of \texorpdfstring{\code{OMA.solution}}{OMA.solution}}
+
+Computing the cardinalities \code{card_Pt_F3} ($|\mathrm{Pt}(\F_3)| = \mathrm{size}(3) = 13$, lines~597--598) and \code{card_Pt_H9} ($|\mathrm{Pt}(H_9)| = \mathrm{size}(3^2) = 91$, lines~600--601) yields canonical bijections $e_{13} : \mathrm{Pt}(\F_3) \simeq \mathrm{Fin}\;13$ and $e_{91} : \mathrm{Pt}(H_9) \simeq \mathrm{Fin}\;91$. Lemma \code{fixes_of_aut} (lines~603--629) conjugates $\mathrm{liftAut}\,\varphi$ by $e_{91}$ via \code{Equiv.permCongr} to prove \code{OMA.S_mo_433260.fixes}. Finally, \code{OMA.solution} (lines~633--664) instantiates
+\[
+  q = 3, \quad \sigma = e_{91} \circ \mathrm{liftAut}(\phi_0) \circ e_{91}^{-1}, \quad \alpha = e_{91} \circ \mathrm{liftAut}(\phi_1) \circ e_{91}^{-1},
+\]
+with identical point and line embeddings $x \mapsto e_{91}(\mathrm{embPt}(e_{13}^{-1}(x)))$. Evaluating $\sigma = \alpha$ at the single slope point $w = e_{91}(\mathrm{inr}(\mathrm{inl}(0, 1)))$ reduces by injectivity to $\phi_0(0, 1) = \phi_1(0, 1)$, contradicting $(0, 2) \neq (1, 2)$ (lines~660--664).
+
+\subsection{Exact Classification of the Pointwise Stabilizer and Desarguesian Contrast}
+
+To place Theorem~\ref{thm:main} in its exact group-theoretic setting, we classify the full pointwise stabilizer of $\Pi(\F_3)$ inside $\Aut(\Pi(H_9))$ and contrast it with $\PG(2, q^2)$.
+
+\begin{proposition}[Pointwise Stabilizer of $\Pi(\F_3)$ in $\Aut(\Pi(H_9))$]
+\label{prop:stabilizer}
+Let $G = \Aut(\Pi(H_9))_{(\Pi(\F_3))}$ be the group of all collineations of the Hall plane $\Pi(H_9)$ fixing every point of the Baer subplane $\Pi(\F_3)$ pointwise. Then:
+\[
+  G \;=\; \bigl\{\mathrm{liftAut}(\varphi) \;\big|\; \varphi \in \Aut(H_9)\bigr\} \;\cong\; \Aut(H_9) \;\cong\; S_3.
+\]
+In particular, $|G| = 6$, there are precisely $3$ Baer involutions in $G$ ($\sigma = \mathrm{liftAut}(\phi_0)$, $\alpha = \mathrm{liftAut}(\phi_1)$, $\tau = \mathrm{liftAut}(\phi_2)$), and no two distinct Baer involutions in $G$ commute.
+\end{proposition}
+
+\begin{proof}
+Let $\gamma \in G$ be any collineation fixing $\Pi(\F_3)$ pointwise. Since $\gamma$ fixes the six points $(0, 0)$, $(1, 0)$, $(0, 1)$, $(0)_\infty$, $(1)_\infty$, and $\infty$ in $\Pi(\F_3)$, it fixes the lines $\ell_\infty$, $y = 0$ (joining $(0,0)$ and $(0)_\infty$), $x = 0$ (joining $(0,0)$ and $\infty$), and $y = x$ (joining $(0,0)$ and $(1)_\infty$). Every affine point $(x, y) \in H_9^2$ is the unique intersection of the vertical line joining $(x, 0)$ to $\infty$ and the horizontal line joining $(0, y)$ to $(0)_\infty$; hence $\gamma$ acts on affine points as $(x, y) \mapsto (f(x), g(y))$ for bijections $f, g : H_9 \to H_9$ fixing $\F_3 \times \{0\}$ pointwise. Since $\gamma$ fixes the line $y = x$, we have $g(x) = f(x)$ for all $x \in H_9$. Next, the line $y = x + k$ joins $(0, k)$ to $(1)_\infty$ (which is fixed), so $\gamma$ maps $y = x + k$ to $y = x + f(k)$, giving $f(x + k) = f(x) + f(k)$ for all $x, k \in H_9$. Finally, the line $y = x \circ m$ joins $(0, 0)$ to $(m)_\infty$, so $\gamma$ maps $(m)_\infty \mapsto (h(m))_\infty$ with $f(x \circ m) = f(x) \circ h(m)$ for all $x, m \in H_9$. Setting $x = (1, 0)$ (which is fixed by $f$) yields $h(m) = f(m)$, whence $f(x \circ m) = f(x) \circ f(m)$. Thus $f \in \Aut(H_9)$ and $\gamma = \mathrm{liftAut}(f)$. Combining this with Proposition~\ref{prop:h9-alg}(4) gives $G \cong \Aut(H_9) \cong S_3$.
+\end{proof}
+
+\begin{corollary}[Galois Rigidity in Desarguesian Planes $\PG(2, q^2)$]
+\label{cor:desarguesian}
+The identical argument applied to a finite field $\F_{q^2}$ over $\F_q$ shows that the pointwise stabilizer of $\PG(2, q)$ in $\Aut(\PG(2, q^2)) = \PGammaL(3, q^2)$ is canonically isomorphic to $\Gal(\F_{q^2}/\F_q) \cong C_2$, generated by the Frobenius involution $x \mapsto x^q$. Thus $\PG(2, q^2)$ admits a \emph{unique} Baer involution fixing a given Baer subplane $\PG(2, q)$ pointwise.
+\end{corollary}
+
+Why does the Hall nearfield $H_9$ escape this Galois rigidity? In the field $\F_9 = \F_3[t]/(t^2 + 1)$, only the two roots $\pm t$ satisfy the minimal polynomial $u^2 = -1$, bounding $|\Gal(\F_9/\F_3)| = 2$. By contrast, in the non-commutative quaternion multiplicative group $(H_9^\times, \circ) \cong Q_8$, \emph{all six} elements $(a, b)$ with $b \neq 0$ satisfy $u^2 = -\mathbf{1}$, opening up six distinct $\F_3$-linear automorphisms sending $(0, 1)$ to any of the six non-scalar elements of $H_9$!
+
+\section{Lean~4 Formalization Architecture and Declaration Traceability}
+\label{sec:lean}
+
+The complete proof file \code{lean/mo-433260.lean} comprises $664$ lines ($25{,}834$ bytes) targeting Lean~\code{v4.33.1} and Mathlib (pinned in \code{lean/lean-toolchain} and \code{lean/lakefile.toml}). It imports solely the upstream module \code{OMAStatements.S_mo_433260}, and introduces $16$ theorems/lemmas, $19$ definitions/structures/abbreviations, and $0$ global typeclass instances (using local \code{letI} bindings for the incidence \code{Membership} instance to keep typeclass search clean and deterministic). Static hygiene verification confirms strictly zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, or \code{Lean.ofReduceBool}.
+
+Figure~\ref{fig:dag} displays the dependency architecture of \code{mo-433260.lean}, and Table~\ref{tab:traceability} provides a complete \code{leanblueprint}-style declaration traceability matrix mapping every key mathematical component to its exact Lean~4 identifier and line range.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.55cm,
+  >=Stealth,
+  mod/.style={rectangle, rounded corners=4pt, draw=blue!55!black, fill=blue!6, thick, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=4pt},
+  alg/.style={rectangle, rounded corners=4pt, draw=teal!60!black, fill=teal!7, thick, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=4pt},
+  aut/.style={rectangle, rounded corners=4pt, draw=orange!75!black, fill=orange!8, thick, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=4pt},
+  goal/.style={rectangle, rounded corners=5pt, draw=purple!70!black, fill=purple!10, very thick, minimum height=0.78cm, align=center, font=\scriptsize\bfseries, inner sep=5pt}
+]
+  % Layer 1: Quasifield plane builder
+  \node[mod] (qf) {\texttt{\scriptsize QuasiField Q}\\(7 axioms, L12)};
+  \node[mod, right=of qf] (inc) {\texttt{\scriptsize Pt Q}, \tcode{inc}, \tcode{mkLineFun}\\+\,\tcode{eq_or_eq_aux} (L46--260)};
+  \node[mod, right=of inc] (mkp) {\tcode{mkHasLines} $\to$ \tcode{mkProjectivePlane}\\(\texttt{\scriptsize HasLines.hasPoints rfl}, L262--335)};
+  \node[mod, right=of mkp] (eqv) {\tcode{planeOfEquiv}\\+\,\tcode{isPlane_of_equiv} (L338--391)};
+
+  % Layer 2: Concrete algebras F3 and H9
+  \node[alg, below=0.80cm of qf] (f3) {\texttt{\scriptsize F3 := ZMod 3}\\\tcode{qfF3} (L395--405)};
+  \node[alg, right=of f3] (h9) {\tcode{H9} ($\F_3 \times \F_3$), \tcode{h9Mul},\\\tcode{h9Inv}, \tcode{qfH9} (L396--426)};
+  \node[alg, right=of h9] (emb) {\tcode{emb}, \tcode{embPt},\\\tcode{embPt_injective}, \tcode{inc_embPt} (L430--492)};
+
+  % Layer 3: Automorphisms & Baer lifting
+  \node[aut, below=0.80cm of f3, xshift=0.9cm] (phi) {\tcode{phi0}, \tcode{phi1}\\(8 \tcode{decide} facts, L496--497, L637--644)};
+  \node[aut, right=0.65cm of phi] (lift) {\tcode{liftAut}, \tcode{liftAut_involutive},\\\tcode{liftAut_preserves_inc}, \tcode{liftAut_fixes_iff} (L499--595)};
+  \node[aut, right=0.65cm of lift] (fix) {\tcode{card_Pt_F3}, \tcode{card_Pt_H9},\\\tcode{fixes_of_aut} (L597--629)};
+
+  % Layer 4: Final theorem
+  \node[goal, below=0.75cm of lift] (sol) {\tcode{OMA.solution} (type \tcode{OMA.S_mo_433260.main}, L633--664)\\$q = 3$, $\Pi(\F_3) \hookrightarrow \Pi(H_9)$, $\sigma \neq \alpha$ at $\mathrm{inr}(\mathrm{inl}(0, 1))$};
+
+  % Arrows (clean orthogonal/direct routing with zero box crossings)
+  \draw[->, thick] (qf) -- (inc);
+  \draw[->, thick] (inc) -- (mkp);
+  \draw[->, thick] (mkp) -- (eqv);
+  \draw[->, thick] (qf) -- (f3);
+  \draw[->, thick] (qf.south east) -- (h9.north west);
+  \draw[->, thick] (f3) -- (h9);
+  \draw[->, thick] (h9) -- (emb);
+  \draw[->, thick] (h9.south) -- (phi.north);
+  \draw[->, thick] (phi) -- (lift);
+  \draw[->, thick] (emb.south) -- (lift.north);
+  \draw[->, thick] (lift) -- (fix);
+  \draw[->, thick] (fix.south) |- (sol.east);
+  \draw[->, thick] (eqv.east) -- ++(0.35, 0) |- ([yshift=4pt]sol.east);
+  \draw[->, thick] (emb.east) -- ++(0.30, 0) |- (fix.north east);
+\end{tikzpicture}}
+\caption{Modular dependency DAG of the $664$-line Lean~4 formalization \code{lean/mo-433260.lean}. Blue nodes build a generic projective plane over any finite right quasifield; teal nodes instantiate $\F_3$, the Hall nearfield $H_9$, and the Baer embedding $\Pi(\F_3) \hookrightarrow \Pi(H_9)$; orange nodes lift $\phi_0, \phi_1 \in \Aut(H_9)$ to Baer involutions; purple is the final theorem \code{OMA.solution}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Declaration traceability matrix mapping mathematical components in this paper to exact Lean~4 declarations in \code{lean/mo-433260.lean} (SHA-256 prefix \code{7e598577}) and \code{lean/OMAStatements/S_mo_433260.lean}.}
+\label{tab:traceability}
+\vspace{4pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lllp{5.8cm}@{}}
+\toprule
+Lean Declaration & Kind & Lines & Mathematical Role \\
+\midrule
+\tcode{OMA.S_mo_433260.isPlane} & \tcode{def} & S:26--28 & Mathlib \tcode{ProjectivePlane} on \texttt{\scriptsize Fin n} table \\
+\tcode{OMA.S_mo_433260.fixes} & \tcode{def} & S:30--33 & Involutive collineation fixing exact point range \\
+\tcode{OMA.S_mo_433260.main} & \tcode{theorem} & S:35--43 & Target existence statement (MathOverflow 433260) \\
+\midrule
+\tcode{QuasiField} & \tcode{structure} & 12--19 & Minimal $7$-axiom finite right quasifield \\
+\tcode{zero_mul}, \tcode{neg_mul}, \tcode{sub_mul} & \tcode{lemma} & 25--36 & Additive homogeneity in first factor \\
+\tcode{mul_left_cancel} & \tcode{lemma} & 38--40 & Left cancellation via \tcode{ldiv_mul} \\
+\tcode{Pt}, \tcode{inc}, \tcode{mkLineFun} & \tcode{abbrev/def} & 46--70 & Plane carrier $(Q^2 \oplus Q \oplus 1)$, incidence, join \\
+\tcode{eq_or_eq_aux} & \tcode{lemma} & 72--260 & Two points \& two lines: $p_1 = p_2 \lor \ell_1 = \ell_2$ \\
+\tcode{mkHasLines} & \tcode{def} & 262--323 & \texttt{\scriptsize Configuration.HasLines (Pt Q) (Pt Q)} \\
+\tcode{mkProjectivePlane} & \tcode{def} & 325--334 & Upgrades via \texttt{\scriptsize HasLines.hasPoints rfl} + \tcode{exists_config} \\
+\tcode{planeOfEquiv}, \tcode{isPlane_of_equiv} & \tcode{def/lemma} & 338--391 & Transports \tcode{ProjectivePlane} along $P \simeq \mathrm{Fin}\;n$ \\
+\midrule
+\tcode{F3}, \tcode{H9}, \tcode{qfF3} & \tcode{abbrev/def} & 395--405 & Prime field $\F_3 = \Z/3\Z$ and carrier $H_9 = \F_3^2$ \\
+\tcode{h9Mul}, \tcode{h9Inv}, \tcode{h9Ldiv}, \tcode{qfH9} & \tcode{def} & 407--426 & Hall multiplication~\eqref{eq:h9mul}, inversion~\eqref{eq:h9inv}, axioms \\
+\tcode{emb}, \tcode{emb_injective} & \tcode{def/lemma} & 430--432 & Scalar inclusion $a \mapsto (a, 0) : \F_3 \hookrightarrow H_9$ \\
+\tcode{embPt}, \tcode{embPt_injective} & \tcode{def/lemma} & 434--466 & Baer subplane injection $\Pi(\F_3) \hookrightarrow \Pi(H_9)$ \\
+\tcode{inc_embPt} & \tcode{lemma} & 468--492 & Strict incidence preservation/reflection \\
+\midrule
+\tcode{phi0}, \tcode{phi1} & \tcode{def} & 496--497 & Automorphisms $(a, -b)$ and $(a + b, -b)$ of $H_9$ \\
+\tcode{liftAut} & \tcode{def} & 499--519 & Functorial lift to \texttt{\scriptsize Equiv.Perm (Pt H9)} \\
+\tcode{liftAut_involutive} & \tcode{lemma} & 521--522 & Involutivity $(\mathrm{liftAut}\,\varphi)^2 = \id$ \\
+\tcode{liftAut_preserves_inc} & \tcode{lemma} & 524--556 & Self-dual collineation preservation of \tcode{inc} \\
+\tcode{liftAut_fixes_iff} & \tcode{lemma} & 558--595 & Exact fixed-point set equals $\mathrm{Set.range}(\mathrm{embPt})$ \\
+\tcode{card_Pt_F3}, \tcode{card_Pt_H9} & \tcode{lemma} & 597--601 & $|\mathrm{Pt}(\F_3)| = 13$ and $|\mathrm{Pt}(H_9)| = 91$ \\
+\tcode{fixes_of_aut} & \tcode{lemma} & 603--629 & Conjugates \tcode{liftAut} to \tcode{OMA.S_mo_433260.fixes} \\
+\tcode{OMA.solution} & \tcode{theorem} & 633--664 & Main proof ($q = 3$, $\sigma \neq \alpha$ at $(0, 1)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Verification, Prior-Art Audit, and Methodology}
+\label{sec:verification}
+
+\subsection{Stage~1: Independent Pure-Python Combinatorial Verification}
+
+To ensure zero circularity between the Lean~4 kernel proof and our computational checks, \code{scripts/01_verify_artifact.py} uses only the Python~3 standard library (sharing zero code with Lean~4) and executes in $0.68\text{ s}$ (results archived in \code{reports/verification_report.json}). Table~\ref{tab:stage1} summarizes the exact verified invariants, and Table~\ref{tab:desarg-contrast} reports the explicit Desarguesian contrast across $\PG(2, q^2)$ for $q \in \{2, 3, 4\}$.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Stage~1 static Lean~4 hygiene and independent pure-Python verification (\code{reports/verification_report.json}; total wall time $0.6849\text{ s}$, all assertions passed).}
+\label{tab:stage1}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lp{7.9cm}r@{}}
+\toprule
+Verification Dimension & Exact Metric / Property Checked & Result \\
+\midrule
+Lean~4 proof artifact & \tcode{lean/mo-433260.lean} ($16$ thms/lemmas, $19$ defs/structs, $0$ insts) & $664$ lines / $25{,}834$ B \\
+Lean~4 statement artifact & \tcode{lean/OMAStatements/S_mo_433260.lean} (verbatim upstream) & $45$ lines / $1{,}716$ B \\
+Forbidden token scan & \tcode{sorry}, \tcode{admit}, \tcode{axiom}, \tcode{native_decide}, \tcode{unsafe}, \tcode{extern} & $0$ hits \\
+Hall quasifield $H_9$ axioms & Right distrib.\ ($729$), assoc.\ ($729$), left div.\ ($72$), $(H_9^\times,\circ)\cong Q_8$ & $100\%$ PASS \\
+Non-field failures of $H_9$ & Left-distrib.\ failing triples / commutativity failing pairs & $288$ / $24$ \\
+Full $\Aut(H_9)$ enumeration & Exhaustive scan of $7! = 5{,}040$ permutations fixing $(0,0),(1,0)$ & $|\Aut(H_9)| = 6$ ($S_3$) \\
+Plane $\Pi(\F_3)$ axioms & $13$ pts/lines, degree $4$, $78$ pt pairs, $78$ line pairs, \tcode{mkLineFun} & $100\%$ PASS \\
+Hall plane $\Pi(H_9)$ axioms & $91$ pts/lines, degree $10$, $4{,}095$ pt pairs, $4{,}095$ line pairs, \tcode{mkLineFun} & $100\%$ PASS \\
+Non-Desarguesian certificate & Perspective triangles from $O=((0,0),(0,0))$, $P,Q,R$ non-collinear & Certified \\
+Baer embedding $\Pi(\F_3)\hookrightarrow\Pi(H_9)$ & $169$ incidence pairs; $13$ secant lines (size $4$), $78$ exterior lines (size $1$) & $100\%$ PASS \\
+Baer involutions $\sigma,\alpha,\tau$ & $8{,}281$ collineation checks each; cycle type $1^{13}2^{39}$; $\sigma\circ\alpha$ type $1^{13}3^{26}$ & $100\%$ PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Contrasting Baer subplane rigidity in Desarguesian planes $\PG(2, q^2)$ ($q \in \{2, 3, 4\}$) vs.\ the non-Desarguesian Hall plane $\Pi(H_9)$ ($q = 3$), verified independently in \code{scripts/01_verify_artifact.py}.}
+\label{tab:desarg-contrast}
+\vspace{4pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Plane $\Gamma$ & $q$ & $|\Gamma|$ & $|\Gamma_0|$ & Point Pairs Checked & Secant / Ext.\ Lines & $|\Aut(\Gamma)_{(\Gamma_0)}|$ & Baer Involutions \\
+\midrule
+$\PG(2, 4)$ (Desarg.) & $2$ & $21$ & $7$ & $210$ & $7$ / $14$ & $2$ ($C_2$) & $1$ (unique) \\
+$\PG(2, 9)$ (Desarg.) & $3$ & $91$ & $13$ & $4{,}095$ & $13$ / $78$ & $2$ ($C_2$) & $1$ (unique) \\
+$\PG(2, 16)$ (Desarg.) & $4$ & $273$ & $21$ & $37{,}128$ & $21$ / $252$ & $2$ ($C_2$) & $1$ (unique) \\
+\midrule
+$\Pi(H_9)$ (\textbf{Hall}) & $\mathbf{3}$ & $\mathbf{91}$ & $\mathbf{13}$ & $\mathbf{4{,}095}$ & $\mathbf{13}$ / $\mathbf{78}$ & $\mathbf{6}$ ($\mathbf{S_3}$) & $\mathbf{3}$ (\textbf{non-unique}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact cryptographic SHA-256 digests of the archived Lean~4 artifacts are:
+\begin{itemize}
+  \item \code{lean/mo-433260.lean} ($664$ lines, $25{,}834$ bytes):\\
+        \tcode{7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b}
+  \item \code{lean/OMAStatements/S_mo_433260.lean} ($45$ lines, $1{,}716$ bytes):\\
+        \tcode{2806e6280a7be79e80b2a00c5acc6a67a336bc0e9431603eb71022f9b3ae361b}
+\end{itemize}
+
+\subsection{Stage~2: Primary-Source Prior-Art Audit}
+
+Our automated primary-source audit (\code{scripts/02_prior_art_audit.py}, recorded in \code{reports/prior_art_report.json}) queried five primary registries on December~3, 2026:
+\begin{enumerate}
+  \item \textbf{Upstream \code{open-math-agents} Git tree} (commit \code{29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3}): \code{statements/mo-433260.lean} is present on \code{main}; \code{proofs/mo-433260.lean} is absent.
+  \item \textbf{Live \code{lefttosolve.com} pending queue} (as of \code{2026-12-03T05:09:19.345Z}): zero competing pending pull requests targeting \code{proofs/mo-433260.lean}.
+  \item \textbf{MathOverflow Question~433260} (queried via StackExchange API v2.3): posted October~26, 2022 by \code{THC} with zero answers and zero comments.
+  \item \textbf{Zenodo REST API, arXiv Atom API, and OpenAlex API}: while the Hall plane of order~$9$ and Baer subplanes have an extensive classical literature~\cite{veblen1907nondesarguesian,hall1943projective,baer1946projectivities,andre1954nichtdesarguessche,ostrom1964semitranslation,dembowski1968finite,hughes1973projective,luneburg1980translation}, no prior Zenodo preprint, arXiv manuscript, or Lean~4 formalization resolving \code{OMA.S_mo_433260.main} was found.
+\end{enumerate}
+
+\subsection{Attribution, AI-Assisted Methodology Disclosure, and Concluding Remarks}
+
+\paragraph{Attribution.}
+The mathematical question resolved in this paper was posed by \code{THC} on MathOverflow~433260~\cite{mo433260} and formalized by \code{@Aryan-Poonacha} as \code{OMA.S_mo_433260.main} in \code{lefttosolve2/open-math-agents}. The algebraic construction of the Hall plane of order~$9$ builds on the classical foundations of Veblen--Wedderburn~\cite{veblen1907nondesarguesian}, Hall~\cite{hall1943projective}, Baer~\cite{baer1946projectivities}, and Andr\'e~\cite{andre1954nichtdesarguessche}.
+
+\paragraph{Methodology and AI Tooling Disclosure.}
+In accordance with transparent research-integrity standards, we disclose that AI-assisted proof-engineering and formal-verification workflows were employed during the construction of \code{mo-433260.lean}, the independent Python verifier, and the preparation of this manuscript. Every mathematical claim in the main theorem is mechanically verified by the Lean~4 trusted kernel without trust in any AI model, and every auxiliary invariant is independently cross-checked by deterministic standard-library Python code.
+
+\paragraph{Open Directions.}
+Our construction settles the first (existence) question of MathOverflow~433260 at the minimal order $N = 9$, where the pointwise stabilizer of $\Pi(\F_3)$ in $\Aut(\Pi(H_9))$ is isomorphic to $S_3$ and contains three pairwise non-commuting Baer involutions. Two natural directions remain open for future formalization: (i)~formalizing the full classification of commuting Baer involutions fixing a common Baer subplane (the second question of MathOverflow~433260, where classical results constrain involutions of a finite projective plane fixing the same Baer subplane), and (ii)~generalizing the \code{QuasiField} construction in Lean~4 to higher-order Hall planes $\Pi(H_{q^2})$ and general derived translation planes~\cite{ostrom1964semitranslation,luneburg1980translation}.
+
+\paragraph{Data and Code Availability.}
+All Lean~4 source files, the exact upstream statement, the pure-Python verification suite, prior-art and review harness reports, and LaTeX sources are openly archived at \href{https://github.com/h1neolzr7f/baer-involutions-same-plane}{\code{https://github.com/h1neolzr7f/baer-involutions-same-plane}} under dual CC-BY-4.0 (paper/documentation) and MIT (code/Lean) licenses.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

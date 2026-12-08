@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{2.5pt}\setlength{\belowdisplayshortskip}{2.5pt}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{microtype}
+\linespread{0.95}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,angles,quotes}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tmin}{\theta_{\min}}
+\newcommand{\cross}{\operatorname{cross}}
+\newcommand{\dotp}{\operatorname{dot}}
+\newcommand{\Arg}{\operatorname{arg}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Extremal Minimum Angles in Planar Point Sets\\ and Regular Polygon Uniqueness:\\ A Formally Verified Lean~4 Proof}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/planar-point-sets-minimum-angle}{\code{github.com/h1neolzr7f/planar-point-sets-minimum-angle}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified Lean~4 proof of the extremal minimum-angle theorem for finite planar point sets (MathOverflow Question~297137, Q1): for every integer $n \ge 3$, the maximum possible smallest angle determined by three pairwise distinct points of an $n$-point set $S \subset \R^2$ is $\pi/n$, and $S$ attains $\pi/n$ if and only if $S$ is the vertex set of a regular $n$-gon. Identifying $\R^2$ with $\C$, we construct a counterclockwise gift-wrapping convex hull cycle of length $m \in \{3,\dots,n\}$ and establish a unified \emph{Vertex-Wedge Pigeonhole Bound} showing that every hull interior angle is at least $(n-2)\tmin(S)$. Summing over all $m$ hull vertices yields $m(n-2)\tmin(S) \le (m-2)\pi$, which simultaneously proves $\tmin(S) \le \pi/n$ and forces strict convex position ($m = n$) together with equiangularity at equality---eliminating separate interior-point triangulation casework. Equal wedge splitting at every vertex then forces consecutive edge lengths to coincide via the cross-product sine identity and exterior turning angles to equal $2\pi/n$, yielding an explicit closed-form reconstruction of the circumcenter, circumradius, and phase. The complete proof ($1{,}621$ lines, $89{,}381$ bytes, $48$ lemmas/theorems, $9$ definitions) is formally verified in Lean~4 (\code{v4.33.1}, Mathlib) with zero \code{sorry}, zero \code{admit}, zero \code{axiom}, and zero \code{native_decide}, and is independently audited in Python across $2{,}145$ regular-$n$-gon angle triples and $229$ perturbed and interior-point configurations for $n = 3,\dots,12$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Discrete geometry; Planar point sets; Minimum angle; Regular polygon; Convex hull; Pigeonhole principle; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 52C10 (Primary); 51M16, 52A10, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Understanding extremal angular configurations determined by finite point sets in the Euclidean plane is a classic theme of discrete and combinatorial geometry~\cite{erdos1935combinatorial,pach1995combinatorial,brass2005research}. Given a finite subset $S \subset \R^2$ of cardinality $n \ge 3$, every ordered triple of pairwise distinct points $(a,b,c) \in S^3$ determines an unoriented Euclidean angle $\angle(a,b,c) \in [0,\pi]$ at apex $b$. Define the \emph{smallest angle} of $S$ by
+\[
+  \tmin(S) = \inf\bigl\{\angle(a,b,c) : a,b,c \in S,\; a \neq b,\; b \neq c,\; a \neq c\bigr\}.
+\]
+(Since $S$ is finite and $|S| \ge 3$, this infimum is a minimum, and collinear triples yield $\angle(a,b,c) = 0$.) Questions about the distribution and extremal values of angles in planar configurations trace back to Erd\H{o}s and Szekeres~\cite{erdos1935combinatorial}, Conway, Croft, Erd\H{o}s, and Guy~\cite{conway1979distribution}, and Sendov's minimax angle study~\cite{sendov1995minimax}; see also Chapter~6 of Brass, Moser, and Pach~\cite{brass2005research}.
+
+In MathOverflow Question~297137~\cite{mo297137} (\emph{Sets of points avoiding small angles}), Joseph O'Rourke asked for the maximum possible smallest angle of an $n$-point configuration in $\R^d$ and for the characterization of extremal configurations. In the plane ($d = 2$, Question~Q1), the sharp bound is $\pi/n$ (for instance $60^\circ$ for $n=3$, $45^\circ$ for $n=4$, and $36^\circ$ for $n=5$), uniquely attained by regular $n$-gons. This planar theorem was formalized as a benchmark target in Lean~4 by \code{@max-otc} as \code{OMA.S_mo_297137.main} in \code{lefttosolve2/open-math-agents}, with our verified proof submitted as PR~\#185752.
+
+\begin{definition}[Regular $n$-gon, \code{OMA.S_mo_297137.IsRegularPolygon}]
+\label{def:regpoly}
+A finite set $S \subset \R^2$ is the vertex set of a \emph{regular $n$-gon} if there exist a center $c \in \R^2$, a radius $r > 0$, and an initial phase $\varphi \in \R$ such that
+\[
+  S = \left\{c + r \begin{pmatrix} \cos(\varphi + 2\pi k/n) \\ \sin(\varphi + 2\pi k/n) \end{pmatrix} : k \in \{0,1,\dots,n-1\}\right\}.
+\]
+\end{definition}
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+For every integer $n \ge 3$:
+\begin{enumerate}
+  \item The maximum of $\tmin(S)$ over all $n$-element subsets $S \subset \R^2$ is $\pi/n$; that is, $\pi/n$ is the greatest element of $\{\tmin(S) : S \subset \R^2,\; |S| = n\}$.
+  \item Every $n$-element subset $S \subset \R^2$ satisfying $\tmin(S) = \pi/n$ is the vertex set of a regular $n$-gon.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof Architecture and Formalization Contributions.}
+While informal proofs of Theorem~\ref{thm:main} in discrete geometry often split into separate case analyses for interior points (via triangulations) versus convex-position sets (via cyclic quadrilaterals or circumcircles), formalizing such synthetic geometry in a proof assistant like Lean~4~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} typically incurs heavy overhead from general convex-hull topology, Jordan curves, and cyclic-polygon APIs. Our formalization achieves a completely self-contained, elementary, and analytic proof through four tightly integrated components:
+\begin{enumerate}
+  \item \textbf{Complex-plane polar calculus (Section~\ref{sec:complex}):} Identifying $\R^2$ with $\C$ expresses Euclidean angles directly via principal complex arguments $\Arg((c-b)/(a-b))$ and signed cross products $\cross(u,v) = \operatorname{Im}(\bar{u}v)$, turning angular orientation and supplementarity into exact algebraic identities.
+  \item \textbf{Sum-to-product chord bound for regular $n$-gons (Section~\ref{sec:regular}):} Factoring chords of the unit-circle regular $n$-gon via $\cos\alpha - \cos\beta$ and $\sin\alpha - \sin\beta$ yields $|\cos\angle(p_a,p_b,p_c)| = |\cos(\pi d/n)| \le \cos(\pi/n)$ for $1 \le d \le n-1$, proving $\tmin(R_n) = \pi/n$ without case-splitting on vertex orderings.
+  \item \textbf{Unified Vertex-Wedge Pigeonhole Bound (Section~\ref{sec:hull}):} Constructing the counterclockwise convex hull cycle $v_0,\dots,v_{m-1}$ ($3 \le m \le n$) via lexicographic Jarvis march, we sort all $n-1$ rays from any hull vertex $v_k$ to obtain $(n-2)\tmin(S) \le \angle(v_{k-1}, v_k, v_{k+1})$. Summing over $k = 1,\dots,m$ yields $m(n-2)\tmin(S) \le (m-2)\pi$, which \emph{simultaneously} proves $\tmin(S) \le \pi/n$, rules out interior points ($m < n$) at equality, and forces every interior angle to equal $(n-2)\pi/n$.
+  \item \textbf{Algebraic rigidity without circumcircle theorems (Section~\ref{sec:rigidity}):} Equal wedge splitting at each hull vertex forces $\angle(v_{k+1}, v_k, v_{k+2}) = \angle(v_k, v_{k+2}, v_{k+1}) = \pi/n$; equating $\sin(\pi/n)$ via the cross-product sine formula yields $\|e_{k+1}\| = \|e_k\|$ and $e_{k+1} = e_k e^{2\pi i/n}$, from which the exact center $c$, radius $r$, and phase $\varphi$ of Definition~\ref{def:regpoly} are summed in closed form.
+\end{enumerate}
+
+\section{Complex-Plane Representation and Polar-Argument Calculus}
+\label{sec:complex}
+
+Let $P_2 = \texttt{\small EuclideanSpace }\R\texttt{\small\ (Fin 2)}$ denote the Euclidean plane. We introduce linear bijections $\mathrm{toC} : P_2 \to \C$, $p \mapsto p_0 + i p_1$, and $\mathrm{ofC} : \C \to P_2$, $z \mapsto (\operatorname{Re} z, \operatorname{Im} z)$ (\code{toC}, \code{ofC}), preserving inner products and norms (\code{inner_eq_dotC}, \code{norm_eq_norm_toC}). For $u, v \in \C$, define the real inner product and signed cross product:
+\[
+  \dotp(u, v) = \operatorname{Re}(u)\operatorname{Re}(v) + \operatorname{Im}(u)\operatorname{Im}(v), \qquad
+  \cross(u, v) = \operatorname{Re}(u)\operatorname{Im}(v) - \operatorname{Im}(u)\operatorname{Re}(v)
+\]
+(\code{dotC}, \code{crossC}). For $u \neq 0$, rationalizing the denominator immediately yields
+\begin{equation}
+\label{eq:div-re-im}
+  \operatorname{Re}\!\left(\frac{v}{u}\right) = \frac{\dotp(u,v)}{\|u\|^2}, \qquad
+  \operatorname{Im}\!\left(\frac{v}{u}\right) = \frac{\cross(u,v)}{\|u\|^2}
+\end{equation}
+(\code{div_re_eq_dotC}, \code{div_im_eq_crossC}), and hence for nonzero $u, v \in \C$:
+\begin{equation}
+\label{eq:cos-sin-arg}
+  \cos\!\left(\Arg\frac{v}{u}\right) = \frac{\dotp(u,v)}{\|u\|\|v\|}, \qquad
+  \sin\!\left(\Arg\frac{v}{u}\right) = \frac{\cross(u,v)}{\|u\|\|v\|}
+\end{equation}
+(\code{cos_arg_div}, \code{sin_arg_div}), where $\Arg : \C \to (-\pi,\pi]$ denotes the principal complex argument.
+
+\begin{lemma}[Euclidean Angle via Principal Argument]
+\label{lem:angle-arg}
+For pairwise distinct $a, b, c \in P_2$ with $a \neq b$ and $c \neq b$,
+\[
+  \angle(a, b, c) = \left|\Arg\!\left(\frac{\mathrm{toC}(c) - \mathrm{toC}(b)}{\mathrm{toC}(a) - \mathrm{toC}(b)}\right)\right|
+\]
+(\code{eangle_eq_abs_arg_div}). Moreover, whenever $\cross(\mathrm{toC}(a) - \mathrm{toC}(b),\, \mathrm{toC}(c) - \mathrm{toC}(b)) \ge 0$, the absolute value drops: $\angle(a, b, c) = \Arg((\mathrm{toC}(c) - \mathrm{toC}(b))/(\mathrm{toC}(a) - \mathrm{toC}(b)))$ (\code{eangle_eq_arg_div_of_cross_nonneg}).
+\end{lemma}
+
+\begin{proof}
+Set $u = \mathrm{toC}(a) - \mathrm{toC}(b)$ and $v = \mathrm{toC}(c) - \mathrm{toC}(b)$. By~\eqref{eq:cos-sin-arg} and norm preservation, $\cos(\angle(a,b,c)) = \cos(\theta)$ where $\theta = \Arg(v/u) \in (-\pi,\pi]$. Since $|\theta| \in [0,\pi]$ and $\cos(|\theta|) = \cos(\theta)$, applying $\arccos$ gives $\angle(a,b,c) = |\theta|$. When $\cross(u,v) \ge 0$,~\eqref{eq:div-re-im} gives $\operatorname{Im}(v/u) \ge 0$, so $\theta \ge 0$ and $|\theta| = \theta$.
+\end{proof}
+
+Two elementary polar-argument identities govern all subsequent orientation and turning-angle calculations:
+\begin{itemize}
+  \item \textbf{Positive-orientation criterion (\code{arg_pos_and_lt_pi_iff_cross_pos}):} For $u, v \in \C \setminus \{0\}$, $0 < \Arg(v/u) < \pi$ if and only if $\cross(u,v) > 0$.
+  \item \textbf{Argument additivity (\code{arg_div_eq_sub}):} For $x, y \in \C \setminus \{0\}$, if $-\pi < \Arg y - \Arg x \le \pi$, then $\Arg(y/x) = \Arg y - \Arg x$.
+\end{itemize}
+
+\begin{lemma}[Supplementary Turn Identity, \code{arg_add_pi_of_cross_pos}]
+\label{lem:turn-pi}
+If $a, b \in \C \setminus \{0\}$ satisfy $\cross(a, b) > 0$, then $\Arg(b/a) + \Arg((-a)/b) = \pi$.
+\end{lemma}
+
+\begin{proof}
+Because $\cross(b, -a) = \cross(a, b) > 0$, both $\theta_1 = \Arg(b/a)$ and $\theta_2 = \Arg((-a)/b)$ lie strictly in $(0,\pi)$, so $0 < \theta_1 + \theta_2 < 2\pi$. On the other hand, $(b/a)((-a)/b) = -1 = e^{i\pi}$, so taking polar decompositions gives $e^{i(\theta_1+\theta_2)} = e^{i\pi}$. Thus $\theta_1 + \theta_2 = \pi + 2\pi k$ for some $k \in \mathbb{Z}$, and the strict bounds force $k = 0$.
+\end{proof}
+
+Finally, we dispose of degenerate (collinear) point sets. Define $\mathrm{NoCollinear}(T)$ for $T \subset \C$ to mean $\cross(b - a, c - a) \neq 0$ for all pairwise distinct $a,b,c \in T$ (\code{NoCollinear}).
+
+\begin{lemma}[Collinearity Penalty, \code{smallestAngle_eq_zero_of_collinear}]
+\label{lem:collinear}
+If $S \subset P_2$ contains three pairwise distinct points $a,b,c$ with $\cross(\mathrm{toC}(b)-\mathrm{toC}(a),\, \mathrm{toC}(c)-\mathrm{toC}(a)) = 0$, then $\tmin(S) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Set $u = \mathrm{toC}(b) - \mathrm{toC}(a) \neq 0$ and $v = \mathrm{toC}(c) - \mathrm{toC}(a) \neq 0$. By~\eqref{eq:div-re-im}, $v/u$ is a nonzero real number. If $v/u > 0$, then $\Arg(v/u) = 0$ and Lemma~\ref{lem:angle-arg} yields $\angle(b,a,c) = 0$. If $v/u < 0$, then $(\mathrm{toC}(c)-\mathrm{toC}(b))/(\mathrm{toC}(a)-\mathrm{toC}(b)) = 1 - v/u > 0$, so $\angle(a,b,c) = 0$. In either case $\tmin(S) \le 0$ (\code{smallestAngle_le_of_triple}).
+\end{proof}
+
+Since $\pi/n > 0$ for all $n \ge 3$, Lemma~\ref{lem:collinear} immediately shows that every collinear set satisfies $\tmin(S) < \pi/n$, allowing Sections~\ref{sec:hull} and~\ref{sec:rigidity} to work strictly under $\mathrm{NoCollinear}(T)$.
+
+\section{Sharpness: The Regular $n$-gon Achieves $\pi/n$}
+\label{sec:regular}
+
+For $n \ge 3$ and $k \in \{0,\dots,n-1\}$, define the canonical regular $n$-gon vertices on the unit circle by
+\[
+  p_k = \left(\cos\frac{2\pi k}{n},\; \sin\frac{2\pi k}{n}\right) \in P_2
+\]
+(\code{regPt}), whose complex representation is $\mathrm{toC}(p_k) = e^{2\pi i k/n}$ (\code{regPt_toC}). Distinct indices $a \neq b \in \mathrm{Fin}\,n$ produce distinct points (\code{regPt_inj}), so $R_n = \{p_0,\dots,p_{n-1}\}$ has cardinality $n$.
+
+\begin{proposition}[Regular $n$-gon Sharpness, \code{exists_reg_smallestAngle}]
+\label{prop:reg-sharp}
+For every integer $n \ge 3$, the regular $n$-gon $R_n$ satisfies $|R_n| = n$ and $\tmin(R_n) = \pi/n$.
+\end{proposition}
+
+\begin{proof}
+For any angles $\alpha, \beta \in \R$, the sum-to-product identities yield the exact chord factorization (\code{regPt_sub_eq})
+\[
+  \begin{pmatrix}\cos\alpha \\ \sin\alpha\end{pmatrix} - \begin{pmatrix}\cos\beta \\ \sin\beta\end{pmatrix}
+  = 2\sin\!\left(\frac{\alpha - \beta}{2}\right)
+    \begin{pmatrix}-\sin\!\left(\frac{\alpha+\beta}{2}\right) \\ \cos\!\left(\frac{\alpha+\beta}{2}\right)\end{pmatrix}.
+\]
+Let $a,b,c \in \mathrm{Fin}\,n$ be pairwise distinct, and put $\alpha = 2\pi a/n$, $\beta = 2\pi b/n$, $\gamma = 2\pi c/n$. Writing $p_a - p_b = s_1 u_1$ and $p_c - p_b = s_2 u_2$ with unit vectors $u_1, u_2$ and nonzero scalars $s_1, s_2$, the cosine subtraction identity gives
+\[
+  \langle u_1, u_2 \rangle = \sin\!\left(\frac{\alpha+\beta}{2}\right)\sin\!\left(\frac{\gamma+\beta}{2}\right)
+  + \cos\!\left(\frac{\alpha+\beta}{2}\right)\cos\!\left(\frac{\gamma+\beta}{2}\right)
+  = \cos\!\left(\frac{\alpha - \gamma}{2}\right).
+\]
+Consequently,
+\[
+  \cos\angle(p_a, p_b, p_c) = \frac{\langle p_a - p_b,\, p_c - p_b\rangle}{\|p_a - p_b\|\,\|p_c - p_b\|}
+  = \operatorname{sgn}(s_1 s_2)\,\cos\!\left(\frac{\alpha - \gamma}{2}\right).
+\]
+Setting $d = |a - c| \in \{1,\dots,n-1\}$, we have $|(\alpha - \gamma)/2| = \pi d/n \in [\pi/n,\, \pi - \pi/n]$. Because $\cos$ is strictly decreasing on $[0,\pi]$ and $\cos(\pi - \pi/n) = -\cos(\pi/n)$, it follows that
+\[
+  \cos\angle(p_a, p_b, p_c) \le \left|\cos\!\left(\frac{\pi d}{n}\right)\right| \le \cos\!\left(\frac{\pi}{n}\right).
+\]
+Since $\arccos$ is antitone on $[-1,1]$ and $\pi/n \in [0,\pi]$, this gives $\angle(p_a, p_b, p_c) \ge \pi/n$ (\code{angle_regPt_ge}).
+
+For attainment, take $(a,b,c) = (1,0,2)$ (valid since $n \ge 3$). Both $s_1 = 2\sin(\pi/n) > 0$ and $s_2 = 2\sin(2\pi/n) > 0$, while $\langle u_1, u_2 \rangle = \cos(\pi/n)$, so $\cos\angle(p_1, p_0, p_2) = \cos(\pi/n)$ and thus $\angle(p_1, p_0, p_2) = \pi/n$ (\code{angle_regPt_eq_pi_div_n}). Taking the infimum over all triples concludes $\tmin(R_n) = \pi/n$.
+\end{proof}
+
+\begin{remark}[Multiplicity of Minimizing Angles]
+In $R_n$, equality $\angle(p_a, p_b, p_c) = \pi/n$ holds precisely when $p_a$ and $p_c$ are adjacent on the unit circle ($d \in \{1, n-1\}$ and $b$ lies on the major arc). Each of the $n$ boundary edges subtends $\pi/n$ at the remaining $n-2$ vertices, yielding exactly $n(n-2)$ unordered-arm minimizing angles (e.g., $3$ for $n=3$, $8$ for $n=4$, and $120$ for $n=12$; see Table~\ref{tab:geom-verify}).
+\end{remark}
+
+\section{Gift-Wrapping Convex Hull and the Vertex-Wedge Pigeonhole Bound}
+\label{sec:hull}
+
+Let $S \subset P_2$ have cardinality $n \ge 3$, and let $T = \mathrm{toC}(S) \subset \C$ satisfy $|T| = n$ and $\mathrm{NoCollinear}(T)$. Rather than importing general topological convex-hull libraries, we construct the counterclockwise boundary cycle of $\operatorname{conv}(T)$ directly by finite Jarvis march (gift wrapping).
+
+\begin{definition}[Directed Hull Edge and Right Half-Plane]
+\label{def:hull-edge}
+A pair $(u,w) \in T^2$ is a \emph{directed hull edge} (\code{IsHullEdge}) if $u \neq w$ and $\cross(w - u, p - u) \ge 0$ for every $p \in T$. A complex number $z \in \C$ lies in the \emph{strict right half-plane} (\code{InRightHalf}) if $\operatorname{Re} z > 0$, or $\operatorname{Re} z = 0$ and $\operatorname{Im} z > 0$.
+\end{definition}
+
+By \code{arg_bounds_of_inRightHalf}, every $z$ in the strict right half-plane satisfies $-\pi/2 < \Arg z \le \pi/2$; thus for any two such vectors $z_1, z_2$, argument subtraction $\Arg(z_2/z_1) = \Arg z_2 - \Arg z_1$ holds (\code{arg_sub_of_inRightHalf}), and \code{cross_pos_iff_arg_lt_of_inRightHalf} gives $\cross(z_1, z_2) > 0 \iff \Arg z_1 < \Arg z_2$.
+
+\begin{proposition}[Counterclockwise Convex Hull Cycle, \code{exists_hull_cycle}]
+\label{prop:hull-cycle}
+If $|T| \ge 3$ and $\mathrm{NoCollinear}(T)$, there exist an integer $m$ with $3 \le m \le |T|$ and a periodic sequence $v : \N \to \C$ such that:
+\begin{enumerate}
+  \item $(v_k, v_{k+1})$ is a directed hull edge for every $k \in \N$;
+  \item $v_{k+m} = v_k$ for all $k \in \N$, and $v_0, v_1, \dots, v_{m-1}$ are pairwise distinct;
+  \item $\angle(\mathrm{ofC}(v_k), \mathrm{ofC}(v_0), \mathrm{ofC}(v_{k+1})) = \Arg(v_{k+1} - v_0) - \Arg(v_k - v_0)$ for $1 \le k < m-1$, and $\angle(\mathrm{ofC}(v_1), \mathrm{ofC}(v_0), \mathrm{ofC}(v_{m-1})) = \Arg(v_{m-1} - v_0) - \Arg(v_1 - v_0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $v_0 \in T$ be the lexicographic minimum of $T$ (minimizing $\operatorname{Re} z$, tie-broken by $\operatorname{Im} z$); then $p - v_0$ lies in the strict right half-plane for every $p \in T \setminus \{v_0\}$ (\code{exists_lex_min}). Choosing $v_1 \in T \setminus \{v_0\}$ to minimize $\Arg(p - v_0)$ yields a first directed hull edge $(v_0, v_1)$, since $\mathrm{NoCollinear}(T)$ forbids equal arguments (\code{exists_first_hull_edge}).
+
+Inductively, given a directed hull edge $(u, w)$ with direction $d = w - u \neq 0$, every $p \in T \setminus \{u, w\}$ satisfies $\cross(d, p - w) = \cross(d, p - u) > 0$, hence $\Arg((p - w)/d) \in (0,\pi)$. Choosing $w' \in T \setminus \{u,w\}$ to minimize this turning angle yields a directed hull edge $(w, w')$ with $w' \neq u$ (\code{exists_next_hull_edge}). Moreover, the outgoing hull edge from any vertex is unique: two distinct outgoing edges $(u, w_1)$ and $(u, w_2)$ would give both $\cross(w_1 - u, w_2 - u) \ge 0$ and $\cross(w_2 - u, w_1 - u) \ge 0$, forcing collinearity (\code{hull_edge_unique_out}).
+
+Iterating this step produces $v : \N \to T$. Whenever $v_k \neq v_0$ and $v_{k+1} \neq v_0$, the hull-edge condition at $(v_k, v_{k+1})$ gives $\cross(v_k - v_0, v_{k+1} - v_0) = \cross(v_{k+1} - v_k, v_0 - v_k) > 0$, so $\Arg(v_k - v_0)$ increases strictly. By finiteness of $T$, the sequence must return to $v_0$; letting $m \ge 1$ be the least return index gives $m \ge 3$ (as $v_1 \neq v_0$ and $v_2 \neq v_0$), pairwise distinctness of $v_0,\dots,v_{m-1}$ (hence $m \le |T|$), and exact periodicity $v_{k+m} = v_k$ by uniqueness of the outgoing edge from $v_m = v_0$. Property~(3) follows directly from Lemma~\ref{lem:angle-arg} and right-half-plane argument subtraction.
+\end{proof}
+
+We now prove the central combinatorial inequality of the paper, which simultaneously controls boundary vertices and arbitrary interior points.
+
+\begin{lemma}[Vertex-Wedge Pigeonhole Bound, \code{vertex_wedge_bound}]
+\label{lem:wedge}
+Let $T = \mathrm{toC}(S)$ satisfy $\mathrm{NoCollinear}(T)$ and $|S| = n \ge 3$. If $(u, w)$ and $(w, w')$ are consecutive directed hull edges with $u \neq w'$, then $(n - 2)\,\tmin(S) \le \angle(\mathrm{ofC}(u), \mathrm{ofC}(w), \mathrm{ofC}(w'))$.
+\end{lemma}
+
+\begin{proof}
+Set $d = w' - w \neq 0$, and define $\beta : T \setminus \{w\} \to [0,\pi)$ by $\beta(p) = \Arg((p - w)/d)$. Clearly $\beta(w') = 0$. For every $p \in T \setminus \{w, w'\}$, the hull-edge property of $(w, w')$ and $\mathrm{NoCollinear}(T)$ give $\cross(d, p - w) > 0$, hence $0 < \beta(p) < \pi$. Similarly, for $p \in T \setminus \{w, u\}$, the hull-edge property of $(u,w)$ yields $\cross(p - w, u - w) = \cross(w - u, p - u) > 0$, which via argument subtraction gives $\beta(p) < \beta(u)$. By Lemma~\ref{lem:angle-arg}, $\beta(u) = \angle(\mathrm{ofC}(u), \mathrm{ofC}(w), \mathrm{ofC}(w'))$.
+
+Moreover, $\beta$ is injective on $T \setminus \{w\}$: if $\beta(p) = \beta(q)$ for $p \neq q$, then $\Arg((q - w)/(p - w)) = \beta(q) - \beta(p) = 0$, whence $\cross(p - w, q - w) = 0$, contradicting $\mathrm{NoCollinear}(T)$. Therefore $B = \beta(T \setminus \{w\})$ has cardinality $|T| - 1 = n - 1$. Enumerating $B$ in strictly increasing order as $0 = e_0 < e_1 < \dots < e_{n-2} = \beta(u)$ via \code{Finset.orderEmbOfFin}, each consecutive gap $e_{i+1} - e_i$ corresponds to two points $p_i, p_{i+1} \in T \setminus \{w\}$ with $\beta(p_i) < \beta(p_{i+1})$, so $\cross(p_i - w, p_{i+1} - w) > 0$ and Lemma~\ref{lem:angle-arg} yields
+\[
+  e_{i+1} - e_i = \Arg\!\left(\frac{p_{i+1} - w}{p_i - w}\right)
+  = \angle\bigl(\mathrm{ofC}(p_i),\, \mathrm{ofC}(w),\, \mathrm{ofC}(p_{i+1})\bigr)
+  \ge \tmin(S).
+\]
+Summing over $i = 0, \dots, n - 3$ telescopes to $(n - 2)\tmin(S) \le \sum_{i=0}^{n-3}(e_{i+1}-e_i) = e_{n-2} - e_0 = \beta(u) = \angle(\mathrm{ofC}(u), \mathrm{ofC}(w), \mathrm{ofC}(w'))$.
+\end{proof}
+
+\begin{lemma}[Hull Interior-Angle Sum, \code{sum_hull_interior_angles}]
+\label{lem:angle-sum}
+Under the hypotheses of Proposition~\ref{prop:hull-cycle}, the interior angles of the $m$-vertex convex hull cycle satisfy
+\[
+  \sum_{k=1}^{m} \angle\bigl(\mathrm{ofC}(v_{k-1}),\, \mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+1})\bigr) = (m - 2)\pi.
+\]
+\end{lemma}
+
+\begin{proof}
+Fan diagonals from $v_0$ to form the $m - 2$ triangles $\triangle v_0 v_k v_{k+1}$ for $k = 1, \dots, m - 2$. By Mathlib's Euclidean triangle angle-sum theorem (\code{EuclideanGeometry.angle_add_angle_add_angle_eq_pi}), each triangle's angles sum to $\pi$, giving total sum $(m - 2)\pi$. Grouping the $3(m-2)$ triangle angles by vertex:
+\begin{itemize}
+  \item At $v_0$, Proposition~\ref{prop:hull-cycle}(3) telescopes $\sum_{k=1}^{m-2} \angle(v_k, v_0, v_{k+1}) = \Arg(v_{m-1} - v_0) - \Arg(v_1 - v_0) = \angle(v_{m-1}, v_m, v_{m+1})$ (since $v_m = v_0$ and $v_{m+1} = v_1$).
+  \item At $v_1$ and $v_{m-1}$, the single boundary triangles contribute $\angle(v_0, v_1, v_2)$ and $\angle(v_{m-2}, v_{m-1}, v_m)$, respectively.
+  \item At every intermediate vertex $v_k$ ($2 \le k \le m - 2$), the two incident hull edges $(v_{k-1}, v_k)$ and $(v_k, v_{k+1})$ ensure $\cross(v_{k+1}-v_k, v_0-v_k) > 0$, $\cross(v_0-v_k, v_{k-1}-v_k) > 0$, and $\cross(v_{k+1}-v_k, v_{k-1}-v_k) > 0$, so Lemma~\ref{lem:angle-arg} yields $\angle(v_0, v_k, v_{k+1}) + \angle(v_0, v_k, v_{k-1}) = \angle(v_{k-1}, v_k, v_{k+1})$.
+\end{itemize}
+Summing across all $k \in \{1,\dots,m\}$ gives the claimed $(m-2)\pi$ identity.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\small}]
+  \coordinate (v0) at (0.0, 0.3);
+  \coordinate (v1) at (2.4, 0.0);
+  \coordinate (v2) at (3.6, 1.9);
+  \coordinate (v3) at (2.1, 3.3);
+  \coordinate (v4) at (-0.1, 2.3);
+  \coordinate (p5) at (1.55, 1.55);
+
+  \fill[blue!10] (v0) -- (v1) -- (v2) -- cycle;
+  \fill[teal!12] (v0) -- (v2) -- (p5) -- cycle;
+  \fill[orange!14] (v0) -- (p5) -- (v3) -- cycle;
+  \fill[purple!10] (v0) -- (v3) -- (v4) -- cycle;
+
+  \draw[thick, blue!65!black] (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- cycle;
+  \draw[dashed, gray!75!black] (v0) -- (v2);
+  \draw[dashed, red!70!black, thick] (v0) -- (p5);
+  \draw[dashed, gray!75!black] (v0) -- (v3);
+
+  \draw[blue!70!black, thick] ($(v0)!0.82cm!(v1)$) arc[start angle=-7.1, end angle=23.9, radius=0.82cm];
+  \draw[teal!70!black, thick] ($(v0)!1.02cm!(v2)$) arc[start angle=23.9, end angle=38.9, radius=1.02cm];
+  \draw[orange!80!black, thick] ($(v0)!1.22cm!(p5)$) arc[start angle=38.9, end angle=55.0, radius=1.22cm];
+  \draw[purple!70!black, thick] ($(v0)!1.42cm!(v3)$) arc[start angle=55.0, end angle=92.8, radius=1.42cm];
+
+  \foreach \pt/\lbl/\pos in {v0/$v_k$/below left, v1/$v_{k+1}$/below right, v2/$v_{k+2}$/right, v3/$v_{k+3}$/above, v4/$v_{k-1}$/left} {
+    \fill[blue!70!black] (\pt) circle (2.2pt);
+    \node[\pos] at (\pt) {\lbl};
+  }
+  \fill[red!75!black] (p5) circle (2.6pt);
+  \node[below right=-1pt, red!75!black] at (p5) {$p_{\mathrm{int}}$};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\footnotesize\textbf{(a) Vertex-Wedge Pigeonhole} ($n=6,\, m=5$)\\
+$n-2=4$ wedges $\ge \tmin$ inside $\angle v_{k-1}v_k v_{k+1}$\\
+$\implies \tmin \le \tfrac{m-2}{m(n-2)}\pi = \tfrac{3}{20}\pi < \tfrac{\pi}{6}$}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\small}]
+  \def\R{1.68}
+  \coordinate (O) at (0,0);
+  \draw[dashed, gray!65] (O) circle (\R);
+  \foreach \k in {0,...,5} {
+    \coordinate (q\k) at ({60*\k - 30}:\R);
+  }
+
+  \fill[teal!14] (q0) -- (q1) -- (q2) -- cycle;
+  \draw[thick, blue!65!black] (q0) -- (q1) -- (q2) -- (q3) -- (q4) -- (q5) -- cycle;
+  \draw[teal!70!black, thick] (q0) -- (q2);
+  \draw[gray!60, densely dotted] (q0) -- (q3);
+  \draw[gray!60, densely dotted] (q0) -- (q4);
+
+  \coordinate (ext1) at ($(q1) + 0.58*(q1) - 0.58*(q0)$);
+  \draw[->, >=Stealth, red!75!black, thick] (q0) -- node[right=1pt, font=\scriptsize] {$e_k$} (q1);
+  \draw[->, >=Stealth, red!75!black, thick] (q1) -- node[below left=1pt, pos=0.22, font=\scriptsize] {$e_{k+1}$} (q2);
+  \draw[densely dashed, red!50!black] (q1) -- (ext1);
+
+  \pic[draw=teal!75!black, thick, angle radius=0.46cm, angle eccentricity=1.45, "$\frac{\pi}{n}$" {font=\scriptsize, text=teal!75!black}] {angle = q1--q0--q2};
+  \pic[draw=teal!75!black, thick, angle radius=0.46cm, angle eccentricity=1.45, "$\frac{\pi}{n}$" {font=\scriptsize, text=teal!75!black}] {angle = q0--q2--q1};
+  \pic[draw=red!75!black, thick, angle radius=0.40cm, angle eccentricity=1.55, "$\frac{2\pi}{n}$" {font=\scriptsize, text=red!75!black}] {angle = ext1--q1--q2};
+
+  \fill[black] (O) circle (1.8pt);
+  \draw[gray!80!black, thin] (O) -- node[left=1pt, font=\scriptsize] {$r$} (q5);
+  \node[above left=1pt, font=\scriptsize] at (O) {$c$};
+
+  \foreach \k/\lbl/\pos in {0/$v_k$/below right, 1/$v_{k+1}$/right, 2/$v_{k+2}$/above, 3/$v_{k+3}$/above left, 4/$v_{k+4}$/left, 5/$v_{k-1}$/below} {
+    \fill[blue!70!black] (q\k) circle (2.2pt);
+    \node[\pos] at (q\k) {\lbl};
+  }
+\end{tikzpicture}
+
+\vspace{2pt}
+{\footnotesize\textbf{(b) Equality Rigidity} ($m = n = 6$)\\
+Base angles $=\pi/n \implies \|e_{k+1}\| = \|e_k\|$\\
+Turn $= 2\pi/n \implies e_{k+1} = e_k e^{2\pi i/n}$}
+\end{minipage}
+\caption{Geometric architecture of the formal proof. \textbf{(a)}~At any convex hull vertex $v_k$, sorting the $n-1$ rays to all remaining points (including any interior point $p_{\mathrm{int}}$) creates $n-2$ wedges each $\ge \tmin(S)$ (Lemma~\ref{lem:wedge}); any interior point ($m < n$) strictly depresses the bound below $\pi/n$. \textbf{(b)}~At equality $\tmin(S) = \pi/n$, $m=n$ and every wedge equals $\pi/n$, forcing $\triangle v_k v_{k+1} v_{k+2}$ to be isosceles ($\|e_{k+1}\|=\|e_k\|$) with constant exterior turn $2\pi/n$ (Theorem~\ref{thm:rigidity}).}
+\label{fig:geometry}
+\end{figure}
+
+Combining Lemmas~\ref{lem:wedge} and~\ref{lem:angle-sum} immediately yields both the global upper bound and convex-position rigidity in one stroke.
+
+\begin{theorem}[Global Upper Bound and Forced Convex Position]
+\label{thm:upper-convex}
+For every $n$-element set $S \subset P_2$ ($n \ge 3$), $\tmin(S) \le \pi/n$. Moreover, if $\tmin(S) = \pi/n$, then $T = \mathrm{toC}(S)$ satisfies $\mathrm{NoCollinear}(T)$, its convex hull cycle has length $m = n$ (all points lie on the convex hull), and every hull interior angle equals
+\[
+  \angle\bigl(\mathrm{ofC}(v_{k-1}),\, \mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+1})\bigr) = \frac{n - 2}{n}\,\pi \qquad (1 \le k \le n).
+\]
+\end{theorem}
+
+\begin{proof}
+If $T$ contains three collinear points, Lemma~\ref{lem:collinear} gives $\tmin(S) \le 0 < \pi/n$, so both claims hold vacuously. Assume $\mathrm{NoCollinear}(T)$ and let $(m, v)$ be the convex hull cycle of Proposition~\ref{prop:hull-cycle} ($3 \le m \le n$). Applying Lemma~\ref{lem:wedge} at every hull vertex $v_k$ ($1 \le k \le m$) and summing against Lemma~\ref{lem:angle-sum} yields
+\begin{equation}
+\label{eq:master-ineq}
+  m(n - 2)\,\tmin(S) \le \sum_{k=1}^{m} \angle\bigl(\mathrm{ofC}(v_{k-1}),\, \mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+1})\bigr) = (m - 2)\pi.
+\end{equation}
+Since $m \le n$, we have $n(m - 2) - m(n - 2) = 2(m - n) \le 0$, so $(m - 2)\pi \le m(n - 2)(\pi/n)$. Dividing~\eqref{eq:master-ineq} by $m(n - 2) > 0$ proves $\tmin(S) \le \pi/n$.
+
+Now suppose $\tmin(S) = \pi/n$. Substituting into~\eqref{eq:master-ineq} and multiplying by $n/\pi > 0$ gives $m(n - 2) \le (m - 2)n$, i.e., $n \le m$, forcing $m = n$. With $m = n$ and $\tmin(S) = \pi/n$, the sum of the $n$ lower bounds $(n - 2)(\pi/n)$ equals $(n - 2)\pi$, matching the sum of the $n$ interior angles in~\eqref{eq:master-ineq}. Since each term satisfies $(n-2)(\pi/n) \le \angle(v_{k-1}, v_k, v_{k+1})$, every vertex achieves exact equality $\angle(v_{k-1}, v_k, v_{k+1}) = (n-2)\pi/n$.
+\end{proof}
+
+\section{Rigidity at Equality: Reconstruction of the Regular $n$-gon}
+\label{sec:rigidity}
+
+It remains to show that an $n$-point convex polygon with $\tmin(S) = \pi/n$ and all interior angles equal to $(n-2)\pi/n$ must have equal side lengths and lie on a circle with uniform angular spacing.
+
+\begin{theorem}[Regular Polygon Uniqueness, \code{regular_polygon_of_hull_eq}]
+\label{thm:rigidity}
+Let $S \subset P_2$ satisfy $|S| = n \ge 3$ and $\tmin(S) = \pi/n$. Then $S$ is the vertex set of a regular $n$-gon in the sense of Definition~\ref{def:regpoly}.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:upper-convex}, $T = \mathrm{toC}(S)$ satisfies $\mathrm{NoCollinear}(T)$, and its hull cycle $v : \N \to \C$ has period $n$ with pairwise distinct vertices $v_0, \dots, v_{n-1}$ and interior angles $\angle(v_k, v_{k+1}, v_{k+2}) = (n - 2)\pi/n$ for all $k \in \N$. We proceed in three steps.
+
+\paragraph{Step 1: Equal Wedge Splitting.}
+Fix any $k \in \N$, set $d = v_{k+1} - v_k \neq 0$, and define $\beta(j) = \Arg((v_{k+j} - v_k)/d)$ for $j \in \{1,\dots,n-1\}$. Then $\beta(1) = 0$ and $\beta(n-1) = \angle(v_{k+1}, v_k, v_{k+n-1}) = (n-2)\pi/n$. Because $(v_{k+j}, v_{k+j+1})$ is a directed hull edge for each $j \in \{1,\dots,n-2\}$, we have $\cross(v_{k+j} - v_k, v_{k+j+1} - v_k) = \cross(v_{k+j+1} - v_{k+j}, v_k - v_{k+j}) > 0$, whence Lemma~\ref{lem:angle-arg} yields
+\[
+  \beta(j + 1) - \beta(j) = \angle\bigl(\mathrm{ofC}(v_{k+j}),\, \mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+j+1})\bigr) \ge \tmin(S) = \frac{\pi}{n}.
+\]
+These $n - 2$ gaps telescope to $\beta(n-1) - \beta(1) = (n-2)\pi/n$, forcing every gap to equal $\pi/n$. Taking $j = 1$ at vertex $v_k$ and $j = n - 2$ at vertex $v_{k+2}$ (using $n$-periodicity) gives the two base angles of $\triangle v_k v_{k+1} v_{k+2}$:
+\begin{equation}
+\label{eq:base-angles}
+  \angle\bigl(\mathrm{ofC}(v_{k+1}),\, \mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+2})\bigr) = \frac{\pi}{n}, \qquad
+  \angle\bigl(\mathrm{ofC}(v_k),\, \mathrm{ofC}(v_{k+2}),\, \mathrm{ofC}(v_{k+1})\bigr) = \frac{\pi}{n}.
+\end{equation}
+
+\paragraph{Step 2: Equal Edge Lengths.}
+Define the directed edge vectors $e_k = v_{k+1} - v_k \neq 0$. Note that $v_{k+2} - v_k = e_k + e_{k+1} \neq 0$ and $\cross(e_k, e_{k+1}) = \cross(v_{k+1} - v_k, v_{k+2} - v_k) > 0$. By bilinear skew-symmetry of $\cross$,
+\[
+  \cross(e_k, e_k + e_{k+1}) = \cross(e_k, e_{k+1}) = \cross\bigl(-(e_k + e_{k+1}),\, -e_{k+1}\bigr).
+\]
+Applying Lemma~\ref{lem:angle-arg} and~\eqref{eq:cos-sin-arg} to the two equal angles in~\eqref{eq:base-angles} therefore yields
+\[
+  \frac{\cross(e_k, e_{k+1})}{\|e_k\|\,\|e_k + e_{k+1}\|} = \sin\!\left(\frac{\pi}{n}\right)
+  = \frac{\cross(e_k, e_{k+1})}{\|e_k + e_{k+1}\|\,\|e_{k+1}\|}.
+\]
+Cancelling the strictly positive factors $\cross(e_k, e_{k+1})$ and $\|e_k + e_{k+1}\|$ gives $\|e_{k+1}\| = \|e_k\|$ for every $k \in \N$.
+
+\paragraph{Step 3: Constant Turning Angle and Circumcircle Reconstruction.}
+At vertex $v_{k+1}$, the hull interior angle is $\angle(v_k, v_{k+1}, v_{k+2}) = \Arg((-e_k)/e_{k+1}) = (n-2)\pi/n$. Since $\cross(e_k, e_{k+1}) > 0$, Lemma~\ref{lem:turn-pi} gives the exterior turning angle $\Arg(e_{k+1}/e_k) = \pi - (n-2)\pi/n = 2\pi/n$. Combined with $\|e_{k+1}/e_k\| = 1$, polar decomposition yields $e_{k+1} = e_k e^{2\pi i/n}$, and induction gives $e_k = e_0\, e^{2\pi i k/n}$ for all $k \in \N$.
+Since $0 < \pi/n < \pi$, we have $\sin(\pi/n) > 0$, so we may define explicitly
+\[
+  r = \frac{\|e_0\|}{2\sin(\pi/n)} > 0, \qquad
+  \varphi = \Arg(e_0) - \frac{\pi}{2} - \frac{\pi}{n}, \qquad
+  c_{\C} = v_0 - r e^{i\varphi}.
+\]
+Using the identity $e^{2\pi i/n} - 1 = 2\sin(\pi/n)\,e^{i(\pi/2 + \pi/n)}$, we verify for every $k \in \N$ that
+\[
+  r e^{i(\varphi + 2\pi(k+1)/n)} - r e^{i(\varphi + 2\pi k/n)}
+  = r \cdot 2\sin\!\left(\frac{\pi}{n}\right) e^{i(\Arg(e_0) + 2\pi k/n)}
+  = e_0 e^{2\pi i k/n} = e_k.
+\]
+Hence induction on $k$ yields $v_k = c_{\C} + r e^{i(\varphi + 2\pi k/n)}$ for all $k \in \N$. Setting $c = \mathrm{ofC}(c_{\C}) \in P_2$, the map $g(k) = c + r(\cos(\varphi + 2\pi k/n), \sin(\varphi + 2\pi k/n)) = \mathrm{ofC}(v_k)$ injects $\mathrm{Fin}\,n$ into $S$ (since $v_0,\dots,v_{n-1}$ are pairwise distinct and belong to $T$). Because $|S| = n$, the image of $g$ equals $S$, proving \code{OMA.S_mo_297137.IsRegularPolygon} for $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:reg-sharp} (\code{exists_reg_smallestAngle}) with Theorems~\ref{thm:upper-convex} and~\ref{thm:rigidity} (\code{upper_and_equality}), as assembled in \code{OMA.solution}.
+\end{proof}
+
+\section{Formal Verification, Independent Geometric Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/mo-297137.lean}, $1{,}621$ lines, $89{,}381$ bytes) with SHA-256 digest
+\[
+  \texttt{\small 7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a},
+\]
+importing the verbatim statement \code{OMAStatements.S_mo_297137} (SHA-256 prefix \code{3bc4acd16c6d}). It comprises $48$ lemmas and theorems and $9$ definitions/abbreviations, and proves \code{OMA.solution} against the target type \code{OMA.S_mo_297137.main} under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} (commit \code{0df444a3}):
+\begin{itemize}
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{partial}, or \code{implemented_by}.
+  \item \textbf{Pure analytic kernel proof:} Zero occurrences of \code{decide}; every trigonometric, complex-analytic, and combinatorial step is checked symbolically inside the Lean~4 kernel using only the standard foundational axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\end{itemize}
+Table~\ref{tab:traceability} provides declaration-level traceability from every result in this paper to its exact verified declaration and line number in \code{lean/mo-297137.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Declaration-level traceability from manuscript results to \code{lean/mo-297137.lean}.}
+\label{tab:traceability}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\code{MO297137.*}) & Line & Role \\
+\midrule
+Plane $\R^2 \cong \C$ & \code{toC}, \code{ofC}, \code{crossC} & 10--14 & Representation \\
+Lem.~\ref{lem:angle-arg} (Angle) & \code{eangle_eq_abs_arg_div} & 97 & Complex angle \\
+Lem.~\ref{lem:angle-arg} (Oriented) & \code{eangle_eq_arg_div_of_cross_nonneg} & 103 & Positive cross \\
+Lem.~\ref{lem:turn-pi} (Turn sum) & \code{arg_add_pi_of_cross_pos} & 154 & Supplementarity \\
+Chord factorization & \code{regPt}, \code{regPt_sub_eq} & 208, 256 & Regular $n$-gon \\
+Prop.~\ref{prop:reg-sharp} (Lower) & \code{angle_regPt_ge} & 264 & $\angle \ge \pi/n$ \\
+Prop.~\ref{prop:reg-sharp} (Exact) & \code{angle_regPt_eq_pi_div_n} & 378 & $\angle(p_1,p_0,p_2)=\pi/n$ \\
+Prop.~\ref{prop:reg-sharp} (Exists) & \code{exists_reg_smallestAngle} & 432 & $\tmin(R_n) = \pi/n$ \\
+Lem.~\ref{lem:collinear} (Collinear) & \code{smallestAngle_eq_zero_of_collinear} & 472 & $\tmin \le 0$ \\
+Def.~\ref{def:hull-edge} (Hull init) & \code{IsHullEdge}, \code{exists_lex_min} & 556, 564 & Lex minimum \\
+First hull edge & \code{exists_first_hull_edge} & 582 & Jarvis init \\
+Next hull edge & \code{exists_next_hull_edge} & 613 & Jarvis step \\
+Lem.~\ref{lem:wedge} (Wedge) & \code{vertex_wedge_bound} & 691 & $(n-2)\tmin \le \angle$ \\
+Prop.~\ref{prop:hull-cycle} (Cycle) & \code{exists_hull_cycle} & 844 & Period $m \in [3,n]$ \\
+Lem.~\ref{lem:angle-sum} (Sum) & \code{sum_hull_interior_angles} & 990 & $\sum \angle = (m-2)\pi$ \\
+Thm.~\ref{thm:rigidity} (Unique) & \code{regular_polygon_of_hull_eq} & 1156 & Regular $n$-gon \\
+Thms.~\ref{thm:upper-convex}, \ref{thm:main} & \code{upper_and_equality}, \code{OMA.solution} & 1511, 1613 & Final theorem \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Geometric Verification ($n = 3,\dots,12$).}
+To provide an independent sanity check sharing zero code with Lean, we implemented a stdlib-only Python verifier (\code{scripts/01_verify_independent.py}) that audits both static Lean hygiene and geometric behavior for $n = 3, \dots, 12$ in $0.0623\text{ s}$. Across all $2{,}145$ unordered-arm angle triples of the regular $n$-gons $R_3,\dots,R_{12}$ and $229$ perturbed or interior-point configurations (radial shift $\varepsilon = 10^{-3}$, tangential shift $\varepsilon = 10^{-3}$, centered regular $(n-1)$-gon plus origin for $n \ge 4$, and $20$ deterministic seeded perturbations of scale $10^{-2}$ per $n$), every check succeeds (Table~\ref{tab:geom-verify}):
+\begin{enumerate}
+  \item Every regular $n$-gon attains $\tmin(R_n) = \pi/n$ to within $10^{-15}\text{ rad}$ with exact minimizing multiplicity $n(n-2)$.
+  \item Every radial, tangential, interior-point, and random perturbation strictly decreases $\tmin(S)$ below $\pi/n$. Notably, shifting a single vertex tangentially along the unit circle by $\varepsilon = 10^{-3}\text{ rad}$ reduces $\tmin$ by \emph{exactly} $\varepsilon/2 = 0.0005\text{ rad}$ for every $n$, reflecting the inscribed-angle theorem on the shortened adjacent arc.
+  \item For centered $(n-1)$-gon configurations ($m = n - 1$ hull vertices), odd $n \ge 5$ produces antipodal collinear triples through the origin ($\tmin = 0$), while even $n \ge 4$ yields $\tmin = \pi/(2(n-1))$ (saturating the wedge upper bound $\frac{m-2}{m(n-2)}\pi$ at $n = 4$). Every tested configuration satisfies the Vertex-Wedge Pigeonhole Bound of Lemma~\ref{lem:wedge} and the hull angle-sum identity of Lemma~\ref{lem:angle-sum}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Independent Python geometric verification across $n = 3,\dots,12$ (\code{reports/verification_report.json}, $2{,}145$ regular-$n$-gon triples and $229$ perturbed/interior configurations). Radial and tangential shifts displace vertex $p_0$ by $\varepsilon = 10^{-3}$; $\rho_{\max}$ is the maximum $\tmin/(\pi/n)$ over $20$ seeded random perturbations of scale $10^{-2}$.}
+\label{tab:geom-verify}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & $\pi/n$ (deg) & Triples & Mult. & $|\tmin-\frac{\pi}{n}|$ & $\Delta_{\mathrm{rad}}$ & $\Delta_{\mathrm{tan}}$ & $\tmin^{\mathrm{int}}$ (rad) & $\rho_{\max}$ \\
+\midrule
+ 3 & $60.00^\circ$ &   3 &   3 & $0.0\times 10^{0}$   & $0.000577$ & $0.000500$ & ---      & $0.9983$ \\
+ 4 & $45.00^\circ$ &  12 &   8 & $2.2\times 10^{-16}$ & $0.000500$ & $0.000500$ & $0.5236$ & $0.9983$ \\
+ 5 & $36.00^\circ$ &  30 &  15 & $2.2\times 10^{-16}$ & $0.000525$ & $0.000500$ & $0.0000$ & $0.9917$ \\
+ 6 & $30.00^\circ$ &  60 &  24 & $3.3\times 10^{-16}$ & $0.000577$ & $0.000500$ & $0.3142$ & $0.9857$ \\
+ 7 & $25.71^\circ$ & 105 &  35 & $5.6\times 10^{-16}$ & $0.000639$ & $0.000500$ & $0.0000$ & $0.9827$ \\
+ 8 & $22.50^\circ$ & 168 &  48 & $5.0\times 10^{-16}$ & $0.000707$ & $0.000500$ & $0.2244$ & $0.9808$ \\
+ 9 & $20.00^\circ$ & 252 &  63 & $4.4\times 10^{-16}$ & $0.000777$ & $0.000500$ & $0.0000$ & $0.9696$ \\
+10 & $18.00^\circ$ & 360 &  80 & $5.6\times 10^{-16}$ & $0.000850$ & $0.000500$ & $0.1745$ & $0.9585$ \\
+11 & $16.36^\circ$ & 495 &  99 & $7.2\times 10^{-16}$ & $0.000924$ & $0.000500$ & $0.0000$ & $0.9478$ \\
+12 & $15.00^\circ$ & 660 & 120 & $9.4\times 10^{-16}$ & $0.000999$ & $0.000500$ & $0.1428$ & $0.9512$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+The classical planar theorem itself is well known in discrete geometry~\cite{sendov1995minimax,brass2005research,mo297137}; our contribution is a self-contained, machine-checked Lean~4 formalization of the exact benchmark statement \code{OMA.S_mo_297137.main}. Prior to release (December~3, 2026), an automated primary-source audit (\code{scripts/02_audit_prior_art.py}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-297137.lean} (formalized by \code{@max-otc}) is present while \code{proofs/mo-297137.lean} is absent on \code{main}; (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing pending proof PRs); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, finding no prior Lean~4 formalization of \code{mo-297137}. For full methodological transparency, AI-assisted formalization tools were used during proof engineering and manuscript preparation; mathematical correctness rests entirely on the Lean~4 kernel proof and independent verification artifacts archived openly at \url{https://github.com/h1neolzr7f/planar-point-sets-minimum-angle}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+The complex-analytic Jarvis march and Vertex-Wedge Pigeonhole framework developed here demonstrate that classical planar extremal geometry can be formalized cleanly in Lean~4 without heavyweight topological convex-hull or cyclic-polygon machinery. Natural extensions include formalizing quantitative stability bounds (relating $\pi/n - \tmin(S)$ to the Hausdorff distance from a regular $n$-gon) as well as exploring higher-dimensional analogues raised in MathOverflow Question~297137~\cite{mo297137}, where the maximum smallest angle of $n$ points in $\R^d$ ($d \ge 3$) connects to spherical codes, kissing configurations, and polytope geometry and remains largely open.
+
+\section*{Acknowledgments}
+The authors thank Joseph O'Rourke for posing MathOverflow Question~297137~\cite{mo297137}, \code{@max-otc} for formalizing \code{OMA.S_mo_297137.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the formal verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

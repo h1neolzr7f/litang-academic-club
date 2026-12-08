@@ -1,0 +1,80 @@
+{
+  "title": "Formally Verified Explicit Two-Stage Leibniz-Rule Bound for Higher Derivatives of (1-u)^n ln(1-u)/(1-ut)^{n+1}",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 proof (OMA.solution for OMA.S_mo_331407.main, addressing MathOverflow Question 331407 posed by mamiladi) establishing an explicit closed-form upper bound on the n-th derivative |iteratedDeriv n (f n t) u| of the logarithmic-rational function f(n, t, u) = (1 - u)^n ln(1 - u) / (1 - u t)^{n+1} for all integers n &gt;= 2 and real parameters t, u in (0, 1).</p><p><strong>Proof Architecture:</strong> The 192-line (8,712-byte) Lean 4.33.1 + Mathlib formalization (7 theorems/lemmas, 0 definitions, 0 instances; zero sorry, zero axiom, zero native_decide; standard kernel axioms propext, Classical.choice, Quot.sound only) decomposes f locally on the open neighborhood {v : v t &lt; 1} into three factors p(v) = (1 - v)^n, g(v) = ln(1 - v), and h(v) = (1 - v t)^{-(n+1)}. It proves exact k-th derivative closed forms for each factor by induction using HasDerivAt and local filter congruence (iteratedDeriv_pTerm, iteratedDeriv_logTerm, iteratedDeriv_denTerm), certifies ContDiffAt R n regularity for all factors (bridging inverse natural power and negative integer zpow via congr_of_eventuallyEq), applies Mathlib's iteratedDeriv_mul twice to obtain the exact double Leibniz identity, and concludes via two applications of Finset.abs_sum_le_sum_abs.</p><p><strong>Analytical &amp; Independent Verification:</strong> We further establish the exact alternating sign law sgn(T_n(i, j; t, u)) = (-1)^{j+1}, collapse the inner j-sum analytically via harmonic numbers (p * g)^{(i)}(u) = (-1)^i (n)_i (1 - u)^{n-i} (ln(1 - u) + H_n - H_{n-i}), and derive an explicit optimized Cauchy integral circle bound on |z - u| = r &lt; 1 - u. A standalone pure-stdlib Python verifier using 60-digit Decimal Taylor-series jet arithmetic independently validates all factor derivatives (max relative error 1.30e-56), the exact Leibniz identity (max relative error 8.26e-52), the harmonic inner-sum identity, the alternating sign law, and the main inequality across 539 parameter triples (n in {2,...,12}, 22,099 Leibniz summands) in 0.944 s, revealing that Lean's elementary two-stage Leibniz bound strictly beats the optimized Cauchy circle bound on all 539/539 grid points.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Leibniz rule",
+    "higher derivatives",
+    "iteratedDeriv",
+    "logarithmic-rational functions",
+    "Cauchy integral estimate",
+    "harmonic numbers",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/331407",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by mamiladi on MathOverflow 331407 (2019-05-13); formalized in Lean 4 as OMA.S_mo_331407.main in lefttosolve2/open-math-agents. Proof SHA-256: 69693aa232a5042d9f0bd287970e82e4f5ce0623f4316b31ed50615568ed15da."
+}

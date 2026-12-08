@@ -1,0 +1,48 @@
+{
+  "repo": "l1-markov-cotype-two-lean",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "v4.34.1",
+  "total_lean_lines": 2382,
+  "sha256": {
+    "Challenge.lean": "fdfc1ccb2223d178eab2c49243a4a45dd10443180fa9f519419df2d29cb9f320",
+    "Solution.lean": "2f7671b4f05e429db6b19cc89573acdc034a631e6ef15ed5f4076b2d4c4b876f",
+    "MarkovCotype/FlatPotential.lean": "bb964b4496549e6a3ac370df9db1bee9b09cbc1e1689f92a0b9214b4e3acf37e",
+    "MarkovCotype/Comparison.lean": "3b22a277c88ed73a5e46174e929776381562b7ec944562d86c5daf054e1cb523",
+    "MarkovCotype/Cuts.lean": "8d277d1f057e6760bb1e7ecffae0740fbacbf21c9f7dfe895c5f7b10b4601dc3",
+    "MarkovCotype/Main.lean": "a0f435043e617068d6c926317d7e0d57e58ff634e3af816583ea90995f99ca51"
+  },
+  "dual_kernel": {
+    "lean_kernel_ok": true,
+    "nanoda_kernel_ok": true,
+    "comparator_verdict": "Your solution is okay!",
+    "single_pass_duration_sec": 62.573,
+    "theorems": [
+      "Solution.theorem_1_2_l1_real",
+      "Solution.metric_markov_cotype_two_l1_real_sharp",
+      "Solution.corollary_5_1_l1_complex",
+      "Solution.metric_markov_cotype_two_l1_complex_sharp"
+    ],
+    "used_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_sorry_in_solution": true,
+    "zero_custom_tcb_definitions": true
+  },
+  "independent_python_verifier": {
+    "ok": true,
+    "flat_potential_trials": 500,
+    "chain_trials": 60,
+    "reversible_and_nonreversible": true,
+    "max_flat_ratio_observed": 5.376786,
+    "flat_bound_proven": 81.0,
+    "max_geom_cesaro_ratio_observed": 0.854742,
+    "geom_cesaro_bound_proven": 24.0,
+    "max_real_c2_observed": 0.679404,
+    "real_c2_bound_proven": 1944.0,
+    "max_complex_c2_observed": 0.654804,
+    "complex_c2_bound_proven": 3888.0,
+    "max_expected_median_err": 3.552713678800501e-15
+  }
+}

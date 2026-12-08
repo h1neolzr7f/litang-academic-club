@@ -1,0 +1,304 @@
+{
+  "generated_at_utc": "2026-12-03T08:19:34Z",
+  "problem_id": "mo-26365",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T08:07:43.421Z"
+  },
+  "mathoverflow_primary_audit": {
+    "question_id": 26365,
+    "title": "Convergence of Projected Gauss-Seidel ",
+    "owner": "user6358",
+    "created_utc": "2010-05-29",
+    "answer_count": 0,
+    "is_answered": false,
+    "link": "https://mathoverflow.net/questions/26365/convergence-of-projected-gauss-seidel"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.5281/zenodo.20034395",
+      "title": "SciLib Mathlib Knowledge Graph (asserted-only RDF dump)",
+      "publication_date": "2026-05-05",
+      "creators": [
+        "Khalov, Andrey P.",
+        "Ataeva, Olga M.",
+        "Tuchkova, Natalia P."
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.1038/scientificamerican04041885-7711asupp",
+      "title": "Simple Methods of Calculating Stresses in Girders",
+      "publication_date": "1885-04-04",
+      "creators": [
+        "Lean, Charles"
+      ]
+    },
+    {
+      "query": "\"projected Jacobi\" \"Lean\"",
+      "doi": "10.1038/041060b0",
+      "title": "A Brilliant Meteor",
+      "publication_date": "1889-11-21",
+      "creators": [
+        "Lean, W.-M. Scarnell"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5962/bhl.part.26365",
+      "title": "The slime of Dematium pullulans",
+      "publication_date": "1904",
+      "creators": [
+        "Greig-Smith, Robert"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-26365",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1137/0309028",
+      "status": "VERIFIED",
+      "title": "The Solution of a Quadratic Programming Problem Using Systematic Overrelaxation",
+      "authors": [
+        "Colin W. Cryer"
+      ],
+      "container": "SIAM Journal on Control",
+      "volume": "9",
+      "issue": "3",
+      "page": "385-392",
+      "year": 1971
+    },
+    {
+      "doi": "10.1007/BF01268170",
+      "status": "VERIFIED",
+      "title": "Solution of symmetric linear complementarity problems by iterative methods",
+      "authors": [
+        "O. L. Mangasarian"
+      ],
+      "container": "Journal of Optimization Theory and Applications",
+      "volume": "22",
+      "issue": "4",
+      "page": "465-485",
+      "year": 1977
+    },
+    {
+      "doi": "10.1007/BF00935545",
+      "status": "VERIFIED",
+      "title": "Solution of nonsymmetric linear complementarity problems by iterative methods",
+      "authors": [
+        "B. H. Ahn"
+      ],
+      "container": "Journal of Optimization Theory and Applications",
+      "volume": "33",
+      "issue": "2",
+      "page": "175-185",
+      "year": 1981
+    },
+    {
+      "doi": "10.1007/BF00934130",
+      "status": "VERIFIED",
+      "title": "Necessary and sufficient conditions for the convergence of iterative methods for the linear complementarity problem",
+      "authors": [
+        "J. S. Pang"
+      ],
+      "container": "Journal of Optimization Theory and Applications",
+      "volume": "42",
+      "issue": "1",
+      "page": "1-17",
+      "year": 1984
+    },
+    {
+      "doi": "10.1137/1.9780898719000",
+      "status": "VERIFIED",
+      "title": "The Linear Complementarity Problem",
+      "authors": [
+        "Richard W. Cottle",
+        "Jong-Shi Pang",
+        "Richard E. Stone"
+      ],
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2009
+    },
+    {
+      "doi": "10.1007/978-3-642-05156-2",
+      "status": "VERIFIED",
+      "title": "Matrix Iterative Analysis",
+      "authors": [
+        "Richard S. Varga"
+      ],
+      "container": "Springer Series in Computational Mathematics",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2000
+    },
+    {
+      "doi": "10.1137/1.9781611971262",
+      "status": "VERIFIED",
+      "title": "Nonnegative Matrices in the Mathematical Sciences",
+      "authors": [
+        "Abraham Berman",
+        "Robert J. Plemmons"
+      ],
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 1994
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "authors": [
+        "The mathlib Community"
+      ],
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

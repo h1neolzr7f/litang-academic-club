@@ -1,0 +1,142 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (9d68fef42300d6e94f8fbce4f9a83b89317e7c7e03c5630a12eed0348e6ac712)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (25ac8b191558b24ed66b073794a04701b5555e8cbc85072c1ab52e5b0cea96d5)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (110)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (4{,}199)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (24)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (985)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (9)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Nilpotency index (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: rho(|J|) decimal (3.2360679775)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: det M(A) (-15)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Unconstrained starts tested (1{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Projected k=20 x0 (3{,}069)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Projected k=40 x0 (3{,}145{,}725)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Nonneg starts tested (1{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=2 systems tested (500)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (12 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits user6358, S. Carnahan, Cryer, Mangasarian, Ahn, and Pang",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5093703
+      }
+    }
+  }
+}

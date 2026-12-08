@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.66in,bottom=0.66in,left=0.80in,right=0.80in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Realization of an Asymmetric\\ Order-$8$ Fusion Pattern in the\\ Finite Simple Group $\SL_5(\F_{17})$}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern}{\code{github.com/h1neolzr7f/cyclic-order8-fusion-pattern}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+MathOverflow Question~156682 (posed by Jack Schmidt in February~2014, with a non-simple direct-product construction noted in comments by Noam~D.~Elkies, and formalized in Lean~4 by \code{@huddster2000} as \code{OMA.S_mo_156682.main}) asks whether a finite simple group $G$ can possess an element $x$ of order~$8$ such that $x^2$ is conjugate to $x^{-2}$, while $x$ is conjugate to none of $x^3$, $x^5$, or $x^7$---equivalently, whether this asymmetric $2$-local fusion pattern inside $C_8 = \langle x \rangle$ forces a normal subgroup of index~$2$. We present a completely self-contained, formally verified affirmative resolution (\code{OMA.solution}) inside the Lean~4 kernel using the finite special linear group $G = \SL_5(\F_{17}) \cong \PSL_5(\F_{17})$ of order $338{,}200{,}968{,}038{,}818{,}404{,}584{,}356{,}577{,}280 = 2^{19} \cdot 3^4 \cdot 5 \cdot 17^{10} \cdot 29 \cdot 307 \cdot 88{,}741$ and the explicit diagonal witness $x = \diag(2, 2, 8, 9, 16) \in G$. Because $\gcd(5, 16) = 1$, $Z(\SL_5(\F_{17}))$ is trivial and no projective quotient is needed. Crucially, our formalization proves simplicity (\code{IsSimpleGroup}) of $\SL_5(\F_{17})$ entirely from scratch via transvection generation (\code{Matrix.diagonal_transvection_induction}), normal closure of the elementary transvection $T_{1,2}(1)$ under diagonal scaling and $A_5$ even-permutation conjugation, and an explicit double-commutator extraction $W = [[A', T_{0,2}(1)], T_{1,0}(1)] = T_{1,2}(1)$ after conjugating any non-scalar $A \in N \setminus \{1\}$ to satisfy $A'e_0 = e_1$. The even permutation matrix $p = P_{(0\,2)(1\,3)} \in G$ conjugates $x^2 = \diag(4,4,13,13,1)$ to $x^6 = (x^2)^{-1}$, whereas the four odd powers $x, x^3, x^5, x^7$ have pairwise distinct traces $3, 15, 12, 0 \in \F_{17}$, certifying the exact $7$-class fusion partition $\{1\}, \{x^4\}, \{x^2, x^6\}, \{x\}, \{x^3\}, \{x^5\}, \{x^7\}$ with $|\Aut_G(\langle x^2 \rangle)| = 2$ and $|\Aut_G(\langle x \rangle)| = 1$. The complete $706$-line ($31{,}981$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($22$ theorems/lemmas, $6$ definitions/abbrevs, $1$ instance; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently re-verified via exact $\F_{17}$ matrix arithmetic in Python ($0.09\text{ s}$) across all $320$ diagonal-pair transvection factorizations, $320$ $A_5$-conjugation identities, $64$ double-commutator matrices, and an exhaustive diagonal dimension audit for $n \in \{2,3,4,5\}$ establishing that $n = 5$ is minimal among center-free $\SL_n(\F_{17})$ (with all $4$ witnesses in $\SL_4(\F_{17})$ collapsing in $\PSL_4(\F_{17})$ via $(-I_4)x^7 \sim x$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Finite simple groups; Fusion in finite groups; Cyclic subgroup of order~$8$; Special linear group $\SL_5(\F_{17})$; Transvections; Conjugacy classes; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 20D06 (Primary); 20D20, 20E45, 20G40, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A central theme of local finite group theory is the interplay between the \emph{fusion} of $p$-elements---that is, conjugacy relations in an ambient finite group $G$ between elements of a $p$-subgroup $H \le G$---and the existence of nontrivial $p$-quotients $G / O^p(G)$~\cite{gorenstein1968finite,aschbacher2000finite,isaacs2008finite}. Classical transfer theorems, beginning with Burnside's normal $p$-complement theorem and culminating in Alperin's fusion theorem~\cite{alperin1967sylow}, show that many local fusion constraints inside a Sylow $p$-subgroup $P \in \operatorname{Syl}_p(G)$ force normal subgroups of index $p$ via the focal subgroup theorem $P \cap G' = \langle x^{-1} y : x, y \in P,\, x \sim_G y \rangle$. For example, if a cyclic subgroup $\langle x \rangle$ of order $2^k$ is sufficiently isolated in $P$, then failing to fuse $x$ to any of its odd powers can obstruct $x$ from entering $G'$, yielding a normal subgroup of index~$2$.
+
+In February~2014, Jack Schmidt posed MathOverflow Question~156682~\cite{mo156682}, asking a sharp test case of this phenomenon for cyclic subgroups of order~$8$:
+\begin{quote}
+\emph{Can a finite simple group $G$ contain an element $x$ of order $8$ such that $x^2$ is conjugate to $x^{-2}$, while $x$ is conjugate to none of $x^3$, $x^5$, or $x^7$?}
+\end{quote}
+Equivalently, does the asymmetric fusion pattern in which $\Aut_G(\langle x^2 \rangle) \cong C_2$ acts nontrivially by inversion on $\langle x^2 \rangle \cong C_4$ while $\Aut_G(\langle x \rangle) = 1$ acts trivially on $\langle x \rangle \cong C_8$ force $G$ to admit a normal subgroup of index~$2$? On the day the question was posted (February~4, 2014), Noam~D.~Elkies observed in comments that a \emph{non-simple} direct product $G_1 \times G_2$ of two simple groups---carrying order-$8$ elements $x_1 \in G_1$ (conjugate only to $x_1^3$) and $x_2 \in G_2$ (conjugate only to $x_2^5$), both with $x_i^2 \sim x_i^{-2}$---realizes the fusion pattern on $(x_1, x_2)$ without a normal subgroup of index~$2$. As Schmidt noted in reply, this ruled out pure transfer arguments (since $G_1 \times G_2$ is fusion-simple), yet the question for \emph{finite simple groups} remained without an answer on MathOverflow. The simple-group question was subsequently formalized in Lean~4 by \code{@huddster2000} as \code{OMA.S_mo_156682.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we provide a complete, elementary, and fully machine-checked affirmative proof of \code{OMA.S_mo_156682.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}. Our main theorem is the following explicit realization.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+Let $G = \SL_5(\F_{17})$ be the $5 \times 5$ special linear group over the prime field $\F_{17}$, and let
+\[
+  x = \diag(2,\, 2,\, 8,\, 9,\, 16) \in G.
+\]
+Then:
+\begin{enumerate}
+  \item $G$ is a finite simple group of order
+  \[
+    |G| = 338{,}200{,}968{,}038{,}818{,}404{,}584{,}356{,}577{,}280 = 2^{19} \cdot 3^4 \cdot 5 \cdot 17^{10} \cdot 29 \cdot 307 \cdot 88{,}741;
+  \]
+  \item $x$ has exact order $\ord(x) = 8$ in $G$;
+  \item $x^2$ is conjugate in $G$ to $(x^2)^{-1} = x^6$, explicitly via the even permutation matrix $p = P_{(0\,2)(1\,3)} \in G$ satisfying $p x^2 p^{-1} = x^6$;
+  \item $x$ is conjugate in $G$ to none of $x^3$, $x^5$, or $x^7$; in fact, the traces in $\F_{17}$ of the four generators $x, x^3, x^5, x^7$ are pairwise distinct:
+  \[
+    \tr(x) = 3,\qquad \tr(x^3) = 15,\qquad \tr(x^5) = 12,\qquad \tr(x^7) = 0 \pmod{17}.
+  \]
+\end{enumerate}
+Consequently, the existential statement \code{OMA.S_mo_156682.main} holds.
+\end{theorem}
+
+\paragraph{Self-Contained Proof Architecture.}
+Two design choices make the formalization \code{lean/mo-156682.lean} remarkably compact ($706$ lines, $31{,}981$ bytes, zero external simplicity imports):
+\begin{enumerate}
+  \item \textbf{Center-free linear witness avoiding projective quotients.} Since $17$ is the smallest prime congruent to $1 \pmod{8}$, $\F_{17}^\times$ is the smallest prime-field multiplicative group containing a primitive $8$th root of unity (namely $2$, as $2^4 = 16 \equiv -1 \pmod{17}$), enabling a \emph{diagonal} order-$8$ witness whose conjugacy obstructions reduce to one-line matrix trace checks. Choosing dimension $n = 5$ ensures $\gcd(5, 17-1) = \gcd(5, 16) = 1$, so $Z(\SL_5(\F_{17})) = \{I_5\}$ and $\SL_5(\F_{17}) = \PSL_5(\F_{17})$ is \emph{already} simple without passing to any quotient group.
+  \item \textbf{From-scratch simplicity of $\SL_5(\F_{17})$ via double commutators.} Rather than formalizing Iwasawa's general simplicity criterion~\cite{iwasawa1941einfachheit} or projective transitivity machinery~\cite{artin1957geometric,wilson2009finite}, \code{mo-156682.lean} proves \code{IsSimpleGroup} directly in four elementary stages: (i) expressing every diagonal pair matrix $\diag(\dots, c, \dots, c^{-1}, \dots)$ as a product of $6$ transvections to prove that all transvections generate $\SL_5(\F_{17})$ via Mathlib's \code{Matrix.diagonal_transvection_induction}; (ii) showing that any normal subgroup $N \trianglelefteq G$ containing the single elementary transvection $T_{1,2}(1)$ contains every transvection $T_{i,j}(c)$ via diagonal scaling and $A_5$ even-permutation conjugation; (iii) finding for any non-scalar $A \in N \setminus \{1\}$ a vector $v \in \F_{17}^5$ independent of $Av$ and a basis-completing matrix $B \in \SL_5(\F_{17})$ conjugating $A$ to $A' = B^{-1}AB \in N$ with $A'e_0 = e_1$; and (iv) extracting $T_{1,2}(1) \in N$ deterministically through the explicit double commutator
+  \[
+    U = [A',\, T_{0,2}(1)] \in N, \qquad W = [U,\, T_{1,0}(1)] = T_{1,2}(1) \in N.
+  \]
+\end{enumerate}
+
+\begin{remark}[Diagonal Minimality and Scope of Follow-Up Questions]
+\label{rem:scope}
+Two boundaries clarify the exact scope of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \textbf{Minimal diagonal dimension over $\F_{17}$:} As proved in Section~\ref{sec:minimality} and verified exhaustively across all $\binom{8+n-1}{n}$ multisets of $8$th roots of unity in $\F_{17}$, \emph{no} diagonal witness exists in $\SL_2(\F_{17})$ ($36$ multisets) or $\SL_3(\F_{17})$ ($120$ multisets). For $n = 4$ ($330$ multisets), $4$ diagonal witnesses exist in $\SL_4(\F_{17})$, but $\SL_4(\F_{17})$ has center of order~$4$ and \emph{all $4$ witnesses collapse} upon projection to the simple quotient $\PSL_4(\F_{17})$ because $(-I_4)x^7 \sim x$. Dimension $n = 5$ ($792$ multisets, $12$ surviving witnesses) is therefore the exact minimum dimension for a diagonal witness in a simple group $\PSL_n(\F_{17}) = \SL_n(\F_{17})$. We make no claim that $\SL_5(\F_{17})$ has minimum order among \emph{all} finite simple groups (including non-diagonal, alternating, orthogonal, unitary, or sporadic witnesses).
+  \item \textbf{Omitted MathOverflow edit:} As documented explicitly in the header of \code{S_mo_156682.lean}, a later edit on MathOverflow Question~156682 also asked about non-simple examples whose Sylow $2$-subgroups have no proper nontrivial strongly closed subgroups. That follow-up question is intentionally excluded from \code{OMA.S_mo_156682.main} and lies outside the scope of Theorem~\ref{thm:main}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and the Ambient Group \texorpdfstring{$\SL_5(\F_{17})$}{SL5(F17)}}
+\label{sec:statement}
+
+\subsection{The Lean~4 Target \texorpdfstring{\code{OMA.S_mo_156682.main}}{OMA.S\_mo\_156682.main}}
+
+In \code{OMAStatements/S_mo_156682.lean} ($36$ lines, $1{,}622$ bytes, formalized by \code{@huddster2000}), the target proposition quantifies over arbitrary finite groups in \code{Type} using Mathlib's \code{IsSimpleGroup}, \code{orderOf}, and \code{IsConj} predicates:
+\begin{align*}
+  \code{OMA.S_mo_156682.main} \;\;:\;\;
+  &\exists (G : \mathrm{Type})\,(\_ : \mathrm{Group}\;G)\,(\_ : \mathrm{Finite}\;G),\;\mathrm{IsSimpleGroup}\;G \;\land \\
+  &\quad \exists x : G,\;\mathrm{orderOf}\;x = 8 \;\land\; \mathrm{IsConj}\;(x^2)\;(x^2)^{-1} \;\land \\
+  &\qquad \neg\,\mathrm{IsConj}\;x\;(x^3) \;\land\; \neg\,\mathrm{IsConj}\;x\;(x^5) \;\land\; \neg\,\mathrm{IsConj}\;x\;(x^7).
+\end{align*}
+Since a cyclic group of prime order contains no element of order~$8$, any witness $G$ is automatically a non-abelian finite simple group. Our proof file \code{lean/mo-156682.lean} proves \code{OMA.solution} with exact signature \texttt{\small theorem OMA.solution : type\_of\% @OMA.S\_mo\_156682.main}, supplying the explicit witness pair $(G, x) = (\SL_5(\F_{17}),\, \diag(2,2,8,9,16))$.
+
+\subsection{Arithmetic of \texorpdfstring{$\F_{17}$}{F17} and Structural Invariants of \texorpdfstring{$\SL_5(\F_{17})$}{SL5(F17)}}
+
+Inside namespace \code{Sub1Mo156682}, we register \texttt{\small Fact (Nat.Prime 17)} by kernel decision (\texttt{\small by decide}) so that \texttt{\small F := ZMod 17} carries Mathlib's \code{Field} instance, and set
+\[
+  G \;:=\; \texttt{\small Matrix.SpecialLinearGroup (Fin 5) F} \;=\; \SL_5(\F_{17}) \;=\; \{A \in M_5(\F_{17}) : \det(A) = 1\}.
+\]
+Because \texttt{\small Fin 5} and \texttt{\small ZMod 17} are finite types, \texttt{\small Group G} and \texttt{\small Finite G} are inferred automatically by typeclass synthesis.
+
+\begin{proposition}[Trivial Center and Group Order]
+\label{prop:order-center}
+In $\F_{17}$, the equation $c^5 = 1$ has the unique solution $c = 1$. Consequently, the center of $G = \SL_5(\F_{17})$ is trivial ($Z(G) = \{I_5\}$), so $G \cong \PSL_5(\F_{17})$. Moreover, the exact order of $G$ is
+\begin{align*}
+  |G| &= \frac{1}{16}\prod_{k=0}^{4}(17^5 - 17^k)
+       = 17^{10}(17^5-1)(17^4-1)(17^3-1)(17^2-1) \\
+      &= 338{,}200{,}968{,}038{,}818{,}404{,}584{,}356{,}577{,}280,
+\end{align*}
+with prime factorization $2^{19} \cdot 3^4 \cdot 5 \cdot 17^{10} \cdot 29 \cdot 307 \cdot 88{,}741$ and Sylow $2$-subgroup order $2^{19} = 524{,}288$.
+\end{proposition}
+
+\begin{proof}
+Since $|\F_{17}^\times| = 16$ and $\gcd(5, 16) = 1$, the $5$th-power map $c \mapsto c^5$ is an automorphism of $\F_{17}^\times$, so $c^5 = 1 \iff c = 1$ (verified directly in Lean as \code{hfifth} inside \code{T12_mem_of_ne_bot} by \code{decide}). Any scalar matrix $c I_5 \in \SL_5(\F_{17})$ satisfies $1 = \det(c I_5) = c^5$, forcing $c = 1$; thus $G$ contains no nontrivial scalar matrices. For the group order, $|\GL_5(\F_{17})| = \prod_{k=0}^4 (17^5 - 17^k)$ and the surjective homomorphism $\det : \GL_5(\F_{17}) \to \F_{17}^\times$ has kernel $\SL_5(\F_{17})$ of index $16$. Factoring each cyclotomic factor gives
+\begin{align*}
+  17^2 - 1 &= 288 = 2^5 \cdot 3^2, &
+  17^3 - 1 &= 4{,}912 = 2^4 \cdot 307, \\
+  17^4 - 1 &= 83{,}520 = 2^6 \cdot 3^2 \cdot 5 \cdot 29, &
+  17^5 - 1 &= 1{,}419{,}856 = 2^4 \cdot 88{,}741,
+\end{align*}
+whose product with $17^{10}$ equals $2^{19} \cdot 3^4 \cdot 5 \cdot 17^{10} \cdot 29 \cdot 307 \cdot 88{,}741 = 338{,}200{,}968{,}038{,}818{,}404{,}584{,}356{,}577{,}280$.
+\end{proof}
+
+\section{Explicit Order-$8$ Witness and Complete \texorpdfstring{$C_8$}{C8} Fusion Pattern}
+\label{sec:witness}
+
+In $\F_{17}^\times$, the element $\zeta = 2$ has multiplicative order~$8$: its consecutive powers are
+\[
+  2^0 = 1,\quad 2^1 = 2,\quad 2^2 = 4,\quad 2^3 = 8,\quad 2^4 = 16 \equiv -1,\quad 2^5 = 15,\quad 2^6 = 13,\quad 2^7 = 9 \pmod{17}.
+\]
+We define the diagonal matrix \code{xMat} and corresponding group element \code{xG} $\in G = \SL_5(\F_{17})$ by
+\[
+  x \;=\; \diag(2,\, 2,\, 8,\, 9,\, 16) \;=\; \diag(\zeta,\, \zeta,\, \zeta^3,\, \zeta^7,\, \zeta^4).
+\]
+Its determinant is
+\[
+  \det(x) = 2 \cdot 2 \cdot 8 \cdot 9 \cdot 16 = \zeta^{1+1+3+7+4} = \zeta^{16} = (\zeta^8)^2 = 1 \pmod{17}
+\]
+(\code{xMat_det}), so $x \in \SL_5(\F_{17})$. Notice the delicate asymmetry engineered into the five eigenvalues:
+\begin{itemize}
+  \item Upon squaring, $x^2 = \diag(\zeta^2, \zeta^2, \zeta^6, \zeta^6, 1) = \diag(4, 4, 13, 13, 1)$ becomes perfectly \emph{balanced} between the primitive $4$th roots $4$ (multiplicity~$2$) and $13 = 4^{-1}$ (multiplicity~$2$), plus a single $1$. Thus $x^2$ and $(x^2)^{-1} = x^6 = \diag(13, 13, 4, 4, 1)$ have the \emph{same} eigenvalue multiset.
+  \item Before squaring, however, the two square roots of $4$ ($\zeta = 2$ and $\zeta^5 = 15$) appear with multiplicities $(2, 0)$ in $x$, whereas the two square roots of $13$ ($\zeta^3 = 8$ and $\zeta^7 = 9$) appear with multiplicities $(1, 1)$! Under every nontrivial automorphism $k \in \{3, 5, 7\} \subset (\Z/8\Z)^\times$, the multiplicity-$2$ eigenvalue $\zeta^k$ shifts to a distinct value ($\zeta^3 = 8$, $\zeta^5 = 15$, $\zeta^7 = 9$), destroying any possibility of conjugacy with $x$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Complete spectral, trace, and characteristic-polynomial invariants for all $8$ elements of $C_8 = \langle x \rangle \le \SL_5(\F_{17})$ where $x = \diag(2,2,8,9,16)$. Characteristic polynomials $\chi_{x^k}(t) = \prod_{i=0}^4 (t - (x^k)_{ii})$ are written in $\F_{17}[t]$.}
+\label{tab:c8-powers}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+$k$ & Diagonal $(x^k)_{0..4}$ in $\F_{17}$ & Sorted eigenvalue multiset & $\tr(x^k) \bmod 17$ & Characteristic polynomial $\chi_{x^k}(t) \in \F_{17}[t]$ \\
+\midrule
+$0$ & $(1, 1, 1, 1, 1)$ & $\{1, 1, 1, 1, 1\}$ & $5$ & $t^5 + 12t^4 + 10t^3 + 7t^2 + 5t + 16$ \\
+$1$ & $(2, 2, 8, 9, 16)$ & $\{2, 2, 8, 9, 16\}$ & $\mathbf{3}$ & $t^5 + 14t^4 + 4t^3 + 9t^2 + 16$ \\
+$2$ & $(4, 4, 13, 13, 1)$ & $\{1, 4, 4, 13, 13\}$ & $1$ & $t^5 + 16t^4 + 2t^3 + 15t^2 + t + 16$ \\
+$3$ & $(8, 8, 2, 15, 16)$ & $\{2, 8, 8, 15, 16\}$ & $\mathbf{15}$ & $t^5 + 2t^4 + 10t^3 + 5t^2 + 12t + 16$ \\
+$4$ & $(16, 16, 16, 16, 1)$ & $\{1, 16, 16, 16, 16\}$ & $14$ & $t^5 + 3t^4 + 2t^3 + 15t^2 + 14t + 16$ \\
+$5$ & $(15, 15, 9, 8, 16)$ & $\{8, 9, 15, 15, 16\}$ & $\mathbf{12}$ & $t^5 + 5t^4 + 12t^3 + 7t^2 + 15t + 16$ \\
+$6$ & $(13, 13, 4, 4, 1)$ & $\{1, 4, 4, 13, 13\}$ & $1$ & $t^5 + 16t^4 + 2t^3 + 15t^2 + t + 16$ \\
+$7$ & $(9, 9, 15, 2, 16)$ & $\{2, 9, 9, 15, 16\}$ & $\mathbf{0}$ & $t^5 + 8t^3 + 13t^2 + 3t + 16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Order, $x^2 \sim x^{-2}$ Conjugacy, and Trace Obstruction]
+\label{prop:fusion-properties}
+For $x = \diag(2, 2, 8, 9, 16) \in G = \SL_5(\F_{17})$:
+\begin{enumerate}
+  \item $\ord(x) = 8$ (\code{xG_order});
+  \item $x^2$ is conjugate to $(x^2)^{-1} = x^6$ in $G$ (\code{xG_sq_conj_inv});
+  \item $x$ is conjugate in $G$ to none of $x^3$, $x^5$, or $x^7$ (\code{not_isConj_pow});
+  \item the exact $G$-conjugacy partition of $C_8 = \langle x \rangle$ consists of $7$ classes:
+  \[
+    \{1\},\quad \{x^4\},\quad \{x^2,\, x^6\},\quad \{x\},\quad \{x^3\},\quad \{x^5\},\quad \{x^7\},
+  \]
+  so that $|\Aut_G(\langle x^2 \rangle)| = 2$ while $|\Aut_G(\langle x \rangle)| = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Direct diagonal exponentiation gives $x^8 = \diag(2^8, 2^8, 8^8, 9^8, 16^8) = I_5$, hence $\ord(x) \mid 8$. On the other hand, $(x^4)_{0,0} = 2^4 = 16 \neq 1$ in $\F_{17}$, so $x^4 \neq I_5$ and $\ord(x) \nmid 4$. Because $0 < \ord(x) \le 8$, the only positive divisor of $8$ not dividing $4$ is $\ord(x) = 8$.
+
+(2) Let $\sigma = (0\,2)(1\,3) \in S_5$ (\texttt{\small Equiv.swap 0 2 * Equiv.swap 1 3}). Since $\sigma$ is a product of two disjoint transpositions, $\sgn(\sigma) = (-1)(-1) = +1$, so its permutation matrix $p = P_\sigma \in M_5(\F_{17})$ satisfies $\det(p) = 1$, hence $p \in G$. Because $\ord(x) = 8$, $(x^2)^{-1} = x^6$. Conjugating a diagonal matrix by $P_\sigma$ permutes its diagonal entries according to $\sigma$, swapping indices $0 \leftrightarrow 2$ and $1 \leftrightarrow 3$ while fixing index~$4$:
+\[
+  p x^2 p^{-1}
+  = p\,\diag(4, 4, 13, 13, 1)\,p^{-1}
+  = \diag(13, 13, 4, 4, 1)
+  = x^6
+  = (x^2)^{-1}.
+\]
+In \code{mo-156682.lean}, this is checked via $p x^2 = x^6 p$ (\code{hcomm}) and right multiplication by $p^{-1}$.
+
+(3) For any $y, z \in G$ with $z = g y g^{-1}$, cyclicity of the matrix trace (\code{Matrix.trace_mul_comm}) gives
+\[
+  \tr(z) = \tr(g y g^{-1}) = \tr(g^{-1} g y) = \tr(y)
+\]
+(\code{trace_eq_of_isConj}). Evaluating the four odd-power traces in $\F_{17}$ (Table~\ref{tab:c8-powers}):
+\begin{align*}
+  \tr(x)   &= 2 + 2 + 8 + 9 + 16 = 37 \equiv 3 \pmod{17}, \\
+  \tr(x^3) &= 8 + 8 + 2 + 15 + 16 = 49 \equiv 15 \pmod{17}, \\
+  \tr(x^5) &= 15 + 15 + 9 + 8 + 16 = 63 \equiv 12 \pmod{17}, \\
+  \tr(x^7) &= 9 + 9 + 15 + 2 + 16 = 51 \equiv 0 \pmod{17}.
+\end{align*}
+Since $3 \notin \{15, 12, 0\}$ in $\F_{17}$, $x$ cannot be conjugate in $G$ (or even in $\GL_5(\F_{17})$) to any of $x^3, x^5, x^7$ (\code{not_isConj_pow}).
+
+(4) Because the seven traces/characteristic polynomials in Table~\ref{tab:c8-powers} are pairwise distinct across $\{0\}, \{1\}, \{2,6\}, \{3\}, \{4\}, \{5\}, \{7\}$ (and $x^2 \sim_G x^6$ by~(2)), these $7$ subsets are the exact $G$-conjugacy classes intersecting $C_8$. In particular, no nontrivial automorphism of $C_8 = \langle x \rangle$ is realized by conjugation in $G$ ($|\Aut_G(\langle x \rangle)| = 1$), while conjugation by $p \in N_G(\langle x^2 \rangle)$ realizes the inversion automorphism $x^2 \mapsto x^{-2}$ ($|\Aut_G(\langle x^2 \rangle)| = 2$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.95,
+  transform shape,
+  elem/.style={circle, draw=black!75, thick, minimum size=0.98cm, inner sep=1pt, font=\small},
+  odd/.style={elem, fill=red!8, draw=red!60!black},
+  fused/.style={elem, fill=teal!14, draw=teal!65!black, very thick},
+  even/.style={elem, fill=blue!7, draw=blue!55!black},
+  lbl/.style={font=\scriptsize, align=center}
+]
+  \def\R{2.42}
+  % Cyclic octagon ring
+  \draw[gray!55, thick, dashed] (0,0) circle (\R);
+
+  % 8 nodes around the circle
+  \node[even]  (x0) at (90:\R)   {$1$};
+  \node[odd]   (x1) at (45:\R)   {$x$};
+  \node[fused] (x2) at (0:\R)    {$x^2$};
+  \node[odd]   (x3) at (-45:\R)  {$x^3$};
+  \node[even]  (x4) at (-90:\R)  {$x^4$};
+  \node[odd]   (x5) at (-135:\R) {$x^5$};
+  \node[fused] (x6) at (180:\R)  {$x^6$};
+  \node[odd]   (x7) at (135:\R)  {$x^7$};
+
+  % Trace labels outside nodes (clean spacing)
+  \node[lbl, above=2pt of x0, text=blue!55!black] {$\tr = 5$\\(singleton)};
+  \node[lbl, anchor=west, text=red!65!black] at (45:{\R+0.62}) {$\tr = 3$\\(isolated)};
+  \node[lbl, anchor=west, text=teal!65!black] at (0:{\R+0.55}) {$\tr = 1$\\(fused)};
+  \node[lbl, anchor=west, text=red!65!black] at (-45:{\R+0.62}) {$\tr = 15$\\(isolated)};
+  \node[lbl, below=2pt of x4, text=blue!55!black] {$\tr = 14$\\(singleton)};
+  \node[lbl, anchor=east, text=red!65!black] at (-135:{\R+0.62}) {$\tr = 12$\\(isolated)};
+  \node[lbl, anchor=east, text=teal!65!black] at (180:{\R+0.55}) {$\tr = 1$\\(fused)};
+  \node[lbl, anchor=east, text=red!65!black] at (135:{\R+0.62}) {$\tr = 0$\\(isolated)};
+
+  % Blocked odd-power fusion indicators (routed clear of center bridge)
+  \draw[red!55!black, densely dotted, thick] (x1) to[bend left=18] node[midway, fill=white, inner sep=1pt, font=\tiny, text=red!65!black] {$\not\sim$} (x7);
+  \draw[red!55!black, densely dotted, thick] (x1) to[bend right=22] node[midway, fill=white, inner sep=1pt, font=\tiny, text=red!65!black] {$\not\sim$} (x3);
+  \draw[red!55!black, densely dotted, thick] (x1) to[out=205, in=75, looseness=0.7] node[pos=0.78, fill=white, inner sep=1pt, font=\tiny, text=red!65!black] {$\not\sim$} (x5);
+
+  % Unique nontrivial fusion bridge x^2 <-> x^6 (drawn on top with crisp white labels)
+  \draw[<->, very thick, teal!75!black] (x6) -- node[above=3pt, fill=white, inner sep=2pt, font=\scriptsize\bfseries, text=teal!70!black] {$p = P_{(0\,2)(1\,3)} \in \SL_5(\F_{17})$} node[below=3pt, fill=white, inner sep=1.5pt, font=\scriptsize, text=teal!70!black] {$p x^2 p^{-1} = x^6 = (x^2)^{-1}$} (x2);
+
+  % Summary callout box on the right (plenty of clearance)
+  \node[draw=black!35, rounded corners=4pt, fill=gray!4, align=left, font=\scriptsize, inner sep=6pt, anchor=west] at (4.45, 0) {
+    \textbf{Exact $G$-Fusion Summary}\\[3pt]
+    $G = \SL_5(\F_{17}) = \PSL_5(\F_{17})$\\[2pt]
+    $x = \diag(2, 2, 8, 9, 16)$\\[4pt]
+    \textbf{$7$ conjugacy classes in $C_8$:}\\
+    $\{1\},\; \{x^4\},\; \textcolor{teal!70!black}{\{x^2, x^6\}},$\\
+    $\textcolor{red!65!black}{\{x\},\; \{x^3\},\; \{x^5\},\; \{x^7\}}$\\[4pt]
+    \textbf{Eigenvalue multiset of $x^2, x^6$:}\\
+    $\{1, 4, 4, 13, 13\}$ ($\tr = 1$)\\[4pt]
+    \textbf{Induced automorphisms:}\\
+    $|\Aut_G(\langle x^2 \rangle)| = 2$ (inversion)\\
+    $|\Aut_G(\langle x \rangle)| = 1$ (trivial)\\[4pt]
+    \textbf{Trace obstruction ($\bmod\,17$):}\\
+    $\{3, 15, 12, 0\}$ pairwise distinct
+  };
+\end{tikzpicture}
+\caption{Conjugacy-class and fusion orbit structure of the cyclic subgroup $C_8 = \langle x \rangle \le \SL_5(\F_{17})$. The even permutation matrix $p = P_{(0\,2)(1\,3)}$ fuses $x^2$ to its inverse $x^6 = (x^2)^{-1}$ (solid teal arrow), whereas all four odd-power generators $x, x^3, x^5, x^7$ occupy distinct conjugacy classes separated by their pairwise distinct matrix traces $\{3, 15, 12, 0\} \subset \F_{17}$.}
+\label{fig:c8-fusion}
+\end{figure}
+
+Figure~\ref{fig:c8-fusion} visualizes this complete $7$-class fusion pattern on the cyclic octagon $C_8 = \langle x \rangle$. Notice also a general structural fact for diagonal matrices in $\SL_5(\F_{17})$: because every diagonal matrix $y$ commutes with the full diagonal torus $T \cong (\F_{17}^\times)^5 \le \GL_5(\F_{17})$ and $\det(T) = \F_{17}^\times$ is surjective, any $g \in \GL_5(\F_{17})$ conjugating $y$ to $z$ can be adjusted to $g' = g \cdot \diag(\det(g)^{-1}, 1, 1, 1, 1) \in \SL_5(\F_{17})$ with $g' y g'^{-1} = z$. Hence $\SL_5$-conjugacy coincides with $\GL_5$-conjugacy on diagonal matrices, which in turn coincides with equality of eigenvalue multisets (as independently verified in \code{scripts/01_verify_artifact.py}).
+
+\section{Self-Contained Proof of Simplicity of \texorpdfstring{$\SL_5(\F_{17})$}{SL5(F17)}}
+\label{sec:simplicity}
+
+The bulk of \code{lean/mo-156682.lean} (lines~$12$--$608$) establishes \texttt{\small isSimple\_G : IsSimpleGroup G} completely from scratch, without invoking Mathlib results on projective linear groups or Iwasawa's lemma. We now document every stage of this formal proof faithfully.
+
+\subsection{Transvections and Diagonal-Pair Generation}
+
+For distinct indices $i \neq j \in \mathrm{Fin}\;5$ and any scalar $c \in \F_{17}$, let $T_{i,j}(c) = I_5 + c E_{i,j}$ denote the elementary transvection (\texttt{\small mkT i j hij c}), which lies in $G = \SL_5(\F_{17})$ by \code{Matrix.det_transvection_of_ne}. Right multiplication by $T_{i,j}(u)$ adds $u$ times column~$i$ to column~$j$ (\code{mul_transvection_apply}):
+\[
+  \bigl(M \cdot T_{i,j}(u)\bigr)_{a,b} = M_{a,b} + \delta_{b,j}\, M_{a,i}\, u,
+\]
+from which $T_{i,j}(c)^{-1} = T_{i,j}(-c)$ follows immediately (\code{mkT_inv}).
+
+For $i \neq j$ and $c \in \F_{17}^\times$, define the diagonal-pair matrix $D_{i,j}(c) \in G$ (\texttt{\small diagPair i j hij c hc}) by
+\[
+  D_{i,j}(c) \;=\; \diag\bigl(k \mapsto \text{if } k = i \text{ then } c \text{ else if } k = j \text{ then } c^{-1} \text{ else } 1\bigr).
+\]
+Its determinant is $c \cdot c^{-1} \cdot 1^3 = 1$. The classical Whitehead-style $6$-transvection identity realizes every $D_{i,j}(c)$ inside the subgroup generated by transvections.
+
+\begin{lemma}[Diagonal Pair as Six Transvections, \code{diagPair_eq_transvections}]
+\label{lem:diagpair}
+For all $i \neq j \in \mathrm{Fin}\;5$ and $c \in \F_{17}^\times$,
+\[
+  D_{i,j}(c) \;=\; W_{i,j}(c)\, W_{i,j}(-1),
+  \qquad\text{where}\quad
+  W_{i,j}(u) \;:=\; T_{i,j}(u)\, T_{j,i}(-u^{-1})\, T_{i,j}(u).
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the product of three transvections by \code{mul_transvection_apply} shows that for every $u \in \F_{17}^\times$, the matrix $W_{i,j}(u)$ is the signed monomial transformation acting as $\begin{psmallmatrix} 0 & u \\ -u^{-1} & 0 \end{psmallmatrix}$ on coordinates $(i, j)$ and as the identity on all $k \notin \{i, j\}$ (\code{hW}). Multiplying $W_{i,j}(c)$ by $W_{i,j}(-1)$ gives the block $\begin{psmallmatrix} 0 & c \\ -c^{-1} & 0 \end{psmallmatrix}\begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix} = \begin{psmallmatrix} c & 0 \\ 0 & c^{-1} \end{psmallmatrix}$ on $(i, j)$ and $1$ on all other diagonal entries, which is $D_{i,j}(c)$.
+\end{proof}
+
+\begin{proposition}[Transvection Generation, \code{closure_transvections_eq_top}]
+\label{prop:trans-gen}
+Let $H \le G = \SL_5(\F_{17})$ be a subgroup containing $T_{i,j}(c)$ for all $i \neq j$ and $c \in \F_{17}$. Then $H = G$.
+\end{proposition}
+
+\begin{proof}
+Define the predicate $P(A) :\iff \exists h : \det(A) = 1,\; \langle A, h \rangle \in H$ on $M_5(\F_{17})$. For any $M \in G$, we apply Mathlib's Gaussian-elimination induction \code{Matrix.diagonal_transvection_induction} to $P$ and $M$:
+\begin{itemize}
+  \item \textbf{Diagonal base case:} Given $D : \mathrm{Fin}\;5 \to \F_{17}$ with $\det(\diag(D)) = \det(M) = 1$, we have $\prod_{k=0}^4 D(k) = 1$, so every $D(k) \neq 0$ and $D(4) = D(0)^{-1} D(1)^{-1} D(2)^{-1} D(3)^{-1}$. Thus
+  \[
+    \diag(D) = D_{0,4}(D(0)) \cdot D_{1,4}(D(1)) \cdot D_{2,4}(D(2)) \cdot D_{3,4}(D(3)).
+  \]
+  By Lemma~\ref{lem:diagpair} and closure of $H$ under multiplication, each factor $D_{k,4}(D(k))$ lies in $H$, so $\diag(D) \in H$.
+  \item \textbf{Transvection step:} Every elementary transvection $T_{i,j}(c)$ satisfies $\det = 1$ and belongs to $H$ by hypothesis.
+  \item \textbf{Multiplication step:} Both $\det = 1$ and membership in $H$ are preserved under matrix multiplication.
+\end{itemize}
+Hence $P(M)$ holds for every $M \in G$, proving $H = \top = G$.
+\end{proof}
+
+\subsection{Normal Closure of a Single Transvection \texorpdfstring{$T_{1,2}(1)$}{T12(1)}}
+
+\begin{proposition}[Normal Closure of $T_{1,2}(1)$, \code{all_transvections_of_T12}]
+\label{prop:normal-closure}
+Let $N \trianglelefteq G$ be a normal subgroup containing $T_{1,2}(1)$. Then $T_{i,j}(c) \in N$ for all $i \neq j \in \mathrm{Fin}\;5$ and all $c \in \F_{17}$.
+\end{proposition}
+
+\begin{proof}
+We proceed in two steps, using normality of $N$ in $G$:
+\begin{enumerate}
+  \item \textbf{Arbitrary scalar $c \in \F_{17}$ at $(1, 2)$:} If $c = 0$, then $T_{1,2}(0) = I_5 \in N$. If $c \neq 0$, let $D = D_{1,0}(c) = \diag(c^{-1}, c, 1, 1, 1) \in G$. Direct matrix multiplication yields $D \cdot T_{1,2}(1) = T_{1,2}(c) \cdot D$, hence
+  \[
+    D\, T_{1,2}(1)\, D^{-1} = T_{1,2}(c) \in N.
+  \]
+  (Notice why dimension $n \ge 3$ is convenient: index~$0$ absorbs the compensating determinant factor $c^{-1}$ without touching index~$2$!)
+  \item \textbf{Arbitrary ordered pair $(i, j)$ with $i \neq j$:} Because $n = 5 \ge 4$, the alternating group $A_5$ acts $2$-transitively on $\mathrm{Fin}\;5$. Explicitly, set $f = (1\,i)$, $g = (f(2)\,j)$, and $\sigma_0 = g \circ f \in S_5$; then $\sigma_0(1) = i$ and $\sigma_0(2) = j$. If $\sgn(\sigma_0) = 1$, take $\sigma = \sigma_0$; if $\sgn(\sigma_0) = -1$, multiply on the right by the transposition $(0\,3)$, which fixes both $1$ and $2$ and flips the sign to $\sgn(\sigma) = +1$. Thus $P = P_{\sigma^{-1}} \in G$ has $\det(P) = \sgn(\sigma^{-1}) = 1$ and satisfies $P\, T_{1,2}(c)\, P^{-1} = T_{i,j}(c)$ (verified coordinatewise via $P \cdot T_{1,2}(c) = T_{i,j}(c) \cdot P$). By normality of $N$, $T_{i,j}(c) \in N$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Non-Collinear Vector, \texorpdfstring{$\SL_5$}{SL5} Basis Completion, and Double-Commutator Extraction}
+
+To conclude that every nontrivial normal subgroup $N \trianglelefteq G$ equals $G$, it remains to extract the single transvection $T_{1,2}(1) \in N$ from an arbitrary non-identity element $A \in N \setminus \{I_5\}$.
+
+\begin{lemma}[Non-Collinear Vector, \code{exists_noncollinear_vec}]
+\label{lem:noncollinear}
+Let $A \in M_5(\F_{17})$ be non-scalar (i.e., $A \neq c I_5$ for all $c \in \F_{17}$). Then there exists a vector $v \in \F_{17}^5$ such that $\{v, Av\}$ is linearly independent over $\F_{17}$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\{v, Av\}$ is linearly dependent for every $v \in \F_{17}^5$. Then every vector $v$ is an eigenvector of $A$: $Av = c(v)v$ for some scalar $c(v) \in \F_{17}$. Letting $c_i = c(e_i)$ on the standard basis $e_0, \dots, e_4$, apply the eigenvector property to $e_0 + e_i$ ($i \neq 0$):
+\[
+  c_0 e_0 + c_i e_i = A(e_0 + e_i) = d(e_0 + e_i),
+\]
+which forces $c_i = d = c_0$ for all $i$. Hence $A e_j = c_0 e_j$ for all $j$, so $A = c_0 I_5$, contradicting the non-scalar hypothesis.
+\end{proof}
+
+\begin{lemma}[$\SL_5$ Basis Completion, \code{exists_SL_sending_e0_e1}]
+\label{lem:sl-basis}
+Let $v, w \in \F_{17}^5$ be linearly independent over $\F_{17}$. Then there exists $B \in \SL_5(\F_{17})$ such that $B e_0 = v$ and $B e_1 = w$.
+\end{lemma}
+
+\begin{proof}
+Using Mathlib's \code{Module.Basis.extend}, extend the $2$-element linearly independent set $S = \{v, w\}$ to a basis $b$ of $\F_{17}^5$ indexed by a $5$-element subset $T \supseteq S$. Reindexing $T$ via a bijection $\mathrm{Fin}\;5 \simeq T$ sending $0 \mapsto v$ and $1 \mapsto w$ produces an ordered basis $b_5 : \mathrm{Fin}\;5 \to \F_{17}^5$ with $b_5(0) = v$ and $b_5(1) = w$. Form the matrix $M_0$ whose $j$th column is $b_5(j)$; linear independence of $b_5$ gives $\det(M_0) \neq 0$ (\code{hM0_det}). Rescaling the last column ($j = 4 \notin \{0, 1\}$) by $\det(M_0)^{-1}$ produces
+\[
+  M = M_0 \cdot \diag(1,\, 1,\, 1,\, 1,\, \det(M_0)^{-1}),
+\]
+which has $\det(M) = 1$ (so $B = \langle M, \det(M)=1 \rangle \in \SL_5(\F_{17})$) while leaving columns $0$ and $1$ untouched: $B e_0 = v$ and $B e_1 = w$.
+\end{proof}
+
+\begin{theorem}[Double-Commutator Extraction of $T_{1,2}(1)$, \code{T12_mem_of_ne_bot}]
+\label{thm:double-comm}
+Every nontrivial normal subgroup $N \trianglelefteq G = \SL_5(\F_{17})$ contains $T_{1,2}(1)$.
+\end{theorem}
+
+\begin{proof}
+Pick $A \in N$ with $A \neq I_5$. If $A = c I_5$ were scalar, then $c^5 = \det(A) = 1$ in $\F_{17}$, forcing $c = 1$ by Proposition~\ref{prop:order-center}, contradicting $A \neq I_5$. Hence $A$ is non-scalar. By Lemma~\ref{lem:noncollinear}, there exists $v \in \F_{17}^5$ with $\{v, Av\}$ linearly independent, and by Lemma~\ref{lem:sl-basis}, there exists $B \in G$ with $B e_0 = v$ and $B e_1 = Av$.
+
+Set $A' := B^{-1} A B \in N$ (by normality of $N$). Then
+\[
+  A' e_0 = B^{-1} A (B e_0) = B^{-1}(Av) = B^{-1}(B e_1) = e_1,
+\]
+and consequently $A'^{-1} e_1 = e_0$. In coordinates, column~$0$ of $A'$ is $e_1$ and column~$1$ of $A'^{-1}$ is $e_0$ (\code{hA'col0}, \code{hA'inv_col1}).
+
+Now form the first commutator with $T_{0,2}(1) = I_5 + E_{0,2} \in G$:
+\[
+  U \;:=\; [A',\, T_{0,2}(1)] \;=\; A'\, T_{0,2}(1)\, A'^{-1}\, T_{0,2}(1)^{-1} \;\in\; N,
+\]
+which belongs to $N$ since $A' \in N$ and $T_{0,2}(1)\, A'^{-1}\, T_{0,2}(1)^{-1} \in N$. We compute $A' T_{0,2}(1) A'^{-1}$ explicitly using column~$0$ of $A'$:
+\[
+  A'\, T_{0,2}(1)\, A'^{-1} = I_5 + (A' e_0)\bigl((A'^{-1})_{2,\bullet}\bigr) = I_5 + e_1 \cdot r^\top,
+\]
+where $r_j := (A'^{-1})_{2,j}$ denotes row~$2$ of $A'^{-1}$ (\code{hA'T02A'inv}). Notice two key invariants of $U$ and $U^{-1}$ that are completely \emph{independent} of the unknown entries of $A'$:
+\begin{enumerate}
+  \item \textbf{Column~$1$ of $U$ is $e_1$ (\code{hU_col1}):} Because $r_1 = (A'^{-1})_{2,1} = (e_0)_2 = 0$ and right multiplication by $T_{0,2}(-1)$ modifies only column~$2$, column~$1$ of $U = (I_5 + e_1 r^\top) T_{0,2}(-1)$ equals $e_1 + r_1 e_1 = e_1$.
+  \item \textbf{Row~$0$ of $U^{-1}$ is $e_0^\top + e_2^\top$ (\code{hUinv_row0}):} Writing $U^{-1} = T_{0,2}(1)\,(A' T_{0,2}(-1) A'^{-1}) = T_{0,2}(1)(I_5 - e_1 r^\top)$, left multiplication by $T_{0,2}(1)$ adds row~$2$ to row~$0$. Since row~$0$ and row~$2$ of $I_5 - e_1 r^\top$ are simply $e_0^\top$ and $e_2^\top$ (the rank-$1$ perturbation $e_1 r^\top$ touches \emph{only} row~$1$!), row~$0$ of $U^{-1}$ is identically
+  \[
+    (U^{-1})_{0,j} = \delta_{j,0} + \delta_{j,2} \qquad (j \in \mathrm{Fin}\;5).
+  \]
+\end{enumerate}
+
+Finally, form the second commutator with $T_{1,0}(1) = I_5 + E_{1,0} \in G$:
+\[
+  W \;:=\; [U,\, T_{1,0}(1)] \;=\; U\, T_{1,0}(1)\, U^{-1}\, T_{1,0}(1)^{-1} \;\in\; N.
+\]
+Using the exact values of column~$1$ of $U$ and row~$0$ of $U^{-1}$ computed above,
+\[
+  U\, T_{1,0}(1)\, U^{-1}
+  = I_5 + (U e_1)\bigl((U^{-1})_{0,\bullet}\bigr)
+  = I_5 + e_1 (e_0^\top + e_2^\top)
+  = I_5 + E_{1,0} + E_{1,2}
+\]
+(\code{hUTU}). Multiplying on the right by $T_{1,0}(1)^{-1} = I_5 - E_{1,0}$ (and noting $E_{1,0}^2 = E_{1,2}E_{1,0} = 0$) cancels $E_{1,0}$ identically:
+\[
+  W = (I_5 + E_{1,0} + E_{1,2})(I_5 - E_{1,0}) = I_5 + E_{1,2} = T_{1,2}(1)
+\]
+(\code{hW_eq}). Since $W \in N$, we conclude $T_{1,2}(1) \in N$.
+\end{proof}
+
+\begin{corollary}[Simplicity of $\SL_5(\F_{17})$, \code{isSimple_G}]
+\label{cor:simple}
+The group $G = \SL_5(\F_{17})$ is simple (\texttt{\small IsSimpleGroup G}).
+\end{corollary}
+
+\begin{proof}
+$G$ is nontrivial since $T_{1,2}(1) \neq I_5$ (their $(1,2)$ entries are $1 \neq 0$). For any normal subgroup $N \trianglelefteq G$, either $N = \bot$ or $N \neq \bot$; in the latter case, Theorem~\ref{thm:double-comm} gives $T_{1,2}(1) \in N$, Proposition~\ref{prop:normal-closure} gives $T_{i,j}(c) \in N$ for all $i \neq j$ and $c \in \F_{17}$, and Proposition~\ref{prop:trans-gen} gives $N = \top = G$.
+\end{proof}
+
+Combining Corollary~\ref{cor:simple} with Proposition~\ref{prop:fusion-properties} immediately completes the proof of Theorem~\ref{thm:main} (\code{OMA.solution}).
+
+\section{Diagonal Dimension Minimality and Fusion-Theoretic Context}
+\label{sec:minimality}
+
+Why does the witness live in dimension $n = 5$ over $\F_{17}$ rather than a smaller special linear group $\SL_n(\F_{17})$ ($n \in \{2, 3, 4\}$)? A crisp eigenvalue-multiset analysis answers this completely.
+
+\begin{proposition}[Impossibility of Diagonal Witnesses in $\SL_2$, $\SL_3$, and $\PSL_4$ over $\F_{17}$]
+\label{prop:minimality}
+Let $\mu_8 = \{1, 2, 4, 8, 16, 15, 13, 9\} \subset \F_{17}^\times$ be the group of $8$th roots of unity in $\F_{17}$.
+\begin{enumerate}
+  \item For $n \in \{2, 3\}$, \emph{no} diagonal matrix $x \in \SL_n(\F_{17})$ of order~$8$ satisfies $x^2 \sim x^{-2}$ and $x \not\sim x^3, x^5, x^7$.
+  \item For $n = 4$, exactly $4$ unordered diagonal eigenvalue multisets in $\SL_4(\F_{17})$ satisfy the fusion pattern (namely $\{2,4,4,8\}$, $\{2,8,13,13\}$, $\{4,4,15,9\}$, and $\{15,13,13,9\}$), yet \emph{none} survives in the simple quotient $\PSL_4(\F_{17}) = \SL_4(\F_{17})/Z_4$: for every such $x$, $(-I_4)x^7$ is conjugate to $x$ in $\SL_4(\F_{17})$, forcing $\bar{x} \sim \bar{x}^7$ in $\PSL_4(\F_{17})$.
+  \item For $n = 5$, $\SL_5(\F_{17}) = \PSL_5(\F_{17})$ is center-free and admits exactly $12$ diagonal eigenvalue multisets realizing the fusion pattern (all $12$ having pairwise distinct traces on $\{x, x^3, x^5, x^7\}$), including $\{2, 2, 8, 9, 16\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We give the conceptual proof for $n = 2, 3$ and report the exhaustive verification for $n = 2, 3, 4, 5$ in Table~\ref{tab:minimality}. Let $\zeta \in \mu_8$ be a primitive $8$th root of unity (so $\zeta^2 = i$ has order~$4$ and $\zeta^4 = -1$).
+\begin{itemize}
+  \item \textbf{$n = 2$:} Any diagonal $x \in \SL_2(\F_{17})$ of order~$8$ has eigenvalues $\{\zeta, \zeta^{-1}\}$, which is stabilized by $t \mapsto t^7 = t^{-1}$, so $x \sim x^7$.
+  \item \textbf{$n = 3$:} Since $\ord(x^2) = 4$ and $x^2 \sim x^{-2}$, the eigenvalue multiset of $x^2$ must be invariant under inversion and contain a primitive $4$th root $i = \zeta^2$; with only $3$ eigenvalues, the multiset of $x^2$ is forced to be $\{i, -i, 1\}$. Hence the eigenvalues of $x$ consist of one square root of $i$ (some primitive $\zeta$), one square root of $-i$ (either $\zeta^3$ or $\zeta^7 = -\zeta^3$), and one square root of $1$ ($\pm 1$). Imposing $\det(x) = 1$ leaves only two orbits: $\{\zeta, \zeta^3, -1\}$ (which is fixed by $t \mapsto t^3$, so $x \sim x^3$) and $\{\zeta, \zeta^7, 1\}$ (which is fixed by $t \mapsto t^7$, so $x \sim x^7$).
+  \item \textbf{$n = 4$:} Exhaustive enumeration of all $\binom{8+4-1}{4} = 330$ multisets yields exactly the $4$ witnesses listed in Table~\ref{tab:minimality}. Each takes the form $\{\zeta, \zeta^3, \pm i, \pm i\}$ (with $\zeta \cdot \zeta^3 \cdot (\pm i)^2 = \zeta^4 (-1) = 1$). Raising to the $7$th power gives $\{\zeta^7, \zeta^5, \mp i, \mp i\} = \{-\zeta^3, -\zeta, \mp i, \mp i\} = (-1)\cdot\{\zeta, \zeta^3, \pm i, \pm i\}$. Because $-I_4 \in Z(\SL_4(\F_{17}))$, every one of these $4$ elements satisfies $\bar{x}^7 \sim \bar{x}$ in $\PSL_4(\F_{17})$.
+  \item \textbf{$n = 5$:} Exhaustive enumeration of all $\binom{8+5-1}{5} = 792$ multisets yields $12$ diagonal witnesses in $\SL_5(\F_{17}) = \PSL_5(\F_{17})$, falling into two structural families: $4$ embeddings of the $n=4$ witnesses padded with $1$ (e.g., $\diag(1,2,4,4,8)$), and $8$ genuinely $5$-dimensional witnesses with two equal primitive $8$th roots, two opposite-sign companion $8$th roots, and $-1$, of which $x = \diag(2,2,8,9,16)$ is a canonical representative. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive diagonal witness audit over $\F_{17}$ across dimensions $n \in \{2, 3, 4, 5\}$ (verified by \code{scripts/01_verify_artifact.py}).}
+\label{tab:minimality}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$n$ & $|Z(\SL_n)|$ & Multisets $\binom{n+7}{n}$ & $\SL_n$ wit. & $\PSL_n$ surv. & Representative witness / collapse \\
+\midrule
+$2$ & $2$ & $36$ & $0$ & $0$ & None (always $x \sim x^7$) \\
+$3$ & $1$ & $120$ & $0$ & $0$ & None (always $x \sim x^3$ or $x^7$) \\
+$4$ & $4$ & $330$ & $4$ & $0$ & $\diag(2,4,4,8)$ collapses via $(-I_4)x^7 \sim x$ \\
+$5$ & $1$ & $792$ & $12$ & $12$ & $\diag(2,2,8,9,16)$ (all $4$ odd traces distinct) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Connection to Alperin's Fusion Theorem.}
+From the perspective of $2$-local fusion theory~\cite{alperin1967sylow,gorenstein1968finite,aschbacher2000finite}, our witness illustrates concretely how local automizers can strictly grow upon passing to a proper subgroup of a cyclic $2$-group: inside $G = \SL_5(\F_{17})$, the $G$-automorphism group $\Aut_G(C_8) = N_G(C_8)/C_G(C_8)$ of $C_8 = \langle x \rangle$ is trivial ($|\Aut_G(C_8)| = 1$), yet the $G$-automorphism group $\Aut_G(\langle x^2 \rangle) = N_G(\langle x^2 \rangle)/C_G(\langle x^2 \rangle)$ of its unique index-$2$ subgroup $\langle x^2 \rangle \cong C_4$ has order~$2$, generated by conjugation by the involution $p = P_{(0\,2)(1\,3)} \in N_G(\langle x^2 \rangle) \setminus N_G(C_8)$. In particular, $p$ normalizes $\langle x^2 \rangle$ without normalizing $\langle x \rangle$ (indeed $p x p^{-1} = \diag(8, 9, 2, 2, 16) \notin \langle x \rangle$), demonstrating transparently how fusion of $x^2$ to $x^{-2}$ is controlled locally by $N_G(\langle x^2 \rangle)$ inside a simple group with trivial abelianization $G/G' = 1$.
+
+\section{Lean~4 Formalization, Dual Verification, and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Formalization Architecture and Declaration Traceability}
+
+The complete Lean~4 proof resides in \code{lean/mo-156682.lean} ($706$ lines, $31{,}981$ bytes, pinned to Lean~\code{v4.33.1} and Mathlib revision \tcode{0df444a360eaa60ab8c11dca51a86af692955474}), paired verbatim with the upstream statement \code{lean/OMAStatements/S_mo_156682.lean} ($36$ lines, $1{,}622$ bytes). The proof contains $22$ theorems/lemmas, $6$ definitions/abbrevs, and $1$ local instance, with strictly zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, or \code{partial}. Figure~\ref{fig:proof-dag} charts the two-branch dependency DAG of the formalization, and Table~\ref{tab:traceability} provides a \code{leanblueprint}-style traceability map from each mathematical claim to its exact Lean~4 identifier and line number.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.88,
+  transform shape,
+  box/.style={draw=black!75, rounded corners=3pt, thick, align=center, font=\scriptsize, inner sep=4.5pt, minimum width=3.95cm},
+  simp/.style={box, fill=blue!7, draw=blue!55!black},
+  wit/.style={box, fill=teal!9, draw=teal!60!black},
+  top/.style={box, fill=orange!12, draw=orange!65!black, very thick, minimum width=6.4cm},
+  arr/.style={->, thick, black!70}
+]
+  % Left columns: Simplicity of SL_5(F_17)
+  \node[simp] (mkT) at (-4.85, 4.15) {\tcode{mkT}, \tcode{diagPair}\\ \tcode{diagPair_eq_transvections}\\ (6-transvection identity)};
+  \node[simp] (clos) at (-4.85, 2.55) {\tcode{closure_transvections_eq_top}\\ (diag.\ transvection induction)};
+  \node[simp] (allT) at (-4.85, 1.05) {\tcode{all_transvections_of_T12}\\ ($D_{1,0}(c)$ scaling + $A_5$ conj.)};
+
+  \node[simp] (vec) at (0.0, 4.15) {\tcode{exists_noncollinear_vec}\\ \tcode{exists_SL_sending_e0_e1}\\ ($A' = B^{-1}AB$, $A'e_0 = e_1$)};
+  \node[simp] (comm) at (0.0, 2.35) {\tcode{T12_mem_of_ne_bot}\\ $U=[A',T_{0,2}(1)]$,\\ $W=[U,T_{1,0}(1)] = T_{1,2}(1)$};
+
+  \node[simp, very thick, minimum width=4.8cm] (simple) at (-2.45, -0.35) {\tcode{isSimple_G}\\ $\mathrm{IsSimpleGroup}\;\SL_5(\F_{17})$};
+
+  % Right column: Witness x and fusion pattern
+  \node[wit] (xdef) at (4.85, 4.15) {\tcode{xMat}, \tcode{xMat_det}, \tcode{xG}\\ $x = \diag(2,2,8,9,16)$};
+  \node[wit] (xord) at (4.85, 2.65) {\tcode{xG_order}\\ $\ord(x) = 8$ ($x^8=1,\, x^4 \neq 1$)};
+  \node[wit] (xsq)  at (4.85, 1.15) {\tcode{xG_sq_conj_inv}\\ $p = P_{(0\,2)(1\,3)}$, $p x^2 p^{-1} = x^6$};
+  \node[wit] (xtr)  at (4.85, -0.35) {\tcode{trace_eq_of_isConj}, \tcode{not_isConj_pow}\\ $\tr(x^k) \in \{3,15,12,0\} \bmod 17$};
+
+  % Final theorem
+  \node[top] (sol) at (1.2, -1.85) {\texttt{\scriptsize OMA.solution : type\_of\% @OMA.S\_mo\_156682.main}\\ (Affirmative Witness $(G, x) = (\SL_5(\F_{17}),\, \diag(2,2,8,9,16))$)};
+
+  % Arrows (all cleanly routed through empty corridors)
+  \draw[arr] (mkT) -- (clos);
+  \draw[arr] (mkT.west) to[out=195, in=165, looseness=0.7] (allT.west);
+  \draw[arr] (vec) -- (comm);
+  \draw[arr] (clos.east) -- (-2.45, 2.55) -- (simple.north);
+  \draw[arr] (allT.south) -- ($(simple.north)+(-1.6,0)$);
+  \draw[arr] (comm.south) -- ($(simple.north)+(1.2,0)$);
+
+  \draw[arr] (xdef) -- (xord);
+  \draw[arr] (xord) -- (xsq);
+  \draw[arr] (xdef.east) to[out=-15, in=15, looseness=0.65] (xtr.east);
+
+  \draw[arr] (simple.south) -- ($(sol.north)+(-1.8,0)$);
+  \draw[arr] (xord.west) -- (1.85, 2.65) -- (1.85, -1.1) -- ($(sol.north)+(0.5,0)$);
+  \draw[arr] (xsq.west) -- (2.12, 1.15) -- (2.12, -1.25) -- ($(sol.north)+(1.2,0)$);
+  \draw[arr] (xtr.south) -- ($(sol.north)+(2.1,0)$);
+\end{tikzpicture}
+\caption{Dependency architecture of \code{lean/mo-156682.lean} ($706$ lines). The left branch establishes simplicity of $\SL_5(\F_{17})$ completely from scratch; the right branch verifies the explicit diagonal order-$8$ witness and its asymmetric fusion pattern; both converge in \code{OMA.solution}.}
+\label{fig:proof-dag}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Declaration traceability mapping every mathematical result in this paper to its exact Lean~4 identifier and line number in \code{lean/mo-156682.lean} ($706$ lines).}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Paper Result & Lean~4 Declaration (\tcode{Sub1Mo156682.*}) & Line & Role in Formal Proof \\
+\midrule
+Section~\ref{sec:statement} & \tcode{F}, \tcode{G}, \tcode{G_ext}, \tcode{mul_coe_inv}, \tcode{inv_coe_mul} & 9--23 & Ambient group $G = \SL_5(\F_{17})$ \& extensionality \\
+Section~\ref{sec:simplicity} & \tcode{mulVec_e}, \tcode{mul_transvection_apply} & 24--42 & Column actions \& right transvection formula \\
+Section~\ref{sec:simplicity} & \tcode{mkT}, \tcode{coe_mkT}, \tcode{mkT_inv} & 43--68 & Elementary transvections $T_{i,j}(c) \in G$ \\
+Lemma~\ref{lem:diagpair} & \tcode{diagPair}, \tcode{coe_diagPair}, \tcode{diagPair_eq_transvections} & 69--153 & $D_{i,j}(c)$ as product of $6$ transvections \\
+Prop.~\ref{prop:trans-gen} & \tcode{closure_transvections_eq_top} & 154--210 & Transvections generate $\SL_5(\F_{17})$ \\
+Prop.~\ref{prop:normal-closure} & \tcode{all_transvections_of_T12} & 211--295 & $T_{1,2}(1) \in N \trianglelefteq G \implies \forall T_{i,j}(c) \in N$ \\
+Lemma~\ref{lem:noncollinear} & \tcode{exists_noncollinear_vec} & 296--347 & Non-scalar $A \implies \exists v,\; \{v, Av\}$ indep. \\
+Lemma~\ref{lem:sl-basis} & \tcode{exists_SL_sending_e0_e1} & 348--445 & Basis completion $B \in G$ ($B e_0{=}v,\, B e_1{=}w$) \\
+Thm.~\ref{thm:double-comm} & \tcode{T12_mem_of_ne_bot} & 446--597 & $W = [[A',T_{0,2}(1)],T_{1,0}(1)] = T_{1,2}(1)$ \\
+Cor.~\ref{cor:simple} & \tcode{isSimple_G} & 598--609 & $\mathrm{IsSimpleGroup}\;\SL_5(\F_{17})$ \\
+Section~\ref{sec:witness} & \tcode{xMat}, \tcode{xMat_det}, \tcode{xG}, \tcode{coe_xG} & 610--620 & Witness $x = \diag(2,2,8,9,16) \in G$ \\
+Prop.~\ref{prop:fusion-properties}(1) & \tcode{xG_order} & 621--644 & Exact order $\ord(x) = 8$ \\
+Prop.~\ref{prop:fusion-properties}(2) & \tcode{xG_sq_conj_inv} & 645--672 & $p = P_{(0\,2)(1\,3)} \in G$, $p x^2 p^{-1} = x^6$ \\
+Prop.~\ref{prop:fusion-properties}(3) & \tcode{trace_eq_of_isConj}, \tcode{not_isConj_pow} & 673--686 & Trace invariance \& $x \not\sim x^3, x^5, x^7$ \\
+Theorem~\ref{thm:main} & \tcode{OMA.solution} & 689--706 & Top-level proof of \tcode{OMA.S_mo_156682.main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Python Re-Verification and Cryptographic Digests}
+
+To provide an independent check sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} uses only the Python standard library to validate both static proof hygiene and the exact finite-field matrix algebra over $\F_{17}$, writing its deterministic results to \code{reports/verification_report.json} in $0.09\text{ s}$ ($0.0852\text{ s}$):
+\begin{itemize}
+  \item \textbf{Cryptographic fingerprints:}
+    \begin{itemize}
+      \item Proof \code{lean/mo-156682.lean} ($706$ lines, $31{,}981$ bytes):\\
+      \tcode{845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0}
+      \item Statement \code{lean/OMAStatements/S_mo_156682.lean} ($36$ lines, $1{,}622$ bytes):\\
+      \tcode{d12aad5d35ba2c172fc5330024de1f36456c8f5b02a98c6ab10b28c36151f8e0}
+    \end{itemize}
+  \item \textbf{Witness \& $C_8$ fusion audit:} Independently verifies $\det(x) = 1$, $\ord(x) = 8$, $\det(p) = 1$, $p^2 = I_5$, $p x^2 p^{-1} = x^6 = (x^2)^{-1}$, all $8$ characteristic polynomials in Table~\ref{tab:c8-powers}, the exact $7$-class fusion partition $\{1\}, \{x^4\}, \{x^2, x^6\}, \{x\}, \{x^3\}, \{x^5\}, \{x^7\}$, and the pairwise distinct odd-power traces $\{3, 15, 12, 0\} \subset \F_{17}$.
+  \item \textbf{Simplicity identities audit:} Exhaustively verifies all $320$ instances ($20$ ordered pairs $i \neq j$ times $16$ scalars $c \in \F_{17}^\times$) of Lemma~\ref{lem:diagpair} (\code{diagPair_eq_transvections}), all $16$ diagonal-scaling conjugations and $320$ $A_5$-permutation conjugations in Proposition~\ref{prop:normal-closure} (\code{all_transvections_of_T12}), and $64$ deterministic test matrices $A' \in \SL_5(\F_{17})$ with $A'e_0 = e_1$ confirming $U e_1 = e_1$, $(U^{-1})_{0,\bullet} = e_0^\top + e_2^\top$, and $W = [U, T_{1,0}(1)] = T_{1,2}(1)$ in Theorem~\ref{thm:double-comm}.
+  \item \textbf{Diagonal dimension minimality audit:} Exhaustively checks all $36, 120, 330, 792$ diagonal multisets of $8$th roots of unity in $\F_{17}$ for $n = 2, 3, 4, 5$, confirming Table~\ref{tab:minimality}.
+\end{itemize}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+A timestamped primary-source prior-art audit (\code{scripts/02_prior_art_audit.py}, recorded in \code{reports/prior_art_report.json} on December~3, 2026) queried five authoritative sources directly:
+\begin{enumerate}
+  \item \textbf{Upstream Git tree (\tcode{29f946d4efca}):} \code{statements/mo-156682.lean} is present on \code{main}; \code{proofs/mo-156682.lean} is absent (unmerged).
+  \item \textbf{Live Left to Solve pending queue:} Zero competing pending pull requests (\code{0-COMP}) as of \tcode{2026-12-03T05:09:19.345Z}.
+  \item \textbf{Scholarly repositories (Zenodo, arXiv, OpenAlex):} Zero prior formalizations or preprints resolving MathOverflow Question~156682 in Lean~4.
+\end{enumerate}
+
+\paragraph{Transparent AI-Tooling and Attribution Disclosure.}
+This formal proof, its independent Python verifier, and this manuscript were produced through human-directed mathematical research assisted by automated theorem-proving and coding agents (Litang Academic Club). All mathematical correctness guarantees rest solely on the trusted Lean~4 kernel (\code{v4.33.1}, standard axioms only) and the reproducible stdlib-only Python verification suite. We gratefully acknowledge Jack Schmidt for posing MathOverflow Question~156682~\cite{mo156682}, Noam~D.~Elkies for the non-simple direct-product insight in the MathOverflow discussion, and \code{@huddster2000} for formalizing the target statement \code{OMA.S_mo_156682.main}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

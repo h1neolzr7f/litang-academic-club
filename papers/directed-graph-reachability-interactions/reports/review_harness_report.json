@@ -1,0 +1,143 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (94629289fb8c0a367d47b318902e3a073e97d4ede9be24ff108a3cf8de63b272)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (20459b8872cef3b611c73a34d824b5c5e3efaf2b063626b9fcf7ab52442aad9f)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (82)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (3{,}296)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (45)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}984)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Proof theorem/lemma count (6)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement definition count (8)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exhaustive digraphs n=2..4 (66{,}064)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Exhaustive vertex pairs n=2..4 (1{,}053{,}248)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Small-n disjoint instances (36)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Small-n feasible instances (26)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Small-n intersecting infeasible checked (79)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=5 k=1 N=5 feasible count (12{,}824)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=5 k=2 N=5 feasible count (6{,}636)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=5 k=2 N=5 exact max (18)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (6 proof + 9 stmt declarations)",
+      "pass": true,
+      "missing_proof": [],
+      "missing_stmt": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits AB_IM, MO 368779, Tarski, and fixed-vertex vs auxiliary-vertex scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5282853
+      }
+    }
+  }
+}

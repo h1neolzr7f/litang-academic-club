@@ -1,0 +1,5 @@
+[PASS] FlatPotential K=8: max_ratio=7.250085 <= 8.0, attainment=7.9999999998, recycle_ratio=1.000000 <= 1.0
+[PASS] Grünbaum M-gon: trig_err=0.00e+00, rec_err=1.12e-15, 32*d(20)^2=51.9832 < 52, limit=51.8764, K_C=3.6013
+[PASS] Comparison & Cotype: max G/W=0.9445 <= 2.0, max real C^2=1.2989 <= 32, max complex C^2=1.2460 <= 52
+[PASS] Ball rescaled excursion (16/3 & 8): max LHS/RHS = 0.060389 <= 1.0 (K_R <= 2√2 = 2.8284, K_1pt <= 4/√3 = 2.3094)
+ALL INDEPENDENT NUMERICAL CHECKS PASSED!

@@ -1,0 +1,83 @@
+{
+  "title": "Unconditional Dual-Kernel Verified Quantum Many-Body Locality, Mass-Gap Exponential Clustering, and the Haldane–Lieb–Schultz–Mattis Dichotomy in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-04",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a 100% unconditional, self-contained, dual-kernel formally verified Lean 4.34.1 + Mathlib framework establishing the foundational locality, mass-gap exponential clustering, and half-integer spin gaplessness theorems of quantum many-body physics, with all five pure-Mathlib headline theorems independently checked by both Lean 4.34.1 and the independent Rust <code>nanoda_bin</code> kernel (zero external hypotheses, zero <code>sorry</code>, zero <code>native_decide</code>, standard axioms only):</p><p><strong>(1) Zero-Overhead Finite-Depth Graph Lieb–Robinson Bound (any spatial dimension):</strong> Using a self-contained first-order unitary-derivation norm integral inequality (eliminating time-ordered exponentials), we prove for any finite-dimensional Hermitian Hamiltonian <code>H = sum_{j in J} h_j</code> on an arbitrary commutation graph that commuting observables at distance <code>R</code> satisfy <code>||[tau_t(A), B]|| &lt;= 2 ||A|| ||B|| (W_A / W) (W |t|)^{R+1} / (R+1)!</code>, completely eliminating the redundant <code>e^{W|t|}</code> overhead of standard textbook proofs and yielding the sharper light-cone velocity <code>v_LR = e^mu W</code>.</p><p><strong>(2) Contour-Free Real-Gaussian Hastings Exponential Clustering Theorem (Mass Gap =&gt; Exponential Decay of Correlations):</strong> Eliminating complex contour integrals, poles, principal values, and distributions, we combine the odd time-evolved commutator <code>f(t) - f(-t) = -2i sum_k (c_k + d_k) sin(omega_k t)</code>, disjoint commutation <code>Cov_Omega(A,B) = (1/2) sum_k (c_k + d_k)</code>, real Fubini Gaussian-sinc duality, and the 2-line Gaussian tail <code>xi^2 &gt;= omega^2 + (xi - omega)^2</code> to prove explicit closed-form exponential clustering with correlation length <code>xi^{-1} = mu gamma / (2 e^mu W + gamma)</code>.</p><p><strong>(3) Quantitative Lieb–Schultz–Mattis (1961) &amp; Affleck–Lieb (1986) Half-Integer Spin Gaplessness Theorems:</strong> Without assuming ground-state symmetry a priori, we prove that for EVERY half-integer spin <code>S = m + 1/2</code> (every even local dimension <code>q = 2m + 2</code>), EVERY even ring length <code>L &gt;= 2</code>, and EVERY XXZ anisotropy <code>Delta in R</code>, <code>E_1(L) - E_0(L) &lt;= L (S(S+1) - 1/4)(1 - cos(2 pi / L)) &lt;= 2 pi^2 (S(S+1) - 1/4) / L</code>, specializing at <code>S = 1/2</code> to <code>E_1(L) - E_0(L) &lt;= (L/2)(1 - cos(2 pi / L)) &lt;= pi^2 / L</code>.</p><p><strong>(4) Unconditional Periodic Spin-1 AKLT Ground-State Uniqueness &amp; End-to-End Exponential Clustering:</strong> We prove exact 1-dimensionality of <code>ker(H_L^AKLT)</code> for every periodic ring <code>L &gt;= 4</code> via Pauli-matrix VBS induction and combine it with our dual-kernel verified uniform spectral gap <code>gamma_L &gt;= 1/6</code> to derive 100% unconditional exponential decay of all connected ground-state correlations of the periodic spin-1 AKLT chain—completing both halves of Haldane's 1983 Nobel-prize dichotomy inside a single dual-kernel verified Mathlib library.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Lieb-Robinson bound",
+    "Hastings exponential clustering",
+    "Lieb-Schultz-Mattis theorem",
+    "Affleck-Lieb theorem",
+    "Haldane conjecture",
+    "AKLT model",
+    "spectral gap",
+    "quantum spin chains",
+    "Lean 4",
+    "formal verification",
+    "dual-kernel verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/quantum-mass-gap-locality-lean",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24818007",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Built with AI assistance and verified end-to-end by both Lean 4.34.1 and the independent Rust nanoda_bin kernel via comparator."
+}

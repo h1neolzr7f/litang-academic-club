@@ -1,0 +1,335 @@
+{
+  "generated_at_utc": "2026-12-03T05:36:04Z",
+  "problem_id": "mo-467022",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.17954653",
+      "title": "Unit sphere meshes",
+      "publication_date": "2025-12-16",
+      "creators": [
+        "Vanharen, Julien"
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.22856033",
+      "title": "Local Anticoncentration for Gaussian Boson Sampling via Conditional Wishart Geometry",
+      "publication_date": "2026-09-20",
+      "creators": [
+        "Zhao, Hongru"
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.24766838",
+      "title": "The quadratics already detect all one-signed derivatives",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.14529834",
+      "title": "Code to \"Isotropic Q-fractional Brownian motion on the sphere: regularity and fast simulation\"",
+      "publication_date": "2024-12-19",
+      "creators": [
+        "Lang, Annika",
+        "Müller, Björn"
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.19038396",
+      "title": "Center of Mass of Spherical Polygons",
+      "publication_date": "2026-03-15",
+      "creators": [
+        "Mathar, Richard J."
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.4742302",
+      "title": "A Set of Orientation-averaged Single-Scattering Properties of Nonspherical Ice Particles computed with MIDAS and DDSCAT",
+      "publication_date": "2021-05-07",
+      "creators": [
+        "Fenni, Ines",
+        "Kuo, Kwo-Sen",
+        "Haynes, Mark S.",
+        "Haddad, Ziad S."
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.24767758",
+      "title": "The spectral hierarchy on the real sphere has a sharp first-order worst-case rate",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"anti-concentration\" \"polynomials\" \"unit sphere\"",
+      "doi": "10.5281/zenodo.21959946",
+      "title": "Lean Verification for \"Exact Moments of Gaussian Gram Hafnians Reveal an n²/log n Threshold for Weak Anticoncentration\"",
+      "publication_date": "2026-08-16",
+      "creators": [
+        "Zhao, Hongru"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21062666",
+      "title": "Lean 4 demostration",
+      "publication_date": "2026-06-30",
+      "creators": [
+        "Ortiz, Luis",
+        "Fontalba, Marc",
+        "Guasque, Ana",
+        "Balbastre, Patricia"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22970145",
+      "title": "Almost-Sure Radial Laws for Nested Random Polynomials and Erdős Problem #522",
+      "publication_date": "2026-09-25",
+      "creators": [
+        "Kawada, Sebastien"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17079867",
+      "title": "An introduction to Lean 4",
+      "publication_date": "2025-09-08",
+      "creators": [
+        "Cosme Llópez, Enric",
+        "Gong, Lü"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21074395",
+      "title": "Consistent Histories in Lean 4",
+      "publication_date": "2026-07-15",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.20755695",
+      "title": "Lean 4 Mechanization of CV-Rules",
+      "publication_date": "2026-06-24",
+      "creators": [
+        "Hoshino, Takashi"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.17611735",
+      "title": "Heterogeneous Broadcast in Lean 4",
+      "publication_date": "2025-11-14",
+      "creators": [
+        "Hart, Anthony"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24368904",
+      "title": "Generalized Confluence in Lean 4",
+      "publication_date": "2026-11-19",
+      "creators": [
+        "Özdemir, Zafer"
+      ]
+    },
+    {
+      "query": "\"Carbery-Wright\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24000482",
+      "title": "Tusnády's problem in Lean 4",
+      "publication_date": "2026-11-06",
+      "creators": [
+        "Wengiel, Nicola"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-467022",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"anti-concentration\" AND all:\"polynomials\" AND all:\"sphere\"",
+      "id": "http://arxiv.org/abs/2005.02970v3",
+      "title": "Outlier-Robust Clustering of Non-Spherical Mixtures",
+      "published": "2020-05-06",
+      "authors": [
+        "Ainesh Bakshi",
+        "Pravesh Kothari"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Anti-concentration of polynomials: $L^{p}$ balls and symmetric measures",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2603.22664",
+      "authors": [
+        "Itay Glazer",
+        "Dan Mikulincer"
+      ]
+    },
+    {
+      "title": "Anti-concentration of polynomials: Dimension-free covariance bounds and decay of Fourier coefficients",
+      "year": 2022,
+      "doi": "https://doi.org/10.1016/j.jfa.2022.109639",
+      "authors": [
+        "Itay Glazer",
+        "Dan Mikulincer"
+      ]
+    },
+    {
+      "title": "Anti-Concentration for the Unitary Haar Measure and Applications to Random Quantum Circuits",
+      "year": 2024,
+      "doi": "https://doi.org/10.4230/lipics.itcs.2026.57",
+      "authors": [
+        "Bill Fefferman",
+        "Ghosh, Soumik",
+        "Zhan, Wei"
+      ]
+    },
+    {
+      "title": "Deviation of polynomials from their expectations and isoperimetry",
+      "year": 2018,
+      "doi": "https://doi.org/10.3150/16-bej919",
+      "authors": [
+        "Lavrentin Martunovich Arutyunyan",
+        "Egor Dmitrievich Kosov"
+      ]
+    },
+    {
+      "title": "Oscillatory integrals with polynomial phase and regularity of distributions",
+      "year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2511.02679",
+      "authors": [
+        "Kosov, Egor"
+      ]
+    },
+    {
+      "title": "Pseudorandom Generators for Polynomial Threshold Functions",
+      "year": 2013,
+      "doi": "https://doi.org/10.1137/100811623",
+      "authors": [
+        "Raghu Meka",
+        "David Zuckerman"
+      ]
+    },
+    {
+      "title": "Sharp Root Anti-Concentration via Projective Incidence and Ordered Root Laws",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2608.01670",
+      "authors": [
+        "Zijun Wang",
+        "Yuchen Miao",
+        "Yifan Hu",
+        "Huanmin Liu"
+      ]
+    },
+    {
+      "title": "Gaussian universality for approximately polynomial functions of high-dimensional data",
+      "year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2403.10711",
+      "authors": [
+        "Kevin Han Huang",
+        "Morgane Austern",
+        "Peter Orbanz"
+      ]
+    }
+  ]
+}

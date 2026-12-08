@@ -1,0 +1,49 @@
+name: Lean 4.34.1 & Python Independent Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.34.1 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Fetch prebuilt Mathlib oleans via lake exe cache
+        run: lake exe cache get
+
+      - name: Build SharpBallCotype and Solution
+        run: lake build SharpBallCotype Solution
+
+      - name: Audit zero sorry / native_decide outside Challenge.lean
+        run: |
+          ! grep -rnE '\bsorry\b|\badmit\b|native_decide|unsafe ' SharpBallCotype/ Solution.lean SharpBallCotype.lean | grep -vE '^\S+:[0-9]+:.*(--|/-|\*|Zero|zero)'
+
+      - name: Verify #print axioms for all 9 flagship theorems
+        run: |
+          lake env lean --stdin <<'EOF' | tee axioms_ci.log
+          import Solution
+          #print axioms variational_flat_potential_optimal_lower_bound
+          #print axioms variational_flat_potential_unique_extremizer
+          #print axioms ball_extension_hilbert_to_l1_real_sharp
+          #print axioms ball_extension_hilbert_to_l1_real_one_point
+          #print axioms ball_extension_hilbert_to_l1_complex_grunbaum
+          #print axioms ball_extension_hilbert_to_Lp1_real_finite_sharp
+          #print axioms Lp1_real_markov_cotype_two_sharp
+          #print axioms Lp1_complex_markov_cotype_two_grunbaum
+          #print axioms Lp1_complex_markov_cotype_two_52
+          EOF
+          ! grep -iE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms_ci.log
+
+      - name: Run independent zero-dependency Python verifier
+        run: python3 scripts/probe_sharp_ball_cotype.py

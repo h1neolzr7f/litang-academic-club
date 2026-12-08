@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "returncode": 0,
+  "theorem_names": [
+    "Solution.lang_plaut_l2_verbatim",
+    "Solution.lang_plaut_l2_sharp",
+    "Solution.lang_plaut_compact_hilbert"
+  ],
+  "nanoda_checked": true,
+  "tools": {
+    "comparator": true,
+    "lean4export": true,
+    "nanoda_bin": true,
+    "landrun": true
+  },
+  "output": "e value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nwarning: Verified/LangPlaut/Main.lean:306:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead\nwarning: Verified/LangPlaut/Main.lean:306:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead\nwarning: Verified/LangPlaut/Main.lean:334:68: `dif_pos` has been deprecated: Use `dite_eq_left` instead\nwarning: Verified/LangPlaut/Main.lean:342:54: `dif_pos` has been deprecated: Use `dite_eq_left` instead\nwarning: Verified/LangPlaut/Main.lean:359:24: `dif_pos` has been deprecated: Use `dite_eq_left` instead\nwarning: Verified/LangPlaut/Main.lean:479:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\nwarning: Verified/LangPlaut/Main.lean:480:35: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\nwarning: Verified/LangPlaut/Main.lean:506:6: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nBuild completed successfully (8930 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Solution.lang_plaut_l2_verbatim, Solution.lang_plaut_l2_sharp, Solution.lang_plaut_compact_hilbert, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from PalomarSolution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution.\nLean default kernel accepts the solution\nYour solution is okay!\n\n[landrun:warn] 2026/12/04 04:52:18 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:18 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:18 Landlock is not available on this kernel: the sandbox is disabled entirely\n[landrun:warn] 2026/12/04 04:52:28 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:28 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:28 Landlock is not available on this kernel: the sandbox is disabled entirely\n[landrun:warn] 2026/12/04 04:52:36 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:36 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:36 Landlock is not available on this kernel: the sandbox is disabled entirely\n[landrun:warn] 2026/12/04 04:52:41 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:41 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/04 04:52:41 Landlock is not available on this kernel: the sandbox is disabled entirely\n[landrun:warn] 2026/12/04 04:53:15 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/04 04:53:15 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/04 04:53:15 Landlock is not available on this kernel: the sandbox is disabled entirely",
+  "duration_sec": 113.184,
+  "backend": "colab_palomar:surqingwu/lean-math",
+  "total_wall_sec": 116.98
+}

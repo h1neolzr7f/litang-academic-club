@@ -1,0 +1,79 @@
+{
+  "title": "Globally Convergent Jacobi Iteration Can Diverge Under Orthant Projection: A Formally Verified Disproof",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 disproof (OMA.disproof refuting OMA.S_mo_26365.main, addressing MathOverflow Question 26365) showing that global convergence of ordinary Jacobi iteration does not always carry over to coordinatewise orthant-projected Jacobi iteration. For the 3x3 unimodular unit-diagonal integer matrix A = [[1, -2, 2], [-1, 1, -2], [1, 2, 1]] and vector b = [1, 1, 0]^T, the Jacobi iteration matrix J = I - A is nilpotent of index 3 (J^3 = 0, spectral radius rho(J) = 0), so unconstrained Jacobi iteration terminates at the unique solution y* = A^{-1}b = [11, -2, -7]^T in at most 3 steps from every x in R^3. Yet under orthant projection P(z)_i = max(z_i, 0) starting from x^(0) = 0, the third coordinate is permanently clamped to zero, exposing the unstable 2x2 principal submatrix J_{0,1} = [[0, 2], [1, 0]] with spectral radius sqrt(2) > 1 and causing unbounded exponential divergence ||F^k(0)||_inf = Theta(2^{k/2}) -> +infty.</p><p><strong>Formalization &amp; Structural Results:</strong> The 110-line (4,199-byte) Lean 4.33.1 + Mathlib formalization (9 theorems/lemmas, 3 definitions; zero sorry, zero axiom, zero native_decide) proves 3-step unconstrained convergence directly by linear elimination (jacobi_three) and certifies divergence from 0 by inductive linear lower bounds (proj_iter_bounds: k &lt;= x_0^(k), k &lt;= x_1^(k), x_2^(k) = 0). Beyond the Lean proof, we establish exact closed-form even/odd exponential recurrences, strict infeasibility of LCP(-b, A) via (Ax - b)_0 + (Ax - b)_1 = -x_1 - 2 &lt;= -2 &lt; 0 (implying exponential divergence from every x^(0) in R^3), and sharp dimension minimality proving that for n in {1, 2}, rho(J) &lt; 1 always implies global convergence of orthant-projected Jacobi via a two-step l_infty contraction.</p><p><strong>Independent Verification:</strong> A standalone pure-stdlib Python verifier (fractions.Fraction exact arithmetic) independently validates static Lean hygiene, matrix/spectral algebra (rho(J) = 0, rho(|J|) = 1 + sqrt(5), rho(J_{0,1}) = sqrt(2), rho(G_GS) = 2), 1,000 unconstrained rational orbits, 40 exact projected iterates, 1,000 nonnegative LCP/divergence starts, and 500 mixed-sign 2x2 contraction trials.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "projected Jacobi iteration",
+    "linear complementarity problem",
+    "nilpotent iteration matrix",
+    "orthant projection",
+    "spectral radius",
+    "matrix splitting",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/26365",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by user6358 on MathOverflow 26365 (2010-05-29); formalized in Lean 4 as OMA.S_mo_26365.main in lefttosolve2/open-math-agents. Proof SHA-256: 9d68fef42300d6e94f8fbce4f9a83b89317e7c7e03c5630a12eed0348e6ac712."
+}

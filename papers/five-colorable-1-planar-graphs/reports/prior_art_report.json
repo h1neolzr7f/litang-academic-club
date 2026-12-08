@@ -1,0 +1,399 @@
+{
+  "generated_at_utc": "2026-12-03T05:06:02Z",
+  "problem_id": "mo-474314",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T04:53:45.984Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5061/dryad.57vt3",
+      "title": "Data from: Visual ecology of true lemurs suggests a cathemeral origin for the primate cone opsin polymorphism",
+      "publication_date": "2016-09-15",
+      "creators": [
+        "Valenta, Kim",
+        "Edwards, Melissa",
+        "Rafaliarison, Radoniaina R.",
+        "Johnson, Steig E."
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.5363933",
+      "title": "Figs. 7–12 in Teratological Cases in Five Species of Cotinis Burmeister (Coleoptera: Scarabaeidae: Cetoniinae: Gymnetini), with a Compilation of Teratologies in Scarabaeoidea",
+      "publication_date": "2016-09-27",
+      "creators": [
+        "Gasca-Álvarez, Héctor Jaime",
+        "Deloya, Cuauhtémoc",
+        "Reyes-Castillo, Pedro"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.19117088",
+      "title": "The Chromatic Number of the  Arbitrary Connection of Complete Graphs",
+      "publication_date": "2026-03-19",
+      "creators": [
+        "Wang, Yongxu"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.19450318",
+      "title": "Algebric Properties of Total Coloring of Graph",
+      "publication_date": "2026-04-07",
+      "creators": [
+        "A S Gor",
+        "P D Uchat",
+        "K C Swami"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.21589011",
+      "title": "A Study on Total Coloring and Finding the Total Chromatic Number of Cycle, Butterfly and Web Graph",
+      "publication_date": "2018-09-30",
+      "creators": [
+        "Nivetha, R.",
+        "Begum, H. Haseena"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.6319891",
+      "title": "0034 | Chromatic Number and Neutrosophic Chromatic Number",
+      "publication_date": "2021-12-09",
+      "creators": [
+        "Henry Garrett"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.24733752",
+      "title": "Galvin's Question Holds Under GCH for Singular n and m = n⁺: Galvin's Chromatic Subgraph Problem (Erdős Problem 739): Disjoint Witnesses for Singular Targets",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Yu, Yi"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.6319897",
+      "title": "0034 | Chromatic Number and Neutrosophic Chromatic Number",
+      "publication_date": "2021-12-10",
+      "creators": [
+        "Henry Garrett"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.5281/zenodo.21684547",
+      "title": "Computation of CTI of Certain Graphs",
+      "publication_date": "2022-11-30",
+      "creators": [
+        "A, Albina.",
+        "A, Manonmani."
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"minimum degree 7\" \"chromatic\"",
+      "doi": "10.13140/RG.2.2.18563.84001",
+      "title": "0035 | Neutrosophic Chromatic Number Based on Connectedness",
+      "publication_date": "2021-12-12",
+      "creators": [
+        "Henry Garrett"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.7505633",
+      "title": "Expérience des voyageurs vulnérables dans un environnement de transport public connecté et automatisé",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Kühl, Friederike L.",
+        "Papí, José F."
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.7339416",
+      "title": "Designing CAVs with vulnerable travellers in mind: Requirements to bridge the gap to full accessibility",
+      "publication_date": "2022-11-14",
+      "creators": [
+        "Kühl, Friederike L.",
+        "Papí, José F."
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.1177/10812865241240484",
+      "title": "Initiation of decohesion between a flat punch and a thin bonded incompressible layer",
+      "publication_date": "2024-10-01",
+      "creators": [
+        "Argatov, Ivan",
+        "Mishuris, Gennady",
+        "Popov, Valentin L Popov"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.24486390",
+      "title": "COUNTEREXAMPLES TO A CONJECTURED DEGREE-POWER BOUND FOR 1-PLANAR GRAPHS",
+      "publication_date": "2026-11-24",
+      "creators": [
+        "Newton, Tony"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.15176418",
+      "title": "Experimental study of the flow of a yield stress fluid in a 4:1 planar contraction",
+      "publication_date": "2025-04-08",
+      "creators": [
+        "Hadj Arab, Belaid"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.14050042",
+      "title": "Integrating IT Service Management and Customer Relationship Management Systems",
+      "publication_date": "2021-01-31",
+      "creators": [
+        "Chirag Amrutlal Pethad"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.24727050",
+      "title": "Expanded Version of \"Exact and Modular Counting Dichotomies for Group-Labeled Perfect Matchings\"",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Goel, Dave"
+      ]
+    },
+    {
+      "query": "\"1-planar\" \"5-colorable\" \"7-connected\"",
+      "doi": "10.5281/zenodo.1060882",
+      "title": "The More Organized Proof For Acyclic Coloring Of Graphs With Δ = 5 with 8 Colors",
+      "publication_date": "2010-01-24",
+      "creators": [
+        "Ahmad Salehi"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.15194603",
+      "title": "GO enrichment analysis for differentially expressed genes in K. marxianus",
+      "publication_date": "2025-04-11",
+      "creators": [
+        "Mo, Wenjuan"
+      ]
+    },
+    {
+      "query": "mo-474314",
+      "doi": "10.5281/zenodo.6569097",
+      "title": "NOCHIZIQLI ELEMENTLАR АSOSIDАGI KONTАKTSIZ KOMMUTАTSIYALOVCHI BOSHQАRUV  ZАNJIRLАRINING TАDQIQ QILISH",
+      "publication_date": "2022-05-21",
+      "creators": [
+        "Xaydarov Shoxboz Ochil o'g'li",
+        "To'xtamishev Muzaffar Rustamjon o'g'li"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"1-planar\" AND all:\"7-connected\"",
+      "id": "http://arxiv.org/abs/2605.06378v1",
+      "title": "The maximum number of $k$-cliques of 7-connected 1-planar graphs",
+      "published": "2026-05-07",
+      "authors": [
+        "Yuanqiu Huang",
+        "Licheng Zhang"
+      ]
+    },
+    {
+      "query": "all:\"1-planar\" AND all:\"7-connected\"",
+      "id": "http://arxiv.org/abs/2501.15124v5",
+      "title": "The sharp upper bounds on the maximum degree and vertex-connectivity of claw-free 1-planar graphs",
+      "published": "2025-01-25",
+      "authors": [
+        "Licheng Zhang",
+        "Zhangdong Ouyang",
+        "Yuanqiu Huang"
+      ]
+    },
+    {
+      "query": "all:\"1-planar\" AND all:\"chromatic number\" AND all:\"minimum degree\"",
+      "id": "http://arxiv.org/abs/1910.09419v3",
+      "title": "The structure and the list 3-dynamic coloring of outer-1-planar graphs",
+      "published": "2019-10-21",
+      "authors": [
+        "Yan Li",
+        "Xin Zhang"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "A bound on the chromatic number of the square of a planar graph",
+      "year": 2005,
+      "doi": "https://doi.org/10.1016/j.jctb.2004.12.005",
+      "authors": [
+        "Michael S. O. Molloy",
+        "Mohammad R. Salavatipour"
+      ]
+    },
+    {
+      "title": "The chromatic number of the square of subcubic planar graphs",
+      "year": 2016,
+      "doi": "https://doi.org/10.48550/arxiv.1604.06504",
+      "authors": [
+        "Stephen G. Hartke",
+        "Sogol Jahanbekam",
+        "Brent J. Thomas"
+      ]
+    },
+    {
+      "title": "Planar graphs have bounded nonrepetitive chromatic number",
+      "year": 2020,
+      "doi": "https://doi.org/10.19086/aic.12100",
+      "authors": [
+        "Vida Dujmović",
+        "Louis Esperet",
+        "Gwenaël Joret",
+        "Bartosz Walczak",
+        "David Wood"
+      ]
+    },
+    {
+      "title": "The edge chromatic number of outer-1-planar graphs",
+      "year": 2015,
+      "doi": "https://doi.org/10.1016/j.disc.2015.12.009",
+      "authors": [
+        "Xin Zhang"
+      ]
+    },
+    {
+      "title": "The chromatic thresholds of graphs",
+      "year": 2013,
+      "doi": "https://doi.org/10.1016/j.aim.2012.11.016",
+      "authors": [
+        "Peter Allen",
+        "Julia Böttcher",
+        "Simon Griffiths",
+        "Yoshiharu Kohayakawa",
+        "Robert Morris"
+      ]
+    },
+    {
+      "title": "The Chromatic Number of Random Graphs for Most Average Degrees",
+      "year": 2015,
+      "doi": "https://doi.org/10.1093/imrn/rnv333",
+      "authors": [
+        "Amin Coja‐Oghlan",
+        "Dan Vilenchik"
+      ]
+    },
+    {
+      "title": "Circular chromatic number",
+      "year": 2001,
+      "doi": "https://doi.org/10.1016/s0012-365x(00)00217-x",
+      "authors": [
+        "Xuding Zhu"
+      ]
+    },
+    {
+      "title": "On the Maximum Degree Chromatic Number of a Graph",
+      "year": 2007,
+      "doi": null,
+      "authors": [
+        "I. Nieuwoudt"
+      ]
+    }
+  ]
+}

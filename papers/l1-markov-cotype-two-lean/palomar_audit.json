@@ -1,0 +1,48 @@
+{
+  "project_name": "Metric Markov Cotype Two of l1 (openai/math Family 332 + Sharpened Constants)",
+  "theorem_names": [
+    "Solution.theorem_1_2_l1_real",
+    "Solution.metric_markov_cotype_two_l1_real_sharp",
+    "Solution.corollary_5_1_l1_complex",
+    "Solution.metric_markov_cotype_two_l1_complex_sharp"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "scores": {
+    "notability": 5,
+    "statement_alignment": 5,
+    "definition_fidelity": 5,
+    "literature": 5,
+    "clarity": 5
+  },
+  "findings": [
+    "Pure-Mathlib Challenge.lean has zero custom definitions in the Trusted Computing Base; all 4 theorems passed single-pass comparator + lean4export + Rust nanoda_bin dual-kernel check (62.6s).",
+    "Strictly sharpens OpenAI's constants from C^2=3024 (real) and 6048 (complex) to C^2=1944 (18*sqrt(6)) and 3888 (36*sqrt(3)), generalizes to arbitrary index set iota and non-reversible stationary chains, and formally proves the coordinatewise expected 3-sample median formula.",
+    "Scope honesty: Corollary 5.2 (Hilbert-to-l1 Lipschitz extension) depends on external Mendel-Naor 2013 Cor. 1.13 and is explicitly noted as out-of-scope rather than axiomatized."
+  ],
+  "dual_kernel_ok": true,
+  "nanoda_checked": true,
+  "axioms_by_theorem": {
+    "Solution.theorem_1_2_l1_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Solution.metric_markov_cotype_two_l1_real_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Solution.corollary_5_1_l1_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Solution.metric_markov_cotype_two_l1_complex_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation_disclosed": true,
+  "created_at": 1796355357.236854
+}

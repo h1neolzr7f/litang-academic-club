@@ -1,0 +1,74 @@
+{
+  "title": "Primes at Which Records of OEIS A205531 and A205535 Occur: A Formally Verified Lean 4 Proof of Hasler's Shift Conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We present a complete, formally verified Lean 4 proof of M. F. Hasler's 2012 conjecture in OEIS A205532: starting from the fifth term 1009, the sequence of record-setting primes for A205531 and A205535 coincides term-by-term with OEIS A102295 shifted by one index, i.e., A205532(n) = A102295(n+1) for all n &gt; 4 (equivalently, Nat.nth IsRecord k = Nat.nth IsA102295 (k + 1) for all k &gt;= 4).</p><p><strong>Proof architecture:</strong> First, a quadratic Frobenius lemma in F_p[X]/(X^2 - cX + 1) shows that for every odd prime p, both polynomial congruences (X+2)^(p+1) = 5 +- 2y (mod p, X^2 -+ yX + 1) hold automatically whenever the Legendre symbol ((y^2 - 4)/p) = -1, collapsing the A205535 test to a pure quadratic nonresidue condition. Second, analyzing y^2 - 4 = (y-2)(y+2) yields a205535(p) = 0 for p = 3 (mod 4), a205535(p) = m(p) - 2 whenever p = 1 (mod 4) and the least quadratic nonresidue m(p) &gt;= 9, and the sharp universal ceiling a205535(p) &lt;= 6 whenever p = 1 (mod 4) and m(p) &lt; 9 (with y = 6 giving 6^2 - 4 = 2^5 when m(p) = 2). Third, kernel-verified Euler-criterion certificates determine the exact prefixes below 242: {2, 13, 61, 109} (4 terms) for A205532 and {3, 5, 17, 73, 241} (5 terms) for A102295. Fourth, these bounds force exact predicate equivalence IsRecord p &lt;-&gt; IsA102295 p for all p &gt;= 242, and a general order-theoretic Nat.nth tail-shift lemma concludes the theorem without requiring Dirichlet's theorem.</p><p><strong>Verification:</strong> The complete 1,212-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_oeis_a205532.main, PR #185689) contains zero sorry, zero admit, zero axiom, and zero native_decide, independently verified in stdlib-only Python across 303 primes with full quotient-ring polynomial arithmetic (p &lt;= 2,000) and all 85,714 primes up to 1,100,000.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "number theory",
+    "quadratic nonresidue",
+    "Frobenius automorphism",
+    "OEIS A205532",
+    "OEIS A205535",
+    "OEIS A102295",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/oeis-a205532-prime-records",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A205532",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oeis.org/A102295",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Conjecture posed by M. F. Hasler (OEIS A205532, Jan 2012); statement formalized in Lean 4 by @rantech-za as OMA.S_oeis_a205532.main in lefttosolve2/open-math-agents (proof PR #185689). Proof SHA-256: 9d47ab0fab86b1cd52095c6586121c401e5b8102fcd064f6230d66e547475d44."
+}

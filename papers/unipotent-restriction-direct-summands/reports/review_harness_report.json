@@ -1,0 +1,125 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (1311ae6999cb606e22326a145b8df259da1d4868016e076a9ab07eac19993123)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (1b02aa632e6240aa686841076b7af7043107635ad690772e9623d60c3e09fb4b)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (996)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (45{,}473)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (61)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition/structure count (16)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Instance count (23)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Killing determinant (16{,}384)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Jacobi triples verified (216)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Cubic identity checks (375)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Irreducible modules verified (25)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total irrep dimension covered (225)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Equivariant basis pairs verified (178)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (33 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Positselski, Qixian Zhao, @Aryan-Poonacha, and notes infinite-dimensional scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5144238
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Joint Asymptotics of an Alternating Circular Multiple Integral: A Formally Verified Lean 4 Proof",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We present a self-contained, formally verified Lean 4 proof of the joint asymptotic formula for the alternating circular multiple integral posed in MathOverflow Question 173212: for every even integer m = 2r &gt;= 4 and positive upper limits t_0, ..., t_{2r-1} &gt; 0, the rescaled integral (b + 1)^r * f_m(a, b; t) converges to C(t) = prod_{k=0}^{r-1} (t_{2k+1} + t_{2k} - |t_{2k+1} - t_{2k}|) = 2^r * prod_{k=0}^{r-1} min(t_{2k}, t_{2k+1}) as (a, b) -&gt; (0, -1) jointly in the half-plane b &gt; -1.</p><p><strong>Proof architecture:</strong> Bypassing the Dominated Convergence Theorem—which fails as b -&gt; -1^+ because |x - y|^b admits no integrable envelope—we pair consecutive coordinates (x_{2k}, x_{2k+1}) into r finite pair measures mu_k with density eps * |y - x|^{eps - 1} on [0, t_{2k}] x [0, t_{2k+1}] (eps = b + 1). Each pair measure has exact closed-form mass (A^{eps+1} + B^{eps+1} - |B - A|^{eps+1}) / (eps + 1) -&gt; 2 min(A, B) and eps-uniform 1D marginals bounded by 2L times Lebesgue measure. Applying the elementary product-deviation inequality |prod_{k=0}^{r-1} u_k - 1| &lt;= sum_{k=0}^{r-1} |u_k^r - 1| decouples the cyclic a-exponent cross-factors into r two-pair interactions (crucially using r &gt;= 2 so k != (k-1) mod r), yielding an explicit, eps-uniform non-asymptotic error bound |(b + 1)^r f_{2r}(a, b; t) - prod_k pairMass(t_{2k}, t_{2k+1}, b + 1)| &lt;= r * 2^{r+1} L^{2r-1} * err_1(L, r*a) valid for all -1 &lt; b &lt;= 0 and |r*a| &lt;= 1/2. A 2D filter squeeze then separates the joint limit into two elementary 1D continuous limits.</p><p><strong>Verification:</strong> The complete 1,109-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_mo_173212.main, PR #185711) contains 30 lemmas/theorems and 7 definitions with zero sorry, zero admit, zero axiom, zero native_decide, and zero decide, independently verified in pure-stdlib Python via exact cell-averaged Galerkin operator-trace discretization across m in {4, 6, 8} (64 joint-limit points, 20 exact a=0 checks, 5,000 algebraic trials).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "asymptotic analysis",
+    "circular multiple integral",
+    "singular integrals",
+    "product measures",
+    "harmonic analysis",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/circular-multiple-integral-asymptotics",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/173212",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Problem posed by Sudharsan Rajendiran (MathOverflow #173212); statement formalized in Lean 4 by @AndrewG179 as OMA.S_mo_173212.main in lefttosolve2/open-math-agents (proof PR #185711). Proof SHA-256: 6a60d7748659fb23c1c68097dff741054b649632be20166c9f207e27754a958a."
+}

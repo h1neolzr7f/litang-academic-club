@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.80in,right=0.80in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Edges}{\mathrm{Edges}}
+\newcommand{\PathRel}{\mathrm{Path}}
+\newcommand{\Feas}{\mathrm{Feasible}}
+\newcommand{\Inter}{\mathrm{interactions}}
+\newcommand{\Reach}{\mathrm{reach}}
+\newcommand{\Cands}{\mathrm{candidates}}
+\newcommand{\Score}{\mathrm{score}}
+\newcommand{\Best}{\mathrm{best}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\Large\textbf{Formally Verified Directed-Graph Reachability and Maximum\\ Interaction Count Under Asymmetric Separation}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/directed-graph-reachability-interactions}{\code{github.com/h1neolzr7f/directed-graph-reachability-interactions}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Maximizing the size of the reflexive-transitive closure---the total number of reachable ordered vertex pairs, or \emph{interactions}---of a finite directed graph under asymmetric one-way separation constraints between two distinguished vertex sets $A$ and $B$ arises naturally in network design, information-flow control, and extremal digraph theory. Addressing the finite-vertex Lean~4 formalization \code{OMA.S_mo_368779.main} of MathOverflow Question~368779 (posed by \code{AB\_IM} in August 2020 and curated in \code{lefttosolve2/open-math-agents}), we present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) establishing the exact soundness, completeness, and global optimality of an executable finite-search optimizer \code{best}. Specifically, on vertex set $\Fin(n)$ with edge budget $N$, the proof bridges the propositional reachability semantics $\PathRel(E, a, b) := \code{Relation.ReflTransGen}\;((a, b) \in E)$ and noncomputable objective $\Inter(E) := |\{(u, v) : \PathRel(E, u, v)\}|$ (\code{Set.ncard}) to the computable Knaster--Tarski closure predicate \code{reach}, finite edge-set filter \code{candidates}, computable cardinality \code{score}, and \code{List.argmax} selector \code{best}. Our $82$-line ($3{,}296$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($5$ private lemmas and $1$ top-level theorem; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) relies on a general sublist-completeness lemma (\code{mem_sublists_map_toFinset}) and a bidirectional Knaster--Tarski characterization (\code{reach_eq_true_iff}) proved by instantiating the reachability set $S_a = \{x : \PathRel(E, a, x)\}$ and inducting on \code{Relation.ReflTransGen}. Remarkably, the proof holds unconditionally without invoking the ambient hypotheses \code{A.Nonempty}, \code{B.Nonempty}, \code{A.card}~$=$~\code{B.card}, or $n \le N$. Complementing the formal certificate, we prove the exact fixed-vertex combinatorial feasibility boundary $n \le N \le n^2 - k(n - k)$ (for disjoint $A, B$ of size $k$) and exact saturation threshold: the condensation upper bound $n^2 - k(n - k)$ is attained for all feasible $N$ when $k = 1$ and for all $N \ge n + 1$ when $k \ge 2$, whereas at the critical budget $N = n$ with $k \ge 2$ the maximum interaction count drops strictly below $n^2 - k(n - k)$ (attaining exact value $n^2 - 2n + 3$ when $k = 2$). An independent pure-Python verifier re-validates static Lean hygiene, confirms exact equivalence between Knaster--Tarski \code{reach} and BFS reachability across all $66{,}064$ digraphs on $n \in \{2, 3, 4\}$ ($1{,}053{,}248$ vertex pairs) plus $2{,}000$ digraphs on $n = 5$ with zero mismatches, and exhaustively certifies exact optimal interaction counts across all $36$ canonical disjoint instances on $n \in \{2, 3, 4\}$, $79$ intersecting infeasible instances, and exact $n = 5$ extremal witnesses in $1.932\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Directed graphs; Transitive closure; Knaster--Tarski closure; Asymmetric reachability separation; Combinatorial optimization; Verified decision procedure; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 05C20 (Primary); 05C35, 06A15, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+In the structural and algorithmic theory of directed graphs~\cite{bangjensen2009digraphs}, reachability is governed by the reflexive-transitive closure of the adjacency relation. Computationally, transitive closure is classically evaluated via Boolean matrix iteration~\cite{warshall1962theorem} or depth-first strong-component decomposition~\cite{tarjan1972depth}, whereas order-theoretically it admits an exact \emph{impredicative} characterization via the Knaster--Tarski fixpoint theorem~\cite{tarski1955lattice,davey2002introduction}: a target vertex $b$ is reachable from a source vertex $a$ in a directed graph $(V, E)$ if and only if $b$ belongs to every successor-closed subset $S \subseteq V$ containing $a$.
+
+In August 2020, \code{AB\_IM} posed MathOverflow Question~368779~\cite{mo368779}, titled \emph{``Optimal Directed Graph with Maximum Number of Interactions.''} Defining the number of \emph{interactions} of a directed graph $(V, E)$ to be the cardinality of its reachability relation---the number of ordered pairs $(u, v) \in V \times V$ such that $v$ is reachable from $u$ by a directed path---the problem fixes two non-empty finite disjoint vertex subsets $A, B \subseteq V$ of equal cardinality $|A| = |B| = k$ and an edge budget $N \ge |V|$, and seeks a directed graph with exactly $N$ edges maximizing total interactions subject to an \emph{asymmetric one-way separation} constraint:
+\begin{enumerate}
+  \item every vertex $a \in A$ must reach at least one vertex $b \in B$ via a directed path; and
+  \item no vertex $b \in B$ may reach any vertex $a \in A$ via a directed path.
+\end{enumerate}
+
+The finite-vertex version of this optimization problem was formalized in Lean~4~\cite{moura2021lean4,mathlib2020lean} as \code{OMA.S_mo_368779.main} in the \code{lefttosolve2/open-math-agents} benchmark repository (\code{statements/mo-368779.lean}). Rather than encoding an ad-hoc graph-theoretic heuristic, the formal statement defines both:
+\begin{itemize}
+  \item a \emph{declarative mathematical specification} using Mathlib's inductive reflexive-transitive closure \code{Relation.ReflTransGen} (\code{Path}), the feasibility predicate \code{Feasible}, and the noncomputable cardinality \code{Set.ncard} (\code{interactions}); and
+  \item an \emph{executable finite-search optimizer} \code{best} built from the Knaster--Tarski subset-intersection test \code{reach}, finite edge-set enumeration \code{candidates}, computable cardinality \code{score}, and \code{List.argmax}.
+\end{itemize}
+The verification obligation \code{OMA.S_mo_368779.main} asks for a machine-checked proof that \code{best} is sound, complete, and globally optimal with respect to the declarative specification across all ambient vertex counts $n$, edge budgets $N$, and vertex subsets $A, B \subseteq \Fin(n)$.
+
+In this paper, we present a compact, completely self-contained Lean~4 proof (\code{OMA.solution}, $82$ lines, $3{,}296$ bytes, zero \code{sorry}/\code{axiom}/\code{native_decide}) discharging \code{OMA.S_mo_368779.main}, pair it with a rigorous companion extremal-combinatorial analysis characterizing exact feasibility and maximum interaction counts as a closed function of $(n, k, N)$, and independently cross-verify both the reachability equivalence and the small-$n$ optimization landscape using a standalone pure-Python verifier.
+
+\begin{theorem}[Main Formal Theorem, \code{OMA.solution} / \code{OMA.S_mo_368779.main}]
+\label{thm:main}
+For every $n, N \in \N$ and all vertex subsets $A, B \subseteq \Fin(n)$ satisfying $A \neq \emptyset$, $B \neq \emptyset$, $|A| = |B|$, and $n \le N$:
+\begin{enumerate}
+  \item \emph{(Exact Feasibility Decision)} $\Best(A, B, N) = \code{none} \iff \neg \exists E \in \Edges(n),\; \Feas(A, B, N, E)$;
+  \item \emph{(Global Optimality)} for every $E \in \Best(A, B, N)$, both $\Feas(A, B, N, E)$ holds and
+  \[
+    \forall F \in \Edges(n),\quad \Feas(A, B, N, F) \implies \Inter(F) \le \Inter(E).
+  \]
+\end{enumerate}
+Moreover, our Lean~4 proof establishes both conclusions unconditionally for arbitrary $n, N \in \N$ and arbitrary $A, B \subseteq \Fin(n)$, without using the four side hypotheses $A \neq \emptyset$, $B \neq \emptyset$, $|A| = |B|$, or $n \le N$.
+\end{theorem}
+
+\begin{remark}[Scope Honesty and Attribution]
+\label{rem:scope}
+Two aspects of mathematical scope and attribution should be stated transparently:
+\begin{enumerate}
+  \item \textbf{Fixed-vertex formalization vs.\ original MathOverflow question:} The original MathOverflow Question~368779 posed by \code{AB\_IM}~\cite{mo368779} permits introducing an unbounded number of auxiliary vertices into $V^\star \supseteq A \cup B$ for a fixed edge budget $N$ and asks for an explicit structural description of the optimal digraph. As documented explicitly in the docstring of \code{OMAStatements/S_mo_368779.lean}, the benchmark formalization \code{OMA.S_mo_368779.main} fixes the ambient vertex set $\Fin(n)$ (with all allowed extra vertices already included in $\Fin(n)$ and paths of length zero counted toward reachability) and certifies exactness of the finite optimizer \code{best}.
+  \item \textbf{Separation of formally verified vs.\ companion results:} Theorem~\ref{thm:main} and all lemmas in Section~\ref{sec:proof} are machine-checked inside the Lean~4 kernel (\code{lean/mo-368779.lean}). The exact fixed-vertex combinatorial bounds and critical $N = n$ threshold drop proved in Section~\ref{sec:combinatorics} are companion mathematical results independently cross-checked by our exhaustive pure-Python verifier in Section~\ref{sec:verification}; they are not separately formalized in \code{lean/mo-368779.lean}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Specification and Executable Algorithm}
+\label{sec:statement}
+
+The upstream specification file \code{lean/OMAStatements/S_mo_368779.lean} ($45$ lines, $1{,}984$ bytes; SHA-256 prefix \code{20459b8872ce}) defines eight declarations inside namespace \code{OMA.S_mo_368779}, cleanly split into a four-definition mathematical specification layer and a four-definition computable search layer.
+
+\subsection{Propositional Semantics Layer}
+
+A directed graph on $n$ vertices is represented by its finite edge set
+\[
+  \Edges(n) \;:=\; \code{Finset}\;(\Fin(n) \times \Fin(n)).
+\]
+Notice two modeling features of this representation: (i)~multiple parallel edges between the same ordered pair $(u, v)$ are excluded by \code{Finset}, so $0 \le |E| \le n^2$; and (ii)~self-loops $(v, v) \in E$ are permitted and contribute to the edge count $|E| = N$, even though they do not alter reflexive-transitive reachability.
+
+Reachability is defined as Mathlib's inductive reflexive-transitive closure of the edge relation:
+\[
+  \PathRel(E, a, b) \;:=\; \code{Relation.ReflTransGen}\;(\lambda x\, y \mapsto (x, y) \in E)\; a\; b.
+\]
+Thus $\PathRel(E, a, b)$ holds whenever there exists a finite sequence of vertices $v_0, v_1, \dots, v_\ell \in \Fin(n)$ ($\ell \ge 0$) with $v_0 = a$, $v_\ell = b$, and $(v_i, v_{i+1}) \in E$ for all $0 \le i < \ell$. In particular, length-zero paths always exist: $\PathRel(E, v, v)$ holds identically for every $v \in \Fin(n)$ and every $E \in \Edges(n)$.
+
+Given vertex subsets $A, B \subseteq \Fin(n)$ and an edge budget $N \in \N$, the feasibility predicate and noncomputable interaction objective are defined as
+\begin{align*}
+  \Feas(A, B, N, E) &\;\;:\!\!\iff\;\; |E| = N
+    \;\land\; (\forall a \in A,\; \exists b \in B,\; \PathRel(E, a, b)) \\
+    &\qquad\qquad \land\; (\forall b \in B,\; \forall a \in A,\; \neg\PathRel(E, b, a)), \\[4pt]
+  \Inter(E) &\;\;:=\;\; \bigl|\{p \in \Fin(n) \times \Fin(n) : \PathRel(E, p.1, p.2)\}\bigr|_{\code{Set.ncard}}.
+\end{align*}
+A crucial consequence of length-zero reachability is immediate: if $A \cap B \neq \emptyset$, then choosing any $v \in A \cap B$ gives $\PathRel(E, v, v)$, which contradicts $\forall b \in B, \forall a \in A, \neg\PathRel(E, b, a)$ for every graph $E$. Hence $\Feas(A, B, N, E)$ is identically false whenever $A$ and $B$ intersect, and \code{main} legitimately exercises the $\Best(A, B, N) = \code{none}$ branch even under the hypotheses $A \neq \emptyset$, $B \neq \emptyset$, $|A| = |B|$, and $n \le N$ (as well as whenever $A \cap B = \emptyset$ and $N$ exceeds the maximum cut-respecting edge capacity $n^2 - k(n-k)$ proved in Section~\ref{sec:combinatorics}).
+
+\subsection{Executable Search Layer and Knaster--Tarski Reachability}
+
+To obtain a computable decision and optimization procedure without proving termination of graph-traversal loops or maintaining visited-set invariants, \code{S_mo_368779.lean} encodes reachability directly through its universal closure property:
+\begin{align*}
+  \Reach(E, a, b) &\;:=\;
+  \bigl((\code{List.finRange}\; n).\code{sublists}.\code{map}\;\code{List.toFinset}\bigr).\code{all} \\
+  &\qquad\quad \Bigl(\lambda S \mapsto \code{decide}\bigl((a \in S \land \forall x, y,\; x \in S \to (x, y) \in E \to y \in S) \to b \in S\bigr)\Bigr).
+\end{align*}
+In lattice-theoretic terms~\cite{tarski1955lattice,davey2002introduction}, for fixed $E \in \Edges(n)$ and $a \in \Fin(n)$, the operator
+\[
+  \Phi_{E, a}(S) \;=\; \{a\} \cup \{y \in \Fin(n) : \exists x \in S,\; (x, y) \in E\}
+\]
+is monotone on the finite Boolean lattice $(\mathcal{P}(\Fin(n)), \subseteq)$. Its pre-fixpoints are precisely the subsets $S \subseteq \Fin(n)$ containing $a$ that are closed under outgoing edges of $E$. By the Knaster--Tarski fixpoint theorem, the least fixpoint $\mu \Phi_{E, a}$---which equals the set of vertices reachable from $a$---is the intersection of all pre-fixpoints:
+\[
+  \{x \in \Fin(n) : \PathRel(E, a, x)\} \;=\; \bigcap \bigl\{S \subseteq \Fin(n) : a \in S \text{ and } E[S] \subseteq S\bigr\}.
+\]
+The Boolean function $\Reach(E, a, b)$ evaluates membership of $b$ in this intersection directly by enumerating all sublists of \code{List.finRange}~$n$ and converting each sublist to a \code{Finset}.
+
+Building upon \code{reach}, the remaining three executable definitions are:
+\begin{align*}
+  \Cands(A, B, N) &\;:=\;
+    \bigl(((\code{List.finRange}\;n).\code{product}\;(\code{List.finRange}\;n)).\code{sublists}.\code{map}\;\code{List.toFinset}\bigr) \\
+    &\qquad .\code{filter}\;\bigl(\lambda E \mapsto \code{decide}\bigl(|E| = N \land (\forall a \in A, \exists b \in B, \Reach(E, a, b) = \code{true}) \\
+    &\qquad\qquad\qquad \land (\forall b \in B, \forall a \in A, \Reach(E, b, a) = \code{false})\bigr)\bigr), \\[4pt]
+  \Score(E) &\;:=\; \bigl(\code{Finset.univ.filter}\;
+    (\lambda p : \Fin(n) \times \Fin(n) \mapsto \\
+    &\qquad\qquad \Reach(E, p.1, p.2) = \code{true})\bigr).\code{card}, \\[4pt]
+  \Best(A, B, N) &\;:=\; (\Cands(A, B, N)).\code{argmax}\;\Score.
+\end{align*}
+
+\begin{remark}[Algorithmic Complexity vs.\ Verification Economy]
+\label{rem:complexity}
+Evaluating $\Reach(E, a, b)$ traverses $2^n$ sublists and checks closure over $n^2$ pairs per subset, costing $O(2^n n^2)$ operations per query rather than the $O(n^3)$ time of Warshall's algorithm~\cite{warshall1962theorem} or the $O(n + |E|)$ time of depth-first search~\cite{tarjan1972depth}. Similarly, $\Cands(A, B, N)$ enumerates all $2^{n^2}$ sublists of $\Fin(n) \times \Fin(n)$ rather than restricting to $N$-element combinations or quotienting by vertex permutations. In formal verification, however, this declarative simplicity yields extraordinary proof economy: bridging the entire executable pipeline to its noncomputable mathematical specification requires only $82$ lines of Lean~4 code with zero imperative loop invariants, zero well-founded recursion proofs, and zero trusted \code{native_decide} calls.
+\end{remark}
+
+\section{Architecture of the Kernel-Verified Lean~4 Proof}
+\label{sec:proof}
+
+Our proof file \code{lean/mo-368779.lean} ($82$ lines, $3{,}296$ bytes; SHA-256 \code{94629289fb8c...3cf8de63b272}) imports only \code{OMAStatements.S_mo_368779} and organizes the verification into five private helper lemmas inside namespace \code{OMA.S_mo_368779.Proof}, followed by the top-level theorem \code{OMA.solution}. Figure~\ref{fig:dag} depicts the complete dependency graph from Mathlib primitives to \code{OMA.solution}, and Table~\ref{tab:traceability} provides a line-accurate \code{leanblueprint}-style declaration traceability matrix.
+
+\subsection{Sublist Completeness over Covering Lists}
+
+Both \code{reach} (over vertices $\Fin(n)$) and \code{candidates} (over edge pairs $\Fin(n) \times \Fin(n)$) enumerate finite sets by applying \code{List.sublists} and mapping \code{List.toFinset} over a covering list $L$. Rather than duplicating completeness arguments for vertices and edges, our first lemma factors out a polymorphic covering principle for any type with decidable equality.
+
+\begin{lemma}[Sublist-to-Finset Completeness, \code{mem_sublists_map_toFinset}]
+\label{lem:sublists}
+Let $\alpha$ be a type with \code{DecidableEq}~$\alpha$, and let $L : \code{List}\;\alpha$ be a list satisfying $\forall x : \alpha,\; x \in L$. Then every finite set $S : \code{Finset}\;\alpha$ satisfies
+\[
+  S \in L.\code{sublists}.\code{map}\;\code{List.toFinset}.
+\]
+\end{lemma}
+
+\begin{proof}
+Define the filtered sublist $L_S := L.\code{filter}\;(\lambda x \mapsto \code{decide}(x \in S))$. By \code{List.filter_sublist} and \code{List.mem_sublists}, $L_S \in L.\code{sublists}$. For every $x : \alpha$,
+\[
+  x \in L_S.\code{toFinset} \iff x \in L \land x \in S \iff x \in S,
+\]
+since $x \in L$ holds by hypothesis. By extensionality of finite sets, $L_S.\code{toFinset} = S$, whence $S \in L.\code{sublists}.\code{map}\;\code{List.toFinset}$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:sublists} does not even require $L$ to be duplicate-free (\code{List.Nodup}): because \code{List.toFinset} collapses multiplicity automatically, mere surjectivity $\forall x, x \in L$ suffices. In Lean~4 this entire lemma takes only $7$ lines (\code{mo-368779.lean}, lines~8--14).
+
+\subsection{Equivalence of Knaster--Tarski Closure and Path Reachability}
+
+The heart of the formalization is the exact equivalence between the computable subset-intersection predicate \code{reach} and the inductive relation \code{Path}.
+
+\begin{theorem}[Soundness and Completeness of \code{reach}, \code{reach_eq_true_iff} and \code{reach_eq_false_iff}]
+\label{thm:reach}
+For every $n \in \N$, every $E \in \Edges(n)$, and all $a, b \in \Fin(n)$:
+\[
+  \Reach(E, a, b) = \code{true} \iff \PathRel(E, a, b)
+  \qquad\text{and}\qquad
+  \Reach(E, a, b) = \code{false} \iff \neg\PathRel(E, a, b).
+\]
+\end{theorem}
+
+\begin{proof}
+Unfolding \code{reach} and applying \code{List.all_eq_true}, the condition $\Reach(E, a, b) = \code{true}$ is equivalent to: for every $S \in (\code{List.finRange}\;n).\code{sublists}.\code{map}\;\code{List.toFinset}$, if $a \in S$ and $S$ is successor-closed under $E$, then $b \in S$.
+
+\emph{($\Rightarrow$) Soundness via the reachability witness:} Working under \code{classical} so that $\PathRel(E, a, \cdot)$ is decidable for filtering, define the finite set
+\[
+  S_a \;:=\; \code{Finset.univ.filter}\;(\lambda x : \Fin(n) \mapsto \PathRel(E, a, x)).
+\]
+Because \code{List.mem_finRange} guarantees $\forall x : \Fin(n),\; x \in \code{List.finRange}\;n$, Lemma~\ref{lem:sublists} immediately yields $S_a \in (\code{List.finRange}\;n).\code{sublists}.\code{map}\;\code{List.toFinset}$. Moreover:
+\begin{itemize}
+  \item $a \in S_a$ holds by \code{Relation.ReflTransGen.refl};
+  \item if $x \in S_a$ and $(x, y) \in E$, then $\PathRel(E, a, x)$ and $(x, y) \in E$ combine via \code{Relation.ReflTransGen.tail} to yield $\PathRel(E, a, y)$, so $y \in S_a$.
+\end{itemize}
+Instantiating the hypothesis at $S = S_a$ (via \code{of_decide_eq_true}) gives $b \in S_a$, i.e., $\PathRel(E, a, b)$.
+
+\emph{($\Leftarrow$) Completeness via path induction:} Assume $\PathRel(E, a, b)$, and let $S$ be any successor-closed finite set containing $a$. Proceeding by structural induction on $\PathRel(E, a, b)$ (defined via \code{Relation.ReflTransGen}):
+\begin{itemize}
+  \item \emph{Base case (\code{refl}):} $b = a \in S$ directly by hypothesis.
+  \item \emph{Inductive step (\code{tail}):} Given $\PathRel(E, a, x)$ with inductive hypothesis $x \in S$ and a final edge $(x, y) \in E$, successor-closure of $S$ yields $y \in S$.
+\end{itemize}
+This proves \code{reach_eq_true_iff}. The negated equivalence \code{reach_eq_false_iff} follows immediately by case analysis on the Boolean value of $\Reach(E, a, b)$.
+\end{proof}
+
+Notice the clean role played by \code{classical} inside \code{reach_eq_true_iff}: because \code{reach} itself is already completely computable (\code{Bool}-valued) in the statement file, using classical decidability solely inside the \emph{proof} to construct the mathematical witness $S_a$ adds no noncomputability to the executable algorithm and stays strictly within Lean's three standard axioms $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$.
+
+\subsection{Candidate Completeness, Score Bridge, and Main Optimality Theorem}
+
+With Theorem~\ref{thm:reach} in place, the remaining three steps assemble cleanly:
+
+\begin{lemma}[Candidate List Characterization, \code{mem_candidates_iff}]
+\label{lem:candidates}
+For all $n, N \in \N$, $A, B \subseteq \Fin(n)$, and $E \in \Edges(n)$,
+\[
+  E \in \Cands(A, B, N) \iff \Feas(A, B, N, E).
+\]
+\end{lemma}
+
+\begin{proof}
+Every pair $(a, b) \in \Fin(n) \times \Fin(n)$ belongs to $(\code{List.finRange}\;n).\code{product}\;(\code{List.finRange}\;n)$ by \code{List.mem_product} and \code{List.mem_finRange}. Applying Lemma~\ref{lem:sublists} to this product list shows that $E$ always appears in the unfiltered edge-set list. Filtering via \code{List.mem_filter}, discharging \code{decide_eq_true_eq}, and rewriting with Theorem~\ref{thm:reach} (\code{reach_eq_true_iff} and \code{reach_eq_false_iff}) collapses membership in $\Cands(A, B, N)$ identically to $\Feas(A, B, N, E)$.
+\end{proof}
+
+\begin{lemma}[Computable Score vs.\ Noncomputable Interactions, \code{score_eq_interactions}]
+\label{lem:score}
+For every $n \in \N$ and every $E \in \Edges(n)$, $\Score(E) = \Inter(E)$.
+\end{lemma}
+
+\begin{proof}
+Under \code{classical}, Mathlib's lemma \code{Set.ncard_eq_toFinset_card'} identifies the noncomputable \code{Set.ncard} of the finite set $\{p : \Fin(n) \times \Fin(n) \mid \PathRel(E, p.1, p.2)\}$ with the \code{Finset.card} of its \code{toFinset}. By extensionality and \code{reach_eq_true_iff}, this \code{Finset} equals $\code{Finset.univ.filter}\;(\lambda p \mapsto \Reach(E, p.1, p.2) = \code{true})$, whose cardinality is $\Score(E)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.solution})]
+Introduce $n, N, A, B$ via Lean's \code{intro} tactic while discarding the four unused side hypotheses.
+\begin{enumerate}
+  \item \emph{Infeasibility equivalence:} Unfolding \code{best} and rewriting with \code{List.argmax_eq_none} reduces $\Best(A, B, N) = \code{none}$ to $\Cands(A, B, N) = []$. If $\Cands(A, B, N) = []$ and some feasible $E$ existed, Lemma~\ref{lem:candidates} would place $E \in []$, a contradiction. Conversely, if no feasible $E$ exists, case-splitting on $\Cands(A, B, N)$ rules out the \code{cons} branch immediately via Lemma~\ref{lem:candidates}.
+  \item \emph{Feasibility and global optimality of returned witness:} Suppose $E \in \Best(A, B, N)$, where by definition $\Best(A, B, N) = (\Cands(A, B, N)).\code{argmax}\;\Score$. By \code{List.argmax_mem}, $E \in \Cands(A, B, N)$, so $\Feas(A, B, N, E)$ holds by Lemma~\ref{lem:candidates}. For any $F \in \Edges(n)$ with $\Feas(A, B, N, F)$, Lemma~\ref{lem:candidates} gives $F \in \Cands(A, B, N)$; therefore \code{List.le_of_mem_argmax} yields $\Score(F) \le \Score(E)$, which rewrites via Lemma~\ref{lem:score} to $\Inter(F) \le \Inter(E)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.88, transform shape,
+  mathlib/.style={draw=slate!60!black, fill=gray!10, rounded corners=2pt, font=\scriptsize\ttfamily, align=center, inner sep=4pt, minimum height=22pt},
+  lemma/.style={draw=blue!60!black, fill=blue!6, rounded corners=3pt, font=\scriptsize, align=center, inner sep=4.5pt, minimum height=24pt},
+  thm/.style={draw=teal!65!black, fill=teal!10, rounded corners=3pt, line width=1pt, font=\scriptsize\bfseries, align=center, inner sep=5pt, minimum height=26pt},
+  arr/.style={->, thick, draw=black!65}
+]
+  \definecolor{slate}{RGB}{70,85,105}
+
+  % Row 1: Mathlib primitives
+  \node[mathlib] (m_sub)   at (0.0, 4.5)  {List.filter\_sublist\\List.mem\_finRange};
+  \node[mathlib] (m_rtg)   at (4.4, 4.5)  {Relation.ReflTransGen\\(.refl, .tail, rec)};
+  \node[mathlib] (m_ncard) at (8.7, 4.5)  {Set.ncard\_eq\\\_toFinset\_card'};
+  \node[mathlib] (m_arg)   at (13.1, 4.5) {List.argmax\_eq\_none\\argmax\_mem, le\_of\_mem\_argmax};
+
+  % Row 2: Sublist completeness & Reachability true
+  \node[lemma]   (l_sub)   at (0.5, 2.95) {\tcode{mem_sublists_map_toFinset}\\{\tiny (lines 8--14)}};
+  \node[lemma]   (l_rt)    at (5.2, 2.95) {\tcode{reach_eq_true_iff}\\{\tiny (lines 16--36)}};
+
+  % Row 3: Reachability false & Score bridge
+  \node[lemma]   (l_rf)    at (5.2, 1.45) {\tcode{reach_eq_false_iff}\\{\tiny (lines 38--41)}};
+  \node[lemma]   (l_score) at (9.1, 1.45) {\tcode{score_eq_interactions}\\{\tiny (lines 51--57)}};
+
+  % Row 4: Candidates & Top-level theorem
+  \node[lemma]   (l_cand)  at (1.5, 0.0)  {\tcode{mem_candidates_iff}\\{\tiny (lines 43--49)}};
+  \node[thm]     (t_sol)   at (9.1, 0.0)  {\tcode{OMA.solution}\\{\tiny proves \tcode{OMA.S_mo_368779.main} (lines 61--82)}};
+
+  % Clean non-overlapping edges
+  \draw[arr] (m_sub.south) -- (l_sub.north -| m_sub.south);
+  \draw[arr] (l_sub.east) -- (l_rt.west);
+  \draw[arr] (m_rtg.south) -- (l_rt.north -| m_rtg.south);
+  \draw[arr] (l_rt.south) -- (l_rf.north);
+  \draw[arr] (l_sub.south) -- (l_cand.north -| l_sub.south);
+  \draw[arr] (l_rt.south west) -- (l_cand.north east);
+  \draw[arr] (l_rf.south west) -- (l_cand.east);
+  \draw[arr] (l_rt.east) -| ([xshift=-9mm]l_score.north);
+  \draw[arr] (m_ncard.south) -- (l_score.north -| m_ncard.south);
+  \draw[arr] (l_cand.east) -- (t_sol.west);
+  \draw[arr] (l_score.south) -- (t_sol.north);
+  \draw[arr] (m_arg.south) |- (t_sol.east);
+\end{tikzpicture}
+\caption{Formal proof dependency DAG of \code{lean/mo-368779.lean}. Gray boxes indicate Mathlib library lemmas; blue boxes indicate the five private helper lemmas in namespace \code{OMA.S_mo_368779.Proof}; the teal box indicates the top-level kernel-verified theorem \code{OMA.solution}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Declaration traceability table mapping every Lean~4 declaration in \code{S_mo_368779.lean} ($45$ lines) and \code{mo-368779.lean} ($82$ lines) to its role in this paper.}
+\label{tab:traceability}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\textbf{File} & \textbf{Lean~4 Declaration} & \textbf{Lines} & \textbf{Mathematical Role / Paper Reference} \\
+\midrule
+\tcode{S_mo_368779.lean} & \tcode{Edges} & 7 & Directed edge set $\mathrm{Finset}(\Fin(n) \times \Fin(n))$ (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{Path} & 9--10 & Reflexive-transitive closure via \tcode{ReflTransGen} (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{Feasible} & 12--14 & Edge budget + asymmetric $A \to B$, $B \not\to A$ (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{interactions} & 16--17 & Noncomputable \tcode{Set.ncard} of reachable pairs (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{reach} & 21--23 & Computable Knaster--Tarski closure test (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{candidates} & 25--28 & Executable filter of all $2^{n^2}$ edge sets (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{score} & 30--31 & Computable \tcode{Finset.card} of \tcode{reach}-true pairs (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{best} & 33--34 & Global maximizer via \tcode{List.argmax} (Sec.~\ref{sec:statement}) \\
+\tcode{S_mo_368779.lean} & \tcode{main} & 39--43 & Target correctness specification (Theorem~\ref{thm:main}) \\
+\midrule
+\tcode{mo-368779.lean} & \tcode{mem_sublists_map_toFinset} & 8--14 & Polymorphic covering-list completeness (Lemma~\ref{lem:sublists}) \\
+\tcode{mo-368779.lean} & \tcode{reach_eq_true_iff} & 16--36 & Knaster--Tarski $\iff$ \tcode{Path} equivalence (Theorem~\ref{thm:reach}) \\
+\tcode{mo-368779.lean} & \tcode{reach_eq_false_iff} & 38--41 & Negated reachability equivalence (Theorem~\ref{thm:reach}) \\
+\tcode{mo-368779.lean} & \tcode{mem_candidates_iff} & 43--49 & Exact candidate-set characterization (Lemma~\ref{lem:candidates}) \\
+\tcode{mo-368779.lean} & \tcode{score_eq_interactions} & 51--57 & Bridge from \tcode{Finset.card} to \tcode{Set.ncard} (Lemma~\ref{lem:score}) \\
+\tcode{mo-368779.lean} & \tcode{OMA.solution} & 61--82 & Top-level kernel-verified theorem (Theorem~\ref{thm:main}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Extremal Combinatorics Under Asymmetric Separation}
+\label{sec:combinatorics}
+
+While Theorem~\ref{thm:main} certifies that $\Best(A, B, N)$ always returns an exact global optimum (or \code{none} upon infeasibility), it does not by itself tell us \emph{when} feasible digraphs exist or \emph{what numerical value} the maximum interaction count
+\[
+  M^*(n, k, N) \;:=\; \max\bigl\{\Inter(E) : E \in \Edges(n),\; \Feas(A, B, N, E)\bigr\}
+\]
+takes for disjoint $A, B \subseteq \Fin(n)$ with $|A| = |B| = k \ge 1$ ($2k \le n$) and edge budget $N \ge n$. In this section we establish the exact feasibility window, the condensation upper bound, and the critical $N = n$ saturation threshold.
+
+\begin{proposition}[Reachability Cut Partition and Exact Feasibility Window]
+\label{prop:feasibility}
+Let $n \ge 2$, let $A, B \subseteq \Fin(n)$ satisfy $|A| = |B| = k \ge 1$, and let $N \ge n$.
+\begin{enumerate}
+  \item If $A \cap B \neq \emptyset$, then no edge set $E \in \Edges(n)$ satisfies $\Feas(A, B, N, E)$.
+  \item If $A \cap B = \emptyset$ (so $2k \le n$), then there exists $E \in \Edges(n)$ with $\Feas(A, B, N, E)$ if and only if
+  \[
+    n \;\le\; N \;\le\; n^2 - k(n - k).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) was already observed in Section~\ref{sec:statement}: for any $v \in A \cap B$, reflexivity gives $\PathRel(E, v, v)$, violating asymmetric separation.
+
+For Part~(2), assume $A \cap B = \emptyset$ and let $V = \Fin(n)$. Suppose first that $E \in \Edges(n)$ satisfies $\Feas(A, B, N, E)$, and define the downstream reachability cone of $B$:
+\[
+  R_B \;:=\; \{v \in V : \exists b \in B,\; \PathRel(E, b, v)\}.
+\]
+By reflexivity, $B \subseteq R_B$; by asymmetric separation ($\forall b \in B, \forall a \in A, \neg\PathRel(E, b, a)$), $R_B \cap A = \emptyset$. Setting $r := |R_B|$, we obtain $k \le r \le n - k$. Moreover, $R_B$ is successor-closed under $E$: if $u \in R_B$ and $(u, v) \in E$, then transitivity gives $v \in R_B$. Hence $E$ contains zero edges in the backward cut $R_B \times (V \setminus R_B)$, forcing
+\[
+  N \;=\; |E| \;\le\; n^2 - r(n - r).
+\]
+Because the concave quadratic $r \mapsto r(n - r)$ attains its minimum on the closed interval $[k, n - k]$ at the endpoints $r \in \{k, n - k\}$, we have $r(n - r) \ge k(n - k)$ and therefore $N \le n^2 - k(n - k)$.
+
+Conversely, suppose $n \le N \le n^2 - k(n - k)$. Consider the permitted edge universe
+\[
+  \mathcal{U}_B \;:=\; (V \times V) \setminus \bigl(B \times (V \setminus B)\bigr),
+  \qquad |\mathcal{U}_B| = n^2 - k(n - k).
+\]
+Any edge set $E \subseteq \mathcal{U}_B$ automatically preserves $R_B \subseteq B$ and hence satisfies $\forall b \in B, \forall a \in A, \neg\PathRel(E, b, a)$. Construct a base edge set $E_0 \subseteq \mathcal{U}_B$ as follows:
+\begin{itemize}
+  \item If $n = 2$ (so $k = 1$, $A = \{a_0\}$, $B = \{b_0\}$), let $E_0 = \{(a_0, b_0), (a_0, a_0)\}$ ($|E_0| = 2 = n$).
+  \item If $n \ge 3$ (so $n - k \ge 2$), take a directed Hamiltonian cycle on $V \setminus B$ ($n - k$ edges), a directed Hamiltonian path on $B$ ($k - 1$ edges; empty if $k = 1$), and one bridge edge from $V \setminus B$ to the initial vertex of the path on $B$ ($1$ edge), giving $|E_0| = (n - k) + (k - 1) + 1 = n$.
+\end{itemize}
+In both cases $E_0 \subseteq \mathcal{U}_B$ has cardinality $n$ and connects every $a \in A \subseteq V \setminus B$ to $B$. Adding any $N - n$ additional edges from $\mathcal{U}_B \setminus E_0$ preserves feasibility and achieves $|E| = N$.
+\end{proof}
+
+\begin{theorem}[Condensation Upper Bound and Critical $N = n$ Saturation Threshold]
+\label{thm:extremal}
+Let $n \ge 2$, let $A, B \subseteq \Fin(n)$ be disjoint with $|A| = |B| = k \ge 1$ ($2k \le n$), and let $n \le N \le n^2 - k(n - k)$.
+\begin{enumerate}
+  \item \emph{(Universal Condensation Bound)} Every feasible digraph $E \in \Edges(n)$ satisfies
+  \[
+    \Inter(E) \;\le\; n^2 - k(n - k).
+  \]
+  \item \emph{(Immediate Saturation for $k = 1$)} If $k = 1$, then $M^*(n, 1, N) = n^2 - n + 1$ for every $n \le N \le n^2 - n + 1$.
+  \item \emph{(Saturation for $k \ge 2$ and $N \ge n + 1$)} If $k \ge 2$ and $n + 1 \le N \le n^2 - k(n - k)$, then $M^*(n, k, N) = n^2 - k(n - k)$.
+  \item \emph{(Strict Threshold Drop at $N = n$, $k \ge 2$)} If $k \ge 2$ and $N = n$, then
+  \[
+    M^*(n, k, n) \;\le\; n^2 - k(n - k) - 1,
+  \]
+  and in particular for $k = 2$ (all $n \ge 4$),
+  \[
+    M^*(n, 2, n) \;=\; n^2 - 2n + 3 \;=\; \bigl(n^2 - 2(n - 2)\bigr) - 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Let $E$ be feasible and define $R_B = \{v \in V : \exists b \in B,\, \PathRel(E, b, v)\}$ as in Proposition~\ref{prop:feasibility}, with $k \le r := |R_B| \le n - k$. No vertex $u \in R_B$ can reach any vertex $v \in V \setminus R_B$ (otherwise $v \in R_B$ by transitivity). Hence all $r(n - r)$ pairs in $R_B \times (V \setminus R_B)$ are unreachable, yielding
+\[
+  \Inter(E) \;\le\; n^2 - r(n - r) \;\le\; n^2 - k(n - k).
+\]
+
+(2)~When $k = 1$, the base construction $E_0 \subseteq \mathcal{U}_B$ in Proposition~\ref{prop:feasibility} already makes $V \setminus B$ strongly connected (a single vertex if $n = 2$, or a Hamiltonian $(n-1)$-cycle if $n \ge 3$), while $B = \{b_0\}$ is trivially strongly connected using $0$ internal edges, and the bridge edge lets every vertex in $V \setminus B$ reach $b_0$. Thus every pair outside $B \times (V \setminus B)$ is reachable already in $E_0$ (with $|E_0| = n$), so $\Inter(E_0) = n^2 - (n - 1) = n^2 - n + 1$. Adding any $N - n$ edges inside $\mathcal{U}_B$ preserves this exact optimum.
+
+(3)~When $k \ge 2$ and $N \ge n + 1$, take a Hamiltonian $(n - k)$-cycle on $V \setminus B$ ($n - k$ edges), a Hamiltonian $k$-cycle on $B$ ($k$ edges), and one bridge edge from $V \setminus B$ to $B$ ($1$ edge). This uses $(n - k) + k + 1 = n + 1 \le N$ edges, lies inside $\mathcal{U}_B$, makes both $V \setminus B$ and $B$ strongly connected, and bridges every vertex of $V \setminus B$ to every vertex of $B$. Padding with any $N - (n + 1)$ extra edges in $\mathcal{U}_B$ yields a feasible graph attaining $\Inter(E) = n^2 - k(n - k)$.
+
+(4)~Assume $k \ge 2$ and $N = n$, and suppose for contradiction that some feasible $E$ with $|E| = n$ achieves $\Inter(E) = n^2 - k(n - k)$. From the proof of~(1), we must have both $r(n - r) = k(n - k)$ (so $r \in \{k, n - k\}$, hence $r \ge 2$ and $n - r \ge 2$) and \emph{every} pair outside $R_B \times (V \setminus R_B)$ must be reachable. Consequently:
+\begin{itemize}
+  \item $R_B$ (size $r \ge 2$) is strongly connected, so each of its $r$ vertices needs at least one outgoing non-loop edge inside $R_B$, requiring $\ge r$ edges inside $R_B \times R_B$;
+  \item $V \setminus R_B$ (size $n - r \ge 2$) is strongly connected, requiring $\ge n - r$ edges inside $(V \setminus R_B) \times (V \setminus R_B)$;
+  \item every $a \in A \subseteq V \setminus R_B$ reaches $B \subseteq R_B$, requiring at least $1$ bridge edge in $(V \setminus R_B) \times R_B$.
+\end{itemize}
+Since these three edge subsets are pairwise disjoint, $|E| \ge r + (n - r) + 1 = n + 1 > n$, a contradiction. Therefore $M^*(n, k, n) \le n^2 - k(n - k) - 1$. Finally, when $k = 2$, the base graph $E_0$ of Proposition~\ref{prop:feasibility}---an $(n - 2)$-cycle on $V \setminus B$, one bridge to $b_0 \in B$, and one edge $(b_0, b_1)$ inside $B = \{b_0, b_1\}$---uses exactly $(n - 2) + 1 + 1 = n$ edges and misses only $(b_1, b_0)$ outside $B \times (V \setminus B)$, attaining $\Inter(E_0) = n^2 - 2(n - 2) - 1 = n^2 - 2n + 3$.
+\end{proof}
+
+\begin{remark}[Multiplicity Dichotomy at Maximum Edge Budget $N = n^2 - k(n - k)$]
+\label{rem:multiplicity}
+At the maximum feasible edge budget $N_{\max} = n^2 - k(n - k)$, any feasible digraph $E$ must saturate the complement of a minimal cut $R_B \times (V \setminus R_B)$ with $r(n - r) = k(n - k)$, forcing either $R_B = B$ ($r = k$) or $R_B = V \setminus A$ ($r = n - k$). When $n = 2k$, $B = V \setminus A$ so there is a \emph{unique} feasible (and optimal) digraph ($1$ witness, verified for $(n, k) = (2, 1)$ at $N = 3$ and $(4, 2)$ at $N = 12$ in Table~\ref{tab:landscape}); when $n > 2k$, $B \subsetneq V \setminus A$, yielding \emph{exactly two} optimal digraphs ($2$ witnesses, verified for $(3, 1)$ at $N = 7$ and $(4, 1)$ at $N = 13$).
+\end{remark}
+
+Figure~\ref{fig:extremal} illustrates this sharp $N = n$ vs.\ $N = n + 1$ saturation transition on $(n, k) = (4, 2)$ alongside the Knaster--Tarski closure mechanism used in \code{reach}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.92, transform shape,
+  vA/.style={circle, draw=blue!70!black, fill=blue!12, minimum size=19pt, inner sep=1pt, font=\small\bfseries},
+  vB/.style={circle, draw=teal!70!black, fill=teal!12, minimum size=19pt, inner sep=1pt, font=\small\bfseries},
+  edge/.style={->, thick, draw=black!80},
+  newedge/.style={->, very thick, draw=orange!80!black},
+  sep/.style={dashed, thick, draw=red!70!black}
+]
+  % Panel (a): n=4, k=2, N=4 (M* = 11)
+  \begin{scope}[xshift=0cm]
+    \node[font=\footnotesize\bfseries] at (1.35, 2.35) {(a) Critical $N = 4$ ($M^* = 11 < 12$)};
+    \node[vA] (a0) at (0, 1.35) {$0$};
+    \node[vA] (a1) at (0, 0) {$1$};
+    \node[vB] (b2) at (2.7, 1.35) {$2$};
+    \node[vB] (b3) at (2.7, 0) {$3$};
+
+    \draw[edge] (a0) to[bend right=20] (a1);
+    \draw[edge] (a1) to[bend right=20] (a0);
+    \draw[edge] (a0) -- node[above=2pt, font=\scriptsize, fill=white, inner sep=1pt] {bridge} (b2);
+    \draw[edge] (b2) -- (b3);
+
+    \draw[sep] (1.35, -0.45) -- (1.35, 1.18);
+    \node[font=\scriptsize, text=blue!70!black] at (0, -0.62) {$A = \{0, 1\}$};
+    \node[font=\scriptsize, text=teal!70!black] at (2.7, -0.62) {$B = \{2, 3\}$};
+    \node[font=\tiny, text=red!70!black, align=center] at (1.35, -1.12) {$B \not\to A$ (4 pairs);\\also $(3,2)$ missing};
+  \end{scope}
+
+  % Panel (b): n=4, k=2, N=5 (M* = 12)
+  \begin{scope}[xshift=5.6cm]
+    \node[font=\footnotesize\bfseries] at (1.35, 2.35) {(b) Saturated $N = 5$ ($M^* = 12$)};
+    \node[vA] (c0) at (0, 1.35) {$0$};
+    \node[vA] (c1) at (0, 0) {$1$};
+    \node[vB] (d2) at (2.7, 1.35) {$2$};
+    \node[vB] (d3) at (2.7, 0) {$3$};
+
+    \draw[edge] (c0) to[bend right=20] (c1);
+    \draw[edge] (c1) to[bend right=20] (c0);
+    \draw[edge] (c0) -- node[above=2pt, font=\scriptsize, fill=white, inner sep=1pt] {bridge} (d2);
+    \draw[edge] (d2) to[bend right=20] (d3);
+    \draw[newedge] (d3) to[bend right=20] (d2);
+
+    \draw[sep] (1.35, -0.45) -- (1.35, 1.18);
+    \node[font=\scriptsize, text=blue!70!black] at (0, -0.62) {$A = \{0, 1\}$};
+    \node[font=\scriptsize, text=teal!70!black] at (2.7, -0.62) {$B = \{2, 3\}$};
+    \node[font=\tiny, text=teal!70!black, align=center] at (1.35, -1.12) {Exact bound $n^2 - k(n-k) = 12$\\(orange edge closes $B$-cycle)};
+  \end{scope}
+
+  % Panel (c): Knaster-Tarski Closure Lattice
+  \begin{scope}[xshift=11.1cm]
+    \node[font=\footnotesize\bfseries] at (1.75, 2.35) {(c) Knaster--Tarski \code{reach} ($a = 2$)};
+    \node[draw=black!50, fill=gray!8, rounded corners=2pt, font=\scriptsize, inner sep=3pt] (top) at (1.75, 1.72) {$V = \{0, 1, 2, 3\}$};
+    \node[draw=blue!55!black, fill=blue!6, rounded corners=2pt, font=\scriptsize, inner sep=3pt] (s1) at (0.55, 0.85) {$\{0, 2, 3\}$};
+    \node[draw=blue!55!black, fill=blue!6, rounded corners=2pt, font=\scriptsize, inner sep=3pt] (s2) at (2.95, 0.85) {$\{1, 2, 3\}$};
+    \node[draw=teal!70!black, fill=teal!12, rounded corners=2pt, thick, font=\scriptsize\bfseries, inner sep=3.5pt] (lfp) at (1.75, -0.05) {$S_2 = \{2, 3\}$};
+    \draw[->, draw=black!55] (top) -- (s1);
+    \draw[->, draw=black!55] (top) -- (s2);
+    \draw[->, draw=teal!70!black, thick] (s1) -- (lfp);
+    \draw[->, draw=teal!70!black, thick] (s2) -- (lfp);
+    \node[font=\tiny, align=center, text=black!80] at (1.75, -0.95) {$\bigcap \{S \ni 2 : E[S] \subseteq S\} = S_2$\\certifies $2 \not\to 0, 1$ and $2 \to 3$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Extremal feasible digraphs on $n = 4$, $k = 2$ ($A = \{0, 1\}$, $B = \{2, 3\}$) and the Knaster--Tarski closure principle. (a)~At the critical budget $N = 4$, Theorem~\ref{thm:extremal}(4) forces $M^*(4, 2, 4) = 11 < 12$. (b)~Adding the fifth edge $(3, 2)$ achieves the exact condensation upper bound $M^*(4, 2, 5) = 12$. (c)~In panel~(b), intersecting all successor-closed subsets containing $2$ yields the least fixpoint $S_2 = \{2, 3\}$, matching \code{reach} and certifying asymmetric separation.}
+\label{fig:extremal}
+\end{figure}
+
+\section{Independent Computational Verification and Empirical Landscape}
+\label{sec:verification}
+
+To establish independent assurance beyond the Lean~4 kernel check, we wrote a standalone pure-stdlib Python verifier (\code{scripts/01_verify_artifact.py}) sharing zero code with Lean~4 or Mathlib and producing the timestamped cryptographic audit artifact \code{reports/verification_report.json}. The complete verification suite completes in $1.932\text{ s}$ on a single CPU core and executes four independent validation batteries:
+
+\begin{enumerate}
+  \item \textbf{Static Lean~4 Source Hygiene:} Strips line and block comments from \code{lean/mo-368779.lean} ($82$ lines, $3{,}296$ bytes) and \code{lean/OMAStatements/S_mo_368779.lean} ($45$ lines, $1{,}984$ bytes; full SHA-256 digests recorded in Table~\ref{tab:artifacts}), confirming exactly $0$ occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, and \code{unsafe}, exactly $6$ proof declarations ($5$ private lemmas plus \code{OMA.solution}), and exactly $8$ statement definitions plus $1$ statement theorem (\code{main}).
+  \item \textbf{Exhaustive Knaster--Tarski vs.\ BFS Reachability Equivalence:} Implements \code{reach} faithfully by intersecting all successor-closed subsets $S \subseteq \Fin(n)$ containing $a$, and compares the resulting $n \times n$ reachability matrix against an independent breadth-first search (BFS) evaluation of $\PathRel(E, a, b)$ across:
+  \begin{itemize}
+    \item \emph{all} $2^{2^2} = 16$ digraphs on $n = 2$ ($64$ vertex pairs, $0$ mismatches);
+    \item \emph{all} $2^{3^2} = 512$ digraphs on $n = 3$ ($4{,}608$ vertex pairs, $0$ mismatches);
+    \item \emph{all} $2^{4^2} = 65{,}536$ digraphs on $n = 4$ ($1{,}048{,}576$ vertex pairs, $0$ mismatches);
+    \item $2{,}000$ structured and deterministic pseudo-random digraphs (seed \code{368779}) on $n = 5$ ($50{,}000$ vertex pairs, $0$ mismatches).
+  \end{itemize}
+  In total, all $66{,}064$ digraphs ($1{,}053{,}248$ vertex pairs) for $n \in \{2, 3, 4\}$ plus $2{,}000$ digraphs ($50{,}000$ pairs) for $n = 5$ agree with $0$ discrepancies, empirically corroborating Theorem~\ref{thm:reach}.
+  \item \textbf{Exhaustive Small-$n$ Optimization Landscape ($n \in \{2, 3, 4\}$):} Enumerates every feasible digraph across all $36$ canonical disjoint configurations $(n, k, N)$ with $n \in \{2, 3, 4\}$, $1 \le k \le \lfloor n/2 \rfloor$, and $n \le N \le n^2$ ($26$ feasible instances and $10$ over-budget infeasible instances), plus all $79$ intersecting ($A \cap B \neq \emptyset$) configurations across $n \in \{2, 3, 4\}$. Every intersecting instance and every instance with $N > n^2 - k(n - k)$ has exactly $0$ feasible digraphs, every feasible instance obeys $\Inter(E) \le n^2 - k(n - k)$ with $0$ violations, and the unique threshold drop among $n \in \{2, 3, 4\}$ occurs at $(n, k, N) = (4, 2, 4)$ where $M^*(4, 2, 4) = 11 = 12 - 1$.
+  \item \textbf{Exact $n = 5$ Extremal Verification ($k \in \{1, 2\}$, $5 \le N \le 25$):} At the critical budget $N = 5$, enumerating every digraph respecting any valid cut partition $B \subseteq R_B \subseteq V \setminus A$ exhaustively checks all $12{,}824$ feasible digraphs for $(n, k, N) = (5, 1, 5)$ (confirming exact $\min = 6$, $\max = 21 = n^2 - 4$) and all $6{,}636$ feasible digraphs for $(n, k, N) = (5, 2, 5)$ (confirming exact $\min = 7$, $\max = 18 = 19 - 1$). For every $6 \le N \le 21$ ($k = 1$) and $6 \le N \le 19$ ($k = 2$), explicit BFS-verified witnesses attain the exact condensation upper bound $21$ and $19$, respectively, while $N > n^2 - k(n - k)$ is certified infeasible by Proposition~\ref{prop:feasibility}.
+\end{enumerate}
+
+Table~\ref{tab:landscape} compiles key exact counts from the exhaustive verification across $n \in \{2, 3, 4, 5\}$. Note how the minimum interaction count among feasible digraphs grows gently with $N$ (starting at $n + k$ for $N = n$ in these instances), whereas the maximum interaction count saturates immediately at $n^2 - k(n - k)$ for $k = 1$ and at $N = n + 1$ for $k = 2$, exhibiting the exact $1$-unit deficit at $(n, k, N) = (4, 2, 4)$ and $(5, 2, 5)$ predicted by Theorem~\ref{thm:extremal}(4).
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Selected exact feasibility and interaction-count data certified by \code{scripts/01_verify_artifact.py} across $n \in \{2, 3, 4, 5\}$ for canonical disjoint $A = \{0, \dots, k-1\}$, $B = \{n-k, \dots, n-1\}$. Dashes (\textemdash) denote infeasible instances ($\Best = \code{none}$).}
+\label{tab:landscape}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & $k$ & $N$ & \textbf{Feasible?} & \textbf{\# Feasible} & $\min \Inter$ & $\max \Inter$ & $n^2 - k(n-k)$ & \textbf{\# Optimal} \\
+\midrule
+2 & 1 & 2 & Yes & 2 & 3 & 3 & 3 & 2 \\
+2 & 1 & 3 & Yes & 1 & 3 & 3 & 3 & 1 \\
+2 & 1 & 4 & No & 0 & \textemdash & \textemdash & 3 & 0 \\
+\midrule
+3 & 1 & 3 & Yes & 25 & 4 & 7 & 7 & 4 \\
+3 & 1 & 4 & Yes & 39 & 4 & 7 & 7 & 14 \\
+3 & 1 & 5 & Yes & 32 & 5 & 7 & 7 & 18 \\
+3 & 1 & 6 & Yes & 13 & 6 & 7 & 7 & 10 \\
+3 & 1 & 7 & Yes & 2 & 7 & 7 & 7 & 2 \\
+3 & 1 & 8 & No & 0 & \textemdash & \textemdash & 7 & 0 \\
+\midrule
+4 & 1 & 4 & Yes & 483 & 5 & 13 & 13 & 12 \\
+4 & 1 & 7 & Yes & 2{,}966 & 7 & 13 & 13 & 880 \\
+4 & 1 & 13 & Yes & 2 & 13 & 13 & 13 & 2 \\
+4 & 1 & 14 & No & 0 & \textemdash & \textemdash & 13 & 0 \\
+\midrule
+4 & 2 & 4 & Yes & 243 & 6 & \textbf{11} & \textbf{12} & 8 \\
+4 & 2 & 5 & Yes & 526 & 6 & 12 & 12 & 4 \\
+4 & 2 & 6 & Yes & 742 & 6 & 12 & 12 & 22 \\
+4 & 2 & 8 & Yes & 476 & 8 & 12 & 12 & 69 \\
+4 & 2 & 12 & Yes & 1 & 12 & 12 & 12 & 1 \\
+4 & 2 & 13 & No & 0 & \textemdash & \textemdash & 12 & 0 \\
+\midrule
+5 & 1 & 5 & Yes & 12{,}824 & 6 & 21 & 21 & \emph{exact max} \\
+5 & 1 & 21 & Yes & $\ge 2$ & \textemdash & 21 & 21 & \emph{witness} \\
+5 & 1 & 22 & No & 0 & \textemdash & \textemdash & 21 & 0 \\
+5 & 2 & 5 & Yes & 6{,}636 & 7 & \textbf{18} & \textbf{19} & \emph{exact max} \\
+5 & 2 & 6 & Yes & $\ge 1$ & \textemdash & 19 & 19 & \emph{witness} \\
+5 & 2 & 20 & No & 0 & \textemdash & \textemdash & 19 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prior-Art Audit, Methodology Disclosure, and Reproducibility}
+\label{sec:reproducibility}
+
+\subsection{Primary-Source Prior-Art Audit}
+
+Before drafting this preprint, our automated audit script \code{scripts/02_prior_art_audit.py} queried primary authoritative sources directly (recorded in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Upstream Benchmark Tree (\code{lefttosolve2/open-math-agents}):} On commit \code{29f946d4efca}, \code{statements/mo-368779.lean} is present (\code{true}), \code{proofs/mo-368779.lean} is absent (\code{false}), and the live \code{lefttosolve.com/api/pending} queue reports zero competing pending PRs as of December~3, 2026 (\code{08:07:43Z}).
+  \item \textbf{Preprint \& Archival Databases:} Queries against the Zenodo REST API (\code{mo-368779} and directed-graph interaction formalizations) and the arXiv Atom API returned zero prior Lean~4 proofs or preprints addressing \code{OMA.S_mo_368779.main}.
+  \item \textbf{Bibliographic DOI Verification:} All seven DOI-bearing scholarly references in \code{paper/refs.bib}~\cite{tarski1955lattice,warshall1962theorem,tarjan1972depth,bangjensen2009digraphs,davey2002introduction,moura2021lean4,mathlib2020lean} were individually verified as \code{VERIFIED} against the Crossref REST API (\code{api.crossref.org/works/}), alongside the primary MathOverflow post~\cite{mo368779}.
+\end{itemize}
+
+\subsection{Transparent AI-Tooling \& Verification Disclosure}
+
+In accordance with open scientific reproducibility standards, we disclose that automated proof-search and LLM-assisted engineering workflows were used during the synthesis of the Lean~4 proof, the independent Python verifier, and manuscript preparation. Final mathematical soundness of Theorem~\ref{thm:main} does not rely on any heuristic or language model: it is certified solely by the small trusted kernel of Lean~\code{v4.33.1} against the verbatim upstream statement \code{OMA.S_mo_368779.main} with zero \code{sorry}, zero \code{axiom}, and zero \code{native_decide}, and independently corroborated by deterministic pure-Python verification (\code{scripts/01_verify_artifact.py}) and automated claim-evidence auditing (\code{scripts/03_review_harness.py}).
+
+\subsection{Cryptographic Artifact Inventory and Reproduction Commands}
+
+All Lean~4 sources, pinned toolchain files (\code{lean/lean-toolchain}: \code{leanprover/lean4:v4.33.1}; \code{lean/lakefile.toml}: Mathlib rev \code{0df444a360ea}), verification scripts, JSON audit reports, and LaTeX sources are archived publicly at
+\begin{center}
+  \href{https://github.com/h1neolzr7f/directed-graph-reachability-interactions}{\code{https://github.com/h1neolzr7f/directed-graph-reachability-interactions}}
+\end{center}
+under dual MIT (code) / CC-BY-4.0 (paper) licensing. Table~\ref{tab:artifacts} records the exact cryptographic fingerprints of the core formal files.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Cryptographic inventory of the formal Lean~4 statement and proof artifacts.}
+\label{tab:artifacts}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Artifact Path} & \textbf{Lines} & \textbf{Bytes} & \textbf{SHA-256 Digest} \\
+\midrule
+\tcode{lean/mo-368779.lean} & 82 & 3{,}296 & {\fontsize{6.6}{8}\selectfont\texttt{94629289fb8c0a367d47b318902e3a073e97d4ede9be24ff108a3cf8de63b272}} \\
+\tcode{lean/OMAStatements/S_mo_368779.lean} & 45 & 1{,}984 & {\fontsize{6.6}{8}\selectfont\texttt{20459b8872cef3b611c73a34d824b5c5e3efaf2b063626b9fcf7ab52442aad9f}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entire verification, paper compilation, and automated review pipeline reproduces cleanly from the repository root via standard \code{Makefile} targets:
+\begin{itemize}
+  \item \code{make}~\code{verify}: runs \code{scripts/01_verify_artifact.py} ($1.932\text{ s}$) to write \code{reports/verification_report.json};
+  \item \code{make}~\code{prior-art}: runs \code{scripts/02_prior_art_audit.py} to refresh \code{reports/prior_art_report.json};
+  \item \code{make}~\code{paper}: compiles \code{paper/main.tex} via \code{tectonic} and renders $150$-DPI PNG inspection pages;
+  \item \code{make}~\code{audit}: runs \code{scripts/03_review_harness.py} verifying claim-evidence consistency, Lean declaration traceability, typography gates, and the $100$-point Zenodo readiness rubric.
+\end{itemize}
+
+\section*{Acknowledgments}
+
+We thank \code{AB\_IM} for posing MathOverflow Question~368779~\cite{mo368779}, the maintainers and contributors of \code{lefttosolve2/open-math-agents} for curating and formalizing \code{OMA.S_mo_368779.main}, and the Lean~4 and Mathlib communities~\cite{moura2021lean4,mathlib2020lean} for building the foundational formalization ecosystem.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

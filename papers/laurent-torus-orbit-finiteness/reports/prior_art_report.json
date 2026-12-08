@@ -1,0 +1,324 @@
+{
+  "generated_at_utc": "2026-12-03T07:48:51Z",
+  "problem_id": "mo-484164",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "zenodo_records": [
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.4270619",
+      "title": "Scale invariant unification of forces, fields and particles in a Quantum Vacuum plasma",
+      "publication_date": "2020-09-26",
+      "creators": [
+        "Nassim Haramein",
+        "Olivier Alirol"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.24709671",
+      "title": "Boyd's Mahler-measure closedness conjecture (1981):  Exact derived sets and right gaps for a fixed-polynomial class",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Yu, Yi"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.24705957",
+      "title": "Integral Smith forms for rectangular Carlitz matrices and obstructions for straight partitions",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Nurakhan, Aitole"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.24670324",
+      "title": "Exact completion and synthesis from one multivariable QSP polynomial",
+      "publication_date": "2026-11-30",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.23752878",
+      "title": "css-decoupling: decoupling translation-invariant topological CSS codes",
+      "publication_date": "2026-10-29",
+      "creators": [
+        "He, Mingxin"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.23271108",
+      "title": "Thermal Plasma Conditions at Enceladus' Orbit [dataset]",
+      "publication_date": "2026-10-09",
+      "creators": [
+        "Sachin, Reddy"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.23828422",
+      "title": "Delayed witnesses and descent in characteristic three",
+      "publication_date": "2026-10-31",
+      "creators": [
+        "Xu, Zihuan"
+      ]
+    },
+    {
+      "query": "\"Laurent polynomial\" \"torus\" \"orbit\" \"Lean\"",
+      "doi": "10.5281/zenodo.21710997",
+      "title": "Galois rigidity of Laurent periods and tracial Mathieu kernels over locally cyclic groups",
+      "publication_date": "2026-02-08",
+      "creators": [
+        "Liu, Zongmin"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-484164",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Polynomial Time Algorithms in Invariant Theory for Torus Actions",
+      "year": 2021,
+      "doi": "https://doi.org/10.4230/lipics.ccc.2021.32",
+      "authors": [
+        "Peter Bürgisser",
+        "Mesut Dogan",
+        "Visu Makam",
+        "Michael Walter",
+        "Avi Wigderson"
+      ]
+    },
+    {
+      "title": "Polynomial description for the T-Orbit Spaces of Multiplicative Actions",
+      "year": 2022,
+      "doi": null,
+      "authors": [
+        "Évelyne Hubert",
+        "Tobias Metzlaff",
+        "Cordian Riener"
+      ]
+    },
+    {
+      "title": "A Dixmier-Moeglin equivalence for Poisson algebras with torus actions",
+      "year": 2006,
+      "doi": "https://doi.org/10.1090/conm/419/08001",
+      "authors": [
+        "Ken R. Goodearl"
+      ]
+    },
+    {
+      "title": "Complexity of Robust Orbit Problems for Torus Actions and the abc-Conjecture",
+      "year": 2024,
+      "doi": "https://doi.org/10.4230/lipics.ccc.2024.14",
+      "authors": [
+        "Peter Bürgisser",
+        "Mahmut Levent Doğan",
+        "Visu Makam",
+        "Michael Walter",
+        "Avi Wigderson"
+      ]
+    },
+    {
+      "title": "Laurent polynomials and Eulerian numbers",
+      "year": 2010,
+      "doi": "https://doi.org/10.1016/j.jcta.2010.02.006",
+      "authors": [
+        "Daniel Erman",
+        "Gregory G. Smith",
+        "Anthony Várilly‐Alvarado"
+      ]
+    },
+    {
+      "title": "Intersections of polynomial orbits, and a dynamical Mordell–Lang conjecture",
+      "year": 2007,
+      "doi": "https://doi.org/10.1007/s00222-007-0087-5",
+      "authors": [
+        "Dragos Ghioca",
+        "Thomas J. Tucker",
+        "Michael E. Zieve"
+      ]
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1007/BF02590997",
+      "status": "VERIFIED",
+      "title": "A note on recurring series",
+      "container": "Arkiv för Matematik",
+      "volume": "2",
+      "issue": "5",
+      "page": "417-421",
+      "year": 1953
+    },
+    {
+      "doi": "10.1007/BF01075595",
+      "status": "VERIFIED",
+      "title": "The number of roots of a system of equations",
+      "container": "Functional Analysis and Its Applications",
+      "volume": "9",
+      "issue": "3",
+      "page": "183-185",
+      "year": 1975
+    },
+    {
+      "doi": "10.1007/BF01388597",
+      "status": "VERIFIED",
+      "title": "Equations diophantiennes exponentielles",
+      "container": "Inventiones Mathematicae",
+      "volume": "78",
+      "issue": "2",
+      "page": "299-327",
+      "year": 1984
+    },
+    {
+      "doi": "10.1353/ajm.2010.a404144",
+      "status": "VERIFIED",
+      "title": "The dynamical Mordell-Lang problem for �tale maps",
+      "container": "American Journal of Mathematics",
+      "volume": "132",
+      "issue": "6",
+      "page": "1655-1675",
+      "year": 2010
+    },
+    {
+      "doi": "10.1090/surv/210",
+      "status": "VERIFIED",
+      "title": "The Dynamical Mordell–Lang Conjecture",
+      "container": "Mathematical Surveys and\n                        Monographs",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2016
+    },
+    {
+      "doi": "10.1017/CBO9780511542879",
+      "status": "VERIFIED",
+      "title": "Heights in Diophantine Geometry",
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2001
+    },
+    {
+      "doi": "10.1090/gsm/124",
+      "status": "VERIFIED",
+      "title": "Toric Varieties",
+      "container": "Graduate Studies in Mathematics",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2011
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

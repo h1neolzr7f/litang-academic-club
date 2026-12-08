@@ -1,0 +1,720 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:18Z",
+  "problem_id": "mo-467022",
+  "proof_file": "lean/mo-467022.lean",
+  "statement_file": "lean/OMAStatements/S_mo_467022.lean",
+  "proof_sha256": "c1709812a7987943b62610bf4845f7222f53604de3709eeafc18560e6bab0554",
+  "statement_sha256": "b0fd90205354dfc368ab6f1d3c29319d814d8d9e140bd7fb473d1f510d0c4df9",
+  "static_hygiene": {
+    "lines": 1200,
+    "bytes": 63854,
+    "statement_lines": 46,
+    "statement_bytes": 2095,
+    "theorem_and_lemma_count": 13,
+    "definition_count": 1,
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "partial": 0,
+      "implemented_by": 0
+    },
+    "imports_statement": true,
+    "matches_target_signature": true,
+    "declarations": [
+      {
+        "kind": "lemma",
+        "name": "poly_sublevel_measure_le",
+        "line": 10
+      },
+      {
+        "kind": "def",
+        "name": "circlePoly",
+        "line": 303
+      },
+      {
+        "kind": "lemma",
+        "name": "circlePoly_natDegree_le",
+        "line": 312
+      },
+      {
+        "kind": "lemma",
+        "name": "circlePoly_eval",
+        "line": 382
+      },
+      {
+        "kind": "lemma",
+        "name": "circlePoly_eval_zero",
+        "line": 420
+      },
+      {
+        "kind": "lemma",
+        "name": "exists_involutive_isometry",
+        "line": 427
+      },
+      {
+        "kind": "lemma",
+        "name": "involutive_isometry_measurePreserving",
+        "line": 484
+      },
+      {
+        "kind": "lemma",
+        "name": "isProbabilityMeasure_unifSphere",
+        "line": 503
+      },
+      {
+        "kind": "lemma",
+        "name": "continuous_evalS",
+        "line": 523
+      },
+      {
+        "kind": "lemma",
+        "name": "exists_sphere_abs_ge_one",
+        "line": 535
+      },
+      {
+        "kind": "lemma",
+        "name": "stereographic_identities",
+        "line": 575
+      },
+      {
+        "kind": "lemma",
+        "name": "slice_image_measure_le",
+        "line": 600
+      },
+      {
+        "kind": "lemma",
+        "name": "core_bound",
+        "line": 766
+      },
+      {
+        "kind": "theorem",
+        "name": "OMA.solution",
+        "line": 1128
+      }
+    ]
+  },
+  "algebraic_identity_checks": {
+    "stereographic_cases_checked": 18,
+    "stereographic_max_abs_error": 6.994405055138486e-15,
+    "circle_poly_max_abs_error": 2.0068654201617613e-15,
+    "lagrange_1d_checks": [
+      {
+        "D": 1,
+        "R": 2.0,
+        "eta": 0.1,
+        "exact_vol_S": 0.2,
+        "lhs_vol_pow_D": 0.20000000000000007,
+        "rhs_bound": 1.2000000000000002,
+        "ratio_lhs_over_rhs": 0.16666666666666669
+      },
+      {
+        "D": 1,
+        "R": 2.0,
+        "eta": 0.001,
+        "exact_vol_S": 0.002,
+        "lhs_vol_pow_D": 0.0019999999999998908,
+        "rhs_bound": 0.012,
+        "ratio_lhs_over_rhs": 0.16666666666665755
+      },
+      {
+        "D": 1,
+        "R": 2.0,
+        "eta": 1e-06,
+        "exact_vol_S": 2e-06,
+        "lhs_vol_pow_D": 1.999999999946489e-06,
+        "rhs_bound": 1.2e-05,
+        "ratio_lhs_over_rhs": 0.16666666666220742
+      },
+      {
+        "D": 2,
+        "R": 2.0,
+        "eta": 0.1,
+        "exact_vol_S": 0.10012555012,
+        "lhs_vol_pow_D": 0.010025125786760113,
+        "rhs_bound": 30.0,
+        "ratio_lhs_over_rhs": 0.00033417085955867045
+      },
+      {
+        "D": 2,
+        "R": 2.0,
+        "eta": 0.001,
+        "exact_vol_S": 0.001000000125,
+        "lhs_vol_pow_D": 1.0000002500000381e-06,
+        "rhs_bound": 0.3,
+        "ratio_lhs_over_rhs": 3.333334166666794e-06
+      },
+      {
+        "D": 2,
+        "R": 2.0,
+        "eta": 1e-06,
+        "exact_vol_S": 1e-06,
+        "lhs_vol_pow_D": 1.0000000000575112e-12,
+        "rhs_bound": 0.0003,
+        "ratio_lhs_over_rhs": 3.333333333525038e-09
+      },
+      {
+        "D": 4,
+        "R": 2.0,
+        "eta": 0.1,
+        "exact_vol_S": 0.050109942659,
+        "lhs_vol_pow_D": 6.305152906328719e-06,
+        "rhs_bound": 52488.0,
+        "ratio_lhs_over_rhs": 1.2012560787853832e-10
+      },
+      {
+        "D": 4,
+        "R": 2.0,
+        "eta": 0.001,
+        "exact_vol_S": 0.000500000109,
+        "lhs_vol_pow_D": 6.250005468752269e-14,
+        "rhs_bound": 524.88,
+        "ratio_lhs_over_rhs": 1.190749403435503e-16
+      },
+      {
+        "D": 4,
+        "R": 2.0,
+        "eta": 1e-06,
+        "exact_vol_S": 5e-07,
+        "lhs_vol_pow_D": 6.250000003494449e-26,
+        "rhs_bound": 0.52488,
+        "ratio_lhs_over_rhs": 1.190748362196016e-25
+      },
+      {
+        "D": 6,
+        "R": 2.0,
+        "eta": 0.1,
+        "exact_vol_S": 0.033418673921,
+        "lhs_vol_pow_D": 1.3929491943958522e-09,
+        "rhs_bound": 216241043.20000002,
+        "ratio_lhs_over_rhs": 6.4416503628662295e-18
+      },
+      {
+        "D": 6,
+        "R": 2.0,
+        "eta": 0.001,
+        "exact_vol_S": 0.000333333418,
+        "lhs_vol_pow_D": 1.3717442082033118e-21,
+        "rhs_bound": 2162410.432,
+        "ratio_lhs_over_rhs": 6.343588561652443e-28
+      },
+      {
+        "D": 6,
+        "R": 2.0,
+        "eta": 1e-06,
+        "exact_vol_S": 3.33333e-07,
+        "lhs_vol_pow_D": 1.3717421108919978e-39,
+        "rhs_bound": 2162.410432,
+        "ratio_lhs_over_rhs": 6.343578862701296e-43
+      }
+    ],
+    "n1_counterexample": {
+      "polynomial": "P(x) = 1 - x on S^0 = {-1, 1}",
+      "mean": 1.0,
+      "variance": 1.0,
+      "prob_abs_P_eq_0": 0.5,
+      "confirms_n_ge_2_necessary": true
+    }
+  },
+  "exact_integral_and_harmonic_checks": {
+    "constants_table": [
+      {
+        "n": 2,
+        "d": 1,
+        "omega_n": 3.14159265,
+        "c_exp": 0.1,
+        "c_prime": 574.231
+      },
+      {
+        "n": 2,
+        "d": 2,
+        "omega_n": 3.14159265,
+        "c_exp": 0.05,
+        "c_prime": 1720.1466
+      },
+      {
+        "n": 2,
+        "d": 3,
+        "omega_n": 3.14159265,
+        "c_exp": 0.033333,
+        "c_prime": 3477.2172
+      },
+      {
+        "n": 2,
+        "d": 4,
+        "omega_n": 3.14159265,
+        "c_exp": 0.025,
+        "c_prime": 5845.4427
+      },
+      {
+        "n": 3,
+        "d": 1,
+        "omega_n": 4.1887902,
+        "c_exp": 0.1,
+        "c_prime": 861.3466
+      },
+      {
+        "n": 3,
+        "d": 2,
+        "omega_n": 4.1887902,
+        "c_exp": 0.05,
+        "c_prime": 2580.2199
+      },
+      {
+        "n": 3,
+        "d": 3,
+        "omega_n": 4.1887902,
+        "c_exp": 0.033333,
+        "c_prime": 5215.8258
+      },
+      {
+        "n": 3,
+        "d": 4,
+        "omega_n": 4.1887902,
+        "c_exp": 0.025,
+        "c_prime": 8768.1641
+      },
+      {
+        "n": 4,
+        "d": 1,
+        "omega_n": 4.9348022,
+        "c_exp": 0.1,
+        "c_prime": 1462.2673
+      },
+      {
+        "n": 4,
+        "d": 2,
+        "omega_n": 4.9348022,
+        "c_exp": 0.05,
+        "c_prime": 4380.3174
+      },
+      {
+        "n": 4,
+        "d": 3,
+        "omega_n": 4.9348022,
+        "c_exp": 0.033333,
+        "c_prime": 8854.6609
+      },
+      {
+        "n": 4,
+        "d": 4,
+        "omega_n": 4.9348022,
+        "c_exp": 0.025,
+        "c_prime": 14885.2977
+      },
+      {
+        "n": 5,
+        "d": 1,
+        "omega_n": 5.26378901,
+        "c_exp": 0.1,
+        "c_prime": 2741.7512
+      },
+      {
+        "n": 5,
+        "d": 2,
+        "omega_n": 5.26378901,
+        "c_exp": 0.05,
+        "c_prime": 8213.0951
+      },
+      {
+        "n": 5,
+        "d": 3,
+        "omega_n": 5.26378901,
+        "c_exp": 0.033333,
+        "c_prime": 16602.4892
+      },
+      {
+        "n": 5,
+        "d": 4,
+        "omega_n": 5.26378901,
+        "c_exp": 0.025,
+        "c_prime": 27909.9332
+      }
+    ],
+    "monomial_exact_tests_count": 48,
+    "monomial_exact_tests_all_pass": true,
+    "monomial_highlights": [
+      {
+        "n": 2,
+        "d": 1,
+        "alpha": 1.414214,
+        "eps": 0.01,
+        "exact_prob": 0.0045016191,
+        "theorem_bound": 362.315289,
+        "margin_factor": 80485.55
+      },
+      {
+        "n": 2,
+        "d": 1,
+        "alpha": 1.414214,
+        "eps": 0.0001,
+        "exact_prob": 4.50158e-05,
+        "theorem_bound": 228.605492,
+        "margin_factor": 5078337.2058
+      },
+      {
+        "n": 2,
+        "d": 2,
+        "alpha": 2.828427,
+        "eps": 0.01,
+        "exact_prob": 0.0378759792,
+        "theorem_bound": 1366.361032,
+        "margin_factor": 36074.6062
+      },
+      {
+        "n": 2,
+        "d": 2,
+        "alpha": 2.828427,
+        "eps": 0.0001,
+        "exact_prob": 0.0037853861,
+        "theorem_bound": 1085.339147,
+        "margin_factor": 286718.2137
+      },
+      {
+        "n": 2,
+        "d": 4,
+        "alpha": 2.743977,
+        "eps": 0.01,
+        "exact_prob": 0.1580355078,
+        "theorem_bound": 5209.756335,
+        "margin_factor": 32965.7329
+      },
+      {
+        "n": 2,
+        "d": 4,
+        "alpha": 2.743977,
+        "eps": 0.0001,
+        "exact_prob": 0.0495134198,
+        "theorem_bound": 4643.200221,
+        "margin_factor": 93776.6011
+      },
+      {
+        "n": 3,
+        "d": 1,
+        "alpha": 1.732051,
+        "eps": 0.01,
+        "exact_prob": 0.0057735027,
+        "theorem_bound": 543.472933,
+        "margin_factor": 94132.2733
+      },
+      {
+        "n": 3,
+        "d": 1,
+        "alpha": 1.732051,
+        "eps": 0.0001,
+        "exact_prob": 5.7735e-05,
+        "theorem_bound": 342.908239,
+        "margin_factor": 5939344.9174
+      },
+      {
+        "n": 3,
+        "d": 2,
+        "alpha": 3.354102,
+        "eps": 0.01,
+        "exact_prob": 0.0546024173,
+        "theorem_bound": 2049.541548,
+        "margin_factor": 37535.7292
+      },
+      {
+        "n": 3,
+        "d": 2,
+        "alpha": 3.354102,
+        "eps": 0.0001,
+        "exact_prob": 0.0054602417,
+        "theorem_bound": 1628.00872,
+        "margin_factor": 298156.8952
+      },
+      {
+        "n": 3,
+        "d": 4,
+        "alpha": 3.75,
+        "eps": 0.01,
+        "exact_prob": 0.2272438733,
+        "theorem_bound": 7814.634502,
+        "margin_factor": 34388.7577
+      },
+      {
+        "n": 3,
+        "d": 4,
+        "alpha": 3.75,
+        "eps": 0.0001,
+        "exact_prob": 0.0718608224,
+        "theorem_bound": 6964.800331,
+        "margin_factor": 96920.6878
+      },
+      {
+        "n": 4,
+        "d": 1,
+        "alpha": 2.0,
+        "eps": 0.01,
+        "exact_prob": 0.0063661712,
+        "theorem_bound": 922.628307,
+        "margin_factor": 144926.7194
+      },
+      {
+        "n": 4,
+        "d": 1,
+        "alpha": 2.0,
+        "eps": 0.0001,
+        "exact_prob": 6.3662e-05,
+        "theorem_bound": 582.139106,
+        "margin_factor": 9144219.7022
+      },
+      {
+        "n": 4,
+        "d": 2,
+        "alpha": 4.0,
+        "eps": 0.01,
+        "exact_prob": 0.0636354415,
+        "theorem_bound": 3479.409797,
+        "margin_factor": 54677.232
+      },
+      {
+        "n": 4,
+        "d": 2,
+        "alpha": 4.0,
+        "eps": 0.0001,
+        "exact_prob": 0.0063661712,
+        "theorem_bound": 2763.793442,
+        "margin_factor": 434137.4675
+      },
+      {
+        "n": 4,
+        "d": 4,
+        "alpha": 5.059644,
+        "eps": 0.01,
+        "exact_prob": 0.2664576958,
+        "theorem_bound": 13266.535567,
+        "margin_factor": 49788.5247
+      },
+      {
+        "n": 4,
+        "d": 4,
+        "alpha": 5.059644,
+        "eps": 0.0001,
+        "exact_prob": 0.0848316664,
+        "theorem_bound": 11823.81227,
+        "margin_factor": 139379.7007
+      }
+    ],
+    "zonal_harmonic_tests_count": 20,
+    "zonal_harmonic_tests_all_pass": true,
+    "zonal_highlights": [
+      {
+        "family": "S^1 Chebyshev sqrt(2)*T_1(x_1)",
+        "n": 2,
+        "d": 1,
+        "eps": 0.01,
+        "prob": 0.0045016191,
+        "theorem_bound": 362.315289,
+        "method": "exact_closed_form"
+      },
+      {
+        "family": "S^2 Legendre sqrt(3)*P_1(x_1)",
+        "n": 3,
+        "d": 1,
+        "eps": 0.01,
+        "prob": 0.00577,
+        "theorem_bound": 543.472933,
+        "method": "exact_1d_grid_200k"
+      },
+      {
+        "family": "S^1 Chebyshev sqrt(2)*T_2(x_1)",
+        "n": 2,
+        "d": 2,
+        "eps": 0.01,
+        "prob": 0.0045016191,
+        "theorem_bound": 1366.361032,
+        "method": "exact_closed_form"
+      },
+      {
+        "family": "S^2 Legendre sqrt(5)*P_2(x_1)",
+        "n": 3,
+        "d": 2,
+        "eps": 0.01,
+        "prob": 0.00517,
+        "theorem_bound": 2049.541548,
+        "method": "exact_1d_grid_200k"
+      },
+      {
+        "family": "S^1 Chebyshev sqrt(2)*T_3(x_1)",
+        "n": 2,
+        "d": 3,
+        "eps": 0.01,
+        "prob": 0.0045016191,
+        "theorem_bound": 2982.394928,
+        "method": "exact_closed_form"
+      },
+      {
+        "family": "S^2 Legendre sqrt(7)*P_3(x_1)",
+        "n": 3,
+        "d": 3,
+        "eps": 0.01,
+        "prob": 0.00504,
+        "theorem_bound": 4473.592392,
+        "method": "exact_1d_grid_200k"
+      },
+      {
+        "family": "S^1 Chebyshev sqrt(2)*T_4(x_1)",
+        "n": 2,
+        "d": 4,
+        "eps": 0.01,
+        "prob": 0.0045016191,
+        "theorem_bound": 5209.756335,
+        "method": "exact_closed_form"
+      },
+      {
+        "family": "S^2 Legendre sqrt(9)*P_4(x_1)",
+        "n": 3,
+        "d": 4,
+        "eps": 0.01,
+        "prob": 0.00499,
+        "theorem_bound": 7814.634502,
+        "method": "exact_1d_grid_200k"
+      }
+    ]
+  },
+  "monte_carlo_stress_tests": {
+    "seed": 20261203,
+    "samples_per_dimension": 60000,
+    "all_cases_pass": true,
+    "cases": [
+      {
+        "name": "shifted_linear",
+        "formula": "1 + sqrt(2) x_1",
+        "n": 2,
+        "d": 1,
+        "empirical_mean": 0.9932,
+        "empirical_variance": 1.00135,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.064,
+            "theorem_bound": 456.1279
+          },
+          "0.01": {
+            "empirical_prob": 0.006683,
+            "theorem_bound": 362.3153
+          },
+          "0.001": {
+            "empirical_prob": 0.000767,
+            "theorem_bound": 287.7973
+          }
+        }
+      },
+      {
+        "name": "bilinear_xy",
+        "formula": "sqrt(8) x_1 x_2",
+        "n": 2,
+        "d": 2,
+        "empirical_mean": 0.00567,
+        "empirical_variance": 0.99785,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.04565,
+            "theorem_bound": 1533.0823
+          },
+          "0.01": {
+            "empirical_prob": 0.0045,
+            "theorem_bound": 1366.361
+          },
+          "0.001": {
+            "empirical_prob": 0.000483,
+            "theorem_bound": 1217.7706
+          }
+        }
+      },
+      {
+        "name": "quad_diff",
+        "formula": "sqrt(15/4) (x_1^2 - x_2^2)",
+        "n": 3,
+        "d": 2,
+        "empirical_mean": 0.00435,
+        "empirical_variance": 1.00274,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.097733,
+            "theorem_bound": 2299.6234
+          },
+          "0.01": {
+            "empirical_prob": 0.013967,
+            "theorem_bound": 2049.5415
+          },
+          "0.001": {
+            "empirical_prob": 0.001733,
+            "theorem_bound": 1826.6558
+          }
+        }
+      },
+      {
+        "name": "cubic_xyz",
+        "formula": "sqrt(105) x_1 x_2 x_3",
+        "n": 3,
+        "d": 3,
+        "empirical_mean": 0.00499,
+        "empirical_variance": 1.00295,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.102883,
+            "theorem_bound": 4830.474
+          },
+          "0.01": {
+            "empirical_prob": 0.015367,
+            "theorem_bound": 4473.5924
+          },
+          "0.001": {
+            "empirical_prob": 0.001983,
+            "theorem_bound": 4143.0777
+          }
+        }
+      },
+      {
+        "name": "quad_diff_s3",
+        "formula": "sqrt(6) (x_1^2 - x_2^2)",
+        "n": 4,
+        "d": 2,
+        "empirical_mean": 0.00289,
+        "empirical_variance": 1.00633,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.1268,
+            "theorem_bound": 3903.962
+          },
+          "0.01": {
+            "empirical_prob": 0.019,
+            "theorem_bound": 3479.4098
+          },
+          "0.001": {
+            "empirical_prob": 0.002367,
+            "theorem_bound": 3101.0272
+          }
+        }
+      },
+      {
+        "name": "cubic_xyz_s3",
+        "formula": "sqrt(192) x_1 x_2 x_3",
+        "n": 4,
+        "d": 3,
+        "empirical_mean": -0.00017,
+        "empirical_variance": 1.00512,
+        "eps_checks": {
+          "0.1": {
+            "empirical_prob": 0.162783,
+            "theorem_bound": 8200.4673
+          },
+          "0.01": {
+            "empirical_prob": 0.0297,
+            "theorem_bound": 7594.6063
+          },
+          "0.001": {
+            "empirical_prob": 0.004383,
+            "theorem_bound": 7033.5071
+          }
+        }
+      }
+    ]
+  },
+  "runtime_seconds": 1.609,
+  "overall_pass": true
+}

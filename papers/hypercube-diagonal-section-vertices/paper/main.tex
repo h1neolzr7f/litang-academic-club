@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.72in,bottom=0.72in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.97}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ENat}{\mathbb{N}_\infty}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\finrank}{\operatorname{finrank}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Vertex Upper Bound for\\ Diagonal Sections of the Hypercube}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices}{\code{github.com/h1neolzr7f/hypercube-diagonal-section-vertices}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Q_n = [0,1]^n \subset \R^n$ denote the $n$-dimensional unit hypercube and let $V \le \R^n$ be an $m$-dimensional linear subspace containing the all-ones vector $\one = (1,\dots,1)$, so that the convex polytope $P = Q_n \cap V$ is an $m$-dimensional section of $Q_n$ containing its main diagonal $[\zero, \one]$. Motivated by MathOverflow Question~415983 (posed by Vanessa and formalized in Lean~4 as \code{OMA.S_mo_415983.main}), we present a completely self-contained, machine-checked Lean~4 proof of the refined vertex upper bound
+\[
+  |\ext(Q_n \cap V)| \;\le\; 2 + \binom{n}{m}(2^m - 2),
+\]
+valid for all $n, m \in \N$ (including degenerate and boundary regimes under extended cardinality in $\ENat$ and natural-number subtraction). Rather than invoking generic-position perturbations or topological lower semi-continuity of vertex counts---as in the standard face-counting sketch yielding $\binom{n}{m}2^m$---our formal proof is purely algebraic and combinatorial. For every extreme point $x \in \ext(P)$, an explicit perturbation step proves that the coordinate restriction of $V$ to the tight index set $T(x) = \{i : x_i \in \{0,1\}\}$ has trivial kernel (\code{extreme_tight_kernel_trivial}). Strong induction on $|T(x)|$ via linear independence then extracts a size-$m$ subset $I(x) \subseteq T(x)$ on which coordinate restriction remains injective (\code{exists_subset_card_finrank_trivial_ker}). Because both $\zero \in V$ and $\one \in V$, every non-diagonal extreme point $x \in \ext(P) \setminus \{\zero, \one\}$ must assume both $0$ and $1$ on $I(x)$, yielding an explicit injection into the dependent sigma type of pairs $(I, b)$ with $|I| = m$ and non-constant $b : I \to \{0,1\}$, whose exact cardinality is $\binom{n}{m}(2^m - 2)$ (\code{card_nonconst_bool}). We further analyze exact sharpness: the bound is tight at $m = 1$ ($2$ vertices) and $m = n$ ($2^n$ vertices), while every $2$-dimensional diagonal section is a parallelogram ($4$ vertices) and every $3$-dimensional diagonal section has at most $2n + 2$ vertices (achieved for $n \in \{3,4,5,6\}$). The $325$-line ($15{,}226$-byte) Lean~\code{v4.33.1} + Mathlib artifact ($5$ theorems/lemmas; zero \code{sorry}, \code{axiom}, or \code{native_decide}) is independently cross-checked via exact rational linear algebra in Python across $45$ diagonal subspaces covering all $20$ dimension pairs $(n,m)$ with $2 \le n \le 6$ ($508$ extreme points, $418$ non-diagonal mapped) in $0.502\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hypercube sections; Convex polytopes; Extreme points; Diagonal flat; Upper bound; Linear independence; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 52B05 (Primary); 52B11, 52A20, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Understanding the facial complexity of affine sections of the $n$-dimensional unit hypercube $Q_n = [0,1]^n$ is a recurring theme in discrete and convex geometry~\cite{grunbaum2003convex,ziegler1995lectures,rockafellar1970convex,lonke2000random}. Because $Q_n$ is defined by $2n$ linear inequalities $0 \le x_i \le 1$ ($i = 1, \dots, n$), the intersection $P = Q_n \cap F$ of $Q_n$ with any $m$-dimensional affine subspace $F \subset \R^n$ is a bounded convex polytope of dimension at most $m$ having at most $2n$ facets. Conversely, as noted by Guillaume Aubrun in the discussion of MathOverflow Question~415983~\cite{mo415983}, central sections of $[-1,1]^n$ by $m$-dimensional linear subspaces realize \emph{every} centrally symmetric $m$-polytope with at most $2n$ facets (up to affine equivalence), linking hypercube sections directly to McMullen's Upper Bound Theorem~\cite{mcmullen1970maximum} and its centrally symmetric counterparts~\cite{stanley1987number,novik2019tale}.
+
+In February 2022, Vanessa posed MathOverflow Question~415983~\cite{mo415983}, asking for an upper bound on the number of vertices of $Q_n \cap F$ when $F$ is an $m$-dimensional affine flat containing a main diagonal of $Q_n$. In an edit to the question, Vanessa sketched an intuitive geometric argument giving the general upper bound $\binom{n}{m}2^m$ for \emph{any} $m$-flat intersecting $Q_n$: a generic $m$-flat meets each $(n-m)$-face of $Q_n$ in at most one point, there are $\binom{n}{m}2^m$ faces of dimension $n - m$, and lower semi-continuity of the vertex count extends the bound to non-generic flats. In comments, Dr.\ Richard Klitzing pointed out the exact extremal values $2$ at $m = 1$ and $2^n$ at $m = n$, while Guillaume Aubrun noted the equivalence with centrally symmetric polytopes of at most $2n$ facets~\cite{novik2019tale}. However, the thread remained without an accepted answer and without a complete formal proof.
+
+Subsequently, the diagonal-section refinement
+\[
+  |\ext(Q_n \cap V)| \;\le\; 2 + \binom{n}{m}(2^m - 2)
+\]
+was formalized in Lean~4 as \code{OMA.S_mo_415983.main} in the \code{lefttosolve2/open-math-agents} benchmark. Observe how this bound strictly sharpens the naive face-counting bound $\binom{n}{m}2^m$ by removing $2\bigl(\binom{n}{m} - 1\bigr)$ impossible constant signatures whenever $1 \le m < n$ (with equality $\binom{n}{m}2^m = 2^n$ at $m = n$), and in particular collapses the linear-in-$n$ naive bound $2n$ at $m = 1$ down to the exact value $2$.
+
+In this paper, we present a complete, elementary, and machine-checked proof of \code{OMA.S_mo_415983.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{main_proof}]
+\label{thm:main}
+Let $n, m \in \N$, and let $V \le \R^n$ be a real linear subspace such that $\dim_{\R} V = m$ and $\one = (1,\dots,1) \in V$. Set $P = [0,1]^n \cap V$ and let $E = \ext(P)$ denote its set of extreme points. Then the extended cardinality of $E$ satisfies
+\begin{equation}
+\label{eq:main-bound}
+  |E|_{\ENat} \;\le\; 2 + \binom{n}{m}\bigl(2^m \mathbin{\dot{-}} 2\bigr),
+\end{equation}
+where $a \mathbin{\dot{-}} b = \max(a - b, 0)$ denotes natural-number truncated subtraction. In particular, $E$ is finite and $|E| \le 2 + \binom{n}{m}(2^m - 2)$ whenever $m \ge 1$.
+\end{theorem}
+
+\paragraph{Perturbation-Free Algebraic Architecture.}
+A notable feature of our formalization \code{mo-415983.lean} is that it \emph{completely bypasses} generic-position perturbation, compactness arguments, and lower semi-continuity of vertex counts. Instead, working directly with the exact subspace $V$ in arbitrary (possibly highly degenerate) position, we construct an explicit injection from the set of non-diagonal extreme points $E' = E \setminus \{\zero, \one\}$ into the finite dependent sigma type
+\[
+  \mathcal{T}_{n,m} \;=\; \sum_{\substack{I \subseteq \{1,\dots,n\} \\ |I| = m}} \Bigl\{\, b : I \to \{0,1\} \;\Big|\; \exists i \in I,\, b(i) = 1 \;\land\; \exists j \in I,\, b(j) = 0 \,\Bigr\}.
+\]
+The entire Lean~4 proof spans $325$ lines ($15{,}226$ bytes), requires only three private helper lemmas plus the main theorem and entry-point wrapper ($5$ declarations in total), introduces zero auxiliary structures or typeclass instances, and depends solely on Lean's three standard logical axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+\section{Formal Problem Statement and Modeling}
+\label{sec:statement}
+
+\subsection{The Lean~4 Target \texorpdfstring{\code{OMA.S_mo_415983.main}}{OMA.S\_mo\_415983.main}}
+
+The upstream statement file \code{OMAStatements/S_mo_415983.lean} ($31$ lines, $1{,}260$ bytes) states the problem in the namespace \code{OMA.S_mo_415983} directly in terms of Mathlib's linear-algebra and convexity primitives:
+\begin{align*}
+  &\forall (n\; m : \N)\;(V : \mathrm{Submodule}\;\R\;(\mathrm{Fin}\;n \to \R)),\\
+  &\quad \mathrm{Module.finrank}\;\R\;V = m \;\to\; (1 : \mathrm{Fin}\;n \to \R) \in V \;\to\\
+  &\quad \bigl(\mathrm{Set.extremePoints}\;\R\;(\mathrm{Set.Icc}\;(0 : \mathrm{Fin}\;n \to \R)\;1 \cap (V : \mathrm{Set}\;(\mathrm{Fin}\;n \to \R)))\bigr).\mathrm{encard}\\
+  &\qquad \le\; \bigl((2 + n.\mathrm{choose}\;m * (2^m - 2) : \N) : \ENat\bigr).
+\end{align*}
+Our companion proof file \code{mo-415983.lean} imports \code{OMAStatements.S_mo_415983}, establishes \code{main_proof} inside \code{OMA.Mo415983Proof}, and exports \code{OMA.solution} with exact type equality checked by Lean's \texttt{\small type\_of\%} elaborator against \code{@OMA.S_mo_415983.main}.
+
+\subsection{Geometric Equivalence and Boundary Regimes}
+
+Three modeling choices in \code{S_mo_415983.lean} deserve explicit attention:
+\begin{enumerate}
+  \item \textbf{Normalization to $[0,1]^n$ and linear subspaces:} Any $n$-dimensional hypercube in $\R^n$ together with a distinguished long diagonal $[p, q]$ can be mapped by an invertible affine similarity onto $Q_n = [0,1]^n$ sending $p \mapsto \zero$ and $q \mapsto \one$. Because an affine flat $F$ containing $[\zero, \one]$ contains the origin $\zero$, it is a linear subspace $V \le \R^n$ satisfying $\one \in V$, and affine similarities preserve extreme points bijectively.
+  \item \textbf{Extended cardinality (\code{Set.encard}):} In Mathlib, \code{Set.encard} takes values in $\ENat = \N \cup \{\infty\}$, assigning $\top = \infty$ to every infinite set. Proving $E.\mathrm{encard} \le (N : \ENat)$ therefore simultaneously establishes that $E$ is \emph{finite} (without invoking Minkowski--Weyl or polytope finiteness theorems) and bounds its finite cardinality by $N$.
+  \item \textbf{Degenerate natural-number parameters:} Because $n, m \in \N$ are completely unrestricted, the proof must handle all edge cases cleanly:
+  \begin{itemize}
+    \item \emph{$m = 0$:} Since $\one \in V$ and $\dim V = 0$, we must have $\one = \zero$ in $\R^n$, which forces $n = 0$. In $\R^0$, $P = \{0\}$ has $|E| = 1$, while $2 + \binom{0}{0}(2^0 \mathbin{\dot{-}} 2) = 2 + 1 \cdot 0 = 2 \ge 1$.
+    \item \emph{$m > n$:} Impossible since $\dim V \le \dim(\R^n) = n$, yet our proof handles it uniformly because \code{exists_subset_card_finrank_trivial_ker} already yields $m \le |T| \le n$ (and $\binom{n}{m} = 0$ when $m > n$).
+    \item \emph{$m = 1$, $n \ge 1$:} Here $V = \R \cdot \one$, so $P = [0,1]\cdot \one$ has $E = \{\zero, \one\}$ of size $2$, matching $2 + n(2^1 - 2) = 2$ with exact equality.
+    \item \emph{$m = n$, $n \ge 1$:} Here $V = \R^n$, $P = [0,1]^n$, and $|E| = 2^n = 2 + 1\cdot(2^n - 2)$, again exact.
+  \end{itemize}
+\end{enumerate}
+
+\section{Core Proof Architecture}
+\label{sec:proof}
+
+The proof of Theorem~\ref{thm:main} decomposes cleanly into four self-contained steps, mirroring the exact lemma structure of \code{mo-415983.lean} (Figure~\ref{fig:dag}). Throughout, fix $n, m \in \N$, a subspace $V \le \R^n$ with $\finrank_{\R} V = m$ and $\one \in V$, and put $P = [0,1]^n \cap V$, $E = \ext(P)$, and $E' = E \setminus \{\zero, \one\}$.
+
+\subsection{Step 1: Trivial Kernel on Tight Coordinates}
+
+For any point $x \in P$, define its set of \emph{tight} (boundary-active) coordinates
+\[
+  T(x) \;=\; \{\, i \in \mathrm{Fin}\;n \mid x_i = 0 \;\lor\; x_i = 1 \,\}
+\]
+and its complement of \emph{strictly interior} coordinates $U(x) = \mathrm{Fin}\;n \setminus T(x) = \{i : 0 < x_i < 1\}$.
+
+\begin{lemma}[Trivial Kernel on Tight Coordinates, \code{extreme_tight_kernel_trivial}]
+\label{lem:tight-kernel}
+Let $x \in \ext(P)$ and let $T = T(x)$. For every $v \in V$, if $v_i = 0$ for all $i \in T$, then $v = 0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that there exists $v \in V$ with $v \neq 0$ such that $v_i = 0$ for every $i \in T$. Since $v \neq 0$, the complement $U = \mathrm{Fin}\;n \setminus T$ must be nonempty: otherwise $T = \mathrm{Fin}\;n$ would force $v_i = 0$ for every $i$, hence $v = 0$.
+
+For each coordinate $i \in \mathrm{Fin}\;n$, define the positive denominator-guarded step radius
+\[
+  \mathrm{step}(i) \;=\; \frac{\min(x_i,\, 1 - x_i)}{|v_i| + 1}.
+\]
+Note that adding $1$ to $|v_i|$ guarantees $|v_i| + 1 > 0$ uniformly without splitting on whether $v_i = 0$. For every $i \in U$, we have $x_i \in [0,1] \setminus \{0,1\}$, so $0 < x_i$ and $0 < 1 - x_i$, which yields $\mathrm{step}(i) > 0$. Because $U$ is finite and nonempty, the minimum
+\[
+  \delta \;=\; \min_{i \in U} \mathrm{step}(i)
+\]
+exists and satisfies $\delta > 0$ and $\delta \le \mathrm{step}(i)$ for all $i \in U$.
+
+We verify that both $y = x + \delta v$ and $z = x - \delta v$ lie in $P = [0,1]^n \cap V$:
+\begin{itemize}
+  \item Since $x \in V$ and $v \in V$, linearity of $V$ gives $y, z \in V$.
+  \item For $i \in T$, we have $v_i = 0$, so $y_i = z_i = x_i \in [0,1]$.
+  \item For $i \in U$, the bound $\delta \le \min(x_i, 1 - x_i) / (|v_i| + 1)$ together with $\delta > 0$ implies
+  \[
+    |\delta v_i| \;=\; \delta |v_i| \;\le\; \delta (|v_i| + 1) \;\le\; \min(x_i,\, 1 - x_i).
+  \]
+  Consequently $|\delta v_i| \le x_i$ and $|\delta v_i| \le 1 - x_i$, which immediately gives $0 \le x_i \pm \delta v_i \le 1$.
+\end{itemize}
+Moreover, $x = \tfrac{1}{2} y + \tfrac{1}{2} z$ lies in the open line segment $\mathrm{openSegment}_{\R}(y, z)$ with weights $\tfrac{1}{2}, \tfrac{1}{2} > 0$. Because $x$ is an extreme point of $P$ and $y, z \in P$, the defining property of \code{Set.extremePoints} forces $y = x$, i.e., $\delta v = 0$. Since $\delta > 0$, we conclude $v = 0$, contradicting $v \neq 0$.
+\end{proof}
+
+\subsection{Step 2: Extracting a Coordinate Subset of Exact Size \texorpdfstring{$m$}{m}}
+
+A degenerate extreme point $x \in \ext(P)$ can easily have $|T(x)| > m$ tight coordinates (for instance, $\zero$ and $\one$ always have $|T| = n$, and a non-generic plane can pass through a vertex of $Q_n$ with $n > m$ tight coordinates). Rather than perturbing $V$ into general position, we algebraically thin $T(x)$ down to an exact size-$m$ subset preserving trivial kernel.
+
+\begin{lemma}[Size-$m$ Determining Subset, \code{exists_subset_card_finrank_trivial_ker}]
+\label{lem:subset-extract}
+Let $V \le \R^n$ satisfy $\finrank_{\R} V = m$. For every subset $S \subseteq \mathrm{Fin}\;n$ such that
+\begin{equation}
+\label{eq:trivial-ker}
+  \forall v \in V,\quad (\forall i \in S,\; v_i = 0) \implies v = 0,
+\end{equation}
+there exists a subset $I \subseteq S$ with $|I| = m$ such that \eqref{eq:trivial-ker} holds with $I$ in place of $S$.
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $k = |S|$. First, consider the $\R$-linear restriction map
+\[
+  \mathrm{res} : V \longrightarrow (S \to \R), \qquad \mathrm{res}(v)(i) = v_i.
+\]
+If $\mathrm{res}(u) = \mathrm{res}(w)$, then $u - w \in V$ vanishes on $S$, so \eqref{eq:trivial-ker} forces $u - w = 0$, hence $u = w$. Thus $\mathrm{res}$ is injective. By monotonicity of finite-dimensional rank under injective linear maps (\code{LinearMap.finrank_le_finrank_of_injective}),
+\[
+  m \;=\; \finrank_{\R} V \;\le\; \finrank_{\R}(S \to \R) \;=\; |S|.
+\]
+If $m = |S|$, we simply take $I = S$ and are done.
+
+Assume now that $m < |S|$. We claim that some coordinate $j \in S$ is \emph{redundant} for $V$ relative to $S$:
+\begin{equation}
+\label{eq:redundant}
+  \exists j \in S,\quad \forall v \in V,\quad (\forall i \in S \setminus \{j\},\; v_i = 0) \implies v_j = 0.
+\end{equation}
+Suppose for contradiction that \eqref{eq:redundant} fails. Then for every $j \in S$ there exists a witness vector $f_j \in V$ such that $f_j(i) = 0$ for all $i \in S \setminus \{j\}$ while $f_j(j) \neq 0$. We check that the family $\{f_j\}_{j \in S} \subset V$ is $\R$-linearly independent: if $\sum_{l \in S} c_l f_l = 0$ in $V$, then evaluating the $j$-th coordinate for any fixed $j \in S$ collapses the sum to a single term
+\[
+  0 \;=\; \sum_{l \in S} c_l f_l(j) \;=\; c_j f_j(j),
+\]
+because $j \in S \setminus \{l\}$ whenever $l \neq j$. Since $f_j(j) \neq 0$, we deduce $c_j = 0$ for all $j \in S$. Linear independence of a family indexed by $S$ inside $V$ implies $|S| \le \finrank_{\R} V = m$ (\code{LinearIndependent.fintype_card_le_finrank}), contradicting $m < |S|$.
+
+Hence a redundant coordinate $j \in S$ exists. Then every $v \in V$ vanishing on $S' = S \setminus \{j\}$ also satisfies $v_j = 0$ by \eqref{eq:redundant}, hence vanishes on all of $S$, and therefore $v = 0$ by \eqref{eq:trivial-ker}. Since $|S'| = |S| - 1 < k$, the strong induction hypothesis yields $I \subseteq S' \subseteq S$ with $|I| = m$ satisfying \eqref{eq:trivial-ker}.
+\end{proof}
+
+\subsection{Step 3: Counting Non-Constant Boolean Assignments}
+
+\begin{lemma}[Non-Constant Boolean Functions, \code{card_nonconst_bool}]
+\label{lem:nonconst-bool}
+For every finite type $I$ with decidable equality,
+\[
+  \bigl|\{\, b : I \to \mathrm{Bool} \mid (\exists i,\, b(i) = \mathrm{true}) \;\land\; (\exists i,\, b(i) = \mathrm{false}) \,\}\bigr|
+  \;=\; 2^{|I|} \mathbin{\dot{-}} 2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{allF} = \mathrm{Finset.univ} \subset (I \to \mathrm{Bool})$ and let $\mathrm{good} \subseteq \mathrm{allF}$ be the filtered set of non-constant Boolean functions.
+\begin{itemize}
+  \item If $I$ is nonempty (say $i_0 \in I$), then the two constant functions $\kappa_{\mathrm{true}} \equiv \mathrm{true}$ and $\kappa_{\mathrm{false}} \equiv \mathrm{false}$ are distinct (evaluating at $i_0$ yields $\mathrm{true} \neq \mathrm{false}$). A function $b : I \to \mathrm{Bool}$ takes both values if and only if $b \notin \{\kappa_{\mathrm{true}}, \kappa_{\mathrm{false}}\}$. Therefore $\mathrm{good} = \mathrm{allF} \setminus \{\kappa_{\mathrm{true}}, \kappa_{\mathrm{false}}\}$, giving $|\mathrm{good}| = 2^{|I|} - 2$.
+  \item If $I$ is empty, then $|I| = 0$ and no function $b : I \to \mathrm{Bool}$ can satisfy $\exists i \in I,\, b(i) = \mathrm{true}$, so $\mathrm{good} = \emptyset$ and $|\mathrm{good}| = 0 = 2^0 \mathbin{\dot{-}} 2$ in $\N$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Step 4: The Injective Sigma-Type Encoding and Final Bound}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.98, every node/.style={font=\small}]
+  % Left panel: 3D cube [0,1]^3 with diagonal plane section x1 + x2 = 2 x3
+  \begin{scope}[shift={(0,0)}]
+    % Isometric 3D projection: x1 -> (2.2, -0.55), x2 -> (1.45, 0.95), x3 -> (0, 2.35)
+    \coordinate (O)   at (0,0);
+    \coordinate (X1)  at (2.2,-0.55);
+    \coordinate (X2)  at (1.45,0.95);
+    \coordinate (X12) at ($(X1)+(X2)$);
+    \coordinate (X3)  at (0,2.35);
+    \coordinate (X13) at ($(X1)+(X3)$);
+    \coordinate (X23) at ($(X2)+(X3)$);
+    \coordinate (ONE) at ($(X1)+(X2)+(X3)$);
+
+    % Mid-edge vertices of the diagonal section V = {x1 + x2 = 2 x3}:
+    % vA = (1, 0, 1/2), vB = (0, 1, 1/2)
+    \coordinate (VA) at ($(X1)+0.5*(X3)$);
+    \coordinate (VB) at ($(X2)+0.5*(X3)$);
+
+    % Back edges of cube (dashed)
+    \draw[gray!65, dashed, line width=0.7pt] (O) -- (X2);
+    \draw[gray!65, dashed, line width=0.7pt] (X2) -- (X12);
+    \draw[gray!65, dashed, line width=0.7pt] (X2) -- (X23);
+
+    % Shaded diagonal rhombus section P = [0,1]^3 \cap V
+    \fill[blue!16, opacity=0.78] (O) -- (VA) -- (ONE) -- (VB) -- cycle;
+
+    % Front edges of cube
+    \draw[black!70, line width=0.8pt] (O) -- (X1) -- (X12) -- (ONE) -- (X13) -- (X3) -- (O);
+    \draw[black!70, line width=0.8pt] (X1) -- (X13);
+    \draw[black!70, line width=0.8pt] (X3) -- (X23) -- (ONE);
+
+    % Boundary of diagonal section P
+    \draw[blue!70!black, line width=1.25pt] (O) -- (VA) -- (ONE) -- (VB) -- cycle;
+
+    % Main diagonal [0, 1]
+    \draw[red!75!black, line width=1.35pt, dash pattern=on 4pt off 2pt] (O) -- (ONE);
+
+    % Vertices of P
+    \fill[red!75!black] (O) circle (2.6pt);
+    \fill[red!75!black] (ONE) circle (2.6pt);
+    \fill[blue!75!black] (VA) circle (2.7pt);
+    \fill[blue!75!black] (VB) circle (2.7pt);
+
+    % Labels placed cleanly outside cube edges with subtle leader lines
+    \node[below left=1pt and 1pt of O, red!70!black] {$\zero=(0,0,0)$};
+    \node[above right=1pt and 1pt of ONE, red!70!black] {$\one=(1,1,1)$};
+    \node[blue!70!black, align=left, anchor=west] (labVA) at (3.95, 0.35) {\footnotesize $x^+=(1,0,\tfrac{1}{2})$\\[-2pt]\scriptsize $I=\{1,2\},\;b=(1,0)$};
+    \draw[blue!65!black, -{Stealth[length=1.6mm]}, thin] (labVA.west) -- ($(VA)+(0.12,-0.02)$);
+    \node[blue!70!black, align=right, anchor=east] (labVB) at (-0.25, 1.45) {\footnotesize $x^-=(0,1,\tfrac{1}{2})$\\[-2pt]\scriptsize $I=\{1,2\},\;b=(0,1)$};
+    \draw[blue!65!black, -{Stealth[length=1.6mm]}, thin] (labVB.east) -- ($(VB)+(-0.12,0.03)$);
+    \node[below=1pt of X1, gray!65!black] {\scriptsize $(1,0,0)$};
+    \node[above left=1pt and 1pt of X3, gray!65!black] {\scriptsize $(0,0,1)$};
+
+    \node[font=\footnotesize\bfseries, align=center] at (1.95,-1.25) {(a) Diagonal section $[0,1]^3 \cap \{x_1 + x_2 = 2x_3\}$};
+  \end{scope}
+
+  % Right panel: Sigma-type encoding schematic for (n=3, m=2)
+  \begin{scope}[shift={(7.55,0.15)}]
+    \node[draw=blue!55!black, fill=blue!5, rounded corners=3pt, minimum width=6.15cm, minimum height=3.8cm, anchor=south west] (box) at (0,-0.75) {};
+    \node[font=\footnotesize\bfseries, blue!60!black, anchor=north] at (3.075,2.95) {Target $\mathcal{T}_{3,2}$: $\binom{3}{2}(2^2 - 2) = 6$ slots};
+
+    % Three I-fibers
+    \node[draw=teal!60!black, fill=teal!8, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, anchor=west] (f1) at (0.35,1.95) {$I=\{1,2\}$:};
+    \node[draw=blue!70!black, fill=blue!18, rounded corners=2pt, inner sep=3pt, font=\scriptsize\bfseries] (b1a) at (2.95,1.95) {$(1,0) \leftarrow x^+$};
+    \node[draw=blue!70!black, fill=blue!18, rounded corners=2pt, inner sep=3pt, font=\scriptsize\bfseries] (b1b) at (4.95,1.95) {$(0,1) \leftarrow x^-$};
+
+    \node[draw=gray!65, fill=gray!8, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, anchor=west] (f2) at (0.35,1.15) {$I=\{1,3\}$:};
+    \node[draw=gray!55, fill=white, rounded corners=2pt, inner sep=3pt, font=\scriptsize, text=gray!70!black] at (2.95,1.15) {$(1,0)$ (free)};
+    \node[draw=gray!55, fill=white, rounded corners=2pt, inner sep=3pt, font=\scriptsize, text=gray!70!black] at (4.95,1.15) {$(0,1)$ (free)};
+
+    \node[draw=gray!65, fill=gray!8, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, anchor=west] (f3) at (0.35,0.35) {$I=\{2,3\}$:};
+    \node[draw=gray!55, fill=white, rounded corners=2pt, inner sep=3pt, font=\scriptsize, text=gray!70!black] at (2.95,0.35) {$(1,0)$ (free)};
+    \node[draw=gray!55, fill=white, rounded corners=2pt, inner sep=3pt, font=\scriptsize, text=gray!70!black] at (4.95,0.35) {$(0,1)$ (free)};
+
+    \node[font=\scriptsize, red!70!black, align=center] at (3.075,-0.32) {Excluded constant bits $(0,0) \leftrightarrow \zero$, $(1,1) \leftrightarrow \one$\\[-1pt](at most $2$ diagonal endpoints)};
+
+    \node[font=\footnotesize\bfseries, align=center] at (3.075,-1.40) {(b) Injective encoding $\mathrm{mapE'}: E' \hookrightarrow \mathcal{T}_{3,2}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric illustration of Theorem~\ref{thm:main} for $(n,m) = (3,2)$ on $V = \operatorname{span}\{(1,1,1),(1,-1,0)\}$. (a)~The diagonal section $P = [0,1]^3 \cap V$ is a rhombus with $4$ vertices: the diagonal endpoints $\zero, \one$ (red) and two non-diagonal vertices $x^+ = (1,0,\tfrac{1}{2})$, $x^- = (0,1,\tfrac{1}{2})$ (blue), each tight on $I = \{1,2\}$. (b)~The map $\mathrm{mapE'}$ injects $E' = E \setminus \{\zero,\one\}$ into the $\binom{3}{2}(2^2-2)=6$ non-constant binary signatures over size-$2$ subsets, giving $|E| \le 2 + 6 = 8$ (and here $|E| = 4$).}
+\label{fig:cube3d}
+\end{figure}
+
+We now assemble Theorem~\ref{thm:main} from Lemmas~\ref{lem:tight-kernel}--\ref{lem:nonconst-bool}, faithfully following lines~209--320 of \code{mo-415983.lean}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Partition $E = \ext(P)$ via the inclusion $E \subseteq \{\zero, \one\} \cup E'$, where $E' = E \setminus \{\zero, \one\}$. Define the finite dependent sigma type
+\[
+  \mathrm{Target} \;=\; \sum_{I : \{I \subseteq \mathrm{Fin}\;n \mid |I| = m\}}
+  \bigl\{\, b : I \to \mathrm{Bool} \;\big|\; (\exists i,\, b(i) = \mathrm{true}) \;\land\; (\exists i,\, b(i) = \mathrm{false}) \,\bigr\}.
+\]
+For every $x \in E'$, Lemma~\ref{lem:tight-kernel} shows that the tight coordinate set $T(x) = \{i : x_i = 0 \lor x_i = 1\}$ has trivial kernel on $V$, and Lemma~\ref{lem:subset-extract} extracts a subset $I(x) \subseteq T(x)$ with $|I(x)| = m$ such that
+\begin{equation}
+\label{eq:I-props}
+  (\forall i \in I(x),\; x_i \in \{0,1\}) \quad\text{and}\quad \bigl(\forall v \in V,\; (\forall i \in I(x),\; v_i = 0) \implies v = 0\bigr).
+\end{equation}
+Using classical choice (\code{choose}), fix such a subset $I(x)$ for each $x \in E'$, and define $\mathrm{mapE'} : E' \to \mathrm{Target}$ by
+\[
+  \mathrm{mapE'}(x) \;=\; \bigl\langle I(x),\; i \mapsto \mathrm{decide}(x_i = 1) \bigr\rangle.
+\]
+We verify two critical properties of $\mathrm{mapE'}$:
+\begin{enumerate}
+  \item \textbf{Non-constancy (using $\zero, \one \in V$):}
+  \begin{itemize}
+    \item If $\mathrm{decide}(x_i = 1) = \mathrm{false}$ for every $i \in I(x)$, then $x_i \neq 1$ and $x_i \in \{0,1\}$ give $x_i = 0$ for every $i \in I(x)$. Since $x \in V$, the trivial-kernel property \eqref{eq:I-props} forces $x = \zero$, contradicting $x \in E' = E \setminus \{\zero, \one\}$.
+    \item If $\mathrm{decide}(x_i = 1) = \mathrm{true}$ for every $i \in I(x)$, then $x_i = 1$ for every $i \in I(x)$, so the difference vector $x - \one \in V$ (using the diagonal hypothesis $\one \in V$!) satisfies $(x - \one)_i = 0$ for every $i \in I(x)$. By \eqref{eq:I-props}, $x - \one = 0$, hence $x = \one$, again contradicting $x \in E'$.
+  \end{itemize}
+  Thus the Boolean signature of $x$ on $I(x)$ takes both values $\mathrm{true}$ and $\mathrm{false}$, so $\mathrm{mapE'}$ is well-defined.
+  \item \textbf{Injectivity of $\mathrm{mapE'}$:} Suppose $\mathrm{mapE'}(x) = \mathrm{mapE'}(y)$ for $x, y \in E'$. Then $I(x) = I(y)$ and $\mathrm{decide}(x_i = 1) = \mathrm{decide}(y_i = 1)$ for every $i \in I(x)$. Since $x_i, y_i \in \{0,1\}$ on $I(x) = I(y)$, case analysis shows $x_i = y_i$, i.e., $(x - y)_i = 0$, for every $i \in I(x)$. Because $x - y \in V$, the trivial-kernel property \eqref{eq:I-props} on $I(x)$ forces $x - y = 0$, hence $x = y$.
+\end{enumerate}
+
+Next, we compute $|\mathrm{Target}|$. By \code{Fintype.card_sigma} and Lemma~\ref{lem:nonconst-bool}, every fiber over $I$ of size $m$ has cardinality $2^m \mathbin{\dot{-}} 2$, while the index type $\{I \subseteq \mathrm{Fin}\;n \mid |I| = m\}$ is in bijection with $\mathrm{Finset.powersetCard}\;m\;(\mathrm{Finset.univ})$, whose cardinality is $\binom{n}{m}$. Hence
+\[
+  |\mathrm{Target}| \;=\; \binom{n}{m}(2^m \mathbin{\dot{-}} 2).
+\]
+Injectivity of $\mathrm{mapE'} : E' \to \mathrm{Target}$ therefore gives
+\[
+  |E'|_{\ENat} \;=\; \mathrm{ENat.card}\;E' \;\le\; \mathrm{ENat.card}\;\mathrm{Target} \;=\; \binom{n}{m}(2^m \mathbin{\dot{-}} 2).
+\]
+Finally, $|\{\zero, \one\}|_{\ENat} \le |\{\zero\}|_{\ENat} + |\{\one\}|_{\ENat} = 1 + 1 = 2$ (holding even when $n = 0$ and $\zero = \one$!). Combining this with $E \subseteq \{\zero, \one\} \cup E'$ via \code{Set.encard_le_encard} and \code{Set.encard_union_le} yields
+\[
+  |E|_{\ENat} \;\le\; |\{\zero, \one\}|_{\ENat} + |E'|_{\ENat} \;\le\; 2 + \binom{n}{m}(2^m \mathbin{\dot{-}} 2). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Role of the Diagonal Hypothesis $\one \in V$]
+Notice precisely where the assumption $\one \in V$ enters the proof: it is used in \emph{exactly one line} (line~257 of \code{mo-415983.lean}), to guarantee $x - \one \in V$ so that the all-ones signature on $I(x)$ uniquely identifies $x = \one$. Without $\one \in V$, the exact same argument with $E' = E \setminus \{\zero\}$ proves $|E| \le 1 + \binom{n}{m}(2^m - 1)$ for every linear subspace $V$ (containing $\zero$), and without $\zero \in V$ (for an arbitrary affine $m$-flat $F$), dropping both exclusions recovers Vanessa's general bound $\binom{n}{m}2^m$ without any perturbation or lower semi-continuity!
+\end{remark}
+
+\section{Sharpness, Low-Dimensional Exactness, and Polytope Bounds}
+\label{sec:sharpness}
+
+While Theorem~\ref{thm:main} provides a clean, closed-form, dimension-universal upper bound, it is mathematically illuminating to examine both where \eqref{eq:main-bound} is exact and how it compares to sharper dimension-specific and polytope-theoretic bounds when $1 < m < n$.
+
+\subsection{Exact Extremal Dimensions (\texorpdfstring{$m = 1$}{m = 1} and \texorpdfstring{$m = n$}{m = n})}
+
+As observed by Dr.\ Richard Klitzing~\cite{mo415983}, Theorem~\ref{thm:main} is \emph{exact} at both extreme positive dimensions:
+\begin{itemize}
+  \item For $m = 1$ and any $n \ge 1$, the unique $1$-dimensional subspace containing $\one$ is $V = \R\one$, whose section $[0,1]\cdot \one$ has $2 = 2 + \binom{n}{1}(2^1 - 2)$ vertices. Here Theorem~\ref{thm:main} improves the naive face-counting bound $2n$ by an unbounded factor of $n$.
+  \item For $m = n$ and any $n \ge 1$, $V = \R^n$ and $P = Q_n$ has $2^n = 2 + \binom{n}{n}(2^n - 2)$ vertices.
+\end{itemize}
+
+\subsection{Universal Parallelogram Law for \texorpdfstring{$m = 2$}{m = 2}}
+
+Remarkably, for $m = 2$, the vertex count of a diagonal section is completely rigid and independent of $n$:
+
+\begin{proposition}[Universal Parallelogram Law for $2$-Dimensional Diagonal Sections]
+\label{prop:m2-parallelogram}
+Let $n \ge 2$ and let $V \le \R^n$ be any $2$-dimensional linear subspace with $\one \in V$. Then $P = [0,1]^n \cap V$ is a parallelogram; in particular, $|\ext(P)| = 4$ identically.
+\end{proposition}
+
+\begin{proof}
+Write $V = \operatorname{span}_{\R}\{\one, u\}$ for some $u \in \R^n \setminus \R\one$, so $u_{\min} := \min_i u_i < \max_i u_i =: u_{\max}$. Pick indices $p, q$ with $u_p = u_{\min}$ and $u_q = u_{\max}$. For every $i \in \{1,\dots,n\}$, there exists $\lambda_i \in [0,1]$ such that $u_i = \lambda_i u_p + (1 - \lambda_i) u_q$. Consequently, for any point $x = a\one + b u \in V$,
+\[
+  x_i \;=\; a + b u_i \;=\; \lambda_i(a + b u_p) + (1 - \lambda_i)(a + b u_q) \;=\; \lambda_i x_p + (1 - \lambda_i) x_q.
+\]
+Hence $x \in [0,1]^n$ if and only if $(x_p, x_q) \in [0,1]^2$. Because $u_p \neq u_q$, the linear map $V \to \R^2$, $x \mapsto (x_p, x_q)$, is a linear isomorphism mapping $P$ onto $[0,1]^2$, so $P$ is a parallelogram with exactly $4$ vertices.
+\end{proof}
+
+Thus at $m = 2$, the true maximum is $4$, whereas Theorem~\ref{thm:main} yields $2 + n(n-1)$ and the naive face-counting bound yields $2n(n-1)$. Notice that even for a general \emph{central} $2$-section (not required to contain $\one$), a centrally symmetric polygon with at most $2n$ sides can have up to $2n$ vertices; forcing the section to contain the main diagonal collapses $2n$ all the way down to $4$!
+
+\subsection{The Exact Euler Ceiling \texorpdfstring{$2n + 2$}{2n + 2} for \texorpdfstring{$m = 3$}{m = 3}}
+
+In dimension $m = 3$, the diagonal constraint no longer forces a constant vertex count, yet Euler's polyhedral formula imposes a sharp linear ceiling in $n$:
+
+\begin{proposition}[Euler Ceiling for $3$-Dimensional Diagonal Sections]
+\label{prop:m3-euler}
+Let $n \ge 3$ and let $V \le \R^n$ be a $3$-dimensional linear subspace with $\one \in V$. Then $|\ext([0,1]^n \cap V)| \le 2n + 2$.
+\end{proposition}
+
+\begin{proof}
+Because $P = Q_n \cap V$ is a $3$-dimensional polytope defined by the $2n$ inequalities $0 \le x_i \le 1$, its number of facets satisfies $f_2 \le 2n$. Moreover, $P$ is centrally symmetric about $\tfrac{1}{2}\one$ (under $x \mapsto \one - x$), so the facets come in $k \le n$ parallel opposite pairs, with $f_2 = 2k$. At the vertex $\zero \in P$, every inequality $x_i \ge 0$ is active, while none of the $k$ inequalities $x_i \le 1$ is active. Therefore the $k$ facets from $\{x_i = 0\}$ all meet at $\zero$, giving $\deg(\zero) = k$ in the vertex-edge graph of $P$; by central symmetry, $\deg(\one) = k$ as well. Every other vertex $v \in \ext(P) \setminus \{\zero, \one\}$ of a $3$-polytope has degree at least $3$. Summing degrees gives
+\[
+  2 f_1 \;\ge\; 2k + 3(f_0 - 2).
+\]
+Substituting Euler's formula $f_1 = f_0 + f_2 - 2 = f_0 + 2k - 2$ yields
+\[
+  2f_0 + 4k - 4 \;\ge\; 2k + 3f_0 - 6 \;\;\implies\;\; f_0 \;\le\; 2k + 2 \;\le\; 2n + 2. \qedhere
+\]
+\end{proof}
+
+Our exact-rational experiments in Section~\ref{sec:verification} show that this Euler ceiling $2n + 2$ is \emph{actually attained} for $n = 3, 4, 5, 6$ (yielding $8, 10, 12, 14$ vertices respectively) by taking $V = \operatorname{span}\{\one, u, w\}$ where $\{(u_i, w_i)\}_{i=1}^n \subset \R^2$ are the vertices of an asymmetric convex $n$-gon without parallel opposite edges.
+
+\subsection{Higher Dimensions and Centrally Symmetric Upper Bound Theory}
+
+For general $4 \le m < n$, $P = Q_n \cap V$ is a centrally symmetric $m$-polytope with at most $2n$ facets (and at least two opposite vertices $\zero, \one$ of high cone degree). By McMullen's Upper Bound Theorem~\cite{mcmullen1970maximum}, any $m$-polytope with $2n$ facets has at most $f_0(C_m(2n)^*)$ vertices (the facet count of the cyclic $m$-polytope on $2n$ vertices), which grows as $O\bigl(n^{\lfloor m/2 \rfloor}\bigr)$ for fixed $m$---substantially tighter than $2 + \binom{n}{m}(2^m - 2) = \Theta(n^m)$ when $m \ll n$. Even tighter conjectured bounds exist specifically for centrally symmetric polytopes~\cite{stanley1987number,novik2019tale} (referenced by Guillaume Aubrun in~\cite{mo415983}). Meanwhile, for fixed codimension $c = n - m$ (such as diagonal hyperplanes $m = n - 1$), $2 + \binom{n}{m}(2^m - 2) = 2 + n(2^{n-1} - 2)$ lies within a small polynomial factor of $2^n$ (Table~\ref{tab:benchmark}). Closing the gap between our elementary algebraic bound and the exact maximum $v_{\mathrm{diag}}(n, m)$ for general $m \ge 4$ remains an attractive open direction in both polytope theory and formalization.
+
+\section{Lean~4 Formalization Engineering and Traceability}
+\label{sec:lean}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.5cm,
+  box/.style={draw=blue!60!black, fill=blue!6, rounded corners=3pt, align=center, inner sep=4.5pt, font=\scriptsize},
+  mainbox/.style={draw=teal!70!black, fill=teal!10, rounded corners=3pt, align=center, inner sep=6pt, font=\scriptsize\bfseries},
+  outbox/.style={draw=red!65!black, fill=red!6, rounded corners=3pt, align=center, inner sep=5pt, font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!70}
+]
+  \node[box] (L1) {\tcode{extreme_tight_kernel_trivial}\\(lines 11--85)\\[1pt]\normalfont Step $\delta = \min_{i \in U}\frac{\min(x_i,1-x_i)}{|v_i|+1} > 0$\\$\implies \ker(\mathrm{res}_{T(x)}|_V) = \{0\}$};
+
+  \node[box, right=0.45cm of L1] (L2) {\tcode{exists_subset_card_finrank_trivial_ker}\\(lines 87--153)\\[1pt]\normalfont Strong induction on $|S|$ + \tcode{LinearIndependent}\\$\implies \exists I \subseteq T(x),\;|I|=m,\;\ker(\mathrm{res}_I|_V)=\{0\}$};
+
+  \node[box, right=0.45cm of L2] (L3) {\tcode{card_nonconst_bool}\\(lines 155--207)\\[1pt]\normalfont Finite complement of $\{\kappa_{\mathrm{true}},\kappa_{\mathrm{false}}\}$\\$\implies |\{b : I \to \mathrm{Bool}\text{ non-const}\}| = 2^{|I|} \dot{-} 2$};
+
+  \node[mainbox, below=0.95cm of L2, minimum width=12.4cm] (M) {\tcode{OMA.Mo415983Proof.main_proof} (lines 209--320)\\[2pt]
+  \normalfont\scriptsize Construct \tcode{mapE'}: $E' = E \setminus \{\zero,\one\} \hookrightarrow \Sigma_{|I|=m} \{b : I \to \mathrm{Bool}\text{ non-const}\}$ (using $\one \in V$ for non-constancy, $x-y \in V$ for injectivity);\\
+  \normalfont\scriptsize conclude $|E|_{\ENat} \le |\{\zero,\one\}|_{\ENat} + |E'|_{\ENat} \le 2 + \binom{n}{m}(2^m \dot{-} 2)$ via \tcode{ENat.card_le_card_of_injective}.};
+
+  \node[outbox, below=0.65cm of M] (S) {\tcode{OMA.solution} (lines 324--325): exact \texttt{\scriptsize type\_of\%} match to \tcode{OMA.S_mo_415983.main}};
+
+  \draw[arr] (L1.south) -- ++(0,-0.4) -| ([xshift=-3.4cm]M.north);
+  \draw[arr] (L2.south) -- (M.north);
+  \draw[arr] (L3.south) -- ++(0,-0.4) -| ([xshift=3.4cm]M.north);
+  \draw[arr] (M.south) -- (S.north);
+\end{tikzpicture}%
+}
+\caption{Complete dependency DAG of \code{lean/mo-415983.lean} ($325$ lines, $15{,}226$ bytes, $5$ theorems/lemmas, $0$ auxiliary definitions/instances).}
+\label{fig:dag}
+\end{figure}
+
+\subsection{Engineering Choices That Keep the Proof Lean and Clean}
+
+Four tactical design decisions account for the compactness ($325$ lines) and zero-friction kernel verification of \code{mo-415983.lean}:
+\begin{enumerate}
+  \item \textbf{Denominator-guarded perturbation $\min(x_i, 1 - x_i) / (|v_i| + 1)$:} Using $|v_i| + 1$ instead of $|v_i|$ in \code{extreme_tight_kernel_trivial} eliminates all zero-division side-conditions on coordinates $i \in U$ where $v_i = 0$, allowing \code{positivity} and \code{nlinarith} to close the box bounds $0 \le x_i \pm \delta v_i \le 1$ uniformly in $12$ lines.
+  \item \textbf{Direct strong induction instead of matroid/basis extraction:} Rather than transporting $V$ through Mathlib's dual-space basis machinery to select $m$ linearly independent coordinate functionals, \code{exists_subset_card_finrank_trivial_ker} argues directly by strong induction on $|S|$: if no coordinate $j \in S$ is redundant, \code{choose} immediately constructs $|S|$ dual-delta vectors $f_j \in V$ whose linear independence is a $10$-line \code{Finset.sum_eq_single} proof, contradicting $|S| \le \finrank_{\R} V = m$.
+  \item \textbf{Dependent sigma-type target and \code{ENat.card}:} Encoding $E'$ directly into the \code{Fintype} sigma type \code{Target} avoids proving \code{E.Finite} separately: \code{ENat.card_coe_set_eq} and \code{ENat.card_le_card_of_injective} transport the finite cardinality of \code{Target} straight into an \code{encard} upper bound in four lines.
+  \item \textbf{Clean handling of dependent equality in \code{hmap_inj}:} Comparing two sigma pairs $\langle I, f_x \rangle = \langle J, f_y \rangle$ in Lean~4 often creates dependent-type rewrite friction. A $6$-line auxiliary helper \code{haux} (lines~269--276) uses pattern matching (\texttt{\small cases h; rfl}) to extract pointwise Boolean equality $\mathrm{decide}(x_i = 1) = \mathrm{decide}(y_i = 1)$ cleanly for every $i \in I(x) = I(y)$.
+\end{enumerate}
+
+\subsection{Declaration Traceability and Kernel Audit}
+
+Table~\ref{tab:traceability} maps every theorem and lemma in this paper to its exact Lean~4 declaration, line range, and mathematical role inside \code{lean/mo-415983.lean}.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table (\code{leanblueprint} style) for \code{lean/mo-415983.lean} ($325$ lines, $15{,}226$ bytes; $5$ theorems/lemmas, $0$ definitions/structures, $0$ instances).}
+\label{tab:traceability}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Declaration} & \textbf{Lines / Role} \\
+\midrule
+Target statement & \tcode{OMA.S_mo_415983.main} & \tcode{S_mo_415983.lean}:25--28 \\
+Lemma~\ref{lem:tight-kernel} & \tcode{extreme_tight_kernel_trivial} & 11--85: $\delta$-step $\Rightarrow \ker(\mathrm{res}_{T(x)}|_V)=\{0\}$ \\
+Lemma~\ref{lem:subset-extract} & \tcode{exists_subset_card_finrank_trivial_ker} & 87--153: induction $\Rightarrow \exists I \subseteq S$, $|I|=m$ \\
+Lemma~\ref{lem:nonconst-bool} & \tcode{card_nonconst_bool} & 155--207: non-const $b: I \to \mathrm{Bool}$, $2^{|I|}\dot{-}2$ \\
+Theorem~\ref{thm:main} & \tcode{OMA.Mo415983Proof.main_proof} & 209--320: $\mathrm{mapE'}: E' \hookrightarrow \mathrm{Target}$ \& \tcode{encard} \\
+Entry point & \tcode{OMA.solution} & 324--325: \texttt{\scriptsize type\_of\%} match to \tcode{main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Kernel Audit.}
+The proof was accepted by the official \code{lefttosolve2/open-math-agents} Lean~4 kernel checker (\code{tools/check.sh}, Lean~\code{v4.33.1} + Mathlib commit \code{0df444a360ea}, verdict: \code{accepted}, completed \code{2026-12-02T10:42:31Z}). Static hygiene inspection confirms zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, or \code{extern}, and \texttt{\small \#print axioms OMA.solution} reports strictly the three standard axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
+
+\section{Independent Exact-Rational Verification and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Stage 1: Exact Rational Extreme-Point Enumeration in Python}
+
+To cross-check both the formal theorem and every internal invariant of our proof independently of Lean~4, we implemented a pure Python standard-library verifier (\code{scripts/01_verify_artifact.py}) using exact arbitrary-precision rational arithmetic (\code{fractions.Fraction}, zero floating-point rounding).
+
+For each test subspace $V = \operatorname{span}_{\Q}\{\one, u_2, \dots, u_m\} \le \Q^n$ represented by a full-rank $n \times m$ basis matrix $B$ with first column $\one$, the verifier:
+\begin{enumerate}
+  \item Enumerates all candidate extreme points by solving $B_{I,:}\, t = b$ via exact Gaussian elimination (RREF) over every invertible $m$-subset $I \subseteq \{0, \dots, n-1\}$ and every binary vector $b \in \{0,1\}^m$, retaining those $x = B t$ satisfying $0 \le x_i \le 1$ for all $i$;
+  \item Independently certifies every retained point $x \in \ext(P)$ against all four pillars of the Lean~4 proof:
+  (i)~$\rank(B_{T(x),:}) = m$ (Lemma~\ref{lem:tight-kernel});
+  (ii)~extracting a deterministic size-$m$ row basis $I(x) \subseteq T(x)$ with $\rank(B_{I(x),:}) = m$ via RREF on $B_{T(x),:}^{\top}$ (Lemma~\ref{lem:subset-extract});
+  (iii)~confirming that every $x \in \ext(P) \setminus \{\zero, \one\}$ restricts to a non-constant $\{0,1\}$-vector on $I(x)$ (Lemma~\ref{lem:nonconst-bool}); and
+  (iv)~checking that $x \mapsto (I(x), x|_{I(x)})$ is strictly injective on $E'$ and $|E| \le 2 + \binom{n}{m}(2^m - 2)$.
+\end{enumerate}
+
+Across $45$ diverse diagonal subspaces spanning all $20$ dimension pairs $(n, m)$ with $2 \le n \le 6$ and $1 \le m \le n$ (including coordinate-block, Vandermonde moment-curve, asymmetric convex $n$-gon, octahedral, and balanced hyperplane sections), the verifier enumerated $508$ exact rational extreme points and mapped $418$ non-diagonal extreme points in $0.502\text{ s}$, with $100\%$ pass rate on every invariant. Table~\ref{tab:benchmark} summarizes the results per dimension pair $(n,m)$.
+
+\begin{table}[t]
+\centering
+\caption{Independent exact-rational extreme-point verification across all $20$ dimension pairs $(n, m)$ for $2 \le n \le 6$ ($45$ diagonal subspaces, $508$ extreme points, $418$ non-diagonal mapped, runtime $0.502\text{ s}$).}
+\label{tab:benchmark}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccrrrrcl@{}}
+\toprule
+$n$ & $m$ & \textbf{Cases} & \textbf{Max $|E|$} & \textbf{Bound} & \textbf{Naive} & \textbf{Tight?} & \textbf{Best Realizing Family} \\
+\midrule
+2 & 1 & 1 & 2 & 2 & 4 & Yes & Diagonal line $\R\one$ \\
+2 & 2 & 1 & 4 & 4 & 4 & Yes & Full $2$-cube $[0,1]^2$ \\
+\midrule
+3 & 1 & 1 & 2 & 2 & 6 & Yes & Diagonal line $\R\one$ \\
+3 & 2 & 5 & 4 & 8 & 12 & No & All $5$ planes: parallelogram (Prop.~\ref{prop:m2-parallelogram}) \\
+3 & 3 & 1 & 8 & 8 & 8 & Yes & Full $3$-cube $[0,1]^3$ \\
+\midrule
+4 & 1 & 1 & 2 & 2 & 8 & Yes & Diagonal line $\R\one$ \\
+4 & 2 & 3 & 4 & 14 & 24 & No & All $3$ planes: parallelogram (Prop.~\ref{prop:m2-parallelogram}) \\
+4 & 3 & 5 & 10 & 26 & 32 & No & Convex $4$-gon ($2n+2 = 10$, Prop.~\ref{prop:m3-euler}) \\
+4 & 4 & 1 & 16 & 16 & 16 & Yes & Full $4$-cube $[0,1]^4$ \\
+\midrule
+5 & 1 & 1 & 2 & 2 & 10 & Yes & Diagonal line $\R\one$ \\
+5 & 2 & 3 & 4 & 22 & 40 & No & All $3$ planes: parallelogram (Prop.~\ref{prop:m2-parallelogram}) \\
+5 & 3 & 3 & 12 & 62 & 80 & No & Moment / convex $5$-gon ($2n+2 = 12$) \\
+5 & 4 & 4 & 22 & 72 & 80 & No & Moment-curve hyperplane \\
+5 & 5 & 1 & 32 & 32 & 32 & Yes & Full $5$-cube $[0,1]^5$ \\
+\midrule
+6 & 1 & 1 & 2 & 2 & 12 & Yes & Diagonal line $\R\one$ \\
+6 & 2 & 3 & 4 & 32 & 60 & No & All $3$ planes: parallelogram (Prop.~\ref{prop:m2-parallelogram}) \\
+6 & 3 & 3 & 14 & 122 & 160 & No & Asymmetric convex $6$-gon ($2n+2 = 14$) \\
+6 & 4 & 3 & 24 & 212 & 240 & No & Moment-curve $4$-section \\
+6 & 5 & 3 & 40 & 182 & 192 & No & Moment-curve hyperplane \\
+6 & 6 & 1 & 64 & 64 & 64 & Yes & Full $6$-cube $[0,1]^6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, the verification confirms:
+\begin{itemize}
+  \item Exact sharpness at $m = 1$ ($|E| = 2$) and $m = n$ ($|E| = 2^n$) for all $n \in \{2,3,4,5,6\}$;
+  \item Proposition~\ref{prop:m2-parallelogram} across all $15$ tested $2$-dimensional diagonal subspaces (every single one has $|E| = 4$);
+  \item Exact attainment of Proposition~\ref{prop:m3-euler}'s Euler ceiling $2n + 2$ at $m = 3$ for $n = 3, 4, 5, 6$ ($8, 10, 12, 14$ vertices);
+  \item Exceeding the cube bound $2^m$ in higher dimensions: $22 > 16$ at $(5,4)$, $24 > 16$ at $(6,4)$, and $40 > 32$ at $(6,5)$, demonstrating non-trivial polytopal complexity well below $2 + \binom{n}{m}(2^m - 2)$.
+\end{itemize}
+
+\subsection{Stage 2: Primary-Source Prior-Art Audit}
+
+A timestamped primary-source audit (\code{scripts/02_prior_art_audit.py}, recorded in \code{reports/prior_art_report.json}) queried five authoritative primary endpoints directly:
+\begin{enumerate}
+  \item \textbf{Upstream Git tree (\code{lefttosolve2/open-math-agents}, commit \code{29f946d4efca}):} \code{statements/mo-415983.lean} is present on \code{main}, while \code{proofs/mo-415983.lean} is absent (unmerged).
+  \item \textbf{Live pending queue (\code{lefttosolve.com/api/pending}):} Zero competing pending PRs for \code{proofs/mo-415983.lean} (\code{0-COMP}).
+  \item \textbf{Zenodo REST API, arXiv Atom API, and OpenAlex API:} Queries for \code{mo-415983} and diagonal hypercube section vertex upper bounds returned zero prior formalizations or matching preprints on Zenodo or arXiv.
+\end{enumerate}
+
+\section{Conclusion, Attribution, and Reproducibility}
+\label{sec:conclusion}
+
+We have delivered a completely self-contained, perturbation-free, and machine-checked Lean~4 proof of the diagonal hypercube section vertex bound $|\ext([0,1]^n \cap V)| \le 2 + \binom{n}{m}(2^m \mathbin{\dot{-}} 2)$, resolving \code{OMA.S_mo_415983.main}. Alongside the kernel-verified proof, we proved two sharp low-dimensional structural characterizations---the universal parallelogram law ($|E| = 4$ for $m = 2$) and the exact Euler ceiling ($|E| \le 2n + 2$ for $m = 3$)---and cross-validated all invariants via exact rational linear algebra across $45$ subspaces and $508$ extreme points.
+
+\paragraph{Attribution and AI-Tooling Disclosure.}
+We gratefully acknowledge \textbf{Vanessa} for posing MathOverflow Question~415983~\cite{mo415983}, \textbf{Dr.\ Richard Klitzing} and \textbf{Guillaume Aubrun} for their insightful geometric remarks on extremal cases and centrally symmetric polytopes, and the \code{lefttosolve2/open-math-agents} contributors for formalizing \code{OMA.S_mo_415983.main}. AI-assisted mathematical discovery and Lean~4 formalization tools were used in drafting the formal proof, verification scripts, and manuscript; every formal step was independently verified by the Lean~4 kernel (\code{v4.33.1}) and cross-checked by our independent exact-rational Python verifier.
+
+\paragraph{Artifact Integrity and Reproducibility.}
+All code, Lean~4 sources, exact-rational verification scripts, prior-art logs, and LaTeX sources are archived in our companion repository \href{https://github.com/h1neolzr7f/hypercube-diagonal-section-vertices}{\code{github.com/h1neolzr7f/hypercube-diagonal-section-vertices}} under a dual CC-BY-4.0 / MIT license. Running \texttt{\small make all} reproduces the exact-rational verification, LaTeX/PDF build, and automated review harness end-to-end. Cryptographic SHA-256 checksums of the primary formal artifacts are:
+\begin{itemize}
+  \item \code{lean/mo-415983.lean} ($325$ lines, $15{,}226$ bytes):\\
+  \tcode{9da8997963c0fe2b20276a759e72064b12317b7d0bd2b64a51b90c963d819188}
+  \item \code{lean/OMAStatements/S_mo_415983.lean} ($31$ lines, $1{,}260$ bytes):\\
+  \tcode{10f349ff518d83d969c094cd4bfef250860606d3dbd41b8d04f16260bf3a1aed}
+\end{itemize}
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+
+\end{document}

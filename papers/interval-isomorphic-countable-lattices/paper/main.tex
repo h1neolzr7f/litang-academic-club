@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{2.5pt}\setlength{\belowdisplayshortskip}{2.5pt}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{microtype}
+\linespread{0.96}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Diam}{\mathrm{Diamond}}
+\newcommand{\HasDiam}{\mathrm{HasDiamond}}
+\newcommand{\Allowed}{\mathrm{Allowed}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\ProdPoset}{\mathrm{ProdPoset}}
+\newcommand{\Pref}{\mathrm{Pref}}
+\newcommand{\FinSupp}{\mathrm{FinSupp}}
+\newcommand{\PF}{\mathrm{PrimeFilter}}
+\newcommand{\Up}{\mathrm{Up}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{\texttt{\scriptsize\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Continuum Many Pairwise Non-Isomorphic\\ Interval-Isomorphic Lattices on $\omega$:\\ A Formally Verified Lean~4 Proof via Priestley Duality}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices}{\code{github.com/h1neolzr7f/interval-isomorphic-countable-lattices}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified Lean~4 proof answering MathOverflow Question~339700 in the affirmative: there exist $2^{\aleph_0}$ pairwise non-isomorphic countable \emph{interval-isomorphic} lattices on $\omega$---that is, lattices $L$ satisfying $L \cong [a, b]$ for every strict pair $a < b$ in $L$. In fact, every lattice in our family is a countable \emph{bounded distributive} lattice, bypassing the non-distributive continuous-geometry approach conjectured in the MathOverflow discussion. For each subset $S \subseteq \N$, we define $\Allowed(S) = \{0\} \cup \{s + 3 : s \in S\}$ and let $\Spec(S)$ be the countable universe of nonempty order-convex subsets of finite products of height-$2$ diamond posets $\Diam(k)$ with $k \in \Allowed(S)$. Forming the countable product poset $X(S) = \prod_{n \in \N} \mathrm{seq}_S(n)$ in which every $P \in \Spec(S)$ occurs with infinite multiplicity, we define $L(S)$ as the lattice of finitely-supported upper sets of $X(S)$ under inclusion, union, and intersection. Interval self-similarity $L(S) \cong [A, B]$ follows cleanly from a finite-prefix absorption argument: the difference poset $B \setminus A$ factors as $C_0 \times \prod_{n \ge N} \mathrm{seq}_S(n)$ with $C_0 \in \Spec(S)$, and fiber-preserving reindexing absorbs $C_0$ back into $X(S)$. To distinguish $L(S)$ for distinct $S$, we prove an elementary Priestley-style duality $X(S) \cong \PF(L(S))$ without topological machinery and show that an open interval forming a $k$-element antichain ($k \ge 3$) survives products and convex subsets if and only if it appears in an atomic factor, recovering $s \in S \iff \HasDiam(X(S), s + 3)$. Transporting $L(S)$ to $\N$ yields the target theorem \code{OMA.solution} against \code{OMA.S_mo_339700.main} in $1{,}532$ lines ($71{,}834$ bytes, $32$ lemmas/theorems, $35$ definitions/structures, $8$ instances) of Lean~4 (\code{v4.33.1}, Mathlib) with zero \code{sorry}, zero \code{admit}, zero \code{axiom}, zero \code{native_decide}, and zero \code{decide}, independently audited in Python across $6$ subsets ($15$ pairwise separations), $6{,}587$ strict intervals, $1{,}750$ convex subposets, and $118{,}170$ distributive-lattice triples.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lattice theory; Interval-isomorphic lattices; Distributive lattices; Priestley duality; Prime filters; Diamond posets; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 06D50 (Primary); 06A06, 06D05, 03E05, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A lattice $(L, \le)$ is called \emph{interval-isomorphic} (or \emph{interval self-similar}) if every nontrivial closed interval $[a, b] = \{x \in L : a \le x \le b\}$ with $a < b$ is order-isomorphic to $L$ itself. Natural countable examples immediately reveal the rigidity of this property: the closed rational interval $([0,1] \cap \Q, \le)$ is a countable bounded distributive chain that is interval-isomorphic, and the countable atomless Boolean algebra $B_\infty$ is likewise interval-isomorphic. Both examples are unique up to isomorphism within their respective classes (chains with endpoints and countable atomless Boolean algebras).
+
+In MathOverflow Question~339700~\cite{mo339700} (\emph{Pairwise non-isomorphic interval-isomorphic lattices}, September 2019), Sudharsan Rajendiran asked whether there exist $2^{\aleph_0}$ pairwise non-isomorphic interval-isomorphic lattices on the countable ground set $\omega$. The question had no accepted answer; the sole posted answer sketched a conjectured construction via countable dense sublattices of von Neumann's continuous geometries~\cite{vonneumann1960continuous} (which are non-distributive, modular, complemented lattices). The problem was formalized as a benchmark target in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_339700.main} in \code{lefttosolve2/open-math-agents} (PR~\#174470), and our complete formally verified proof was submitted as PR~\#185713.
+
+\begin{definition}[Interval-Isomorphic Lattice, \code{OMA.S_mo_339700.IntervalIsomorphic}]
+\label{def:interval-iso}
+A lattice $(L, \le)$ is \emph{interval-isomorphic} if for all $a, b \in L$ with $a < b$, there exists an order isomorphism $L \simeq_o [a, b] = \{x \in L : a \le x \le b\}$.
+\end{definition}
+
+Because an order isomorphism between lattices automatically preserves finite joins and meets~\cite{davey2002introduction,gratzer2011lattice}, comparing lattices up to order isomorphism coincides with lattice isomorphism. Since there are at most $2^{\aleph_0}$ binary relations (hence lattice structures) on $\N$, indexing pairwise non-isomorphic lattice structures on $\N$ by $\mathcal{P}(\N)$ (the type \texttt{\small Set}~$\N$) establishes the existence of exactly $2^{\aleph_0}$ isomorphism types.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution}]
+\label{thm:main}
+There exists a family $F : \mathcal{P}(\N) \to \mathrm{Lattice}(\N)$ such that:
+\begin{enumerate}
+  \item For every $S \subseteq \N$, the lattice $(\N, F(S))$ is interval-isomorphic.
+  \item For all distinct $S, T \subseteq \N$ ($S \neq T$), there is no order isomorphism between $(\N, F(S))$ and $(\N, F(T))$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof Architecture and Conceptual Contribution.}
+Rather than building non-distributive continuous geometries, we resolve Theorem~\ref{thm:main} entirely inside the category of countable \emph{bounded distributive} lattices by dualizing the problem through Priestley duality~\cite{birkhoff1937rings,stone1938topological,priestley1970representation,priestley1972ordered,davey2002introduction}. Under Priestley duality, a countable bounded distributive lattice $L$ corresponds to a second-countable compact totally order-disconnected space $X$ (its dual poset of prime filters), with elements of $L$ corresponding to clopen upper sets of $X$. Crucially, for any two clopen upper sets $A < B$, the lattice interval $[A, B]$ corresponds to the clopen upper sets of the nonempty clopen \emph{order-convex} subspace $B \setminus A \subseteq X$! Thus, to make $L$ interval-isomorphic, it suffices to design a profinite poset $X$ such that for every nonempty clopen convex piece $C_0 \subseteq X$, the space $B \setminus A$ is order-homeomorphic to $X$ itself.
+
+This duality perspective yields a remarkably direct, completely self-contained Lean~4~\cite{moura2021lean4,mathlib2020} proof in four modular stages, requiring no general topology library and no Zorn's lemma:
+\begin{enumerate}
+  \item \textbf{Diamond-interval invariant at threshold $k \ge 3$ (Section~\ref{sec:diamond}):} Define $\Diam(k)$ ($k \in \N$) as the $(k+2)$-element poset $\{\bot\} \cup \mathrm{Fin}\,k \cup \{\top\}$ with a $k$-element middle antichain, and define $\HasDiam(\alpha, k)$ to assert the existence of $x < y$ in $\alpha$ whose open interval $(x, y)$ is a $k$-element antichain. While Cartesian products of chains create $2$-diamonds ($\Diam(0)^2$ is the $4$-element Boolean square), we prove that for every $k \ge 3$, $\HasDiam(\prod_i P_i, k)$ implies $\exists i,\, \HasDiam(P_i, k)$ (\code{hasDiamond_pi_elim}), and for any order-convex $C \subseteq \alpha$, $\HasDiam(C, k)$ implies $\HasDiam(\alpha, k)$ (lemma \code{hasDiamond_convex_elim}).
+  \item \textbf{Closed universe $\Spec(S)$ and finitely-supported upper sets $L(S)$ (Section~\ref{sec:spec}):} Given $S \subseteq \N$, set $\Allowed(S) = \{0\} \cup \{s + 3 : s \in S\}$ and let $\Spec(S)$ be the countable collection of nonempty order-convex subsets of finite products of $\Diam(k)$ ($k \in \Allowed(S)$). Enumerate $\Spec(S)$ with infinite multiplicity as $\mathrm{seq}_S : \N \to \Spec(S)$, form $X(S) = \prod_{n \in \N} \mathrm{seq}_S(n)$, and let $L(S)$ be the countable infinite distributive lattice of finitely-supported upper sets of $X(S)$ (using $\Diam(0)$ to guarantee infinitude even when $S = \emptyset$).
+  \item \textbf{Interval absorption via fiber-preserving reindexing (Section~\ref{sec:interval}):} For any $A < B$ in $L(S)$ supported on a finite prefix $\mathrm{Fin}\,N$, the prefix difference $C_0 = (B \setminus A)\!\upharpoonright_N$ is nonempty and order-convex, hence isomorphic to some $P_0 \in \Spec(S)$. Because every fiber of $\mathrm{seq}_S$ is countably infinite, a bijection $\sigma : \mathrm{Option}(\{n \ge N\}) \simeq \N$ preserves $\mathrm{seq}_S$ and turns $B \setminus A \cong P_0 \times \prod_{n \ge N} \mathrm{seq}_S(n)$ into an order- and finite-support-preserving isomorphism with $X(S)$, proving $L(S) \simeq_o [A, B]$ (\code{interval_isomorphic_L}).
+  \item \textbf{Elementary prime-filter duality and continuum separation (Section~\ref{sec:duality}):} Without invoking compactness or the prime ideal theorem, we prove $X(S) \simeq_o \PF(L(S))$ (\code{PrimeFilter.equivX}) by finite-prefix localization: on each finite prefix $\Pref_N(S)$, taking the finite meet of all prefix lifts in a prime filter $F$ and decomposing as a finite join of principal upper sets uniquely pinpoints a prefix point $p_N$, which patches coherently into $x \in X(S)$. Combining this with $\HasDiam(X(S), s+3) \iff s \in S$ (\code{hasDiamond_X_iff}) recovers $S$ from the isomorphism type of $L(S)$ and transports $L(S)$ onto $\N$.
+\end{enumerate}
+
+\section{Finite Diamonds and the $k \ge 3$ Invariant}
+\label{sec:diamond}
+
+Our coding gadgets are the finite height-$2$ diamond posets $\Diam(k)$, formalized as an inductive type with constructors \code{bot}, \code{mid} (indexed by $i : \mathrm{Fin}\,k$), and \code{top} (\code{Mo339700.Diamond}).
+
+\begin{definition}[Diamond Poset, \code{Diamond}, \code{Diamond.le}]
+\label{def:diamond}
+For each $k \in \N$, define the finite poset $\Diam(k) = \{\bot, \top\} \cup \{\mathrm{mid}_i : i \in \mathrm{Fin}\,k\}$ ordered by
+\[
+  \bot \le x, \qquad x \le \top, \qquad \mathrm{mid}_i \le \mathrm{mid}_j \iff i = j,
+\]
+and no other comparabilities.
+\end{definition}
+
+Note that $\Diam(0) = \{\bot < \top\}$ is the $2$-element chain, while for $k \ge 3$, $\Diam(k)$ has cardinality $k + 2$ and is the Hasse diagram of the standard modular non-distributive lattice $M_k$ (although we use $\Diam(k)$ strictly as a \emph{poset}, never as a lattice!). The bijection $\Diam(k) \simeq \mathrm{Option}(\mathrm{Option}(\mathrm{Fin}\,k))$ (\code{Diamond.equivOption}) equips $\Diam(k)$ with canonical \code{Fintype} and \code{Nonempty} instances. Its strict order is characterized by
+\[
+  a < b \iff (a = \bot \land b \neq \bot) \lor (b = \top \land a \neq \top)
+\]
+(\code{Diamond.lt_iff}).
+
+\begin{definition}[$k$-Diamond Interval Invariant, \code{HasDiamond}]
+\label{def:hasdiamond}
+A partial order $(\alpha, \le)$ satisfies $\HasDiam(\alpha, k)$ if there exist $x, y \in \alpha$ with $x < y$ such that:
+\begin{enumerate}
+  \item the open interval $(x, y) = \{z \in \alpha : x < z < y\}$ is an antichain ($\forall z, w \in (x, y),\, z \le w \implies z = w$), and
+  \item $(x, y)$ has cardinality $k$, i.e., there exists a bijection $\mathrm{Fin}\,k \simeq \{z \in \alpha : x < z < y\}$.
+\end{enumerate}
+\end{definition}
+
+Clearly $\HasDiam(\cdot, k)$ is preserved by order isomorphisms (\code{HasDiamond.of_orderIso}), because any $e : \alpha \simeq_o \beta$ maps strict open intervals bijectively onto strict open intervals and preserves incomparability.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node/.style={circle,draw=blue!55!black,fill=blue!8,inner sep=1.7pt,minimum size=5pt},
+  midnode/.style={circle,draw=teal!60!black,fill=teal!12,inner sep=1.7pt,minimum size=5pt},
+  spurious/.style={circle,draw=red!65!black,fill=red!12,inner sep=1.7pt,minimum size=5pt},
+  edge/.style={draw=black!75,thick},
+  lbl/.style={font=\footnotesize}
+]
+  % (a) Diamond(0)
+  \begin{scope}[xshift=0cm]
+    \node[node] (b0) at (0,0) {};
+    \node[node] (t0) at (0,1.6) {};
+    \draw[edge] (b0) -- (t0);
+    \node[lbl,below=3pt of b0] {$\bot$};
+    \node[lbl,above=3pt of t0] {$\top$};
+    \node[lbl,align=center] at (0,-1.15) {(a) $\Diam(0)$\\{\scriptsize ($2$-chain, no $k$-diamond)}};
+  \end{scope}
+
+  % (b) Diamond(0) x Diamond(0) showing spurious 2-diamond
+  \begin{scope}[xshift=3.5cm]
+    \node[node] (bb) at (0,0) {};
+    \node[spurious] (bt) at (-0.75,0.8) {};
+    \node[spurious] (tb) at (0.75,0.8) {};
+    \node[node] (tt) at (0,1.6) {};
+    \draw[edge] (bb) -- (bt) -- (tt) -- (tb) -- (bb);
+    \node[lbl,below=3pt of bb] {$(\bot,\bot)$};
+    \node[lbl,left=2pt of bt] {$(\bot,\top)$};
+    \node[lbl,right=2pt of tb] {$(\top,\bot)$};
+    \node[lbl,above=3pt of tt] {$(\top,\top)$};
+    \node[lbl,align=center] at (0,-1.15) {(b) $\Diam(0)^2$\\{\scriptsize\color{red!70!black} spurious $2$-diamond!}};
+  \end{scope}
+
+  % (c) Diamond(3)
+  \begin{scope}[xshift=7.5cm]
+    \node[node] (b3) at (0,0) {};
+    \node[midnode] (m30) at (-0.85,0.8) {};
+    \node[midnode] (m31) at (0,0.8) {};
+    \node[midnode] (m32) at (0.85,0.8) {};
+    \node[node] (t3) at (0,1.6) {};
+    \foreach \m in {m30,m31,m32} {
+      \draw[edge] (b3) -- (\m) -- (t3);
+    }
+    \node[lbl,below=3pt of b3] {$\bot$};
+    \node[lbl,above=3pt of t3] {$\top$};
+    \node[lbl,align=center] at (0,-1.15) {(c) $\Diam(3)$\\{\scriptsize encodes $s = 0 \in S$}};
+  \end{scope}
+
+  % (d) Diamond(4)
+  \begin{scope}[xshift=11.4cm]
+    \node[node] (b4) at (0,0) {};
+    \node[midnode] (m40) at (-1.15,0.8) {};
+    \node[midnode] (m41) at (-0.38,0.8) {};
+    \node[midnode] (m42) at (0.38,0.8) {};
+    \node[midnode] (m43) at (1.15,0.8) {};
+    \node[node] (t4) at (0,1.6) {};
+    \foreach \m in {m40,m41,m42,m43} {
+      \draw[edge] (b4) -- (\m) -- (t4);
+    }
+    \node[lbl,below=3pt of b4] {$\bot$};
+    \node[lbl,above=3pt of t4] {$\top$};
+    \node[lbl,align=center] at (0,-1.15) {(d) $\Diam(4)$\\{\scriptsize encodes $s = 1 \in S$}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Hasse diagrams illustrating the coding gadgets and the critical $k \ge 3$ threshold. Panel~(b) shows that $\Diam(0) \times \Diam(0)$ generates a $2$-element antichain open interval between $(\bot,\bot)$ and $(\top,\top)$ even though neither factor contains one. By Theorem~\ref{thm:pi-convex-elim}, no product or order-convex subset can fabricate a $k$-diamond with $k \ge 3$, so $\Diam(s+3)$ cleanly encodes $s \in S$.}
+\label{fig:diamonds}
+\end{figure}
+
+Figure~\ref{fig:diamonds} illustrates why we shift the encoding by $3$ ($s \mapsto s + 3$): a product of two $2$-element chains $\Diam(0)^2$ creates a $2$-diamond, whereas $k \ge 3$ is immune to both arbitrary Cartesian products and order-convex restrictions.
+
+\begin{lemma}[Single-Diamond Characterization, \code{hasDiamond_diamond_iff}]
+\label{lem:diam-single}
+For all $m, k \in \N$ with $k \ge 3$, $\HasDiam(\Diam(m), k) \iff m = k$.
+\end{lemma}
+
+\begin{proof}
+If $m = k$, take $x = \bot$ and $y = \top$; then $(x, y) = \{\mathrm{mid}_i : i \in \mathrm{Fin}\,k\}$ is an antichain of cardinality $k$. Conversely, suppose $(x, y)$ witnesses $\HasDiam(\Diam(m), k)$ with $k \ge 3$. Since $k \ge 1$, the open interval $(x, y)$ is nonempty, which by \code{Diamond.lt_iff} forces $x = \bot$ and $y = \top$ (as no element lies strictly between $\bot$ and $\mathrm{mid}_i$, or between $\mathrm{mid}_i$ and $\top$). Then $\{z \in \Diam(m) : \bot < z < \top\} \simeq \mathrm{Fin}\,m$, so $\mathrm{Fin}\,k \simeq \mathrm{Fin}\,m$ and hence $m = k$.
+\end{proof}
+
+\begin{theorem}[Product and Convex Elimination/Introduction of $k$-Diamonds]
+\label{thm:pi-convex-elim}
+Let $\{P_i\}_{i \in I}$ be a family of partial orders and let $k \in \N$.
+\begin{enumerate}
+  \item \textbf{Product elimination (\code{hasDiamond_pi_elim}):} If $k \ge 3$ and $\HasDiam(\prod_{i \in I} P_i, k)$, then there exists $i_0 \in I$ such that $\HasDiam(P_{i_0}, k)$.
+  \item \textbf{Product introduction:} If every $P_i$ is nonempty and $\HasDiam(P_{i_0}, k)$ for some $i_0 \in I$, then $\HasDiam(\prod_{i \in I} P_i, k)$ (\code{hasDiamond_pi_intro}).
+  \item \textbf{Convex elimination:} If $C \subseteq \alpha$ is an order-convex subset of a partial order $\alpha$ (i.e., $x, z \in C$ and $x \le y \le z$ imply $y \in C$), then $\HasDiam(C, k)$ implies $\HasDiam(\alpha, k)$ (\code{hasDiamond_convex_elim}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the full argument for~(1), which is the key rigidity engine of the entire paper. Suppose $x < y$ in $\prod_{i \in I} P_i$ has open interval $(x, y)$ forming a $k$-element antichain via $e : \mathrm{Fin}\,k \simeq (x, y)$, with $k \ge 3$. Since $x \neq y$, pick $i_0 \in I$ with $x(i_0) \neq y(i_0)$; since $x \le y$, we have $x(i_0) < y(i_0)$.
+
+We claim that $x(j) = y(j)$ for every $j \neq i_0$. Suppose for contradiction that $x(j) < y(j)$ for some $j \neq i_0$.
+\begin{itemize}
+  \item \emph{No third differing coordinate:} Suppose there were a third index $\ell \notin \{i_0, j\}$ with $x(\ell) < y(\ell)$. Define $u = \mathrm{update}(x, i_0, y(i_0))$ and $v = \mathrm{update}(u, j, y(j))$. By coordinatewise order (\code{pi_lt_update}), $x < u < v < y$ (with $v < y$ witnessed at coordinate $\ell$). Thus $u, v \in (x, y)$ with $u < v$, contradicting the antichain property of $(x, y)$.
+  \item \emph{Exactly two differing coordinates forces $|(x, y)| \le 2$:} Hence $x(\ell) = y(\ell)$ for all $\ell \notin \{i_0, j\}$. Set $u_1 = \mathrm{update}(x, i_0, y(i_0))$ and $u_2 = \mathrm{update}(x, j, y(j))$; both lie in $(x, y)$. Take any $z \in (x, y)$. For every $\ell \notin \{i_0, j\}$, $x(\ell) \le z(\ell) \le y(\ell) = x(\ell)$, so $z(\ell) = x(\ell)$. Moreover, we must have $z(i_0) \in \{x(i_0), y(i_0)\}$: if $x(i_0) < z(i_0) < y(i_0)$, then $w_1 = \mathrm{update}(x, i_0, z(i_0))$ satisfies $x < w_1 < u_1 < y$ (\code{pi_update_lt_update}), contradicting the antichain property! Symmetrically, $z(j) \in \{x(j), y(j)\}$. Since $z \neq x$ and $z \neq y$, this leaves only $z = u_1$ or $z = u_2$. Evaluating $e(0), e(1), e(2) \in \{u_1, u_2\}$ (which exist since $k \ge 3$) yields a collision by the pigeonhole principle, contradicting injectivity of $e$.
+\end{itemize}
+Therefore $x(j) = y(j)$ for every $j \neq i_0$. Consequently, every $z \in (x, y)$ agrees with $x$ off $i_0$, and the maps $z \mapsto z(i_0)$ and $a \mapsto \mathrm{update}(x, i_0, a)$ establish a bijection between $(x, y)$ in $\prod_{i \in I} P_i$ and $(x(i_0), y(i_0))$ in $P_{i_0}$ preserving the antichain property. Hence $\HasDiam(P_{i_0}, k)$.
+
+For~(2), pick an arbitrary base point $\mathrm{base} \in \prod_{i \in I} P_i$ and lift a witness $a < b$ in $P_{i_0}$ to $x = \mathrm{update}(\mathrm{base}, i_0, a)$ and $y = \mathrm{update}(\mathrm{base}, i_0, b)$; every $z \in (x, y)$ is pinned to $\mathrm{base}(t)$ for all $t \neq i_0$, giving $(x, y) \simeq (a, b)$.
+
+For~(3), if $x, y \in C$ witness $\HasDiam(C, k)$, order-convexity of $C$ implies that every $z \in \alpha$ satisfying $x < z < y$ automatically lies in $C$. Hence the open interval $(x, y)$ in $\alpha$ coincides identically with $(x, y)$ in $C$.
+\end{proof}
+
+\section{The Specification Universe $\Spec(S)$ and Lattice $L(S)$}
+\label{sec:spec}
+
+Fix an arbitrary subset $S \subseteq \N$. To ensure both that $L(S)$ is infinite even when $S = \emptyset$ and that $S$ is encoded exclusively above the $k \ge 3$ threshold, define the set of \emph{allowed diamond widths}
+\[
+  \Allowed(S) = \{k \in \N : k = 0 \lor \exists s \in S,\, k = s + 3\}
+\]
+(\code{Allowed}). For any finite list $ks = [k_0, \dots, k_{r-1}]$ of natural numbers, let
+\[
+  \ProdPoset(ks) = \prod_{i \in \mathrm{Fin}\,|ks|} \Diam(ks_i)
+\]
+denote the corresponding finite product poset (\code{ProdPoset}).
+
+\begin{definition}[Convex-Product Specification, \code{Spec}]
+\label{def:spec}
+A \emph{specification} $\mathrm{sp} \in \Spec(S)$ consists of:
+\begin{enumerate}
+  \item a finite list $ks$ of natural numbers such that $k \in \Allowed(S)$ for every $k \in ks$, and
+  \item a nonempty finite subset $C \subseteq \ProdPoset(ks)$ that is order-convex: for all $x, z \in C$ and $y \in \ProdPoset(ks)$, $x \le y \le z \implies y \in C$.
+\end{enumerate}
+We write $\mathrm{sp}.\mathrm{Carrier} = \{x \in \ProdPoset(\mathrm{sp}.ks) : x \in \mathrm{sp}.C\}$ for the underlying finite nonempty poset (\code{Spec.Carrier}).
+\end{definition}
+
+The specification universe $\Spec(S)$ enjoys four closure and cardinality properties essential to our construction:
+\begin{itemize}
+  \item \textbf{Units and singletons:} $\mathrm{unitSpec}(S)$ ($ks = []$, $C = \mathrm{univ}$, a $1$-element poset) witnesses $\mathrm{Nonempty}(\Spec(S))$ (\code{Spec.unitSpec}, \code{Spec.instNonempty}). For every $k \in \Allowed(S)$, $\mathrm{singleSpec}(k)$ ($ks = [k]$, $C = \mathrm{univ}$) satisfies $\mathrm{singleSpec}(k).\mathrm{Carrier} \simeq_o \Diam(k)$ (\code{Spec.singleSpec}, \code{Spec.singleSpecEquiv}).
+  \item \textbf{Countability (\code{Spec.instCountable}):} The projection $\mathrm{sp} \mapsto \langle \mathrm{sp}.ks, \mathrm{sp}.C \rangle$ injects $\Spec(S)$ into the countable dependent sum $\Sigma_{ks : \mathrm{List}\,\N}\, \mathrm{Finset}(\ProdPoset(ks))$, where each fiber is finite because $\ProdPoset(ks)$ is finite.
+  \item \textbf{Closure under finite products (\code{Spec.prod}, \code{Spec.prodEquiv}):} Concatenating lists via the canonical order isomorphism $\ProdPoset(ks_1) \times \ProdPoset(ks_2) \simeq_o \ProdPoset(ks_1 \mathbin{+\!+} ks_2)$ (\code{Spec.prodPosetAppendEquiv}) yields $\mathrm{prod}(a, b) \in \Spec(S)$ with $a.\mathrm{Carrier} \times b.\mathrm{Carrier} \simeq_o \mathrm{prod}(a, b).\mathrm{Carrier}$, preserving nonemptiness and coordinatewise convexity.
+  \item \textbf{Closure under nonempty order-convex subsets:} For any $\mathrm{sp} \in \Spec(S)$ and any nonempty order-convex $D \subseteq \mathrm{sp}.\mathrm{Carrier}$, filtering $\mathrm{sp}.C$ by membership in $D$ yields a specification $\mathrm{sp}' = \mathrm{subConvex}(\mathrm{sp}, D) \in \Spec(S)$ (\code{Spec.subConvex}) together with an order isomorphism $D \simeq_o \mathrm{sp}'.\mathrm{Carrier}$ (\code{Spec.subConvexEquiv}).
+\end{itemize}
+
+\paragraph{The Countable Product Poset $X(S)$ and Lattice $L(S)$.}
+Because $\Spec(S)$ is countable and nonempty, fix a surjection $\mathrm{surjSpec}_S : \N \to \Spec(S)$ (\code{surjSpec}, \code{surjSpec_surjective}) and compose it with the first coordinate of the Cantor unpairing map $\mathrm{Nat.unpair} : \N \to \N \times \N$:
+\[
+  \mathrm{seq}_S(n) = \mathrm{surjSpec}_S\bigl((\mathrm{Nat.unpair}\, n)_1\bigr)
+\]
+(\code{seq}). Because $b \mapsto \mathrm{Nat.pair}(a, b)$ is injective for every $a \in \N$, every specification $\mathrm{sp} \in \Spec(S)$ has an \emph{infinite fiber} $\{n \in \N : \mathrm{seq}_S(n) = \mathrm{sp}\}$ (\code{infinite_fiber_seq}).
+
+Define the countable product poset
+\[
+  X(S) = \prod_{n \in \N} \mathrm{seq}_S(n).\mathrm{Carrier}
+\]
+(\code{X}) with the coordinatewise partial order. A subset $U \subseteq X(S)$ is \emph{finitely supported} (\code{FinSupp}) if there exists $N \in \N$ such that whenever $x, y \in X(S)$ agree on all coordinates $i < N$, we have $x \in U \iff y \in U$. Finite intersections and finite unions of finitely-supported sets remain finitely supported (\code{finSupp_biInter}, \code{finSupp_biUnion}).
+
+\begin{definition}[The Distributive Lattice $L(S)$, \code{Mo339700.L}]
+\label{def:LS}
+Let $L(S)$ be the type of all finitely-supported upper sets of $X(S)$:
+\[
+  L(S) = \bigl\{U \subseteq X(S) : (\forall x \le y,\, x \in U \implies y \in U) \;\land\; \FinSupp(U)\bigr\},
+\]
+ordered by inclusion $U \le V \iff U \subseteq V$, with join $U \sqcup V = U \cup V$, meet $U \sqcap V = U \cap V$, least element $\bot_L = \emptyset$ (\code{L.botElem}), and greatest element $\top_L = X(S)$ (\code{L.topElem}).
+\end{definition}
+
+Because union and intersection preserve upward closure and finite support (taking $\max(N_1, N_2)$ as the new support bound), $L(S)$ is a bounded distributive lattice (\code{L.instLattice}). For any $N \in \N$, write $\Pref_N(S) = \prod_{i \in \mathrm{Fin}\,N} \mathrm{seq}_S(i).\mathrm{Carrier}$ (\code{L.Pref}); any upper set $B \subseteq \Pref_N(S)$ lifts to a cylinder upper set $\mathrm{lift}_N(B) = \{x \in X(S) : x\!\upharpoonright_N \in B\} \in L(S)$ (\code{L.lift}).
+
+\begin{proposition}[Countability and Infinitude of $L(S)$]
+\label{prop:count-inf-L}
+For every $S \subseteq \N$, the lattice $L(S)$ is countably infinite (\code{L.countable_L}, \code{L.infinite_L}).
+\end{proposition}
+
+\begin{proof}
+\emph{Countability:} Every $U \in L(S)$ has some support bound $N$, so $U$ is uniquely determined by $N$ and the subset $B = \{u \in \Pref_N(S) : \mathrm{ext}_N(u) \in U\}$ (extending $u$ by an arbitrary base point $\mathrm{base} \in X(S)$ on coordinates $\ge N$). Since each $\Pref_N(S)$ is finite, $\mathcal{P}(\Pref_N(S))$ is finite, so $\Sigma_{N \in \N}\, \mathcal{P}(\Pref_N(S))$ is countable; choosing a witness $\langle N, B \rangle$ for each $U$ injects $L(S)$ into this countable type.
+
+\emph{Infinitude:} Let $\mathrm{sp}_0 = \mathrm{singleSpec}(0) \in \Spec(S)$ (allowed since $0 \in \Allowed(S)$ unconditionally), with carrier isomorphic to $\Diam(0) = \{\bot < \top\}$. Let $\mathrm{top}_0, \mathrm{bot}_0 \in \mathrm{sp}_0.\mathrm{Carrier}$ correspond to $\top, \bot$, so $\mathrm{top}_0 \not\le \mathrm{bot}_0$. The fiber $I_0 = \{n \in \N : \mathrm{seq}_S(n) = \mathrm{sp}_0\}$ is infinite by \code{infinite_fiber_seq}. Mapping each $n \in I_0$ to the principal coordinate upper set $U_n = \{x \in X(S) : \mathrm{top}_0 \le x(n)\} \in L(S)$ (supported on $n + 1$) is injective: if $n_1 \neq n_2$, the point $x \in X(S)$ with $x(n_1) = \mathrm{top}_0$ and $x(n_2) = \mathrm{bot}_0$ belongs to $U_{n_1}$ but not $U_{n_2}$. Hence $L(S)$ is infinite.
+\end{proof}
+
+\section{Interval Self-Similarity via Finite-Prefix Absorption}
+\label{sec:interval}
+
+We now prove that $L(S)$ is interval-isomorphic. The key mechanism is summarized in Figure~\ref{fig:architecture}: any strict interval $[A, B]$ in $L(S)$ is controlled by a finite prefix $\mathrm{Fin}\,N$, where $B \setminus A$ cuts out a nonempty convex subset $C_0$ of $\Pref_N(S)$. Because $\Spec(S)$ is closed under both finite products and nonempty convex subsets, $C_0$ is itself isomorphic to a single factor $\mathrm{sp}_0 \in \Spec(S)$, which can be absorbed back into the infinite-multiplicity sequence $\mathrm{seq}_S$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=blue!55!black,fill=blue!5,rounded corners=3pt,inner sep=4.5pt,font=\footnotesize,align=center},
+  tbox/.style={draw=teal!60!black,fill=teal!6,rounded corners=3pt,inner sep=4.5pt,font=\footnotesize,align=center},
+  obox/.style={draw=orange!70!black,fill=orange!7,rounded corners=3pt,inner sep=4.5pt,font=\footnotesize,align=center},
+  arr/.style={-{Stealth[length=5.5pt]},thick,draw=black!75},
+  lbl/.style={font=\scriptsize,align=center}
+]
+  % Top lane: Interval Self-Similarity
+  \node[font=\footnotesize\bfseries,text=blue!55!black,anchor=west] at (-1.85,3.25) {(A) Interval Absorption (\code{interval_isomorphic_L}):};
+
+  \node[box] (ab) at (-0.1,2.4) {$A < B$ in $L(S)$\\{\scriptsize common support $N$}};
+  \node[box] (diff) at (4.7,2.4) {$B \setminus A \cong C_0 \times \prod_{n \ge N} \mathrm{seq}_S(n)$\\{\scriptsize $C_0 \subseteq \Pref_N(S)$ nonempty, convex}};
+  \node[tbox] (sp0) at (10.0,2.4) {$C_0 \simeq_o \mathrm{sp}_0.\mathrm{Carrier}$\\{\scriptsize $\mathrm{sp}_0 \in \Spec(S)$}};
+  \node[tbox] (reindex) at (14.3,2.4) {$B \setminus A \simeq_o X(S)$\\{\scriptsize fiber bijection $\sigma$}};
+
+  \draw[arr] (ab) -- (diff);
+  \draw[arr] (diff) -- (sp0);
+  \draw[arr] (sp0) -- (reindex);
+
+  \node[obox] (iso) at (7.1,1.08) {Interval Isomorphism: $\mathrm{fwd} : L(S) \xrightarrow{\;\sim\;} [A, B]$, \quad $U \longmapsto A \cup \mathrm{toX}^{-1}(U)$};
+  \draw[arr] (reindex.south) |- (iso.east);
+  \draw[arr] (ab.south) |- (iso.west);
+
+  % Bottom lane: Priestley Recovery & Separation
+  \node[font=\footnotesize\bfseries,text=teal!60!black,anchor=west] at (-1.85,0.12) {(B) Priestley Recovery \& Continuum Separation (\code{not_orderIso_latticeNat}):};
+
+  \node[box] (Ls) at (-0.1,-0.88) {$(\N, F(S)) \simeq_o L(S)$\\{\scriptsize countable lattice}};
+  \node[tbox] (PF) at (4.9,-0.88) {$\PF(L(S))$\\{\scriptsize functorial under $\simeq_o$}};
+  \node[tbox] (Xs) at (9.5,-0.88) {$X(S) = \prod_n \mathrm{seq}_S(n)$\\{\scriptsize prefix localization}};
+  \node[obox] (SetS) at (14.55,-0.88) {$S \subseteq \N$\\{\scriptsize $\HasDiam(X(S), s+3)$}};
+
+  \draw[arr] (Ls) -- node[lbl,above=3pt] {\tcode{mapOrderIso}} (PF);
+  \draw[arr] (PF) -- node[lbl,above=3pt] {\tcode{equivX}} (Xs);
+  \draw[arr] (Xs) -- node[lbl,above=2pt] {$k{\ge}3$\\[-2pt]elim.} (SetS);
+\end{tikzpicture}%
+}
+\caption{End-to-end architecture of the formal proof \code{Mo339700}. Top~(A): every strict interval $[A, B]$ induces a nonempty convex prefix piece $C_0 \in \Spec(S)$, absorbed into $X(S)$ by a fiber-preserving reindexing $\sigma$. Bottom~(B): any lattice isomorphism between $L(S)$ and $L(T)$ transports to $X(S) \simeq_o X(T)$ via prime-filter duality, recovering $S = T$ from the $(s+3)$-diamond spectrum.}
+\label{fig:architecture}
+\end{figure}
+
+First, induction on $N$ amalgamates any finite prefix of $\mathrm{seq}_S$ into a single specification.
+
+\begin{lemma}[Finite-Prefix Amalgamation, \code{prodPrefix}]
+\label{lem:prod-prefix}
+For every $N \in \N$, there exists a specification $\mathrm{pp}_N \in \Spec(S)$ and an order isomorphism $\Pref_N(S) \simeq_o \mathrm{pp}_N.\mathrm{Carrier}$.
+\end{lemma}
+
+\begin{proof}
+By recursion on $N$: for $N = 0$, take $\mathrm{unitSpec}(S)$; for $N + 1$, split $\Pref_{N+1}(S) \simeq_o \Pref_N(S) \times \mathrm{seq}_S(N).\mathrm{Carrier}$ and compose with \code{orderIsoProdCongr} and \code{Spec.prodEquiv} to obtain $\mathrm{prod}(\mathrm{pp}_N, \mathrm{seq}_S(N)) \in \Spec(S)$.
+\end{proof}
+
+Next, we absorb a single extra specification $\mathrm{sp}_0 \in \Spec(S)$ alongside the cofinite tail $\{n \in \N : n \ge N\}$.
+
+\begin{lemma}[Fiber-Preserving Reindexing, \code{exists_reindexing}]
+\label{lem:reindex}
+For every $N \in \N$ and every $\mathrm{sp}_0 \in \Spec(S)$, there exists a bijection $\sigma : \mathrm{Option}(\{n \in \N : N \le n\}) \simeq \N$ such that
+\[
+  \mathrm{seq}_S(\sigma(\mathrm{none})) = \mathrm{sp}_0
+  \qquad\text{and}\qquad
+  \mathrm{seq}_S(\sigma(\mathrm{some}\, n)) = \mathrm{seq}_S(n) \quad (\forall n \ge N).
+\]
+\end{lemma}
+
+\begin{proof}
+Define $f : \mathrm{Option}(\{n \ge N\}) \to \Spec(S)$ by $f(\mathrm{none}) = \mathrm{sp}_0$ and $f(\mathrm{some}\, n) = \mathrm{seq}_S(n)$. For every $\mathrm{sp} \in \Spec(S)$, choose $a \in \N$ with $\mathrm{surjSpec}_S(a) = \mathrm{sp}$. Because $\mathrm{Nat.pair}(a, b + N) \ge b + N \ge N$, the map $b \mapsto \mathrm{some}(\mathrm{Nat.pair}(a, b + N))$ injects $\N$ into the fiber $f^{-1}(\mathrm{sp})$. Thus both $f^{-1}(\mathrm{sp})$ and $\mathrm{seq}_S^{-1}(\mathrm{sp})$ are countably infinite (cardinality $\aleph_0$), so there exists a fiber bijection $e_{\mathrm{sp}} : f^{-1}(\mathrm{sp}) \simeq \mathrm{seq}_S^{-1}(\mathrm{sp})$. Assembling these fiber bijections via \code{Equiv.sigmaFiberEquiv} and \code{Equiv.sigmaCongrRight} yields the desired bijection $\sigma$ with $\mathrm{seq}_S(\sigma(x)) = f(x)$ for all $x$.
+\end{proof}
+
+\begin{theorem}[Interval-Isomorphism of $L(S)$, \code{interval_isomorphic_L}]
+\label{thm:interval-iso}
+For every $S \subseteq \N$ and all $A, B \in L(S)$ with $A < B$, there exists an order isomorphism $L(S) \simeq_o [A, B]$.
+\end{theorem}
+
+\begin{proof}
+Let $N_1, N_2$ be support bounds for $A, B$, and set $N = \max(N_1, N_2)$ so both $A$ and $B$ depend only on coordinates $i < N$. Fixing an arbitrary $\mathrm{base} \in X(S)$, define $\mathrm{ext}_N : \Pref_N(S) \to X(S)$ by $\mathrm{ext}_N(u)(n) = u(n)$ for $n < N$ and $\mathrm{base}(n)$ for $n \ge N$, and set
+\[
+  C_0 = \bigl\{u \in \Pref_N(S) : \mathrm{ext}_N(u) \in B \;\land\; \mathrm{ext}_N(u) \notin A\bigr\}.
+\]
+Since $A \subsetneq B$, there exists $x \in B \setminus A$, so $x\!\upharpoonright_N \in C_0$ and $C_0$ is nonempty. Moreover, $C_0$ is order-convex: if $u, w \in C_0$ and $u \le v \le w$, then $\mathrm{ext}_N(u) \le \mathrm{ext}_N(v) \le \mathrm{ext}_N(w)$; upward closure of $B$ gives $\mathrm{ext}_N(v) \in B$, while upward closure of $A$ forbids $\mathrm{ext}_N(v) \in A$ (else $\mathrm{ext}_N(w) \in A$).
+
+By Lemma~\ref{lem:prod-prefix}, let $\mathrm{pp}_N \in \Spec(S)$ satisfy $\mathrm{pp}_N.\mathrm{Carrier} \simeq_o \Pref_N(S)$, and transport $C_0$ to a nonempty order-convex subset $D \subseteq \mathrm{pp}_N.\mathrm{Carrier}$. Setting $\mathrm{sp}_0 = \mathrm{Spec.subConvex}(\mathrm{pp}_N, D) \in \Spec(S)$ gives an order isomorphism $e_{C_0} : C_0 \simeq_o \mathrm{sp}_0.\mathrm{Carrier}$. Applying Lemma~\ref{lem:reindex} yields a bijection $\sigma : \mathrm{Option}(\{n \ge N\}) \simeq \N$ with $\mathrm{seq}_S(\sigma(\mathrm{none})) = \mathrm{sp}_0$ and $\mathrm{seq}_S(\sigma(\mathrm{some}\, n)) = \mathrm{seq}_S(n)$.
+
+Since $x \in B \setminus A \iff x\!\upharpoonright_N \in C_0$, we construct mutually inverse coordinate maps $\mathrm{toX} : (B \setminus A) \to X(S)$ and $\mathrm{fromX} : X(S) \to (B \setminus A)$ by
+\begin{align*}
+  \mathrm{toX}(x)(j) &=
+  \begin{cases}
+    e_{C_0}(x\!\upharpoonright_N), & \text{if } \sigma^{-1}(j) = \mathrm{none},\\
+    x(n), & \text{if } \sigma^{-1}(j) = \mathrm{some}\, n,
+  \end{cases}\\
+  \mathrm{fromX}(y)(i) &=
+  \begin{cases}
+    \bigl(e_{C_0}^{-1}(y(\sigma(\mathrm{none})))\bigr)(i), & \text{if } i < N,\\
+    y(\sigma(\mathrm{some}\, i)), & \text{if } i \ge N
+  \end{cases}
+\end{align*}
+(up to definitional type casts along $\mathrm{seq}_S(\sigma(\cdot))$). Routine verification establishes $\mathrm{fromX}(\mathrm{toX}(x)) = x$, $\mathrm{toX}(\mathrm{fromX}(y)) = y$, monotonicity of both maps, and finite-support preservation:
+\begin{itemize}
+  \item For every $M \in \N$, setting $M' = \max\bigl(N,\, \sup_{j < M} b(j)\bigr)$ where $b(j) = N$ if $\sigma^{-1}(j) = \mathrm{none}$ and $b(j) = n + 1$ if $\sigma^{-1}(j) = \mathrm{some}\, n$, any $x_1, x_2 \in B \setminus A$ agreeing on $< M'$ have $\mathrm{toX}(x_1)$ and $\mathrm{toX}(x_2)$ agreeing on $< M$ (\code{hsupp_toX}).
+  \item Symmetrically, setting $M' = \sup_{i < M} b'(i)$ where $b'(i) = \sigma(\mathrm{none}) + 1$ for $i < N$ and $\sigma(\mathrm{some}\, i) + 1$ for $i \ge N$, any $y_1, y_2 \in X(S)$ agreeing on $< M'$ have $\mathrm{fromX}(y_1)$ and $\mathrm{fromX}(y_2)$ agreeing on $< M$ (\code{hsupp_fromX}).
+\end{itemize}
+
+Finally, define $\mathrm{fwd} : L(S) \to [A, B]$ and $\mathrm{bwd} : [A, B] \to L(S)$ by
+\[
+  \mathrm{fwd}(U) = A \cup \bigl\{x \in B \setminus A : \mathrm{toX}(x) \in U\bigr\}, \qquad
+  \mathrm{bwd}(V) = \bigl\{y \in X(S) : \mathrm{fromX}(y) \in V\bigr\}.
+\]
+We verify that $\mathrm{fwd}(U)$ is an upper set (if $x \in B \setminus A$, $\mathrm{toX}(x) \in U$, and $x \le z$, then either $z \in A \subseteq \mathrm{fwd}(U)$, or $z \in B \setminus A$ and $\mathrm{toX}(x) \le \mathrm{toX}(z)$ gives $\mathrm{toX}(z) \in U$), is finitely supported (bounded by $\max(N, M')$), and satisfies $A \subseteq \mathrm{fwd}(U) \subseteq B$. Likewise $\mathrm{bwd}(V) \in L(S)$ is upward closed and finitely supported. Since $\mathrm{toX}$ and $\mathrm{fromX}$ are mutually inverse and $\mathrm{fromX}(y) \notin A$, we obtain $\mathrm{bwd}(\mathrm{fwd}(U)) = U$, $\mathrm{fwd}(\mathrm{bwd}(V)) = V$, and $\mathrm{fwd}(U_1) \subseteq \mathrm{fwd}(U_2) \iff U_1 \subseteq U_2$. Thus $\mathrm{fwd} : L(S) \simeq_o [A, B]$.
+\end{proof}
+
+\section{Prime-Filter Duality and Continuum Separation}
+\label{sec:duality}
+
+To prove that $L(S) \not\cong L(T)$ whenever $S \neq T$, we reconstruct the underlying poset $X(S)$ canonically from the lattice order of $L(S)$ alone, without invoking Stone or Priestley topology.
+
+\begin{definition}[Prime Filter Poset, \code{PrimeFilter}]
+\label{def:prime-filter}
+For any lattice $\alpha$, a \emph{prime filter} $F \in \PF(\alpha)$ is a subset $F \subseteq \alpha$ that is:
+\begin{enumerate}
+  \item nonempty ($\exists a,\, a \in F$) and proper ($\exists a,\, a \notin F$),
+  \item upward closed ($a \le b$ and $a \in F \implies b \in F$),
+  \item meet-closed ($a, b \in F \implies a \sqcap b \in F$), and
+  \item join-prime ($a \sqcup b \in F \implies a \in F \lor b \in F$).
+\end{enumerate}
+We order $\PF(\alpha)$ by inclusion $F \le G \iff F \subseteq G$ (\code{PrimeFilter.instPartialOrder}).
+\end{definition}
+
+Any order isomorphism $e : \alpha \simeq_o \beta$ between lattices preserves $\sqcap$ and $\sqcup$, hence induces a canonical order isomorphism $\mathrm{mapOrderIso}(e) : \PF(\alpha) \simeq_o \PF(\beta)$ via direct image $F \mapsto e(F)$ (\code{PrimeFilter.mapOrderIso}).
+
+In $L(S)$, any prime filter $F \in \PF(L(S))$ omits $\bot_L$ and contains $\top_L$ (\code{bot_not_mem}, \code{top_mem}). By induction on a finite index set $s$, $F$ is closed under finite meets $\mathrm{finInf}_s(g) = \bigcap_{i \in s} g(i)$ (\code{finInf_mem}) and reflects finite joins $\mathrm{finSup}_s(g) = \bigcup_{i \in s} g(i)$ (\code{finSup_mem}: $\mathrm{finSup}_s(g) \in F \implies \exists i \in s,\, g(i) \in F$). This finitary mechanism replaces topological compactness in the following key localization lemma.
+
+\begin{lemma}[Prefix Localization, \code{exists_pref_point}]
+\label{lem:pref-point}
+For every $F \in \PF(L(S))$ and every $N \in \N$, there exists $p \in \Pref_N(S)$ (proved as \code{PrimeFilter.exists_pref_point}) such that for every upper set $B \subseteq \Pref_N(S)$,
+\[
+  \mathrm{lift}_N(B) \in F \iff p \in B.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $\Pref_N(S)$ is finite, the collection $\mathcal{G}$ of all upper sets $A \subseteq \Pref_N(S)$ satisfying $\mathrm{lift}_N(A) \in F$ is finite. Let $A_0 = \bigcap_{A \in \mathcal{G}} A$. Then $A_0$ is an upper set of $\Pref_N(S)$, and
+\[
+  \mathrm{lift}_N(A_0) = \bigcap_{A \in \mathcal{G}} \mathrm{lift}_N(A) = \mathrm{finInf}_{\mathcal{G}}(\mathrm{lift}_N) \in F
+\]
+by \code{finInf_mem}. Now write $A_0$ as the finite union of principal upper sets $A_0 = \bigcup_{a \in A_0} {\uparrow}a$, where ${\uparrow}a = \{u \in \Pref_N(S) : a \le u\}$. Lifting yields $\mathrm{lift}_N(A_0) = \mathrm{finSup}_{A_0}(a \mapsto \mathrm{lift}_N({\uparrow}a)) \in F$. By \code{finSup_mem}, there exists $p \in A_0$ such that $\mathrm{lift}_N({\uparrow}p) \in F$.
+
+Now take any upper set $B \subseteq \Pref_N(S)$. If $\mathrm{lift}_N(B) \in F$, then $B \in \mathcal{G}$, so $p \in A_0 \subseteq B$. Conversely, if $p \in B$, then ${\uparrow}p \subseteq B$ because $B$ is upward closed, hence $\mathrm{lift}_N({\uparrow}p) \le \mathrm{lift}_N(B)$ and upward closure of $F$ gives $\mathrm{lift}_N(B) \in F$.
+\end{proof}
+
+\begin{theorem}[Elementary Priestley Duality for $L(S)$, \code{PrimeFilter.equivX}]
+\label{thm:priestley}
+For every $S \subseteq \N$, the evaluation map $\mathrm{toPF} : X(S) \to \PF(L(S))$ defined by
+\[
+  \mathrm{toPF}(x) = \{U \in L(S) : x \in U\}
+\]
+is an order isomorphism $X(S) \simeq_o \PF(L(S))$.
+\end{theorem}
+
+\begin{proof}
+For each $x \in X(S)$, $\mathrm{toPF}(x)$ is visibly a prime filter (nonempty via $\top_L$, proper via $\bot_L$, upward closed, and preserving $\cap, \cup$).
+
+\emph{Order-embedding:} If $x \le y$, upward closure of every $U \in L(S)$ gives $\mathrm{toPF}(x) \subseteq \mathrm{toPF}(y)$. Conversely, suppose $\mathrm{toPF}(x) \subseteq \mathrm{toPF}(y)$. For each coordinate $n \in \N$, consider the principal coordinate cylinder $U_{x,n} = \{z \in X(S) : x(n) \le z(n)\} \in L(S)$ (supported on $n+1$). Since $x \in U_{x,n}$, we have $U_{x,n} \in \mathrm{toPF}(x) \subseteq \mathrm{toPF}(y)$, so $y \in U_{x,n}$, i.e., $x(n) \le y(n)$. Thus $x \le y$ (which also yields injectivity by antisymmetry).
+
+\emph{Surjectivity:} Let $F \in \PF(L(S))$. Using Lemma~\ref{lem:pref-point}, choose for each $N \in \N$ a prefix point $p_N \in \Pref_N(S)$ satisfying $\mathrm{lift}_N(B) \in F \iff p_N \in B$ for all upper sets $B \subseteq \Pref_N(S)$. Define $x \in X(S)$ by $x(n) = p_{n+1}(n)$. We verify coherence: for every $N \in \N$ and $i < N$, $p_N(i) = x(i)$. Indeed, for any $q \in \mathrm{seq}_S(i).\mathrm{Carrier}$, the upper sets $B_1 = \{u \in \Pref_N(S) : q \le u(i)\}$ and $B_2 = \{v \in \Pref_{i+1}(S) : q \le v(i)\}$ have identical lifts $\mathrm{lift}_N(B_1) = \mathrm{lift}_{i+1}(B_2) \in L(S)$, so
+\begin{align*}
+  q \le p_N(i) &\iff p_N \in B_1 \iff \mathrm{lift}_N(B_1) \in F \\
+  &\iff \mathrm{lift}_{i+1}(B_2) \in F \iff p_{i+1} \in B_2 \iff q \le x(i).
+\end{align*}
+Instantiating $q = p_N(i)$ and $q = x(i)$ yields $p_N(i) = x(i)$ by antisymmetry. Hence $p_N = x\!\upharpoonright_N$ for every $N \in \N$. Finally, for any $U \in L(S)$ with support bound $N$, let $B = \{u \in \Pref_N(S) : \mathrm{ext}_N(u) \in U\}$; then $U = \mathrm{lift}_N(B)$, so
+\[
+  U \in F \iff \mathrm{lift}_N(B) \in F \iff p_N \in B \iff x\!\upharpoonright_N \in B \iff x \in U \iff U \in \mathrm{toPF}(x).
+\]
+Thus $F = \mathrm{toPF}(x)$, completing the order isomorphism $X(S) \simeq_o \PF(L(S))$.
+\end{proof}
+
+\begin{theorem}[Exact Recovery of $S$, \code{hasDiamond_X_iff}]
+\label{thm:recover-S}
+For every $S \subseteq \N$ and every $s \in \N$,
+\[
+  \HasDiam(X(S),\, s + 3) \iff s \in S.
+\]
+\end{theorem}
+
+\begin{proof}
+$(\Longrightarrow)$ Suppose $\HasDiam(X(S), s + 3)$. Since $s + 3 \ge 3$, Theorem~\ref{thm:pi-convex-elim}(1) applied to $X(S) = \prod_{n \in \N} \mathrm{seq}_S(n).\mathrm{Carrier}$ yields a coordinate $n \in \N$ such that $\mathrm{sp}_n = \mathrm{seq}_S(n)$ satisfies $\HasDiam(\mathrm{sp}_n.\mathrm{Carrier}, s + 3)$. Let $ks = \mathrm{sp}_n.ks$. Because $\mathrm{sp}_n.C$ is an order-convex subset of $\ProdPoset(ks)$, Theorem~\ref{thm:pi-convex-elim}(3) lifts this to $\HasDiam(\ProdPoset(ks), s + 3)$. Applying Theorem~\ref{thm:pi-convex-elim}(1) a second time to this finite product yields an index $i$ with $\HasDiam(\Diam(k_i), s + 3)$, where $k_i = ks_i \in \Allowed(S)$. By Lemma~\ref{lem:diam-single}, $k_i = s + 3$. Since $s + 3 \neq 0$, membership in $\Allowed(S)$ forces $s + 3 = s' + 3$ for some $s' \in S$, hence $s = s' \in S$.
+
+$(\Longleftarrow)$ Conversely, if $s \in S$, then $s + 3 \in \Allowed(S)$, so $\mathrm{sp} = \mathrm{singleSpec}(s + 3) \in \Spec(S)$. Picking $a \in \N$ with $\mathrm{surjSpec}_S(a) = \mathrm{sp}$ and setting $n = \mathrm{Nat.pair}(a, 0)$ gives $\mathrm{seq}_S(n) = \mathrm{sp}$. By Lemma~\ref{lem:diam-single} and \code{Spec.singleSpecEquiv}, we obtain $\HasDiam(\mathrm{sp}.\mathrm{Carrier}, s + 3)$, and Theorem~\ref{thm:pi-convex-elim}(2) lifts this to $\HasDiam(X(S), s + 3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each $S \subseteq \N$, Proposition~\ref{prop:count-inf-L} gives $|L(S)| = \aleph_0 = |\N|$, furnishing a bijection $e_S : L(S) \simeq \N$ (\code{equivNat}). Transporting the lattice operations along $e_S$ defines a lattice structure $F(S) = \mathrm{latticeNat}(S) \in \mathrm{Lattice}(\N)$ equipped with an order isomorphism $e_S : L(S) \simeq_o (\N, F(S))$ (\code{orderIsoNat}).
+\begin{enumerate}
+  \item \emph{Interval-isomorphism:} For any $a < b$ in $(\N, F(S))$, $e_S^{-1}(a) < e_S^{-1}(b)$ in $L(S)$, so Theorem~\ref{thm:interval-iso} yields $L(S) \simeq_o [e_S^{-1}(a), e_S^{-1}(b)] \simeq_o [a, b]$ via $e_S$ (\code{interval_isomorphic_of_orderIso}).
+  \item \emph{Pairwise non-isomorphism:} Suppose $S, T \subseteq \N$ satisfy $(\N, F(S)) \simeq_o (\N, F(T))$ (handled by \code{not_orderIso_latticeNat}). Composing with $e_S$ and $e_T^{-1}$ gives $e_L : L(S) \simeq_o L(T)$. Functoriality of prime filters yields $\mathrm{mapOrderIso}(e_L) : \PF(L(S)) \simeq_o \PF(L(T))$, and composing with Theorem~\ref{thm:priestley} produces $e_X : X(S) \simeq_o X(T)$. For every $k \in \N$, Theorem~\ref{thm:recover-S} and order-isomorphism invariance of $\HasDiam$ give
+  \[
+    k \in S \iff \HasDiam(X(S), k+3) \iff \HasDiam(X(T), k+3) \iff k \in T,
+  \]
+  forcing $S = T$.
+\end{enumerate}
+This completes the proof of \code{OMA.solution}.
+\end{proof}
+
+\section{Formal Verification, Independent Structural Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{lean/mo-339700.lean}, $1{,}532$ lines, $71{,}834$ bytes) with SHA-256 digest
+\[
+  \texttt{\small 4f76657b00e4291bc65c69910fb7d48e6f396a27c97df3ae5aeb96c0597e0186},
+\]
+importing the verbatim upstream statement \code{OMAStatements.S_mo_339700} ($39$ lines, $1{,}588$ bytes, SHA-256 prefix \code{c21d9bea3338}). It comprises $32$ lemmas and theorems, $35$ definitions, structures, inductives, and abbreviations, and $8$ typeclass instances, proving \code{OMA.solution} against \code{OMA.S_mo_339700.main} under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020} (commit \code{0df444a3}):
+\begin{itemize}
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{partial}, or \code{implemented_by}.
+  \item \textbf{Zero kernel-side reflection shortcuts:} Zero occurrences of \code{decide}; every order-theoretic, combinatorial, and cardinality step is verified symbolically inside the Lean~4 kernel using only the standard foundational axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\end{itemize}
+Table~\ref{tab:traceability} provides declaration-level traceability from every result in this manuscript to its exact verified declaration and line number in \code{lean/mo-339700.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Declaration-level traceability from manuscript results to \code{lean/mo-339700.lean}.}
+\label{tab:traceability}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{Mo339700.*}) & Line & Role \\
+\midrule
+Def.~\ref{def:diamond} (Diamond) & \tcode{Diamond}, \tcode{Diamond.le}, \tcode{instPartialOrder} & 9--23 & Coding gadget \\
+Def.~\ref{def:hasdiamond} (Invariant) & \tcode{HasDiamond}, \tcode{HasDiamond.of_orderIso} & 61, 66 & Order invariant \\
+Lem.~\ref{lem:diam-single} (Single) & \tcode{hasDiamond_diamond_iff} & 86 & $m = k$ ($k \ge 3$) \\
+Thm.~\ref{thm:pi-convex-elim}(1) (Prod) & \tcode{hasDiamond_pi_elim} & 163 & Coord.\ localization \\
+Thm.~\ref{thm:pi-convex-elim}(2,3) & \tcode{hasDiamond_pi_intro}, \tcode{hasDiamond_convex_elim} & 308, 375 & Lift \& convexity \\
+Def.~\ref{def:spec} (Specs) & \tcode{Allowed}, \tcode{ProdPoset}, \tcode{Spec} & 392--396 & Spec.\ universe \\
+Closure of $\Spec(S)$ & \tcode{Spec.prod}, \tcode{Spec.subConvex}, \tcode{instCountable} & 450--572 & Closure \& count. \\
+Inf.-mult.\ seq & \tcode{surjSpec}, \tcode{seq}, \tcode{infinite_fiber_seq} & 609--618 & Cantor fibers \\
+Def.~\ref{def:LS} (Lattice) & \tcode{X}, \tcode{FinSupp}, \tcode{L}, \tcode{L.instLattice} & 625--682 & Dist.\ lattice \\
+Prop.~\ref{prop:count-inf-L} (Card.) & \tcode{L.countable_L}, \tcode{L.infinite_L} & 734, 756 & $|L(S)| = \aleph_0$ \\
+Lem.~\ref{lem:prod-prefix} (Prefix) & \tcode{prodPrefix} & 810 & Prefix $\in \Spec(S)$ \\
+Lem.~\ref{lem:reindex} (Reindex) & \tcode{exists_reindexing} & 855 & Fiber bijection $\sigma$ \\
+Thm.~\ref{thm:interval-iso} (Self-sim.) & \tcode{interval_isomorphic_L} & 892 & $L(S) \simeq_o [A, B]$ \\
+Def.~\ref{def:prime-filter} (Filters) & \tcode{PrimeFilter}, \tcode{PrimeFilter.mapOrderIso} & 1149, 1169 & Functorial dual \\
+Lem.~\ref{lem:pref-point} (Local.) & \tcode{PrimeFilter.exists_pref_point} & 1277 & Prefix point \\
+Thm.~\ref{thm:priestley} (Duality) & \tcode{PrimeFilter.equivX} & 1347 & $X(S) \simeq_o \PF(L)$ \\
+Thm.~\ref{thm:recover-S} (Recover) & \tcode{hasDiamond_X_iff} & 1433 & $\HasDiam \iff s \in S$ \\
+Thm.~\ref{thm:main} (Main) & \tcode{latticeNat}, \tcode{not_orderIso_latticeNat}, \tcode{OMA.solution} & 1469--1527 & Continuum on $\N$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Python Structural Audit.}
+To provide an independent validation sharing zero code with Lean, we implemented a stdlib-only Python verifier (\code{scripts/01_verify_artifact.py}) that executes both static Lean hygiene checks and finite-truncation structural simulations of the exact \code{Mo339700} construction in $0.1829\text{ s}$ (saving \code{reports/verification_report.json}). Every test passes:
+\begin{enumerate}
+  \item \textbf{Single-diamond and $k \ge 3$ threshold verification:} All $28$ pairs $(m, k) \in \{0,\dots,6\} \times \{3,\dots,6\}$ satisfy $\HasDiam(\Diam(m), k) \iff m = k$, and all $24$ product-elimination tests across $6$ factor pairs confirm $\HasDiam(\Diam(m_1) \times \Diam(m_2), k) \iff k \in \{m_1, m_2\}$. Moreover, direct enumeration confirms $\neg\HasDiam(\Diam(0), 2)$, $\HasDiam(\Diam(0)^2, 2)$, and $\neg\HasDiam(\Diam(0)^2, 3)$, empirically validating why the shift $s \mapsto s + 3$ is indispensable.
+  \item \textbf{Finite-prefix Priestley duality, interval absorption, and spectrum separation:} Across six distinct parameter subsets $S_0 = \emptyset$, $S_1 = \{0\}$, $S_2 = \{1\}$, $S_3 = \{0, 1\}$, $S_4 = \{2\}$, and $S_5 = \{0, 2\}$ (Table~\ref{tab:py-verify}), the verifier independently constructs finite-prefix upper-set lattices $\Up(P)$, checks $118{,}170$ distributive-lattice triples $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$, reconstructs all prime filters purely from the lattice operations and verifies exact order isomorphism $P \simeq_o \PF(\Up(P))$, audits $6{,}587$ strict intervals $A < B$ for order-convexity of $B \setminus A$ and isomorphism $[A, B] \simeq_o \Up(B \setminus A)$ (plus $36$ lifted tail-factorization intervals $[A^\uparrow, B^\uparrow] \simeq_o \Up((B \setminus A) \times T)$ on $\Diam(3) \times \Diam(0)$), checks $1{,}750$ convex subposets for zero spurious diamonds, and separates all $\binom{6}{2} = 15$ distinct pairs $(S_i, S_j)$ by their exact diamond spectra.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Independent Python finite-truncation audit across six distinct parameter subsets $S \subseteq \N$ (\code{reports/verification_report.json}). Every subset exhibits exact Priestley duality ($|\PF| = |P|$), convex interval differences, zero spurious $(s+3)$-diamonds across all tested convex subposets, and exact spectrum recovery separating all $\binom{6}{2} = 15$ pairs.}
+\label{tab:py-verify}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Subset $S$ & $\Allowed(S)$ & Spectrum & $|P|$ & $|\Up(P)|$ & Intervals & Convex Sub. & Dist.\ Triples & Duality \\
+\midrule
+$S_0 = \emptyset$   & $\{0\}$       & $\emptyset$ &  8 &  20 &   148 & 112 &  8{,}000 & \checkmark \\
+$S_1 = \{0\}$       & $\{0,3\}$     & $\{0\}$     & 10 &  46 &   523 & 218 &  4{,}096 & \checkmark \\
+$S_2 = \{1\}$       & $\{0,4\}$     & $\{1\}$     & 12 & 116 & 1{,}361 & 211 &  2{,}197 & \checkmark \\
+$S_3 = \{0,1\}$     & $\{0,3,4\}$   & $\{0,1\}$   & 30 & 180 &   134 & 446 &  6{,}832 & \checkmark \\
+$S_4 = \{2\}$       & $\{0,5\}$     & $\{2\}$     & 14 & 310 & 3{,}685 & 246 &  2{,}197 & \checkmark \\
+$S_5 = \{0,2\}$     & $\{0,3,5\}$   & $\{0,2\}$   & 35 & 340 &   312 & 517 & 40{,}304 & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+Prior to release (December~3, 2026), an automated primary-source audit (\code{scripts/02_prior_art_audit.py}, saved in \code{reports/prior_art_report.json}) queried: (i)~the upstream repository \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, confirming that \code{statements/mo-339700.lean} (formalized by \code{@AndrewG179}) is present while \code{proofs/mo-339700.lean} is absent on \code{main}; (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing pending proof PRs); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, locating no prior Lean~4 formalization or published preprint solving MathOverflow Question~339700. For full methodological transparency, AI-assisted formalization tools were used during proof engineering and manuscript preparation; mathematical correctness rests entirely on the Lean~4 kernel proof and independent verification artifacts archived openly at \url{https://github.com/h1neolzr7f/interval-isomorphic-countable-lattices}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Our Priestley-duality construction establishes a strictly stronger conclusion than required by MathOverflow Question~339700~\cite{mo339700}: there are $2^{\aleph_0}$ pairwise non-isomorphic countable \emph{bounded distributive} interval-isomorphic lattices on $\omega$. Because every step of the dualization works directly on finitely-supported upper sets over finite convex products of diamonds, the proof avoids topological spaces, compactness theorems, and Zorn's lemma altogether, yielding a concise and transparent Lean~4 formalization. Natural directions for further investigation include classifying countable interval-isomorphic lattices within non-distributive varieties (such as modular or complemented lattices, revisiting the continuous-geometry sketch in~\cite{mo339700,vonneumann1960continuous}), determining the automorphism groups of $L(S)$, and testing whether $2^{\aleph_0}$ pairwise non-bi-embeddable countable interval-isomorphic lattices exist.
+
+\section*{Acknowledgments}
+The authors thank Sudharsan Rajendiran for posing MathOverflow Question~339700~\cite{mo339700}, contributor \code{@AndrewG179} for formalizing \code{OMA.S_mo_339700.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the formal verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

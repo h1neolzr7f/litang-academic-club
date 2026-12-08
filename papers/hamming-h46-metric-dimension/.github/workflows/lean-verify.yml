@@ -1,0 +1,149 @@
+name: Lean 4 Kernel Verification
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  lean4-kernel-verify:
+    name: Build & Verify Lean 4.33.1 Kernel Proof + Independent Python Replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        shell: bash
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lean --version
+
+      - name: Fetch Mathlib precompiled cache & build frozen OMA statement
+        shell: bash
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build OMAStatements.S_mo_514640
+
+      - name: Kernel-check proof, exact statement match, and axiom whitelist
+        shell: bash
+        working-directory: lean
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re, secrets, subprocess, sys, time
+
+          PROOF_FILE = "mo-514640.lean"
+          STMT_FILE = "OMAStatements/S_mo_514640.lean"
+          STMT_DECL = "_root_.OMA.S_mo_514640.main"
+          TARGET_DECL = "_root_.OMA.solution"
+          POLARITY = "proof"
+          ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+          raw = open(PROOF_FILE, "rb").read()
+          sha = hashlib.sha256(raw).hexdigest()
+          stmt_raw = open(STMT_FILE, "rb").read()
+          stmt_sha = hashlib.sha256(stmt_raw).hexdigest()
+          stmt_blob = hashlib.sha1(f"blob {len(stmt_raw)}\0".encode() + stmt_raw).hexdigest()
+          src = raw.decode("utf-8")
+
+          # 1. Hardened static hygiene & anti-spoofing scan (comment-stripped)
+          cleaned = src
+          prev = None
+          while prev != cleaned:
+              prev = cleaned
+              cleaned = re.sub(r"/-((?!/-).)*?-/", "", cleaned, flags=re.S)
+          cleaned = re.sub(r"--.*", "", cleaned)
+          forbidden = sorted(set(re.findall(
+              r"(?:#eval\b|\b(?:sorry|admit|axiom|native_decide|unsafe|implemented_by|extern|run_cmd|initialize|macro|elab|syntax)\b|IO\.println)",
+              cleaned,
+          )))
+          if forbidden:
+              sys.exit(f"FAIL: forbidden Lean/metaprogramming tokens found: {forbidden}")
+
+          # 2. Construct ephemeral audit wrapper delimited by a runtime cryptographic nonce
+          nonce = secrets.token_hex(8)
+          nonce_decl = f"_ci_nonce_{nonce}"
+          if POLARITY == "proof":
+              check_line = (
+                  "private def _ci_prop_eq {α : Prop} (_ : α) (_ : α) : Prop := True\n"
+                  f"example : _ci_prop_eq (@{STMT_DECL}) (@{TARGET_DECL}) := trivial\n"
+              )
+          else:
+              check_line = (
+                  "private def _ci_prop_neg {α : Prop} (_ : α) (_ : ¬ α) : Prop := True\n"
+                  f"example : _ci_prop_neg (@{STMT_DECL}) (@{TARGET_DECL}) := trivial\n"
+              )
+
+          footer = (
+              "\n\n-- Independent CI Kernel Type, Nonce & Axiom Audit\n"
+              + check_line
+              + f"private def {nonce_decl} : Prop := True\n"
+              + f"#check @{nonce_decl}\n"
+              + f"#print axioms {TARGET_DECL}\n"
+          )
+
+          audit_file = "_ci_kernel_audit.lean"
+          with open(audit_file, "w", encoding="utf-8") as fp:
+              fp.write(src + footer)
+
+          t0 = time.monotonic()
+          try:
+              proc = subprocess.run(
+                  ["lake", "env", "lean", audit_file],
+                  capture_output=True, text=True, check=False,
+              )
+          finally:
+              if os.path.exists(audit_file):
+                  os.remove(audit_file)
+          dt = time.monotonic() - t0
+
+          combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+          print(combined[-4000:])
+          if proc.returncode != 0:
+              sys.exit(f"FAIL: lake env lean exited with code {proc.returncode}")
+
+          # 3. Parse #print axioms strictly AFTER the runtime nonce marker
+          idx = combined.rfind(nonce_decl)
+          if idx == -1:
+              sys.exit(f"FAIL: runtime audit nonce {nonce_decl} not found in Lean stdout")
+          tail = combined[idx:]
+          m_none = re.search(r"'[^']+' does not depend on any axioms", tail)
+          m_list = re.search(r"'([^']+)' depends on axioms: \[([^\]]*)\]", tail)
+          if m_none:
+              axioms = []
+          elif m_list:
+              axioms = [a.strip() for a in m_list.group(2).split(",") if a.strip()]
+          else:
+              sys.exit("FAIL: could not locate `#print axioms` output after runtime nonce")
+
+          disallowed = [a for a in axioms if a not in ALLOWED_AXIOMS]
+          if disallowed:
+              sys.exit(f"FAIL: disallowed axioms used: {disallowed}")
+
+          toolchain = open("lean-toolchain").read().strip()
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as fp:
+                  fp.write("## Lean 4 Kernel Verification — PASS\n\n")
+                  fp.write(f"- **Proof file**: `lean/{PROOF_FILE}` (SHA-256: `{sha}`)\n")
+                  fp.write(f"- **Frozen statement**: `lean/{STMT_FILE}` (SHA-256: `{stmt_sha}` · Git blob SHA-1: `{stmt_blob}`)\n")
+                  fp.write(f"- **Toolchain**: `{toolchain}`\n")
+                  fp.write(f"- **Frozen target**: `{STMT_DECL}` matched by `{TARGET_DECL}` (`{POLARITY}`)\n")
+                  fp.write(f"- **Runtime audit nonce**: `{nonce_decl}`\n")
+                  fp.write(f"- **Kernel axioms**: `{axioms}` (strictly within standard axioms)\n")
+                  fp.write("- **Forbidden/metaprogramming tokens**: `0` (`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`extern`/`#eval`/`macro`/`elab`/`syntax`/`run_cmd`/`initialize`/`IO.println`)\n")
+                  fp.write(f"- **Lean kernel elapsed**: `{dt:.2f}s`\n")
+          print(f"PASS: Lean 4 kernel verified {TARGET_DECL} (nonce={nonce}) in {dt:.2f}s; axioms={axioms}")
+          PY
+
+      - name: Run independent zero-dependency Python verification
+        shell: bash
+        run: |
+          python3 scripts/01_verify_independent.py lean/mo-514640.lean reports/ci_verification_report.json

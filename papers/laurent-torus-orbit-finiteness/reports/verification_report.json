@@ -1,0 +1,267 @@
+{
+  "generated_at_utc": "2026-12-03T07:47:33Z",
+  "problem_id": "mo-484164",
+  "proof_sha256": "530bd0b9c35e2712c5d45d8108d18c3d130f823c65a037c9852fb71723bbe9dc",
+  "statement_sha256": "a7f593693235ecf58b2f645f994413fb05b4c235a27b21f7e7c7783cae91dee5",
+  "static_hygiene": {
+    "proof_lines": 250,
+    "proof_bytes": 10200,
+    "statement_lines": 45,
+    "statement_bytes": 2086,
+    "forbidden_token_hits": {},
+    "theorem_and_lemma_count": 11,
+    "definition_and_structure_count": 0,
+    "instance_count": 0,
+    "proof_declarations": [
+      {
+        "line": 18,
+        "kind": "lemma",
+        "name": "fullOrbit_eq"
+      },
+      {
+        "line": 28,
+        "kind": "lemma",
+        "name": "two_three_pow_eq"
+      },
+      {
+        "line": 44,
+        "kind": "lemma",
+        "name": "two_three_mul_pow_eq_one"
+      },
+      {
+        "line": 60,
+        "kind": "lemma",
+        "name": "two_three_indep"
+      },
+      {
+        "line": 123,
+        "kind": "lemma",
+        "name": "evaluate_single"
+      },
+      {
+        "line": 129,
+        "kind": "lemma",
+        "name": "point_isMaximal"
+      },
+      {
+        "line": 138,
+        "kind": "lemma",
+        "name": "point_injective"
+      },
+      {
+        "line": 164,
+        "kind": "lemma",
+        "name": "prod_zpow"
+      },
+      {
+        "line": 171,
+        "kind": "lemma",
+        "name": "not_finiteFixedOrbits"
+      },
+      {
+        "line": 243,
+        "kind": "theorem",
+        "name": "main_proof"
+      },
+      {
+        "line": 249,
+        "kind": "theorem",
+        "name": "OMA.solution"
+      }
+    ],
+    "statement_declarations": [
+      {
+        "line": 7,
+        "kind": "abbrev",
+        "name": "Laurent"
+      },
+      {
+        "line": 9,
+        "kind": "def",
+        "name": "evaluate"
+      },
+      {
+        "line": 19,
+        "kind": "def",
+        "name": "point"
+      },
+      {
+        "line": 23,
+        "kind": "def",
+        "name": "orbit"
+      },
+      {
+        "line": 27,
+        "kind": "def",
+        "name": "fullOrbit"
+      },
+      {
+        "line": 32,
+        "kind": "def",
+        "name": "FiniteFixedOrbits"
+      },
+      {
+        "line": 42,
+        "kind": "theorem",
+        "name": "main"
+      }
+    ],
+    "upstream_import_verified": true,
+    "solution_signature_verified": true,
+    "lean_kernel_axioms_recorded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_kernel_checker": "lefttosolve2/open-math-agents tools/check.sh (verdict: accepted)"
+  },
+  "full_orbit_transitivity": {
+    "rational_witness_checks": 60,
+    "finite_field_exhaustive_checks": {
+      "F_5": {
+        "torus_size": 16,
+        "distinct_full_orbits": 1
+      },
+      "F_7": {
+        "torus_size": 36,
+        "distinct_full_orbits": 1
+      },
+      "F_11": {
+        "torus_size": 100,
+        "distinct_full_orbits": 1
+      },
+      "F_13": {
+        "torus_size": 144,
+        "distinct_full_orbits": 1
+      }
+    },
+    "all_full_orbits_equal": true
+  },
+  "multiplicative_independence": {
+    "grid_bound": 25,
+    "pairs_checked": 2601,
+    "quadrant_counts": {
+      "m>=0,n>=0": 676,
+      "m>=0,n<0": 650,
+      "m<0,n>=0": 650,
+      "m<0,n<0": 625
+    },
+    "trivial_solution_unique": true
+  },
+  "lean_counterexample_verification": {
+    "scaling_a": [
+      "2",
+      "3"
+    ],
+    "f_support_card": 2,
+    "g_support_card": 2,
+    "k_range": [
+      -50,
+      50
+    ],
+    "basepoints_verified": 101,
+    "point_injectivity_separations": 5050,
+    "unordered_orbit_pairs_checked": 5050,
+    "shift_window_checked": [
+      -60,
+      60
+    ],
+    "distinct_canonical_invariants": 101,
+    "exact_classification_lattice_points": 625,
+    "exact_classification_distinct_orbits": 49
+  },
+  "generalizations_and_dichotomy": {
+    "self_intersection_X_plus_Y_minus_1": {
+      "shifts_tested": 40,
+      "pairwise_distinct_orbits": 40,
+      "first_five_witnesses": [
+        {
+          "m": 1,
+          "u_m": [
+            "2",
+            "-1"
+          ],
+          "a_pow_m_u_m": [
+            "4",
+            "-3"
+          ],
+          "v2_x": 1,
+          "v3_y": 0
+        },
+        {
+          "m": 2,
+          "u_m": [
+            "8/5",
+            "-3/5"
+          ],
+          "a_pow_m_u_m": [
+            "32/5",
+            "-27/5"
+          ],
+          "v2_x": 3,
+          "v3_y": 1
+        },
+        {
+          "m": 3,
+          "u_m": [
+            "26/19",
+            "-7/19"
+          ],
+          "a_pow_m_u_m": [
+            "208/19",
+            "-189/19"
+          ],
+          "v2_x": 1,
+          "v3_y": 0
+        },
+        {
+          "m": 4,
+          "u_m": [
+            "16/13",
+            "-3/13"
+          ],
+          "a_pow_m_u_m": [
+            "256/13",
+            "-243/13"
+          ],
+          "v2_x": 4,
+          "v3_y": 1
+        },
+        {
+          "m": 5,
+          "u_m": [
+            "242/211",
+            "-31/211"
+          ],
+          "a_pow_m_u_m": [
+            "7744/211",
+            "-7533/211"
+          ],
+          "v2_x": 1,
+          "v3_y": 0
+        }
+      ]
+    },
+    "distinct_lines_X_plus_Y_minus_1_and_X_plus_2Y_minus_1": {
+      "nonzero_shifts_tested": 50,
+      "pairwise_distinct_orbits": 50
+    },
+    "negative_exponent_laurent_shifts_checked": 41,
+    "univariate_n1_contrast": {
+      "roots_f": [
+        "1",
+        "2",
+        "3"
+      ],
+      "roots_g": [
+        "4",
+        "9",
+        "5"
+      ],
+      "distinct_occurring_orbits": 1,
+      "upper_bound_min_roots": 3
+    }
+  },
+  "elapsed_seconds": 3.2631,
+  "verdict": "ALL_CHECKS_PASSED"
+}

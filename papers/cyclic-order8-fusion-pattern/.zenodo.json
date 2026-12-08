@@ -1,0 +1,74 @@
+{
+  "title": "A Formally Verified Realization of an Asymmetric Order-8 Fusion Pattern in the Finite Simple Group SL_5(F_17)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, formally verified affirmative resolution in Lean 4 of MathOverflow Question 156682 (posed by Jack Schmidt in February 2014; formalized in Lean 4 by @huddster2000 as OMA.S_mo_156682.main): there exists a finite simple group G containing an element x of order 8 such that x^2 is conjugate to x^{-2}, whereas x is conjugate to none of x^3, x^5, or x^7. In particular, this local fusion pattern inside a cyclic subgroup of order 8 does not force a normal subgroup of index 2.</p><p><strong>Construction and Proof Method:</strong> We take G = SL_5(F_17), which coincides with PSL_5(F_17) because gcd(5, 16) = 1 (so Z(G) = 1), of order 338,200,968,038,818,404,584,356,577,280 = 2^19 * 3^4 * 5 * 17^10 * 29 * 307 * 88,741. Rather than invoking external classification machinery, our formalization proves IsSimpleGroup SL_5(F_17) from scratch using transvection generation (diagonal-pair factorizations and Mathlib's Matrix.diagonal_transvection_induction), normal closure of T_{1,2}(1) under diagonal scaling and A_5 even-permutation conjugation, and an explicit double-commutator identity W = [[A', T_{0,2}(1)], T_{1,0}(1)] = T_{1,2}(1) after conjugating any non-scalar matrix A in a nontrivial normal subgroup N to satisfy A' e_0 = e_1. The diagonal element x = diag(2, 2, 8, 9, 16) in SL_5(F_17) has determinant 1 and exact order 8; the even permutation matrix p = P_{(0 2)(1 3)} in SL_5(F_17) conjugates x^2 = diag(4, 4, 13, 13, 1) to x^6 = (x^2)^{-1}, while the matrix traces of x, x^3, x^5, x^7 are 3, 15, 12, 0 in F_17 (pairwise distinct), obstructing any odd-power fusion and yielding the exact 7-class fusion partition {1}, {x^4}, {x^2, x^6}, {x}, {x^3}, {x^5}, {x^7}.</p><p><strong>Verification:</strong> Complete 706-line (31,981-byte) Lean v4.33.1 + Mathlib formalization (OMA.solution; 22 theorems/lemmas, 6 definitions/abbrevs, 1 instance; zero sorry, zero axiom, zero native_decide), independently re-verified via stdlib-only exact F_17 matrix arithmetic in Python in 0.085 s, including all 320 diagPair-to-transvection identities, 320 A_5 transvection conjugations, 64 SL_5(F_17) double-commutator witnesses, and an exhaustive diagonal minimality audit for n = 2, 3, 4, 5 showing that n = 5 is minimal among center-free SL_n(F_17) (with all 4 SL_4(F_17) diagonal witnesses collapsing in PSL_4(F_17) via (-I_4)x^7 ~ x).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "finite simple groups",
+    "fusion in finite groups",
+    "cyclic subgroup of order 8",
+    "special linear group",
+    "transvections",
+    "conjugacy classes",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/cyclic-order8-fusion-pattern",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/156682",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Jack Schmidt on MathOverflow 156682 (2014-02-04; non-simple direct-product construction noted in comments by Noam D. Elkies); formalized in Lean 4 by @huddster2000 as OMA.S_mo_156682.main in lefttosolve2/open-math-agents. Proof SHA-256: 845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0."
+}

@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\med}{\operatorname{med}_3}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Metric Markov Cotype Two of $\ell_1$ with Sharpened Universal Constants:\\ A Dual-Kernel Verified Lean~4 Formalization}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/l1-markov-cotype-two-lean}{\code{github.com/h1neolzr7f/l1-markov-cotype-two-lean}}
+}
+
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, dual-kernel verified Lean~4.34.1 + Mathlib formalization proving that $\ell_1$ has \emph{metric Markov cotype~$2$}, resolving Question~1.15 of Mendel and Naor (2013/2014), together with strict quantitative sharpenings and structural generalizations of the October~2026 \code{openai/math} proof. Specifically, we replace the integral Taylor remainder and stopped probability-space martingale argument by (i) a zero-integral exact sum-of-squares proof that tightens the quartic potential constant from $108$ to $81$, (ii) an asymmetric sum-of-squares block comparison that tightens the geometric-to-Ces\`aro constant from $28$ to $24$, and (iii) a measure-free algebraic telescoping identity valid for \emph{arbitrary stationary} (not necessarily reversible) finite Markov chains over \emph{arbitrary index sets}~$\iota$. Combining these yields a $35.7\%$ reduction in the squared universal constant: $C^2 = 1944$ ($N_2(\ell_1(\iota,\R)) \le 18\sqrt{6} \approx 44.09$, improving $12\sqrt{21} \approx 54.99$) for real $\ell_1$ and $C^2 = 3888$ ($N_2(\ell_1(\iota,\C)) \le 36\sqrt{3} \approx 62.35$, improving $12\sqrt{42} \approx 77.77$) for complex $\ell_1$, while formally proving the exact coordinatewise expected $3$-sample median formula for the witnesses~$y_i$. All four main theorems (our sharpened generalizations and the verbatim Theorem~1.2 and Corollary~5.1) are stated directly in pure Mathlib with zero custom definitions in the Trusted Computing Base and pass both the Lean~4.34.1 kernel and the independent Rust \code{nanoda\_bin} kernel via \code{comparator} + \code{lean4export}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Metric Markov cotype; $\ell_1$ space; Mendel--Naor; Lipschitz extension; Cut metric; Lean~4; Dual-kernel verification.\\
+\noindent\textbf{MSC 2020:} 46B85 (Primary); 30L05, 60J10, 68V15 (Secondary).
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Metric Markov cotype was introduced by Ball~\cite{ball1992markov} and systematically developed by Mendel and Naor~\cite{mendel2013nonlinear} as a nonlinear metric-space analogue of Rademacher cotype controlling Lipschitz extension from Hilbert spaces. A metric space $(X, d)$ has \emph{metric Markov cotype~$2$} with constant $C > 0$ if for every finite reversible Markov chain $([n], \pi, A)$, every integer $t \ge 1$, and every $x_1, \dots, x_n \in X$, there exist $y_1, \dots, y_n \in X$ such that
+\begin{equation}
+\label{eq:mmc2}
+  \sum_{i=1}^n \pi_i \, d(x_i, y_i)^2
+  + t \sum_{i,j=1}^n \pi_i A_{ij} \, d(y_i, y_j)^2
+  \;\le\; \frac{C^2}{t} \sum_{s=1}^t \sum_{i,j=1}^n \pi_i (A^s)_{ij} \, d(x_i, x_j)^2.
+\end{equation}
+Mendel and Naor~\cite[Question~1.15]{mendel2013nonlinear} asked whether $\ell_1$ has metric Markov cotype~$2$ (see also~\cite{naor2021extension}); by~\cite[Corollary~1.13]{mendel2013nonlinear}, a positive answer implies universal Lipschitz extension from subsets of Hilbert space into~$\ell_1$.
+
+In October~2026, an \code{openai/math} preprint~\cite{openai2026markovcotype} gave an elementary affirmative proof via finite cut decompositions, cubic coordinate smoothing $\varphi(r) = 3r^2 - 2r^3$, and a quartic Lyapunov potential, obtaining $C^2 = 108 \times 28 = 3024$ ($C = 12\sqrt{21}$) for real $\ell_1(\N)$ (Theorem~1.2) and $C^2 = 6048$ ($C = 12\sqrt{42}$) for complex $\ell_1(\N)$ (Corollary~5.1).
+
+In this work we provide a complete, self-contained Lean~4.34.1 + Mathlib formalization~\cite{demoura2021lean4,mathlib2020} of~\cite{openai2026markovcotype} that simultaneously \emph{strictly sharpens the universal constants}, \emph{removes reversibility and countability hypotheses}, \emph{eliminates measure-theoretic probability spaces}, and \emph{formally proves the explicit expected-median representation}.
+
+\begin{theorem}[Sharp Metric Markov Cotype $2$ for Real $\ell_1(\iota, \R)$]
+\label{thm:real-sharp}
+Let $\iota$ be any type, let $n, t \ge 1$, let $A \in \R_{\ge 0}^{n \times n}$ be row-stochastic ($\sum_j A_{ij} = 1$), and let $\pi \in \R_{\ge 0}^n$ be any stationary probability distribution ($\sum_i \pi_i = 1$, $\pi A = \pi$; reversibility is not required). Define the resolvent kernel $G_{ij} := \sum_{s=0}^\infty p q^s (A^s)_{ij}$ where $p = \frac{1}{t+1}$ and $q = 1 - p = \frac{t}{t+1}$. Then for every $x : \operatorname{Fin} n \to \ell_1(\iota, \R)$, the vectors $y : \operatorname{Fin} n \to \ell_1(\iota, \R)$ defined coordinatewise by the expected $3$-sample median
+\begin{equation}
+\label{eq:median}
+  y_i(k) \;=\; \sum_{j_1, j_2, j_3 = 1}^n G_{ij_1} G_{ij_2} G_{ij_3} \, \med\bigl(x_{j_1}(k), x_{j_2}(k), x_{j_3}(k)\bigr)
+  \qquad (i \in \operatorname{Fin} n,\; k \in \iota)
+\end{equation}
+satisfy~\eqref{eq:mmc2} with $C^2 = 1944$ ($C = 18\sqrt{6} \approx 44.09$), where $\med(a,b,c)$ denotes the $3$-point median $\max(\min(a,b), \min(\max(a,b), c))$.
+\end{theorem}
+
+\begin{theorem}[Sharp Metric Markov Cotype $2$ for Complex $\ell_1(\iota, \C)$]
+\label{thm:complex-sharp}
+Under the hypotheses of Theorem~\ref{thm:real-sharp}, for every $x : \operatorname{Fin} n \to \ell_1(\iota, \C)$ there exists $y : \operatorname{Fin} n \to \ell_1(\iota, \C)$ satisfying \eqref{eq:mmc2} with $C^2 = 3888$ ($C = 36\sqrt{3} \approx 62.35$).
+\end{theorem}
+
+\begin{corollary}[Verbatim Theorem~1.2 and Corollary~5.1 of~\cite{openai2026markovcotype}]
+\label{cor:verbatim}
+Restricting Theorems~\ref{thm:real-sharp}--\ref{thm:complex-sharp} to $\iota = \N$ and reversible chains ($\pi_i A_{ij} = \pi_j A_{ji} \implies \pi A = \pi$) immediately yields \eqref{eq:mmc2} with $C = 12\sqrt{21}$ ($C^2 = 3024 \ge 1944$) on $\ell_1(\N, \R)$ and $C = 12\sqrt{42}$ ($C^2 = 6048 \ge 3888$) on $\ell_1(\N, \C)$.
+\end{corollary}
+
+\begin{remark}[Scope Boundary]
+Corollary~5.2 of~\cite{openai2026markovcotype} deduces Hilbert-to-$\ell_1$ Lipschitz extension by combining Theorem~1.2 with the external theorem \cite[Corollary~1.13]{mendel2013nonlinear}. To preserve zero unformalized axioms, we formalize and dual-kernel certify the complete self-contained core (Theorems~\ref{thm:real-sharp}--\ref{thm:complex-sharp} and Corollary~\ref{cor:verbatim}) directly from Mathlib without axiomatizing~\cite{mendel2013nonlinear}.
+\end{remark}
+
+\section{Sharpened Potential and Comparison Lemmas}
+\label{sec:sharp}
+
+\subsection{Zero-Integral Quartic Potential Bound ($108 \to 81$)}
+
+Let $\mathcal{B}$ be a finite set equipped with nonnegative weights $w : \mathcal{B} \to \R_{\ge 0}$. Define the weighted $\ell_1$ seminorm $\|v\|_{1,w} := \sum_{B \in \mathcal{B}} w_B |v_B|$, weighted inner product $\langle u, v \rangle_w := \sum_{B} w_B u_B v_B$, squared Hilbert norm $\|v\|_{2,w}^2 := \langle v, v \rangle_w$, and quartic potential $V_z(u) := \|u - z\|_{2,w}^4$. Let $\varphi(r) := 3r^2 - 2r^3$.
+
+\begin{lemma}[Scalar Cubic Bound]
+\label{lem:scalar}
+For all $u, u' \in [0, 1]$ and $z \in \{0, 1\}$, letting $\delta = u' - u$,
+\[
+  \bigl|\varphi(u') - \varphi(u)\bigr| \;\le\; 6\,|u - z|\,|\delta| + 3\,\delta^2.
+\]
+\end{lemma}
+\begin{proof}
+Because $\varphi(1 - r) = 1 - \varphi(r)$, replacing $(u, u', z)$ by $(1-u, 1-u', 1-z)$ reduces to $z = 0$. Using the exact polynomial identity
+\[
+  \varphi(u') - \varphi(u) \;=\; \delta \cdot \bigl(6 u(1 - u) + (3 - 6u)\delta - 2\delta^2\bigr)
+\]
+and verifying $0 \le 6u(1-u) \le 6u$ and $|3 - 6u - 2\delta| = |3 - 4u - 2u'| \le 3$ for $u, u' \in [0, 1]$ yields $|\varphi(u') - \varphi(u)| \le 6u|\delta| + 3\delta^2$ with zero calculus.
+\end{proof}
+
+\begin{proposition}[Sharp Quartic Potential Inequality, \code{flat\_quartic\_bound\_81}]
+\label{prop:flat81}
+For all $u, u' : \mathcal{B} \to [0, 1]$ and $z : \mathcal{B} \to \{0, 1\}$, setting $a := u - z$ and $\delta := u' - u$,
+\[
+  \|\varphi(u') - \varphi(u)\|_{1,w}^2
+  \;\le\; 81\Bigl(V_z(u') - V_z(u) - 4\|a\|_{2,w}^2 \langle a, \delta \rangle_w\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Expanding $\|a + \delta\|_{2,w}^4 - \|a\|_{2,w}^4 - 4\|a\|_{2,w}^2 \langle a, \delta \rangle_w$ gives the exact algebraic identity
+\[
+  R \;:=\; V_z(u') - V_z(u) - 4\|a\|_{2,w}^2 \langle a, \delta \rangle_w
+  \;=\; \bigl(2\langle a, \delta \rangle_w + \|\delta\|_{2,w}^2\bigr)^2 + 2\|a\|_{2,w}^2 \|\delta\|_{2,w}^2
+  \;=\; X + 2Y,
+\]
+where $X := (2\langle a, \delta \rangle_w + \|\delta\|_{2,w}^2)^2 \ge 0$ and $Y := \|a\|_{2,w}^2 \|\delta\|_{2,w}^2 \ge 0$. Summing Lemma~\ref{lem:scalar} against $w_B$ and applying Cauchy--Schwarz gives $\|\varphi(u') - \varphi(u)\|_{1,w} \le 6\sqrt{Y} + 3\|\delta\|_{2,w}^2$. Since $|\langle a, \delta \rangle_w| \le \sqrt{Y}$ and
+\[
+  \|\delta\|_{2,w}^2 \;=\; \bigl(2\langle a, \delta \rangle_w + \|\delta\|_{2,w}^2\bigr) - 2\langle a, \delta \rangle_w \;\le\; \sqrt{X} + 2\sqrt{Y},
+\]
+we obtain $\|\varphi(u') - \varphi(u)\|_{1,w} \le 12\sqrt{Y} + 3\sqrt{X}$. Finally, the exact sum-of-squares identity
+\[
+  81(2Y + X) - (12\sqrt{Y} + 3\sqrt{X})^2 \;=\; 18\bigl(\sqrt{Y} - 2\sqrt{X}\bigr)^2 \;\ge\; 0
+\]
+yields $\|\varphi(u') - \varphi(u)\|_{1,w}^2 \le 81 R$ directly.
+\end{proof}
+
+\subsection{Stationary Geometric-to-Ces\`aro Comparison ($28 \to 24$)}
+
+For any pseudometric space $(X, d)$, stationary stochastic matrix $(\pi, A)$, and $x : \operatorname{Fin} n \to X$, let $D(s) := \sum_{i,j} \pi_i (A^s)_{ij} d(x_i, x_j)^2$ and $W := \frac{1}{t}\sum_{s=1}^t D(s)$.
+
+\begin{proposition}[Sharp Geometric-to-Ces\`aro Bound, \code{geometric\_le\_24\_cesaro}]
+\label{prop:geom24}
+For every $t \ge 1$, letting $p = \frac{1}{t+1}$ and $q = 1 - p = \frac{t}{t+1}$, the series $\sum_{s=0}^\infty p q^s D(s)$ converges and satisfies
+\[
+  \sum_{s=0}^\infty p q^s D(s) \;\le\; 24\,W.
+\]
+\end{proposition}
+\begin{proof}
+By stationarity ($\sum_i \pi_i (A^r)_{ij} = \pi_j$), the triangle inequality, and Cauchy--Schwarz, we obtain subadditivity $\sqrt{D(r+s)} \le \sqrt{D(r)} + \sqrt{D(s)}$ (formalized as \code{sqrt\_stepDistSq\_add\_le}), which gives $D(t) \le 4W$ (\code{stepDistSq\_le\_four\_cesaro}) and $\sqrt{D(jt+r)} \le j\sqrt{D(t)} + \sqrt{D(r)}$. Instead of $(a+b)^2 \le 2a^2 + 2b^2$ (which yields $28W$ in~\cite{openai2026markovcotype}), we apply the asymmetric sum-of-squares bound
+\[
+  (a + b)^2 \;\le\; \frac{3}{2}\,a^2 + 3\,b^2
+  \qquad\text{since}\quad
+  \frac{3}{2}a^2 + 3b^2 - (a+b)^2 = \frac{1}{2}(a - 2b)^2 \ge 0.
+\]
+Thus $D(s) \le \frac{3}{2}\lfloor s/t\rfloor^2 D(t) + 3 D(s \bmod t)$. Summing against $p q^s$:
+\begin{itemize}
+  \item Using the exact second-moment identity $\sum_{s=0}^\infty p q^s s^2 = 2t^2 + t \le 3t^2$ (\code{hasSum\_sq\_mul\_geom}), the first part contributes at most $\frac{3}{2}\cdot\frac{2t^2+t}{t^2}\cdot D(t) \le \frac{3}{2}\cdot 3 \cdot 4W = 18W$.
+  \item By Bernoulli's inequality $(1 + 1/t)^t \ge 2$, we have $q^t \le \frac{1}{2}$, so $\sum_{j=0}^\infty p q^{jt+r} \le \frac{p}{1 - q^t} \le \frac{2}{t}$ for every $0 \le r < t$. Since $D(0)=0$, $\sum_{r=0}^{t-1} D(r) \le tW$, so the second part contributes at most $3 \cdot \frac{2}{t} \cdot tW = 6W$.
+\end{itemize}
+Adding both parts gives $18W + 6W = 24W$.
+\end{proof}
+
+\section{Cut Representation, Expected Median, and Algebraic Telescoping}
+\label{sec:mainproof}
+
+Let $\mathcal{B}_n := \{B \subseteq \operatorname{Fin} n \mid B \neq \emptyset,\; B \neq \operatorname{Fin} n\}$. For $x : \operatorname{Fin} n \to \ell_1(\iota, \R)$, define coordinatewise the base vector $v(k) := \min_i x_i(k)$, cut gap $b_B(k) := \max\bigl(0, \min_{i \in B} x_i(k) - \max_{j \notin B} x_j(k)\bigr)$, cut weight $w_B := \|b_B\|_1$, binary indicator $z_i(B) := \mathbf{1}_{i \in B}$, and affine reconstruction $T(u) := v + \sum_{B \in \mathcal{B}_n} u_B b_B$.
+
+Sorting each coordinate via \code{Tuple.sort} shows that at most $n-1$ suffix cuts have positive gap at any coordinate~$k$, yielding:
+\begin{enumerate}
+  \item Exact reconstruction $T(z_i) = x_i$ (\code{cut\_reconstruct});
+  \item Exact $\ell_1$ and $\ell_2^2$ distance identities $\|x_i - x_j\|_1 = \|z_i - z_j\|_{1,w} = \|z_i - z_j\|_{2,w}^2$ (\code{cut\_distance});
+  \item Contraction $\|T(u) - T(u')\|_1 \le \|u - u'\|_{1,w}$ (\code{cut\_contraction});
+  \item \textbf{Expected-median identity} (\code{cut\_expected\_median}): for any probability vector $G$ on $\operatorname{Fin} n$ and $h_B = \sum_j G_j z_j(B)$, the exact Boolean identity $\mathbf{1}_{a+b+c \ge 2} = ab + ac + bc - 2abc$ on $\{0,1\}^3$ gives
+  \[
+    \sum_{j_1,j_2,j_3} G_{j_1} G_{j_2} G_{j_3} \mathbf{1}_{|\{r : j_r \in B\}| \ge 2} \;=\; 3h_B^2 - 2h_B^3 \;=\; \varphi(h_B),
+  \]
+  and summing over $B \in \mathcal{B}_n$ yields~\eqref{eq:median}.
+\end{enumerate}
+
+\paragraph{Measure-Free Algebraic Telescoping (Proof of Theorem~\ref{thm:real-sharp}).}
+Set $h_i(B) := \sum_j G_{ij} z_j(B) \in [0, 1]$ and $y_i := T(\varphi \circ h_i)$. By the resolvent harmonic identity (\code{resolvent\_harmonic}), $G_{ij} = p \delta_{ij} + q \sum_k A_{ik} G_{kj}$, and hence
+\[
+  p(z_i(B) - h_i(B)) + q \sum_{j=1}^n A_{ij} (h_j(B) - h_i(B)) \;=\; 0.
+\]
+For every fixed anchor $k \in \operatorname{Fin} n$ and state $i \in \operatorname{Fin} n$, applying Proposition~\ref{prop:flat81} to $(u, u', z) = (h_i, z_i, z_k)$ with weight $p$ and to $(h_i, h_j, z_k)$ with weight $q A_{ij}$ causes the inner-product gradient terms to cancel identically! Let $\mathrm{Pot}(m) := \sum_{k,i} \pi_k (A^m)_{ki} V_{z_k}(h_i)$. Averaging the resulting one-step inequality against $\pi_k (A^m)_{ki} q^m$ and using stationarity $\sum_k \pi_k (A^m)_{ki} = \pi_i$ on the left yields, for every $m \ge 0$,
+\[
+  q^m\bigl(p B_{\mathrm{cost}} + q E_A\bigr)
+  \;\le\; 81\Bigl(p q^m D(m) + q^{m+1}\mathrm{Pot}(m+1) - q^m \mathrm{Pot}(m)\Bigr),
+\]
+where $B_{\mathrm{cost}} := \sum_i \pi_i \|z_i - \varphi(h_i)\|_{1,w}^2$ and $E_A := \sum_{i,j} \pi_i A_{ij} \|\varphi(h_i) - \varphi(h_j)\|_{1,w}^2$. Summing over $m = 0, \dots, L-1$ telescopes cleanly; since $0 \le \mathrm{Pot}(m) \le (\sum_B w_B)^2$ uniformly, letting $L \to \infty$ and dividing by $p$ (noting $q/p = t$) yields
+\[
+  B_{\mathrm{cost}} + t E_A \;\le\; 81 \sum_{s=0}^\infty p q^s D(s) \;\le\; 81 \cdot 24\,W \;=\; 1944\,W.
+\]
+Contractivity of $T$ transfers $B_{\mathrm{cost}} + t E_A$ to~\eqref{eq:mmc2}. Theorem~\ref{thm:complex-sharp} follows via the real-imaginary splitting $\ell_1(\iota, \C) \hookrightarrow \ell_1(\iota \oplus \iota, \R)$ of distortion $\sqrt{2}$, multiplying $C^2$ by $2$ to $3888$.
+
+\section{Formal Verification, Traceability, and Disclosure}
+\label{sec:verification}
+
+The Lean~4.34.1 + Mathlib~v4.34.1 formalization totals $2{,}382$ lines across four library modules under \code{MarkovCotype/} plus a pure-Mathlib \code{Challenge.lean} (importing \emph{only} \code{Mathlib}, with zero custom definitions in the Trusted Computing Base) and a thin delegation \code{Solution.lean}. Table~\ref{tab:trace} maps each mathematical result to its exact Lean~4 declaration.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\code}[1]{\texttt{\scriptsize #1}}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Mathematical Result} & \textbf{Module} & \textbf{Lean~4 Declaration} \\
+\midrule
+Lemma~\ref{lem:scalar} & \code{FlatPotential.lean} & \code{phi\_sub\_abs\_le} \\
+Proposition~\ref{prop:flat81} ($81\cdot R$) & \code{FlatPotential.lean} & \code{flat\_quartic\_bound\_81} \\
+Subadditivity of $\sqrt{D}$ & \code{Comparison.lean} & \code{sqrt\_stepDistSq\_add\_le} \\
+Endpoint bound $D(t) \le 4W$ & \code{Comparison.lean} & \code{stepDistSq\_le\_four\_cesaro} \\
+Proposition~\ref{prop:geom24} ($24\cdot W$) & \code{Comparison.lean} & \code{geometric\_le\_24\_cesaro} \\
+Cut decomp.\ \& contraction & \code{Cuts.lean} & \code{cut\_reconstruct}, \code{cut\_distance}, \code{cut\_contraction} \\
+Expected $3$-sample median & \code{Cuts.lean} & \code{cut\_expected\_median} \\
+Resolvent harmonic identity & \code{Main.lean} & \code{resolvent\_harmonic} \\
+Theorem~\ref{thm:real-sharp} ($C^2 = 1944$) & \code{Challenge.lean} & \code{Solution.metric\_markov\_cotype\_two\_l1\_real\_sharp} \\
+Theorem~\ref{thm:complex-sharp} ($C^2 = 3888$) & \code{Challenge.lean} & \code{Solution.metric\_markov\_cotype\_two\_l1\_complex\_sharp} \\
+Corollary~\ref{cor:verbatim} (Thm~1.2, $12\sqrt{21}$) & \code{Challenge.lean} & \code{Solution.theorem\_1\_2\_l1\_real} \\
+Corollary~\ref{cor:verbatim} (Cor~5.1, $12\sqrt{42}$) & \code{Challenge.lean} & \code{Solution.corollary\_5\_1\_l1\_complex} \\
+\bottomrule
+\end{tabular}
+\caption{Declaration traceability between the manuscript and the verified Lean~4 library (\code{MarkovCotype/} and \code{Challenge.lean}/\code{Solution.lean}).}
+\label{tab:trace}
+\end{table}
+
+\paragraph{Dual-Kernel Certification and Numerical Sanity Check.}
+All four theorems in \code{Challenge.lean} and \code{Solution.lean} were verified simultaneously in a single pass ($62.6\text{ s}$) through the Palomar dual-kernel pipeline (\code{comparator}, \code{lean4export}, and the independent Rust kernel \code{nanoda\_bin}): both kernels accepted the proof (\code{nanoda kernel accepts the solution}, \code{Lean default kernel accepts the solution}, \code{Your solution is okay!}), with zero \code{sorry} and axioms strictly confined to \code{\{propext, Classical.choice, Quot.sound\}}. An independent zero-dependency Python verifier in \code{scripts/} (\code{probe\_l1\_markov\_cotype.py}) confirms the $81\cdot R$ bound across $500$ random weighted cut spaces (max ratio $5.377 \le 81$), the $24\cdot W$, $1944\cdot W$, and $3888\cdot W$ bounds across $60$ random reversible and non-reversible chains (max real $C^2 = 0.679$, complex $C^2 = 0.655$), and the expected-median identity to machine precision ($3.55 \times 10^{-15}$).
+
+\paragraph{Automation Disclosure.}
+The proof sharpenings ($108 \to 81$, $28 \to 24$), measure-free algebraic telescoping reformulation, Lean~4 formalization, and verification scripts were developed with AI assistance and mechanically checked end-to-end by both Lean~4.34.1 and the independent Rust \code{nanoda\_bin} kernel.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

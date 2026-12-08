@@ -1,0 +1,82 @@
+{
+  "title": "A Direct Excursion-Martingale Proof of Ball's Hilbert-to-l1 Lipschitz Extension Problem with Explicit Constants 9*sqrt(2) and 18, and Continuous L1(Omega, mu) Metric Markov Cotype Two",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-04",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present an original, self-contained, dual-kernel formally verified Lean 4.34.1 + Mathlib proof of Ball's (1992) Hilbert-to-l1 Lipschitz extension problem with explicit universal constants <strong>9*sqrt(2) ~= 12.73</strong> (real) and <strong>18</strong> (complex), together with a reusable Mathlib-grade axiomatic cut-decomposition framework (<code>HasCutDecomp E</code>) establishing sharp non-reversible metric Markov cotype 2 for continuous Lebesgue spaces <code>L1(Omega, mu; R)</code> (<code>C^2 = 1944</code>) and <code>L1(Omega, mu; C)</code> (<code>C^2 = 3888</code>) over arbitrary measure spaces.</p><p><strong>Original mathematical breakthroughs:</strong> (1) <em>Direct excursion-martingale + Hilbert Dirichlet proof of Ball's extension problem</em>: whereas Mendel-Naor (2013) and the October 2026 openai/math Family 332 paper obtain only an unspecified constant <code>K &lt; infinity</code> for <code>l1(N, R)</code> via Markov type 2 + spectral theory + Markov cotype comparison (losing a factor &gt;= 24 and relying on Mendel-Naor as a black box), we introduce a direct Neumann-series excursion-martingale identity paired with exact Hilbert Dirichlet energy minimization, finite-dimensional Hahn-Banach separation, and Tychonoff compactness. This completely bypasses Markov type 2, probability spaces, spectral theory, and Banach-Alaoglu, yielding explicit constants <strong>9*sqrt(2)</strong> for <code>lp (fun _ : iota => R) 1</code> and <strong>18</strong> for <code>lp (fun _ : iota => C) 1</code> for ANY real inner product space <code>H</code> (even non-separable) and ANY index type <code>iota</code> (with two-scale squared bounds <code>162 L^2</code> anchor-to-new and <code>81 L^2</code> new-to-new); (2) <em>Continuous L1(Omega, mu) metric Markov cotype 2 and finite-to-finite extension</em>: via a unified <code>HasCutDecomp</code> typeclass instantiated for discrete <code>lp 1</code>, continuous <code>MeasureTheory.Lp R 1 mu</code> (over ANY measure space without sigma-finiteness), and <code>WithLp 1 (E1 x E2)</code>, we prove sharp non-reversible Markov cotype 2 (<code>C^2 = 1944</code> real, <code>C^2 = 3888</code> complex) and two-scale finite-to-finite Hilbert-to-L1 extension for arbitrary measure spaces.</p><p><strong>Dual-kernel verification:</strong> All five headline theorems are stated directly in pure Mathlib with zero custom definitions in <code>Challenge.lean</code> and pass both the Lean 4.34.1 kernel and the independent Rust <code>nanoda_bin</code> kernel via <code>comparator</code> + <code>lean4export</code> in a single pass (96.0s, zero sorry, standard axioms <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code> only), accompanied by a zero-dependency Python numerical verifier.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Ball's Lipschitz extension problem",
+    "Lipschitz extension",
+    "Hilbert space",
+    "L1 space",
+    "metric Markov cotype",
+    "excursion martingale",
+    "Dirichlet energy",
+    "Lean 4",
+    "formal verification",
+    "dual-kernel verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/hilbert-l1-lipschitz-extension-lean",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24811658",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Built with AI assistance and verified end-to-end by both Lean 4.34.1 and the independent Rust nanoda_bin kernel via comparator."
+}

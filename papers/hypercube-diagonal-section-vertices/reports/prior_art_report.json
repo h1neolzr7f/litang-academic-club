@@ -1,0 +1,224 @@
+{
+  "generated_at_utc": "2026-12-03T07:22:26Z",
+  "problem_id": "mo-415983",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "zenodo_records": [
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.22004839",
+      "title": "A 39-Crossing Venn Diagram of Order Eight",
+      "publication_date": "2026-08-19",
+      "creators": [
+        "Seamons, John"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.14047494",
+      "title": "Fig. 1. The Wettstein tesseract – a in The Wettstein tesseract: A tool for conceptualising species-rank decisions and illustrating speciation trajectories",
+      "publication_date": "2023-02-28",
+      "creators": [
+        "Oberprieler, Christoph"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.24548858",
+      "title": "A one-step nullhomotopy for Čech complexes of hypercube graphs",
+      "publication_date": "2026-11-26",
+      "creators": [
+        "Shmalo, Yitzchak"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.6518716",
+      "title": "Ontology Driven Smart Contracts",
+      "publication_date": "2022-05-04",
+      "creators": [
+        "Mike Bennett"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.22122562",
+      "title": "The 24-Cell Is the Weight-2 Shell of the Balanced Ternary 4-Cube — A Ternary Shell Reader (WCM-T3) for Critical-Transition Structure in Time Series",
+      "publication_date": "2026-08-27",
+      "creators": [
+        "Watabe, Masanori",
+        "Kurado, Claude Opus 4.8"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.24710074",
+      "title": "A Lower Bound on Opposite-Edge Face Intersections in the Snake-in-the-Box Problem (OEIS A000937)",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Yu, Yi"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.15622867",
+      "title": "pytest-latin-hypercube/pytest-latin-hypercube: pytest-latin-hypercube",
+      "publication_date": "2025-06-09",
+      "creators": [
+        "shubini"
+      ]
+    },
+    {
+      "query": "\"diagonal section\" \"hypercube\" \"vertices\"",
+      "doi": "10.5281/zenodo.4460847",
+      "title": "RADIO NUMBER OF SOME AVL TREES",
+      "publication_date": "2019-06-11",
+      "creators": [
+        "Laxman Saha"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-415983",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Fourier analysis on the hypercube, the coefficient problem, and applications",
+      "year": 2020,
+      "doi": null,
+      "authors": [
+        "Ganesh Ajjanagadde"
+      ]
+    },
+    {
+      "title": "On the Vertices of Delta-modular Polyhedra",
+      "year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2506.12774",
+      "authors": [
+        "Bludov Mikhail",
+        "Gribanov Dmitry",
+        "Klimenko Maxim",
+        "Andrey Borisovich Kupavskii",
+        "Zsolt Lángi"
+      ]
+    },
+    {
+      "title": "Approximation and bounding techniques for the Fisher-Rao distances between parametric statistical models",
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/bs.host.2024.06.003",
+      "authors": [
+        "Frank Nielsen"
+      ]
+    },
+    {
+      "title": "Some weak limit laws for the diameter of random point sets in bounded regions",
+      "year": 2010,
+      "doi": "https://doi.org/10.5445/ksp/1000019800",
+      "authors": [
+        "Wei Lao"
+      ]
+    },
+    {
+      "title": "Kissing Polytopes in Dimension 3",
+      "year": 2026,
+      "doi": "https://doi.org/10.1080/10586458.2025.2595009",
+      "authors": [
+        "Antoine Deza",
+        "Zhongyuan Liu",
+        "Lionel Pournin"
+      ]
+    },
+    {
+      "title": "Punctured adjacency-degree algebras of Cartesian products",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2609.06747",
+      "authors": [
+        "Zhipeng Lu"
+      ]
+    }
+  ]
+}

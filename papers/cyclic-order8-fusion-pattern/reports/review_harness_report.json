@@ -1,0 +1,138 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (845638894df0bc02d8e72cee22c092a53a6ba8f127717ef60c81e2b85cc137b0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (d12aad5d35ba2c172fc5330024de1f36456c8f5b02a98c6ab10b28c36151f8e0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (706)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (31{,}981)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (22)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition/abbrev count (6)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Instance count (1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: SL_5(F_17) order (338{,}200{,}968{,}038{,}818{,}404{,}584{,}356{,}577{,}280)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Sylow 2-subgroup order (524{,}288)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: C_8 conjugacy class count (7)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: diagPair identities verified (320)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: A_5 transvections verified (320)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Double-commutator checks (64)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=5 multisets checked (792)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: n=5 diagonal witnesses (12)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (28 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Jack Schmidt, Noam D. Elkies, @huddster2000, and notes strongly-closed follow-up scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5193049
+      }
+    }
+  }
+}

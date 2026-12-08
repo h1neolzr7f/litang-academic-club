@@ -1,0 +1,130 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (2806e6280a7be79e80b2a00c5acc6a67a336bc0e9431603eb71022f9b3ae361b)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (664)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (25{,}834)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (16)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition/structure count (19)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Instance count (0)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: H9 right-distrib triples (729)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: H9 left-distrib failures (288)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Aut(H9) perms checked (5{,}040)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Pi(H9) point pairs checked (4{,}095)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Collineation pairs per involution (8{,}281)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: PG(2,16) point pairs checked (37{,}128)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (35 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits THC, @Aryan-Poonacha, and notes commuting-involutions scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations/missing glyphs",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5055026
+      }
+    }
+  }
+}

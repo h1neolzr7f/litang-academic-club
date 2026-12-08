@@ -1,0 +1,19 @@
+{
+  "audited_at_utc": "2026-12-04T03:44:50.804626+00:00",
+  "queries": {
+    "zenodo": {
+      "error": "The read operation timed out"
+    },
+    "arxiv_entries": 0,
+    "openalex": {
+      "count": 25,
+      "titles": [
+        "SPACES OF SMALL METRIC COTYPE",
+        "Some results on metric trees",
+        "On metric Ramsey-type phenomena",
+        "METRIC DIMENSION REDUCTION: A SNAPSHOT OF THE RIBE PROGRAM",
+        "Metric characterizations of some classes of Banach spaces"
+      ]
+    }
+  }
+}

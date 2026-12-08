@@ -1,0 +1,76 @@
+{
+  "title": "Metric Markov Cotype Two of l1 with Sharpened Universal Constants: A Dual-Kernel Verified Lean 4 Formalization",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-04",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a complete, self-contained, dual-kernel formally verified Lean 4.34.1 + Mathlib proof that the Banach space l1 has metric Markov cotype 2 (resolving Mendel-Naor 2013 Question 1.15), together with strict constant sharpenings and structural generalizations over the October 2026 openai/math preprint.</p><p><strong>Mathematical improvements:</strong> (1) A zero-integral exact sum-of-squares proof sharpens the quartic potential constant from 108 to 81; (2) an asymmetric sum-of-squares split sharpens the geometric-to-Cesaro comparison constant from 28 to 24, yielding a 35.7% reduction in C^2 from 3024 to <strong>1944</strong> (18*sqrt(6) vs 12*sqrt(21)) for real l1 and from 6048 to <strong>3888</strong> (36*sqrt(3) vs 12*sqrt(42)) for complex l1; (3) a measure-free algebraic martingale telescoping proof generalizes the theorem to arbitrary index types and arbitrary stationary (not necessarily reversible) finite Markov chains; and (4) the coordinatewise expected 3-sample median representation of the witnesses is formally proved.</p><p><strong>Dual-kernel verification:</strong> All four main theorems (both sharpened generalizations and verbatim Theorem 1.2 / Corollary 5.1) are stated in a pure-Mathlib Challenge.lean with zero custom definitions in the Trusted Computing Base, and pass both the Lean 4.34.1 default kernel and the independent Rust nanoda_bin kernel via comparator + lean4export (zero sorry, standard axioms propext/Classical.choice/Quot.sound only), accompanied by a zero-dependency Python numerical verifier.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "metric Markov cotype",
+    "l1 space",
+    "Banach spaces",
+    "Mendel-Naor",
+    "Lipschitz extension",
+    "cut metric",
+    "Lean 4",
+    "formal verification",
+    "dual-kernel verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/l1-markov-cotype-two-lean",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Built with AI assistance and verified end-to-end by both Lean 4.34.1 and the independent Rust nanoda_bin kernel via comparator."
+}

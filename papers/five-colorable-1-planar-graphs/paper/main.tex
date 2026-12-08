@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=1in,right=1in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{\texttt{\scriptsize\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Disproof of Five-Colorability\\ for Minimum-Degree-7 1-Planar Graphs}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/five-colorable-1-planar-graphs}{\code{github.com/h1neolzr7f/five-colorable-1-planar-graphs}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit $48$-vertex, $177$-edge simple $1$-planar graph $G$ with minimum degree $\delta(G) = 7$ and chromatic number $\chi(G) = 6$, refuting the minimum-degree-$7$ five-colorability question of MathOverflow~474314 and formally disproving its Lean~4 statement \code{OMA.S_mo_474314.main}. Geometrically, $G$ is obtained by nesting two disjoint copies of the $24$-vertex, $84$-edge, $7$-regular augmented rhombicuboctahedron $R^+$ (whose $18$ square faces each carry a pair of crossing diagonals) via an affine Schlegel embedding, and bridging their concentric triangular faces $\{0,1,2\}$ and $\{3,4,5\}$ with $3$ uncrossed radial edges and $3$ crossing trapezoid diagonal pairs. The resulting bridge induces a $K_6$ clique on $\{0,1,2,3,4,5\}$, forcing $\chi(G) \ge 6$ by the pigeonhole principle, while every non-bridge vertex retains degree $7$ and every bridge vertex acquires degree $10$, yielding $\delta(G) = 7$. We also exhibit an explicit proper $6$-coloring establishing $\chi(G) = 6$, and remark explicitly that $\kappa(G) = 3$ (with minimum separating sets $\{0,1,2\}$ and $\{3,4,5\}$), so the stronger $7$-vertex-connected variant of MathOverflow~474314 remains open. The complete straight-line $1$-planar realization on integer coordinates in $[-51001, 51001] \times [-58889, 29444]$ and all combinatorial invariants are formally verified inside the Lean~4 kernel (\code{v4.33.1}, Mathlib; $1{,}422$ lines, $59$ lemmas/theorems, zero \code{sorry}, zero \code{native_decide}, standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}) using exact integer cross-product, bounding-box, and determinant predicates organized in balanced binary decision trees, and independently re-verified via exact rational arithmetic in Python in $0.40\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} 1-planar graphs; Graph coloring; Minimum degree 7; Rhombicuboctahedron; Straight-line drawings; Formal verification; Lean~4.\\
+\noindent\textbf{MSC 2020:} 05C10 (Primary); 05C15, 05C62, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A finite simple graph $G = (V, E)$ is \emph{$1$-planar} if it can be drawn in the Euclidean plane $\R^2$ by simple arcs so that no edge interior passes through a vertex and each edge crosses at most one other edge (and at most once). Introduced by Ringel~\cite{ringel1965sechsfarbenproblem} in 1965 in connection with simultaneous vertex-face coloring of planar maps, $1$-planar graphs form one of the most intensively studied classes of beyond-planar graphs~\cite{kobourov2017annotated}.
+
+Two classical extremal bounds govern the density and chromatic behavior of $1$-planar graphs:
+\begin{enumerate}
+  \item \textbf{Density and minimum degree:} Every $n$-vertex $1$-planar graph ($n \ge 3$) has at most $4n - 8$ edges~\cite{pach1997graphs}. Consequently, its average degree is strictly less than $8$, so every $1$-planar graph satisfies $\delta(G) \le 7$ and hence vertex connectivity $\kappa(G) \le \delta(G) \le 7$. Fabrici and Madaras~\cite{fabrici2007structure} showed that the bound $\delta(G) \le 7$ is sharp by constructing $7$-regular $1$-planar graphs---most compactly, the $24$-vertex augmented rhombicuboctahedron $R^+$ obtained by inserting both crossing diagonals into each of the $18$ square faces of the Archimedean rhombicuboctahedron.
+  \item \textbf{Chromatic number:} Ringel~\cite{ringel1965sechsfarbenproblem} proved $\chi(G) \le 7$ for every $1$-planar graph and conjectured $\chi(G) \le 6$. Borodin~\cite{borodin1984solution} resolved this conjecture affirmatively (with a streamlined proof in~\cite{borodin1995new}), proving the \emph{Six-Color Theorem} for $1$-planar graphs: every $1$-planar graph is $6$-colorable, and the bound is sharp because $K_6$ is $1$-planar.
+\end{enumerate}
+
+A natural structural question raised in MathOverflow Question~474314~\cite{mo474314} asks whether imposing maximum possible connectivity or minimum degree suppresses the worst-case chromatic number from $6$ down to $5$: specifically, whether every $7$-vertex-connected $1$-planar graph---and, in the final question of the post, every $1$-planar graph of minimum degree $7$---is $5$-colorable. The problem was formalized in Lean~4 by \code{@saphitv} as \code{OMA.S_mo_474314.main} in \code{lefttosolve2/open-math-agents}, asserting $5$-colorability under the disjunction $(\text{SevenConnected } G \lor \delta(G) = 7)$.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+There exists a finite simple $1$-planar graph $G = (V, E)$ with $|V| = 48$ and $|E| = 177$ such that:
+\begin{enumerate}
+  \item $G$ admits a straight-line $1$-planar drawing in $\R^2$ with integer vertex coordinates and exactly $39$ crossing edge pairs ($78$ crossed edges and $99$ uncrossed edges);
+  \item $G$ has minimum degree $\delta(G) = 7$ (specifically, $42$ vertices of degree $7$ and $6$ vertices of degree $10$);
+  \item $G$ contains a $K_6$ clique and is therefore not $5$-colorable; indeed, $\chi(G) = 6$.
+\end{enumerate}
+In particular, the formalized statement \code{OMA.S_mo_474314.main} is false.
+\end{theorem}
+
+\begin{remark}[Scope: Minimum Degree $7$ vs.\ $7$-Vertex-Connectivity]
+\label{rem:scope}
+Because \code{OMA.S_mo_474314.main} is quantified over graphs satisfying \texttt{\small SevenConnected G} $\lor$ \texttt{\small G.minDegree = 7}, exhibiting a $1$-planar non-$5$-colorable graph with $\delta(G) = 7$ refutes the Lean~4 statement completely via its right disjunct (\texttt{\small Or.inr} \code{minDegree_eq_seven}). We emphasize transparently that our $48$-vertex counterexample $G$ has exact vertex connectivity $\kappa(G) = 3$, with minimum separating vertex cuts $\{0,1,2\}$ and $\{3,4,5\}$ separating its two $24$-vertex halves. By contrast, a single $24$-vertex augmented rhombicuboctahedron $R^+$ is $7$-vertex-connected ($\kappa(R^+) = 7$) but $4$-colorable ($\chi(R^+) = 4$). Thus Theorem~\ref{thm:main} settles the minimum-degree-$7$ question of MathOverflow~474314 in the negative, while the stronger $7$-vertex-connected conjecture (\texttt{\small SevenConnected G} $\to$ \texttt{\small G.Colorable 5}) remains open.
+\end{remark}
+
+\section{Formal Problem Statement and Geometric Model}
+\label{sec:statement}
+
+In \code{OMAStatements/S_mo_474314.lean}, the plane is modeled as $\mathrm{Plane} := \mathrm{EuclideanSpace}\;\R\;(\mathrm{Fin}\;2)$. Given a continuous curve $\gamma : C([0,1], \mathrm{Plane})$, its open interior is defined as
+\[
+  \mathrm{edgeInterior}(\gamma) = \gamma\bigl((0,1)\bigr) \subset \R^2.
+\]
+A simple graph $G$ on vertex type $V$ satisfies \texttt{\small IsOnePlanar G} if there exist a vertex placement $\mathrm{pos} : V \to \R^2$ and continuous edge curves $\mathrm{arc} : E(G) \to C([0,1], \R^2)$ satisfying five axioms:
+\begin{enumerate}
+  \item \textbf{Vertex injectivity:} $\mathrm{pos}$ is injective.
+  \item \textbf{Simple arcs:} $\mathrm{arc}(e)$ is injective on $[0,1]$ for every edge $e \in E(G)$.
+  \item \textbf{Endpoint incidence:} For every $e = \{u,v\} \in E(G)$, the unordered pair $\{\mathrm{pos}(u), \mathrm{pos}(v)\}$ equals $\{\mathrm{arc}(e)(0), \mathrm{arc}(e)(1)\}$.
+  \item \textbf{No vertex-interior incidence:} $\mathrm{pos}(v) \notin \mathrm{edgeInterior}(\mathrm{arc}(e))$ for every $e \in E(G)$ and $v \in V$.
+  \item \textbf{At most one interior crossing:} For every $e \in E(G)$, the set
+  \[
+    \bigl\{(f, p) \in E(G) \times \R^2 : f \neq e \text{ and } p \in \mathrm{edgeInterior}(\mathrm{arc}(e)) \cap \mathrm{edgeInterior}(\mathrm{arc}(f))\bigr\}
+  \]
+  is a subsingleton (\code{Set.Subsingleton}). Notice that this single compact condition simultaneously enforces that $e$ meets at most one other edge $f$ in its open interior \emph{and} that $e$ and $f$ meet at most at a single interior point $p$.
+\end{enumerate}
+
+The target statement \code{OMA.S_mo_474314.main} is then:
+\begin{align*}
+  &\forall (V : \mathrm{Type})\,[\mathrm{Fintype}\;V]\,(G : \mathrm{SimpleGraph}\;V)\,[\mathrm{DecidableRel}\;G.\mathrm{Adj}], \\
+  &\qquad \mathrm{IsOnePlanar}\;G \to (\mathrm{SevenConnected}\;G \lor G.\mathrm{minDegree} = 7) \to G.\mathrm{Colorable}\;5.
+\end{align*}
+
+\paragraph{Straight-Line Realization Reduction.}
+To prove \texttt{\small IsOnePlanar G} in Lean~4 without delicate spline or curve topology, we realize every edge $e = \{u,v\}$ (canonically oriented with $u < v$ via \code{canonPair}) as the straight-line segment
+\[
+  \mathrm{seg}(p, q)(t) = (1 - t)\,p + t\,q \qquad (t \in [0,1]),
+\]
+with vertex positions $\mathrm{pos}(v) = (\mathrm{px}(v), \mathrm{py}(v)) \in \Z^2 \subset \R^2$. Continuity is immediate (\texttt{\small by} \code{fun_prop}), endpoint matching reduces to $\mathrm{seg}(p,q)(0) = p$ and $\mathrm{seg}(p,q)(1) = q$ (\code{seg_zero}, \code{seg_one}), and injectivity of $\mathrm{seg}(p,q)$ whenever $p \neq q$ follows by linear algebra (\code{seg_injective}). Every remaining geometric obligation---vertex distinctness, vertex-edge avoidance, pairwise segment disjointness, and uniqueness of crossing points---reduces to exact integer arithmetic over $\Z^2$, avoiding floating-point arithmetic completely.
+
+\section{The 48-Vertex Counterexample}
+\label{sec:construction}
+
+\subsection{Building Block: The Augmented Rhombicuboctahedron $R^+$}
+
+Let $R$ denote the $1$-skeleton of the Archimedean rhombicuboctahedron, with $24$ vertices given in $\R^3$ by all signed permutations of $(\pm(1+\sqrt{2}), \pm 1, \pm 1)$. Its polyhedral surface decomposes into:
+\begin{itemize}
+  \item $24$ vertices, each of skeleton degree $4$, incident to $3$ square faces and $1$ triangular face;
+  \item $48$ skeleton edges (connecting pairs of vertices at Euclidean distance $2$);
+  \item $8$ triangular faces and $18$ square faces (verified by Euler's formula $24 - 48 + 26 = 2$).
+\end{itemize}
+Inside each of the $18$ square faces, insert both face diagonals (connecting opposite vertices at distance $2\sqrt{2}$). Each square face is convex, so its two diagonals cross once in its interior and meet no other edge. The resulting graph $R^+$---the \emph{augmented rhombicuboctahedron} (cf.\ Fabrici and Madaras~\cite{fabrici2007structure})---has:
+\begin{itemize}
+  \item $|V(R^+)| = 24$ vertices and $|E(R^+)| = 48 + 2 \times 18 = 84$ edges ($18$ crossing diagonal pairs);
+  \item uniform degree $4 + 3 = 7$ at every vertex ($R^+$ is $7$-regular);
+  \item exact vertex connectivity $\kappa(R^+) = 7$ and exact chromatic number $\chi(R^+) = 4$ (independently verified in Section~\ref{sec:verification}).
+\end{itemize}
+
+\subsection{Nested $K_6$-Bridge Construction}
+
+Because $\chi(R^+) = 4$, a single copy of $R^+$ is $5$-colorable. To raise the chromatic number to $6$ while preserving both $1$-planarity and minimum degree $7$, we glue two disjoint copies of $R^+$ across a pair of triangular faces so as to manufacture a $K_6$ subgraph:
+
+\begin{enumerate}
+  \item Take an \emph{outer copy} $R_2^+$ on vertices $\{0,1,2\} \cup \{6,\dots,26\}$, where $T_A = \{0,1,2\}$ is an interior triangular face in a Schlegel projection of $R$ from the opposite triangular face $\{20,22,26\}$.
+  \item Take an \emph{inner copy} $R_1^+$ on vertices $\{3,4,5\} \cup \{27,\dots,47\}$, Schlegel-projected with outer boundary triangle $T_B = \{3,4,5\}$. Apply an affine map sending $T_B$ to a concentric homothetic contraction of $T_A$ (scale factor $0.55$ about the centroid of $T_A$), so all $24$ vertices and $84$ edges of $R_1^+$ lie strictly inside the triangular face $T_A$ of $R_2^+$.
+  \item Connect $T_A$ and $T_B$ inside the annular region $\operatorname{conv}(T_A) \setminus \operatorname{int}(\operatorname{conv}(T_B))$ by $9$ \emph{bridge edges}:
+  \begin{itemize}
+    \item $3$ uncrossed radial edges $\{0,3\}$, $\{1,4\}$, $\{2,5\}$, partitioning the annulus into three convex trapezoids $(0,1,4,3)$, $(1,2,5,4)$, and $(2,0,3,5)$;
+    \item $3$ crossing diagonal pairs $(\{0,4\},\{1,3\})$, $(\{1,5\},\{2,4\})$, and $(\{2,3\},\{0,5\})$, one pair inside each trapezoid.
+  \end{itemize}
+\end{enumerate}
+
+Figure~\ref{fig:construction} illustrates both the exact straight-line $1$-planar drawing of a single $24$-vertex augmented rhombicuboctahedron $R^+$ and the exact-coordinate $K_6$-bridge annulus connecting $T_A = \{0,1,2\}$ and $T_B = \{3,4,5\}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % ===== PANEL (a): Exact straight-line 1-planar drawing of R+ (24 vertices, 48 skel, 18 crossings) =====
+  \begin{scope}[shift={(-4.0,0)}]
+    \coordinate (r0) at (-0.482,-0.279);
+    \coordinate (r1) at (-0.309,-0.904);
+    \coordinate (r2) at (-0.938,0.184);
+    \coordinate (r3) at (-1.013,-0.585);
+    \coordinate (r4) at (0.482,-0.279);
+    \coordinate (r5) at (0.309,-0.904);
+    \coordinate (r6) at (0.000,0.557);
+    \coordinate (r7) at (0.000,-1.277);
+    \coordinate (r8) at (-0.628,0.720);
+    \coordinate (r9) at (-0.566,-1.477);
+    \coordinate (r10) at (-1.106,0.639);
+    \coordinate (r11) at (-1.562,0.249);
+    \coordinate (r12) at (0.938,0.184);
+    \coordinate (r13) at (1.013,-0.585);
+    \coordinate (r14) at (0.628,0.720);
+    \coordinate (r15) at (0.566,-1.477);
+    \coordinate (r16) at (0.000,1.170);
+    \coordinate (r17) at (0.000,-2.600);
+    \coordinate (r18) at (-0.997,1.229);
+    \coordinate (r19) at (-2.252,1.300);
+    \coordinate (r20) at (1.106,0.639);
+    \coordinate (r21) at (1.562,0.249);
+    \coordinate (r22) at (0.997,1.229);
+    \coordinate (r23) at (2.252,1.300);
+
+    % Highlight central triangle T_A = (r0, r4, r6)
+    \fill[blue!10] (r0) -- (r4) -- (r6) -- cycle;
+
+    % 36 crossing diagonals (18 square faces)
+    \foreach \u/\v in {0/3,1/2,20/23,21/22,4/13,5/12,10/19,11/18,6/16,8/14,7/17,9/15,0/5,1/4,2/11,3/10,12/21,13/20,18/23,19/22,0/8,2/6,1/9,3/7,14/22,16/20,15/23,17/21,4/14,6/12,5/15,7/13,8/18,10/16,9/19,11/17} {
+      \draw[red!70!black, line width=0.55pt, opacity=0.85] (r\u) -- (r\v);
+    }
+
+    % 48 skeleton edges
+    \foreach \u/\v in {0/1,0/2,0/4,0/6,1/3,1/5,1/7,2/3,2/8,2/10,3/9,3/11,4/5,4/6,4/12,5/7,5/13,6/8,6/14,7/9,7/15,8/10,8/16,9/11,9/17,10/11,10/18,11/19,12/13,12/14,12/20,13/15,13/21,14/16,14/20,15/17,15/21,16/18,16/22,17/19,17/23,18/19,18/22,19/23,20/21,20/22,21/23,22/23} {
+      \draw[blue!45!black, line width=0.75pt] (r\u) -- (r\v);
+    }
+    % Emphasize central triangle T_A
+    \draw[blue!75!black, line width=1.4pt] (r0) -- (r4) -- (r6) -- cycle;
+
+    % 24 vertices
+    \foreach \i in {1,2,3,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23} {
+      \fill[blue!45!black] (r\i) circle (1.5pt);
+    }
+    \foreach \i in {0,4,6} {
+      \fill[blue!75!black] (r\i) circle (2.4pt);
+    }
+    \node[font=\scriptsize\bfseries, blue!75!black] at (0,0.03) {$T_A$};
+    \node[font=\small] at (0,-3.15) {(a) Augmented rhombicuboctahedron $R^+$};
+    \node[font=\scriptsize, text=black!75] at (0,-3.52) {$24$ vertices, $84$ edges, $18$ crossings, $7$-regular};
+  \end{scope}
+
+  % ===== PANEL (b): Exact-coordinate K_6 bridge annulus between T_A={0,1,2} and T_B={3,4,5} =====
+  \begin{scope}[shift={(3.9,-0.25)}]
+    % Outer background indicator for R2+ \ {0,1,2}
+    \fill[blue!4, rounded corners=6pt] (-2.95,-2.15) rectangle (2.95,3.50);
+    \draw[blue!30, dashed, rounded corners=6pt] (-2.95,-2.15) rectangle (2.95,3.50);
+    \node[font=\scriptsize, text=blue!65!black] at (0,3.22) {Outer $R_2^+ \setminus T_A$ ($21$ verts, $18$ crossings)};
+
+    % Exact scaled coordinates (px/215, py/215)
+    \coordinate (v0) at (-2.358,-1.372);
+    \coordinate (v1) at (2.358,-1.358);
+    \coordinate (v2) at (-0.014,2.702);
+    \coordinate (v3) at (-1.279,-0.749);
+    \coordinate (v4) at (1.302,-0.758);
+    \coordinate (v5) at (0.009,1.498);
+
+    % Fill annulus and inner triangle
+    \fill[white] (v0) -- (v1) -- (v2) -- cycle;
+    \fill[teal!12] (v3) -- (v4) -- (v5) -- cycle;
+
+    % 3 crossing diagonal pairs in the 3 trapezoids (red)
+    \draw[red!75!black, line width=1.05pt] (v0) -- (v4);
+    \draw[red!75!black, line width=1.05pt] (v1) -- (v3);
+    \draw[red!75!black, line width=1.05pt] (v1) -- (v5);
+    \draw[red!75!black, line width=1.05pt] (v2) -- (v4);
+    \draw[red!75!black, line width=1.05pt] (v2) -- (v3);
+    \draw[red!75!black, line width=1.05pt] (v0) -- (v5);
+
+    % 3 uncrossed radial edges (dark gray/black)
+    \draw[black!80, line width=1.15pt] (v0) -- (v3);
+    \draw[black!80, line width=1.15pt] (v1) -- (v4);
+    \draw[black!80, line width=1.15pt] (v2) -- (v5);
+
+    % Triangle boundaries T_A and T_B
+    \draw[blue!75!black, line width=1.45pt] (v0) -- (v1) -- (v2) -- cycle;
+    \draw[teal!70!black, line width=1.45pt] (v3) -- (v4) -- (v5) -- cycle;
+
+    % Mark the 3 exact bridge crossing points
+    \fill[red!80!black] (0.040,-0.970) circle (1.7pt);
+    \fill[red!80!black] (0.818,0.514) circle (1.7pt);
+    \fill[red!80!black] (-0.827,0.485) circle (1.7pt);
+
+    % Vertices 0..5
+    \node[circle,fill=blue!75!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v0) {0};
+    \node[circle,fill=blue!75!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v1) {1};
+    \node[circle,fill=blue!75!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v2) {2};
+    \node[circle,fill=teal!70!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v3) {3};
+    \node[circle,fill=teal!70!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v4) {4};
+    \node[circle,fill=teal!70!black,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (v5) {5};
+
+    \node[align=center,font=\fontsize{5.8}{6.8}\selectfont,text=teal!70!black] at (0.01,-0.32) {\textbf{Inner $R_1^+ \setminus T_B$}\\$21$v, $18$ crossings};
+
+    \node[font=\small] at (0,-2.90) {(b) Exact $K_6$-bridge annulus ($T_A \cup T_B$)};
+    \node[font=\scriptsize, text=black!75] at (0,-3.27) {$3$ radial edges + $3$ crossing pairs $\Rightarrow K_6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric structure of the $48$-vertex counterexample $G$. (a)~Exact straight-line $1$-planar drawing of the $24$-vertex $7$-regular augmented rhombicuboctahedron $R^+$ (radially scaled from its Tutte embedding; blue: $48$ skeleton edges, red: $18$ crossing diagonal pairs inside the $18$ square faces). (b)~Exact-coordinate drawing of the $K_6$-bridge annulus between $T_A = \{0,1,2\}$ (interior face of $R_2^+$) and $T_B = \{3,4,5\}$ (outer face of $R_1^+$), plotted at scale $(\mathrm{px}(v),\mathrm{py}(v))/215$. Each bridge vertex has degree $7 + 3 = 10$, while all $42$ remaining vertices retain degree $7$.}
+\label{fig:construction}
+\end{figure}
+
+\begin{proposition}[Combinatorial Invariants of $G$]
+\label{prop:invariants}
+The graph $G$ on $V = \mathrm{Fin}\;48$ defined in \code{mo-474314.lean} is a simple graph with $|V(G)| = 48$, $|E(G)| = 177$, degree distribution $10^6\,7^{42}$ (so $\delta(G) = 7$, $\Delta(G) = 10$, average degree $354/48 = 7.375$), and exact vertex connectivity $\kappa(G) = 3$. Moreover, the six vertices $\{0,1,2,3,4,5\}$ induce a complete subgraph $K_6$.
+\end{proposition}
+
+\begin{proof}
+Symmetry and looplessness of the $48$-bit adjacency masks \code{adjMask} are verified directly by \code{adjMask_symm} and \code{adjMask_loopless}. Since $R_1^+$ and $R_2^+$ are disjoint $7$-regular $24$-vertex graphs with $84$ edges each, and the $9$ bridge edges form the complete bipartite graph $K_{3,3}$ between $T_A = \{0,1,2\}$ and $T_B = \{3,4,5\}$, we obtain
+\[
+  |V(G)| = 24 + 24 = 48, \qquad |E(G)| = 84 + 84 + 9 = 177.
+\]
+Every vertex in $V(G) \setminus \{0,1,2,3,4,5\}$ ($42$ vertices) receives no bridge edges and retains degree $7$; each of the $6$ vertices in $T_A \cup T_B$ gains $3$ bridge neighbors and has degree $7 + 3 = 10$. Hence $\delta(G) = 7$ (formalized in Lean~4 by \code{minDegree_eq_seven}, using $\deg_G(6) = 7$ for the upper bound and universal checking for the lower bound). Together with the $6$ triangle edges of $T_A$ and $T_B$, the $9$ bridge edges supply all $\binom{6}{2} = 15$ edges among $\{0,1,2,3,4,5\}$, giving a $K_6$ clique (\code{hk6}). Finally, deleting $T_B = \{3,4,5\}$ (or $T_A = \{0,1,2\}$) disconnects $R_1^+ \setminus T_B$ from $R_2^+$, so $\kappa(G) \le 3$; exact unit-capacity network flow across all non-adjacent pairs confirms $\kappa(G) = 3$.
+\end{proof}
+
+\begin{proposition}[Exact Chromatic Number $\chi(G) = 6$]
+\label{prop:chromatic}
+The graph $G$ is not $5$-colorable (\code{not_colorable_five}), and admits a proper $6$-coloring. Thus $\chi(G) = 6$.
+\end{proposition}
+
+\begin{proof}
+Suppose $c : \mathrm{Fin}\;48 \to \mathrm{Fin}\;5$ is a proper $5$-coloring of $G$. Restricting $c$ to $\{0,1,2,3,4,5\}$ yields a map $\mathrm{Fin}\;6 \to \mathrm{Fin}\;5$. Since $|\mathrm{Fin}\;5| < |\mathrm{Fin}\;6|$, the pigeonhole principle (\code{Fintype.exists_ne_map_eq_of_card_lt}) yields distinct $i, j \in \{0,\dots,5\}$ with $c(i) = c(j)$, contradicting adjacency in $K_6$ (\code{hk6}). For the upper bound, Borodin's Six-Color Theorem~\cite{borodin1984solution} already guarantees $\chi(G) \le 6$ once $1$-planarity is proved; moreover, Table~\ref{tab:coords} displays an explicit proper $6$-coloring $c_6 : \mathrm{Fin}\;48 \to \{0,1,2,3,4,5\}$ directly verified on all $177$ edges.
+\end{proof}
+
+\section{Kernel-Verified Straight-Line 1-Planarity Certificate}
+\label{sec:geometry}
+
+A major challenge in formalizing $1$-planarity over Euclidean space $\R^2$ is that topological or floating-point drawings cannot be trusted by a proof-assistant kernel. We resolve this by embedding $G$ on the integer lattice $\Z^2 \subset \R^2$ and reducing all geometric axioms of \code{IsOnePlanar} to exact integer predicates proved sound over $\R$.
+
+\subsection{Integer Realization and Perturbation}
+
+Starting from the floating-point Schlegel projections of $R_2^+$ and nested $R_1^+$ (Section~\ref{sec:construction}), scaling to integers and applying a tiny deterministic perturbation removes all accidental vertex-edge collinearities and parallel crossing directions while preserving the combinatorial crossing structure. All $48$ integer coordinates $(\mathrm{px}(v), \mathrm{py}(v)) \in [-51001, 51001] \times [-58889, 29444]$, together with vertex degrees and the explicit proper $6$-coloring $c_6$, are recorded in Table~\ref{tab:coords}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete specification of the $48$ integer vertex positions $(\mathrm{px}(v), \mathrm{py}(v)) \in \Z^2$ in \code{mo-474314.lean}, vertex degree $d(v)$, and an independently verified proper $6$-coloring $c_6(v) \in \{0,\dots,5\}$. Vertices $0\text{--}5$ form the $K_6$ bridge ($d=10$); $6\text{--}26$ complete the outer copy $R_2^+$; $27\text{--}47$ complete the inner copy $R_1^+$.}
+\label{tab:coords}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrrrrr@{\hspace{1.1em}}rrrrrr@{\hspace{1.1em}}rrrrrr@{}}
+\toprule
+$v$ & $\mathrm{px}$ & $\mathrm{py}$ & $d$ & $c_6$ & \phantom{.} &
+$v$ & $\mathrm{px}$ & $\mathrm{py}$ & $d$ & $c_6$ & \phantom{.} &
+$v$ & $\mathrm{px}$ & $\mathrm{py}$ & $d$ & $c_6$ & \phantom{.} \\
+\midrule
+ 0 & $-507$   & $-295$   & 10 & 0 & & 16 & $2208$  & $-1273$ &  7 & 2 & & 32 & $-10$ & $0$   &  7 & 3 & \\
+ 1 & $507$    & $-292$   & 10 & 1 & & 17 & $920$   & $1282$  &  7 & 3 & & 33 & $4$   & $0$   &  7 & 3 & \\
+ 2 & $-3$     & $581$    & 10 & 2 & & 18 & $3046$  & $-4253$ &  7 & 1 & & 34 & $-15$ & $-7$  &  7 & 2 & \\
+ 3 & $-275$   & $-161$   & 10 & 3 & & 19 & $-2$    & $2555$  &  7 & 0 & & 35 & $11$  & $-1$  &  7 & 1 & \\
+ 4 & $280$    & $-163$   & 10 & 4 & & 20 & $-3$    & $-58889$&  7 & 2 & & 36 & $-10$ & $-27$ &  7 & 0 & \\
+ 5 & $2$      & $322$    & 10 & 5 & & 21 & $-2155$ & $4763$  &  7 & 3 & & 37 & $15$  & $-6$  &  7 & 0 & \\
+ 6 & $-654$   & $-1436$  &  7 & 2 & & 22 & $-51001$& $29444$ &  7 & 1 & & 38 & $10$  & $-23$ &  7 & 1 & \\
+ 7 & $-1572$  & $156$    &  7 & 3 & & 23 & $2656$  & $1537$  &  7 & 1 & & 39 & $-7$  & $10$  &  7 & 1 & \\
+ 8 & $-2211$  & $-1273$  &  7 & 1 & & 24 & $5206$  & $-513$  &  7 & 3 & & 40 & $-11$ & $7$   &  7 & 0 & \\
+ 9 & $652$    & $-1440$  &  7 & 3 & & 25 & $2158$  & $4768$  &  7 & 2 & & 41 & $5$   & $8$   &  7 & 4 & \\
+10 & $3$      & $-3072$  &  7 & 0 & & 26 & $51001$ & $29442$ &  7 & 0 & & 42 & $-27$ & $2$   &  7 & 1 & \\
+11 & $-919$   & $1284$   &  7 & 1 & & 27 & $3$     & $-4$    &  7 & 0 & & 43 & $14$  & $9$   &  7 & 5 & \\
+12 & $-3050$  & $-4248$  &  7 & 3 & & 28 & $-4$    & $-9$    &  7 & 1 & & 44 & $31$  & $5$   &  7 & 2 & \\
+13 & $-2661$  & $1536$   &  7 & 2 & & 29 & $7$     & $-7$    &  7 & 2 & & 45 & $-1$  & $16$  &  7 & 3 & \\
+14 & $-5208$  & $-519$   &  7 & 0 & & 30 & $-3$    & $-11$   &  7 & 3 & & 46 & $-19$ & $24$  &  7 & 2 & \\
+15 & $1571$   & $158$    &  7 & 0 & & 31 & $-6$    & $2$     &  7 & 2 & & 47 & $15$  & $23$  &  7 & 0 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Integer Predicates and Soundness over $\R^2$}
+
+Index the $177$ edges canonically as $e_0, \dots, e_{176}$ with endpoints $u_i = \mathrm{edgeU}(i) < v_i = \mathrm{edgeV}(i)$, and define the involutive partial map $\mathrm{partner} : \mathrm{Fin}\;177 \to \mathrm{Option}\;(\mathrm{Fin}\;177)$ pairing each of the $39$ crossing pairs ($78$ edges total) with its unique crossing mate and mapping the $99$ uncrossed edges to \code{none}. For integer points $p_k = (x_k, y_k) \in \Z^2$, define the signed doubled-area cross product and direction determinant:
+\begin{align*}
+  \mathrm{crossInt}(p_1, p_2, p_3) &= (x_2 - x_1)(y_3 - y_1) - (y_2 - y_1)(x_3 - x_1), \\
+  \mathrm{detInt}(p_1, p_2, p_3, p_4) &= (x_2 - x_1)(y_4 - y_3) - (y_2 - y_1)(x_4 - x_3).
+\end{align*}
+
+\begin{lemma}[Vertex-Edge Separation, \code{vert_not_on_open_seg}]
+\label{lem:vert-edge}
+Let $e = (u, v)$ be an edge with $u \neq v$, and let $w \in \mathrm{Fin}\;48$. If either $w \in \{u, v\}$, or $p_w$ lies strictly outside the axis-aligned bounding box of $\{p_u, p_v\}$ along $x$ or $y$, or $\mathrm{crossInt}(p_u, p_v, p_w) \neq 0$, then $p_w \notin \mathrm{edgeInterior}(\mathrm{seg}(p_u, p_v))$.
+\end{lemma}
+
+\begin{proof}
+Suppose $p_w = (1 - t) p_u + t p_v$ for some $t \in (0,1)$. If $w = u$ or $w = v$, injectivity of $\mathrm{seg}(p_u, p_v)$ (\code{seg_injective}) forces $t = 0$ or $t = 1$, contradicting $t \in (0,1)$. Otherwise, since $t \in (0,1)$, each coordinate of $p_w$ lies strictly between (or equal to) the corresponding coordinates of $p_u$ and $p_v$, ruling out strict bounding-box separation; furthermore, substituting $x_w = (1-t)x_u + t x_v$ and $y_w = (1-t)y_u + t y_v$ gives $\mathrm{crossInt}(p_u, p_v, p_w) = 0$ identically over $\R$, ruling out the non-collinear branch.
+\end{proof}
+
+\begin{lemma}[Exact Disjointness Certificate, \code{disjoint_of_cert}]
+\label{lem:disjoint}
+Let $e_1 = (u_1, v_1)$ and $e_2 = (u_2, v_2)$ be two edges. Suppose either:
+\begin{enumerate}
+  \item \textbf{Bounding-box separation (\code{bboxDisjoint}):} the projections of $\{p_{u_1}, p_{v_1}\}$ and $\{p_{u_2}, p_{v_2}\}$ onto the $x$-axis or onto the $y$-axis are strictly separated; or
+  \item \textbf{Half-plane orientation separation (\code{orientDisjoint}):} setting $c_1 = \mathrm{crossInt}(p_{u_1}, p_{v_1}, p_{u_2})$ and $c_2 = \mathrm{crossInt}(p_{u_1}, p_{v_1}, p_{v_2})$, either $c_1, c_2 \ge 0$ with $c_1 + c_2 > 0$, or $c_1, c_2 \le 0$ with $c_1 + c_2 < 0$ (or symmetrically with $e_1$ and $e_2$ swapped).
+\end{enumerate}
+Then $\mathrm{edgeInterior}(\mathrm{seg}(p_{u_1}, p_{v_1})) \cap \mathrm{edgeInterior}(\mathrm{seg}(p_{u_2}, p_{v_2})) = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Assume $p = (1-s)p_{u_1} + s p_{v_1} = (1-t)p_{u_2} + t p_{v_2}$ with $s, t \in (0,1)$. In Case~(1), any strict coordinate separation contradicts equality of the convex combinations (\code{bbox_sep_absurd}). In Case~(2), taking the linear combination $(x_{v_1} - x_{u_1})(p_y - y_{u_1}) - (y_{v_1} - y_{u_1})(p_x - x_{u_1})$ vanishes on the line through $p_{u_1}, p_{v_1}$ and evaluates on $p = (1-t)p_{u_2} + t p_{v_2}$ to
+\[
+  (1 - t)\,c_1 + t\,c_2 = 0.
+\]
+Since $0 < t < 1$, a strict convex combination of two same-sign numbers not both zero cannot vanish (\code{convex_combo_ne_zero}). The symmetric orientation condition gives $(1-s)c_3 + s c_4 = 0$, again a contradiction.
+\end{proof}
+
+\begin{lemma}[Transversal Crossing Uniqueness, \code{unique_inter_of_partner}]
+\label{lem:unique}
+If $\mathrm{partner}(e_1) = \mathrm{some}\;e_2$ and $\mathrm{detInt}(p_{u_1}, p_{v_1}, p_{u_2}, p_{v_2}) \neq 0$, then the set
+\[
+  \mathrm{edgeInterior}\bigl(\mathrm{seg}(e_1)\bigr) \cap \mathrm{edgeInterior}\bigl(\mathrm{seg}(e_2)\bigr)
+\]
+contains at most one point.
+\end{lemma}
+
+\begin{proof}
+If $p_1 = \mathrm{seg}(e_1)(s_1) = \mathrm{seg}(e_2)(t_1)$ and $p_2 = \mathrm{seg}(e_1)(s_2) = \mathrm{seg}(e_2)(t_2)$ both lie in the intersection, subtracting the coordinate equations yields
+\[
+  (s_1 - s_2)(p_{v_1} - p_{u_1}) = (t_1 - t_2)(p_{v_2} - p_{u_2}).
+\]
+Eliminating $(t_1 - t_2)$ by taking the $2 \times 2$ determinant with $(p_{v_2} - p_{u_2})$ gives
+\[
+  (s_1 - s_2)\,\mathrm{detInt}(p_{u_1}, p_{v_1}, p_{u_2}, p_{v_2}) = 0.
+\]
+Because the determinant is nonzero, $s_1 = s_2$ and hence $p_1 = p_2$.
+\end{proof}
+
+\subsection{Balanced Binary Decision Trees inside the Lean~4 Kernel}
+
+Checking all $48 \times 177 = 8{,}496$ vertex-edge pairs and all $\binom{177}{2} = 15{,}576$ unordered edge pairs via a naive linear loop inside Lean~4's kernel reducer would create deep recursion chains and slow down \texttt{\small by decide}. Instead, \code{mo-474314.lean} defines a generic balanced binary tree quantifier
+\[
+  \code{allTree} : \N \to \N \to \N \to (\N \to \mathrm{Bool}) \to \mathrm{Bool}
+\]
+that recursively splits an interval $[\mathrm{lo}, \mathrm{lo} + n)$ in half with depth $\lceil \log_2 n \rceil \le \mathrm{fuel}$, proved sound by induction on \code{fuel} (\code{allTree_true}). Partitioning the $177$ edge rows into $3$ vertex-edge chunks (\code{vert_ok_0}--\code{vert_ok_2}) and $23$ upper-triangular edge-pair chunks (\code{pairs_ok_00}--\code{pairs_ok_22}) lets the Lean~4 kernel verify every boolean certificate swiftly via pure \texttt{\small by decide}, without ever invoking \code{native_decide}. Table~\ref{tab:geom} summarizes the verified geometric statistics.
+
+\begin{table}[ht]
+\centering
+\caption{Exact statistics of the kernel-verified straight-line $1$-planar drawing of $G$ ($48$ vertices, $177$ edges), cross-checked independently via exact rational arithmetic (\code{01_verify_independent.py}).}
+\label{tab:geom}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Geometric Verification Metric & Exact Count & Certificate / Breakdown \\
+\midrule
+Distinct integer vertex positions & $48$ & $x \in [-51001, 51001]$, $y \in [-58889, 29444]$ \\
+Vertex--edge incidence checks & $8{,}496$ & $0$ violations (\code{vert_ok_0}--\code{vert_ok_2}) \\
+Unordered edge pairs checked & $15{,}576$ & $\binom{177}{2}$ (\code{pairs_ok_00}--\code{pairs_ok_22}) \\
+\quad Bounding-box disjoint pairs & $13{,}562$ & $87.3\%$ of non-crossing pairs (\code{bboxDisjoint}) \\
+\quad Orientation-only disjoint pairs & $1{,}975$ & $12.7\%$ of non-crossing pairs (\code{orientDisjoint}) \\
+\quad Transversal crossing pairs & $39$ & $18$ in $R_2^+$, $18$ in $R_1^+$, $3$ in $K_6$ bridge \\
+Crossed / uncrossed edges & $78$ / $99$ & Max crossings per edge $= 1$ (\code{partner}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combining Lemmas~\ref{lem:vert-edge}--\ref{lem:unique} with \code{pos_injective}, \code{edgeToIdx_injective}, and \code{partner_symm} establishes \texttt{\small isOnePlanar\_G : IsOnePlanar G}. Applying a hypothetical witness $h$ of \code{OMA.S_mo_474314.main} to $(\mathrm{Fin}\;48, G, \code{isOnePlanar_G}, \mathrm{Or.inr}\;\code{minDegree_eq_seven})$ yields \texttt{\small G.Colorable 5}, contradicting \code{not_colorable_five} and completing \code{OMA.disproof}.
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\paragraph{Lean~4 Kernel Verification.}
+The complete proof resides in a single self-contained Lean~4 file (\code{mo-474314.lean}, $1{,}422$ lines, $45{,}838$ bytes) with SHA-256 digest
+\[
+  \texttt{\small 200f9948dd6b99b6307afc837646c98e3a31466bf5a9e64baab42bbc606765a4},
+\]
+containing $59$ lemmas/theorems, $25$ definitions, and $1$ decidability instance. Checked under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib (commit \code{0df444a3}) against \code{OMA.S_mo_474314.main} (submitted as PR~\#185569 to \code{lefttosolve2/open-math-agents}), the proof satisfies strict kernel hygiene:
+\begin{itemize}
+  \item \textbf{Foundational axioms only:} Strictly within Lean~4's standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+  \item \textbf{Zero shortcuts:} Zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{partial}, or \code{implemented_by}. Every finite check executes inside the Lean~4 kernel reducer via \code{decide}.
+\end{itemize}
+Table~\ref{tab:traceability} maps every mathematical result in this paper to its exact declaration and line number in \code{mo-474314.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to verified declarations in \code{mo-474314.lean}.}
+\label{tab:traceability}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{Mo474314Disproof.*}) & Line & Method \\
+\midrule
+Balanced tree quantifier & \tcode{allTree}, \tcode{allTree_true} & 791, 799 & Induction \\
+Graph $G$ and $K_6$ clique & \tcode{G}, \tcode{adjMask_symm}, \tcode{hk6} & 840, 831, 837 & Bitmask + \tcode{decide} \\
+Prop.~\ref{prop:invariants} ($\delta(G) = 7$) & \tcode{minDegree_eq_seven} & 848 & Kernel + \tcode{decide} \\
+Prop.~\ref{prop:chromatic} ($\neg$5-colorable) & \tcode{not_colorable_five} & 856 & Pigeonhole on $K_6$ \\
+Straight-line segments & \tcode{pos}, \tcode{seg}, \tcode{seg_injective} & 868, 874, 885 & Linear algebra ($\R$) \\
+Vertex distinctness & \tcode{pos_inj_ok}, \tcode{pos_injective} & 991, 1068 & \tcode{allTree} + \tcode{decide} \\
+Lem.~\ref{lem:vert-edge} (Vertex avoidance) & \tcode{vert_ok_0}--\tcode{vert_ok_2}, \tcode{vert_not_on_open_seg} & 1029, 1111 & Cross prod.\ + \tcode{decide} \\
+Lem.~\ref{lem:disjoint} (Disjointness) & \tcode{pairs_ok_00}--\tcode{pairs_ok_22}, \tcode{disjoint_of_cert} & 1036, 1227 & BBox/orient + \tcode{decide} \\
+Lem.~\ref{lem:unique} (Unique crossing) & \tcode{partner_det_ok}, \tcode{unique_inter_of_partner} & 1007, 1340 & Determinant ($\R$) \\
+$1$-planarity of $G$ & \tcode{isOnePlanar_G} & 1386 & Kernel proof \\
+Thm.~\ref{thm:main} (Main disproof) & \tcode{OMA.disproof} & 1418 & \texttt{\scriptsize Or.inr} ($\delta=7$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Dual Verification.}
+To provide independent assurance beyond the Lean~4 kernel, a standalone Python~3 verifier (\code{01_verify_independent.py}) using only the standard library (\code{fractions.Fraction} and exact integers, sharing zero code with Lean) parses \code{mo-474314.lean} directly and verifies in $0.40\text{ s}$ total:
+\begin{enumerate}
+  \item \textbf{Graph structure \& connectivity:} Confirms all $48$ vertices, $177$ edges, degree sequence $10^6\,7^{42}$, decomposition into two $7$-regular $24$-vertex augmented rhombicuboctahedra ($84$ edges each) plus $9$ bridge edges, exact vertex connectivity $\kappa(G) = 3$ (minimum cut $\{3,4,5\}$) versus $\kappa(R^+) = 7$, and $\chi(R^+) = 4$.
+  \item \textbf{Exact rational $1$-planarity ($0.067\text{ s}$):} Solves exact rational linear systems over all $\binom{177}{2} = 15{,}576$ unordered edge pairs and checks all $8{,}496$ vertex-edge pairs with zero floating-point rounding, confirming $0$ vertex-interior incidences, exactly $39$ transversal crossing pairs ($18$ in $R_2^+$, $18$ in $R_1^+$, $3$ in the $K_6$ bridge) matching Lean's \code{partner} involution 1-to-1, and maximum crossing count $1$ per edge.
+  \item \textbf{Exact chromatic number ($0.007\text{ s}$):} Confirms the $15$ edges of $K_6$ on $\{0,\dots,5\}$, runs an exhaustive DSATUR search confirming non-$5$-colorability, and produces and verifies the explicit proper $6$-coloring $c_6$ of Table~\ref{tab:coords} on all $177$ edges.
+\end{enumerate}
+
+\paragraph{Prior-Art Audit and Methodology Statement.}
+Prior to publication (December~3, 2026), an automated primary-source audit (\code{02_audit_prior_art.py}) queried: (i)~upstream \code{lefttosolve2/open-math-agents} at commit \code{29f946d4efca}, where \code{statements/mo-474314.lean} (formalized by \code{@saphitv}) is present while \code{proofs/mo-474314.lean} is absent; (ii)~the Left to Solve live pending queue (\texttt{\small earliest: \{\}}, zero competing open proof PRs); and (iii)~the Zenodo, arXiv, and OpenAlex APIs, finding no published preprint presenting a formally verified disproof of five-colorability for minimum-degree-$7$ $1$-planar graphs. For full methodological transparency, geometric search scripts and AI-assisted formalization and editing tools were used during coordinate generation, Lean proof engineering, and manuscript preparation; mathematical correctness rests exclusively on the machine-checked Lean~4 kernel proof and independent exact-arithmetic Python verification. All artifacts are archived openly at \href{https://github.com/h1neolzr7f/five-colorable-1-planar-graphs}{\code{github.com/h1neolzr7f/five-colorable-1-planar-graphs}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Nesting two copies of the Fabrici--Madaras augmented rhombicuboctahedron across concentric triangular faces via a $K_6$-bridge annulus provides a clean, transparent construction of a $48$-vertex straight-line $1$-planar graph with $\delta(G) = 7$ and $\chi(G) = 6$. In fact, replacing one or both copies with any $1$-planar graph of minimum degree $7$ containing a triangular face yields an infinite family of $6$-chromatic $1$-planar graphs with minimum degree $7$.
+
+As highlighted in Remark~\ref{rem:scope}, every graph produced by triangle-face nesting has a $3$-vertex cut and therefore $\kappa(G) = 3$. Whether there exists a \emph{$7$-vertex-connected} $1$-planar graph with chromatic number $6$ remains an intriguing open problem: any such graph must have $\kappa(G) = \delta(G) = 7$, and if it contains a $K_6$ subgraph, that $K_6$ cannot separate the drawing across a $3$-cut (or even a $6$-cut). Determining whether every $7$-connected $1$-planar graph is $5$-colorable---or constructing a genuinely $7$-connected $6$-chromatic $1$-planar graph---is a natural next challenge for both structural graph theory and certified geometric combinatorics.
+
+\section*{Acknowledgments}
+The authors thank the MathOverflow community for posing Question~474314~\cite{mo474314}, \code{@saphitv} for formalizing \code{OMA.S_mo_474314.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

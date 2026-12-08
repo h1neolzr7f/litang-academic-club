@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-12-08T01:50:25Z",
+  "problem_id": "mo-433260",
+  "polarity": "proof",
+  "proof_sha256": "7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b",
+  "statement_sha256": "2806e6280a7be79e80b2a00c5acc6a67a336bc0e9431603eb71022f9b3ae361b",
+  "static_hygiene": {
+    "proof_file": "mo-433260.lean",
+    "statement_file": "S_mo_433260.lean",
+    "proof_sha256": "7e5985771d41e5fde6f7661ff033b0d32e2726a81953d59f4d8bf47495a93e3b",
+    "statement_sha256": "2806e6280a7be79e80b2a00c5acc6a67a336bc0e9431603eb71022f9b3ae361b",
+    "lines": 664,
+    "bytes": 25834,
+    "statement_lines": 45,
+    "statement_bytes": 1716,
+    "theorem_and_lemma_count": 16,
+    "definition_and_structure_count": 19,
+    "instance_count": 0,
+    "forbidden_token_hits": {},
+    "hygiene_passed": true
+  },
+  "quasifield_and_automorphism_verification": {
+    "f3_right_distrib_triples": 27,
+    "f3_ldiv_pairs": 6,
+    "h9_right_distrib_triples": 729,
+    "h9_associativity_triples": 729,
+    "h9_ldiv_pairs": 72,
+    "h9_is_right_nearfield": true,
+    "h9_left_distrib_failing_triples": 288,
+    "h9_left_distrib_failure_witness": {
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "z": [
+        1,
+        0
+      ],
+      "lhs": [
+        1,
+        2
+      ],
+      "rhs": [
+        2,
+        1
+      ]
+    },
+    "h9_commutativity_failing_pairs": 24,
+    "h9_multiplicative_group_order_histogram": {
+      "4": 6,
+      "1": 1,
+      "2": 1
+    },
+    "h9_multiplicative_group_is_Q8": true,
+    "aut_h9_exhaustive_permutations_checked": 5040,
+    "aut_h9_order": 6,
+    "aut_h9_involution_count": 3,
+    "aut_h9_order3_count": 2,
+    "aut_h9_is_S3": true,
+    "all_involutions_fix_exact_F3": true,
+    "distinct_involutions_never_commute": true
+  },
+  "plane_Pi_F3_verification": {
+    "order": 3,
+    "num_points": 13,
+    "num_lines": 13,
+    "points_per_line": 4,
+    "lines_per_point": 4,
+    "point_pairs_unique_line_checked": 78,
+    "line_pairs_unique_point_checked": 78,
+    "mkLineFun_exact_match": true,
+    "exists_config_witness_verified": true
+  },
+  "plane_Pi_H9_verification": {
+    "order": 9,
+    "num_points": 91,
+    "num_lines": 91,
+    "points_per_line": 10,
+    "lines_per_point": 10,
+    "point_pairs_unique_line_checked": 4095,
+    "line_pairs_unique_point_checked": 4095,
+    "mkLineFun_exact_match": true,
+    "exists_config_witness_verified": true
+  },
+  "non_desarguesian_certificate": {
+    "non_desarguesian_certified": true,
+    "center_O": "('aff', (0, 0), (0, 0))",
+    "triangle_1": [
+      "('aff', (0, 1), (0, 0))",
+      "('aff', (0, 1), (2, 0))",
+      "('aff', (0, 2), (2, 0))"
+    ],
+    "triangle_2": [
+      "('aff', (0, 2), (0, 0))",
+      "('aff', (0, 2), (1, 0))",
+      "('aff', (1, 0), (0, 2))"
+    ],
+    "side_intersections_P_Q_R": [
+      "('inf',)",
+      "('aff', (2, 2), (2, 0))",
+      "('aff', (1, 2), (2, 1))"
+    ],
+    "P_Q_R_collinear": false
+  },
+  "baer_involutions_verification": {
+    "embedding_injective": true,
+    "embedded_subplane_size": 13,
+    "incidence_embedding_pairs_checked": 169,
+    "baer_secant_lines_size_4": 13,
+    "baer_exterior_lines_size_1": 78,
+    "involutions": {
+      "sigma_phi0": {
+        "involutive": true,
+        "collineation_pairs_checked": 8281,
+        "fixed_point_count": 13,
+        "fixes_exact_baer_subplane": true,
+        "cycle_structure": {
+          "1": 13,
+          "2": 39
+        }
+      },
+      "alpha_phi1": {
+        "involutive": true,
+        "collineation_pairs_checked": 8281,
+        "fixed_point_count": 13,
+        "fixes_exact_baer_subplane": true,
+        "cycle_structure": {
+          "1": 13,
+          "2": 39
+        }
+      },
+      "tau_phi2": {
+        "involutive": true,
+        "collineation_pairs_checked": 8281,
+        "fixed_point_count": 13,
+        "fixes_exact_baer_subplane": true,
+        "cycle_structure": {
+          "1": 13,
+          "2": 39
+        }
+      }
+    },
+    "separation_witness": {
+      "point": "inr (inl (0, 1))",
+      "sigma_image": "inr (inl (0, 2))",
+      "alpha_image": "inr (inl (1, 2))",
+      "distinct": true
+    },
+    "sigma_comp_alpha_cycle_structure": {
+      "1": 13,
+      "3": 26
+    },
+    "sigma_comp_alpha_order": 3,
+    "generated_group_order": 6
+  },
+  "desarguesian_contrast_PG2_q2": [
+    {
+      "q": 2,
+      "big_order": 4,
+      "big_points": 21,
+      "small_points": 7,
+      "baer_secant_lines": 7,
+      "baer_exterior_lines": 14,
+      "galois_group_order": 2,
+      "unique_baer_involution_fixing_subplane": true,
+      "plane_axioms_verified": true,
+      "point_pairs_checked": 210
+    },
+    {
+      "q": 3,
+      "big_order": 9,
+      "big_points": 91,
+      "small_points": 13,
+      "baer_secant_lines": 13,
+      "baer_exterior_lines": 78,
+      "galois_group_order": 2,
+      "unique_baer_involution_fixing_subplane": true,
+      "plane_axioms_verified": true,
+      "point_pairs_checked": 4095
+    },
+    {
+      "q": 4,
+      "big_order": 16,
+      "big_points": 273,
+      "small_points": 21,
+      "baer_secant_lines": 21,
+      "baer_exterior_lines": 252,
+      "galois_group_order": 2,
+      "unique_baer_involution_fixing_subplane": true,
+      "plane_axioms_verified": true,
+      "point_pairs_checked": 37128
+    }
+  ],
+  "timings_sec": {
+    "hygiene": 0.0184,
+    "quasifield_and_aut": 0.0398,
+    "planes_and_non_desarguesian": 0.0273,
+    "baer_involutions": 0.0276,
+    "desarguesian_contrast": 0.6044,
+    "total": 0.7175
+  },
+  "all_checks_passed": true
+}

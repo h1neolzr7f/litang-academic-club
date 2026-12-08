@@ -1,0 +1,69 @@
+{
+  "title": "Extremal Minimum Angles in Planar Point Sets and Regular Polygon Uniqueness: A Formally Verified Lean 4 Proof",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "description": "<p>We present a self-contained, formally verified Lean 4 proof of the extremal minimum-angle theorem for finite planar point sets (MathOverflow Question 297137, Q1): for every integer n &gt;= 3, the maximum possible smallest angle formed by three distinct points of an n-point set S in the Euclidean plane is exactly pi/n, and S attains pi/n if and only if S is the vertex set of a regular n-gon.</p><p><strong>Proof architecture:</strong> Identifying the plane with the complex numbers, we construct a counterclockwise gift-wrapping convex hull cycle of length m (3 &lt;= m &lt;= n) and establish a unified Vertex-Wedge Pigeonhole Bound showing that each hull interior angle is at least (n-2) times the minimum angle. Summing over all m hull vertices yields m(n-2) * theta_min(S) &lt;= (m-2) * pi, which simultaneously proves theta_min(S) &lt;= pi/n and forces strict convex position (m = n) with all interior angles equal to (n-2)pi/n at equality. Equal wedge decomposition at every vertex then forces consecutive edge lengths to coincide via the cross-product sine law and exterior turns to equal 2pi/n, explicitly reconstructing the circumcenter, circumradius, and phase of a regular n-gon.</p><p><strong>Verification:</strong> The complete 1,621-line Lean 4.33.1 + Mathlib proof (OMA.solution against OMA.S_mo_297137.main, PR #185752) contains zero sorry, zero admit, zero axiom, and zero native_decide, supplemented by an independent stdlib-only Python geometric verification across n = 3..12.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "discrete geometry",
+    "planar point sets",
+    "minimum angle",
+    "regular polygon",
+    "convex hull",
+    "pigeonhole principle",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/planar-point-sets-minimum-angle",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/297137",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Problem posed by Joseph O'Rourke (MathOverflow #297137); statement formalized in Lean 4 by @max-otc as OMA.S_mo_297137.main in lefttosolve2/open-math-agents (proof PR #185752). Proof SHA-256: 7bb5279aac7636c8e23fa67582d5984581606058878858ce060a8bb09801715a."
+}

@@ -1,0 +1,648 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.62in,bottom=0.62in,left=0.76in,right=0.76in]{geometry}
+\linespread{0.93}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\card}[1]{\operatorname{Nat.card}(#1)}
+\newcommand{\ContList}{\operatorname{ContList}}
+\newcommand{\cont}{\operatorname{continuations}}
+\newcommand{\CP}{\operatorname{CornerPaths}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ladj}{\operatorname{latticeAdj}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Exact Enumeration and Structure of Corner-to-Corner\\ Grid Hamiltonian Paths: A Formally Verified\\ Recursive Equivalence in Lean~4}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/grid-hamiltonian-corner-paths}{\code{github.com/h1neolzr7f/grid-hamiltonian-corner-paths}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Counting Hamiltonian paths connecting opposite corners of an $m \times m$ square lattice graph $P_m \square P_m$ is a classical problem at the intersection of enumerative combinatorics, algorithmic graph theory, and lattice statistical mechanics (OEIS~\code{A001184}), famously motivated by maximal-length trajectories in the game \emph{Snake} in MathOverflow Question~480706 (posed by Nate River and formalized in Lean~4 by Marcus Buffett as \code{OMA.S_mo_480706.main}). We present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) establishing the exact cardinality identity between the extensional path type \code{CornerPaths} on the $(n+1)\times(n+1)$ square grid and the executable state-space recurrence \code{continuations}. Rather than arguing by ad-hoc grid coordinates, our $126$-line ($5{,}844$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($4$ theorems/lemmas, $1$ definition; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) lifts the identity to a strictly more general theorem (\code{card_contList}) valid for \emph{any} type $V$ with decidable equality, \emph{any} decidable binary relation $\adj : V \to V \to \mathrm{Prop}$, arbitrary step budget $k \in \N$, endpoints $u, \mathrm{dest} \in V$, and allowed vertex pool $S \subseteq V$. Finiteness of the path space is certified constructively via an explicit injection into $\texttt{Fin}\;k \to S$ (\code{finite_contList}), and the inductive step constructs an explicit dependent-sum type equivalence decomposing $(k+1)$-step paths by their first move. Notably, \code{OMA.solution} proves the grid identity for \emph{all} $n \in \N$ without invoking the odd-side parity assumption (since both sides vanish identically on even grids by checkerboard bipartiteness). An independent pure-Python verifier re-validates static Lean hygiene, cross-checks verbatim \code{continuations} recursion against exhaustive enumeration on $1\times 1$ through $5\times 5$ grids and general directed/undirected graphs, computes exact Klein-four symmetry orbits and $90^\circ$ turn-count histograms on $3\times 3$ ($2$ paths) and $5\times 5$ ($104$ paths), and independently computes five odd square-grid terms of OEIS~\code{A001184} up to $9\times 9$ ($2{,}688{,}307{,}514$ paths) plus the $6\times 6$ rectangular table (OEIS~\code{A333580}) via a plug-connectivity frontier transfer-matrix engine in under $1\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hamiltonian paths; Square grid graphs; Self-avoiding walks; Combinatorial enumeration; Transfer-matrix method; OEIS~A001184; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 05C30 (Primary); 05C45, 05A15, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A \emph{Hamiltonian path} on a finite graph $G = (V, E)$ is a simple path visiting every vertex of $V$ exactly once. On two-dimensional rectangular and square grid graphs $P_r \square P_c$, Hamiltonian paths and cycles occupy a central place in discrete mathematics and statistical physics. In theoretical computer science, Itai, Papadimitriou, and Szwarcfiter~\cite{itai1982hamilton} established that deciding Hamiltonicity is NP-complete for general induced subgraphs of the integer lattice $\Z^2$ yet solvable in linear time for solid rectangular grids via explicit parity and separation criteria. In enumerative combinatorics, Kwong and Rogers~\cite{kwong1994matrix}, Stoyan and Strehl~\cite{stoyan1995enumeration}, and Collins and Krompart~\cite{collins1997number} developed transfer-matrix recurrences for counting Hamiltonian cycles and paths on fixed-width rectangular strips. In statistical mechanics, Hamiltonian walks on $\Z^2$ model compact collapsed polymers (protein globules) at maximum packing density, following Kasteleyn's exact dimer-method solution on the oriented Manhattan lattice~\cite{kasteleyn1963soluble,kasteleyn1963dimer}, Bousquet-M\'elou, Guttmann, and Jensen's analysis of square-crossing self-avoiding walks~\cite{bousquetmelou2005self}, Oberdorf et al.'s study of secondary-structure bending statistics~\cite{oberdorf2006secondary}, and Jacobsen's high-precision transfer-matrix enumerations~\cite{jacobsen2007exact}.
+
+In October~2024, Nate River posed MathOverflow Question~480706~\cite{mo480706}, motivated by maximal-length trajectories in the classic mobile game \emph{Snake}:
+\begin{quote}\itshape
+  Consider the square grid graph with vertex set $V := \{1, \dots, N\}^2$, for fixed odd positive integer $N$, and an edge between $(x, y)$ and $(x', y')$ iff $|x - x'| + |y - y'| = 1$. How many paths are there from $(1, 1)$ to $(N, N)$ that do not repeat any vertex but traverse all vertices? Can we get, if not exact results, asymptotics in $N$?
+\end{quote}
+In the discussion thread~\cite{mo480706}, Peter Taylor observed that a checkerboard parity obstruction forces the count to vanish for every even $N$ and identified the odd-$N$ sequence as OEIS~\code{A001184}~\cite{oeisA001184} ($1, 2, 104, 111{,}712, 2{,}688{,}307{,}514, \dots$), while Sam Hopkins pointed to Collins and Krompart~\cite{collins1997number} and emphasized that neither a closed-form formula nor rigorous sharp asymptotics are known. As of December~2026, Question~480706 has zero posted answers.
+
+To bring this problem into formal mathematics, Marcus Buffett formalized the exact finite combinatorial counting characterization in Lean~4 as \code{OMA.S_mo_480706.main} in the \code{lefttosolve2/open-math-agents} repository. That statement defines the $L_1$-adjacency relation \code{latticeAdj} on $\texttt{Fin}\;(n+1) \times \texttt{Fin}\;(n+1)$, the extensional subtype \code{CornerPaths} of all corner-to-corner Hamiltonian paths from $(0,0)$ to $(n,n)$, and an executable recursive state-space counter \code{continuations} parameterized by remaining step count, current vertex, and unvisited vertex pool. In this paper, we present a completely self-contained, zero-axiom, kernel-verified Lean~4 proof (\code{OMA.solution}) inside Lean~4~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean}, together with an independent exact-arithmetic Python verifier, a plug-connectivity frontier transfer-matrix engine reaching the $9\times 9$ grid ($2{,}688{,}307{,}514$ paths), and a structural analysis of symmetry orbits and turn-count distributions.
+
+\begin{theorem}[Main Verified Theorem, \code{OMA.solution} / \code{OMA.S_mo_480706.main}]
+\label{thm:main}
+For every $n \in \N$, equip the $(n+1)\times(n+1)$ square grid vertex set $V_{n+1} = \mathrm{Fin}(n+1) \times \mathrm{Fin}(n+1)$ with the decidable $L_1$-adjacency relation
+\[
+  \ladj(u, v) \;\;:\!\!\iff\;\; |u_1 - v_1| + |u_2 - v_2| = 1.
+\]
+Let $\CP(n)$ denote the type of lists $l$ over $V_{n+1}$ of length $(n+1)^2 - 1$ such that $(0,0) :: l$ is duplicate-free (\code{Nodup}), forms an adjacent chain (\code{IsChain}), and terminates at $(n,n)$. Then, for every $n \in \N$ (and in particular whenever $n + 1$ is odd),
+\[
+  \card{\CP(n)} \;=\; \cont\bigl(\ladj,\; (n,n),\; (n+1)^2 - 1,\; (0,0),\; V_{n+1} \setminus \{(0,0)\}\bigr).
+\]
+\end{theorem}
+
+The key architectural insight of \code{lean/mo-480706.lean} is that Theorem~\ref{thm:main} is a one-step specialization of a much cleaner, coordinate-free bijection on arbitrary finite-pool transition systems:
+
+\begin{theorem}[General Graph Continuation Equivalence, \code{MO480706Proof.card_contList}]
+\label{thm:general}
+Let $V$ be any type with decidable equality, let $\adj : V \to V \to \mathrm{Prop}$ be any decidable binary relation (not necessarily symmetric or irreflexive), and fix a target $\mathrm{dest} \in V$. For every $k \in \N$, $u \in V$, and finite vertex pool $S \in \mathrm{Finset}(V)$, define the continuation path space
+\[
+  \ContList(\adj, \mathrm{dest}, k, u, S) \;:=\; \Bigl\{ l \in \mathrm{List}(V) \;\Bigm|\;
+  \begin{aligned}
+    &|l| = k,\; \mathrm{Nodup}(l),\; (\forall x \in l,\; x \in S),\\
+    &\mathrm{IsChain}_{\adj}(u :: l),\; \mathrm{getLastD}(u :: l, u) = \mathrm{dest}
+  \end{aligned}
+  \Bigr\}.
+\]
+Then $\ContList(\adj, \mathrm{dest}, k, u, S)$ is finite (\code{finite_contList}) and satisfies the exact cardinality identity
+\[
+  \card{\ContList(\adj, \mathrm{dest}, k, u, S)} \;=\; \cont(\adj, \mathrm{dest}, k, u, S).
+\]
+\end{theorem}
+
+\begin{remark}[Scope Honesty and Attribution]
+\label{rem:scope}
+Two points of scientific scope deserve explicit clarification:
+\begin{enumerate}
+  \item \textbf{Formal statement vs.\ asymptotic question:} MathOverflow Question~480706~\cite{mo480706} asked both for exact counts and for large-$N$ asymptotics of opposite-corner Hamiltonian paths on odd $N\times N$ grids. The Lean~4 formalization \code{OMA.S_mo_480706.main} by Marcus Buffett captures the exact finite recursive enumeration characterization via \code{continuations}, and Theorem~\ref{thm:main} provides a complete machine-checked proof of that formal statement. Determining a closed-form non-recursive formula or proving the exact asymptotic connective constant $\kappa_H = \lim_{N\to\infty} H_N^{1/N^2}$ (numerically estimated as $\kappa_H \approx 1.472801\dots$~\cite{jacobsen2007exact}) remains a renowned open problem in statistical mechanics outside the scope of \code{OMA.S_mo_480706.main}.
+  \item \textbf{Elimination of the parity hypothesis:} Although \code{OMA.S_mo_480706.main} carries the precondition $\mathrm{Odd}(n+1)$ inherited from Nate River's question, our proof \code{OMA.solution} binds that hypothesis as \code{_hodd} and never uses it. Both sides of the identity agree for every $n \in \N$---evaluating to $0$ whenever $n+1$ is even (Proposition~\ref{prop:parity}) and to OEIS~\code{A001184}$(n/2)$ whenever $n+1$ is odd.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Lattice Combinatorics}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_480706.main}}{OMA.S\_mo\_480706.main}}
+\label{subsec:lean-stmt}
+
+The upstream statement file \code{OMAStatements/S_mo_480706.lean} ($33$ lines, $1{,}246$ bytes; SHA-256 digest in Table~\ref{tab:checksums}) opens \code{Finset} inside namespace \code{OMA.S_mo_480706} and introduces four declarations:
+\begin{enumerate}
+  \item \textbf{Grid adjacency (\code{latticeAdj}):} For $u, v \in \mathrm{Fin}(m) \times \mathrm{Fin}(m)$,
+    \[
+      \ladj(u, v) \;:=\; \bigl((u_1 - v_1) + (v_1 - u_1)\bigr) + \bigl((u_2 - v_2) + (v_2 - u_2)\bigr) = 1,
+    \]
+    where subtraction is truncated natural-number subtraction on $\N$. Because $(a \dot{-} b) + (b \dot{-} a) = |a - b|$ for all $a, b \in \N$, this encodes exact $L_1$ (Manhattan) unit distance without introducing integers $\Z$.
+  \item \textbf{Recursive continuation counter (\code{continuations}):} Given $[ \mathrm{DecidableEq}\;V ]$, $\adj : V \to V \to \mathrm{Prop}$, and $[ \mathrm{DecidableRel}\;\adj ]$, the function $\cont(\adj, \mathrm{dest}) : \N \to V \to \mathrm{Finset}(V) \to \N$ is defined by structural recursion on the step budget $k$:
+    \begin{align}
+      \cont(\adj, \mathrm{dest}, 0, u, S) &= \begin{cases} 1 & \text{if } u = \mathrm{dest}, \\ 0 & \text{otherwise}, \end{cases} \label{eq:cont-base} \\
+      \cont(\adj, \mathrm{dest}, k+1, u, S) &= \sum_{v \in S.\mathrm{filter}(\adj\;u)} \cont\bigl(\adj, \mathrm{dest}, k, v, S.\mathrm{erase}\;v\bigr). \label{eq:cont-step}
+    \end{align}
+  \item \textbf{Extensional corner-to-corner Hamiltonian path type (\code{CornerPaths}):} For $n \in \N$ (representing grid side $m = n + 1$), a path is encoded by its $(m^2 - 1)$-element tail $l$ after the fixed initial corner $(0,0)$:
+    \[
+      \CP(n) \;:=\; \left\{ l : \mathrm{List}(V_{n+1}) \;\middle|\;
+      \begin{aligned}
+        &|l| = (n+1)^2 - 1 \;\land\; \mathrm{Nodup}((0,0)::l) \\
+        &\land\; \mathrm{IsChain}_{\ladj}((0,0)::l) \\
+        &\land\; \mathrm{getLastD}((0,0)::l, (0,0)) = (n,n)
+      \end{aligned}
+      \right\},
+    \]
+    where $(n, n)$ denotes $(\mathrm{Fin.last}\;n, \mathrm{Fin.last}\;n)$. Note that since $(0,0)::l$ has length $(n+1)^2 = |V_{n+1}|$ and is duplicate-free, the pigeonhole principle automatically ensures that every vertex of $V_{n+1}$ appears exactly once; hence $\CP(n)$ is in canonical bijection with the set of all Hamiltonian paths from $(0,0)$ to $(n,n)$ in $P_{n+1} \square P_{n+1}$.
+  \item \textbf{Main theorem (\code{main}):} For every $n \in \N$ with $\mathrm{Odd}(n+1)$ and the canonical decidability instance for $\ladj$ via equality to $1$,
+    \begin{align*}
+      \card{\CP(n)} \;=\; \cont\bigl(&\ladj,\; (n,n),\; (n+1)^2 - 1,\\
+        &(0,0),\; \mathrm{univ}.\mathrm{erase}\;(0,0)\bigr).
+    \end{align*}
+\end{enumerate}
+
+Notice an elegant subtlety in \code{CornerPaths}: when $n = 0$ (the $1\times 1$ grid $V_1 = \{(0,0)\}$), we have $(0+1)^2 - 1 = 0$, $l = []$, and $\mathrm{getLastD}([(0,0)], (0,0)) = (0,0) = (\mathrm{Fin.last}\;0, \mathrm{Fin.last}\;0)$. Using \code{List.getLastD} with default $(0,0)$ avoids empty-list proof obligations while handling the degenerate $0$-step case cleanly: $\card{\CP(0)} = 1 = \cont(\ladj, (0,0), 0, (0,0), \emptyset)$.
+
+\subsection{Checkerboard Parity Obstruction on Rectangular and Square Grids}
+\label{subsec:parity}
+
+Before analyzing the Lean~4 proof of Theorem~\ref{thm:general}, we record the elementary bipartite parity criterion governing opposite-corner Hamiltonian paths on rectangular grids $P_r \square P_c$, which explains both the $\mathrm{Odd}(n+1)$ restriction in MathOverflow~480706 and the zero entries in Section~\ref{sec:verification}.
+
+\begin{proposition}[Opposite-Corner Parity Criterion]
+\label{prop:parity}
+Let $G_{r,c} = P_r \square P_c$ be the $r \times c$ grid graph on $\{0,\dots,r-1\} \times \{0,\dots,c-1\}$ with $L_1$-adjacency. If both $r$ and $c$ are even, then $G_{r,c}$ admits \emph{no} Hamiltonian path from $(0,0)$ to $(r-1, c-1)$. In particular, for every odd $n \in \N$ (so $m = n + 1$ is even),
+\[
+  \card{\CP(n)} \;=\; 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Color each vertex $(x, y) \in V(G_{r,c})$ by its coordinate sum modulo~$2$: $\chi(x, y) := (x + y) \bmod 2 \in \{0, 1\}$. Every grid edge changes exactly one coordinate by $\pm 1$, so $\chi$ is a proper $2$-coloring (bipartition) of $G_{r,c}$. Any simple path $(v_0, v_1, \dots, v_L)$ of $L$ edges alternates colors at every step, forcing
+\[
+  \chi(v_L) \;\equiv\; \chi(v_0) + L \pmod 2.
+\]
+For a Hamiltonian path from $v_0 = (0,0)$ to $v_L = (r-1, c-1)$, we have $L = rc - 1$, $\chi(v_0) = 0$, and $\chi(v_L) \equiv r + c - 2 \equiv r + c \pmod 2$. Existence therefore requires
+\[
+  rc - 1 \;\equiv\; r + c \pmod 2 \;\;\Longleftrightarrow\;\; (r-1)(c-1) \;\equiv\; 0 \pmod 2,
+\]
+which holds if and only if at least one of $r, c$ is odd. When $r$ and $c$ are both even, $(r-1)(c-1)$ is odd, yielding a contradiction. Setting $r = c = n+1$ proves $\card{\CP(n)} = 0$ for all even $m = n+1$.
+\end{proof}
+
+Figure~\ref{fig:grid-examples} illustrates this geometry across three consecutive grid regimes: the complete $2$-path solution space on $3\times 3$, the $4\times 4$ checkerboard obstruction, and two extremal verified Hamiltonian paths (minimum-bend $8$-turn serpentine vs.\ maximum-bend $18$-turn zigzag) drawn from the $104$ paths of the $5\times 5$ grid.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % ========== TOP ROW: (a) 3x3 pair & (b) 4x4 parity ==========
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (2.8, 2.55) {(a) Complete $3\times 3$ path space ($H_3 = 2$)};
+    % Left 3x3 (East-first)
+    \begin{scope}[shift={(0.15,0)}, scale=0.92]
+      \draw[gray!30, thin] (0,0) grid (2,2);
+      \foreach \x in {0,1,2} { \foreach \y in {0,1,2} { \fill[gray!35] (\x,\y) circle (2.2pt); } }
+      \draw[blue!75!black, line width=1.8pt, rounded corners=2pt]
+        (0,0) -- (1,0) -- (2,0) -- (2,1) -- (1,1) -- (0,1) -- (0,2) -- (1,2) -- (2,2);
+      \draw[blue!75!black, line width=1.4pt, ->] (0,0) -- (0.65,0);
+      \fill[teal!70!black] (0,0) circle (3.4pt);
+      \fill[red!75!black] (2,2) circle (3.4pt);
+      \node[font=\scriptsize, below] at (1,-0.25) {East-first ($4$ turns)};
+    \end{scope}
+    % Mirror symbol
+    \node[font=\scriptsize, teal!65!black] at (2.8, 0.95) {$\xleftrightarrow{\sigma_{\mathrm{diag}}}$};
+    % Right 3x3 (North-first)
+    \begin{scope}[shift={(3.55,0)}, scale=0.92]
+      \draw[gray!30, thin] (0,0) grid (2,2);
+      \foreach \x in {0,1,2} { \foreach \y in {0,1,2} { \fill[gray!35] (\x,\y) circle (2.2pt); } }
+      \draw[orange!80!black, line width=1.8pt, rounded corners=2pt]
+        (0,0) -- (0,1) -- (0,2) -- (1,2) -- (1,1) -- (1,0) -- (2,0) -- (2,1) -- (2,2);
+      \draw[orange!80!black, line width=1.4pt, ->] (0,0) -- (0,0.65);
+      \fill[teal!70!black] (0,0) circle (3.4pt);
+      \fill[red!75!black] (2,2) circle (3.4pt);
+      \node[font=\scriptsize, below] at (1,-0.25) {North-first ($4$ turns)};
+    \end{scope}
+  \end{scope}
+
+  % Panel (b): 4x4 Parity Obstruction
+  \begin{scope}[shift={(8.45,0.02)}]
+    \node[font=\small\bfseries] at (1.05, 2.53) {(b) $4\times 4$ parity obstruction ($H_4 = 0$)};
+    \begin{scope}[scale=0.66]
+      \draw[gray!40, thin] (0,0) grid (3,3);
+      \foreach \x in {0,1,2,3} {
+        \foreach \y in {0,1,2,3} {
+          \ifodd\numexpr\x+\y\relax
+            \fill[white] (\x,\y) circle (4.5pt);
+            \draw[blue!70!black, thick] (\x,\y) circle (4.5pt);
+          \else
+            \fill[blue!70!black] (\x,\y) circle (4.5pt);
+          \fi
+        }
+      }
+      \draw[teal!70!black, very thick] (0,0) circle (7.8pt);
+      \draw[red!75!black, very thick] (3,3) circle (7.8pt);
+      \node[font=\scriptsize, below] at (1.5,-0.38) {Both corners $\chi=0$, but $L=15$ is odd};
+    \end{scope}
+  \end{scope}
+
+  % ========== BOTTOM ROW: (c) 5x5 Min-Turn & (d) 5x5 Max-Turn ==========
+  \begin{scope}[shift={(1.25,-4.35)}]
+    \node[font=\small\bfseries] at (1.24, 2.95) {(c) $5\times 5$ min-bend ($8$ turns)};
+    \begin{scope}[scale=0.62]
+      \draw[gray!30, thin] (0,0) grid (4,4);
+      \foreach \x in {0,1,2,3,4} { \foreach \y in {0,1,2,3,4} { \fill[gray!35] (\x,\y) circle (2.8pt); } }
+      \draw[blue!75!black, line width=1.8pt, rounded corners=1.5pt]
+        (0,0) -- (1,0) -- (2,0) -- (3,0) -- (4,0) --
+        (4,1) -- (3,1) -- (2,1) -- (1,1) -- (0,1) --
+        (0,2) -- (1,2) -- (2,2) -- (3,2) -- (4,2) --
+        (4,3) -- (3,3) -- (2,3) -- (1,3) -- (0,3) --
+        (0,4) -- (1,4) -- (2,4) -- (3,4) -- (4,4);
+      \fill[teal!70!black] (0,0) circle (4.6pt);
+      \fill[red!75!black] (4,4) circle (4.6pt);
+      \node[font=\scriptsize, below] at (2.0,-0.32) {Serpentine ($\sigma_{\mathrm{rot}}$-fixed, one of $4$)};
+    \end{scope}
+  \end{scope}
+
+  \begin{scope}[shift={(8.25,-4.35)}]
+    \node[font=\small\bfseries] at (1.24, 2.95) {(d) $5\times 5$ max-bend ($18$ turns)};
+    \begin{scope}[scale=0.62]
+      \draw[gray!30, thin] (0,0) grid (4,4);
+      \foreach \x in {0,1,2,3,4} { \foreach \y in {0,1,2,3,4} { \fill[gray!35] (\x,\y) circle (2.8pt); } }
+      \draw[purple!75!black, line width=1.8pt, rounded corners=1.5pt]
+        (0,0) -- (1,0) -- (1,1) -- (0,1) -- (0,2) --
+        (1,2) -- (1,3) -- (0,3) -- (0,4) -- (1,4) --
+        (2,4) -- (2,3) -- (2,2) -- (2,1) -- (2,0) --
+        (3,0) -- (4,0) -- (4,1) -- (3,1) -- (3,2) --
+        (4,2) -- (4,3) -- (3,3) -- (3,4) -- (4,4);
+      \fill[teal!70!black] (0,0) circle (4.6pt);
+      \fill[red!75!black] (4,4) circle (4.6pt);
+      \node[font=\scriptsize, below] at (2.0,-0.32) {Zigzag ($\sigma_{\mathrm{rot}}$-fixed, one of $6$)};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometry of opposite-corner Hamiltonian paths from $(0,0)$ (green) to $(n,n)$ (red). (a)~The complete solution set on $3\times 3$ ($H_3 = 2$), paired by diagonal reflection $\sigma_{\mathrm{diag}}(x,y)=(y,x)$. (b)~Bipartite checkerboard coloring of $4\times 4$: both $(0,0)$ and $(3,3)$ have even parity $\chi=0$ (filled), precluding any odd-length spanning walk ($L=15$), so $H_4=0$. (c)--(d)~Two exact verified $5\times 5$ paths from $H_5 = 104$ achieving the minimum ($8$) and maximum ($18$) possible $90^\circ$ turn counts; both are invariant under $180^\circ$ rotation-reversal $\sigma_{\mathrm{rot}}$.}
+\label{fig:grid-examples}
+\end{figure}
+
+\section{The General Graph Equivalence Proof in Lean~4}
+\label{sec:proof}
+
+Our proof file \code{lean/mo-480706.lean} ($126$ lines, $5{,}844$ bytes; SHA-256 digest in Table~\ref{tab:checksums}) contains exactly $1$ private type definition (\code{ContList}), $3$ private lemmas (\code{finite_contList}, \code{getLastD_cons_cons}, \code{card_contList}), and the single public export theorem \code{OMA.solution}. It uses zero axioms beyond Lean's standard logical kernel (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), zero \code{sorry}, zero \code{admit}, and zero \code{native_decide}.
+
+\subsection{Why Generalize to \texorpdfstring{\code{ContList}}{ContList}?}
+\label{subsec:contlist}
+
+A direct attempt to prove \code{OMA.S_mo_480706.main} by induction on $n$ fails immediately because removing a corner vertex from a square grid breaks its square geometry into an arbitrary punctured grid. Conversely, \code{continuations} recurses on the triple $(k, u, S)$ consisting of the remaining step budget $k \in \N$, the current vertex $u \in V$, and the shrinking unvisited pool $S \in \mathrm{Finset}(V)$.
+
+To align the inductive invariant with the exact recursive signature of \code{continuations}, we define inside namespace \code{MO480706Proof}:
+\[
+  \ContList(\adj, \mathrm{dest}, k, u, S) \;:=\; \left\{ l : \mathrm{List}\;V \;\middle|\;
+  \begin{aligned}
+    &|l|=k \;\land\; \mathrm{Nodup}(l) \;\land\; (\forall x \in l,\; x \in S) \\
+    &\land\; \mathrm{IsChain}_{\adj}(u::l) \;\land\; \mathrm{getLastD}(u::l, u)=\mathrm{dest}
+  \end{aligned}
+  \right\}.
+\]
+Notice two design advantages of \code{ContList}:
+\begin{itemize}
+  \item \textbf{Decoupling $u$ from $S$:} Unlike \code{CornerPaths}, which writes $\mathrm{Nodup}((0,0)::l)$ over the full universe, \code{ContList} requires only $\mathrm{Nodup}(l)$ together with $l \subseteq S$. When $u \notin S$ (as holds initially for $S = \mathrm{univ}.\mathrm{erase}\;(0,0)$ and is preserved automatically whenever $v$ is erased from $S$), $\mathrm{Nodup}(l) \land (l \subseteq S)$ is equivalent to $\mathrm{Nodup}(u::l) \land (l \subseteq S)$, yet the recursive proof of \code{card_contList} does not even require tracking $u \notin S$ as an extra precondition!
+  \item \textbf{Type-theoretic minimalism:} The definition requires no graph library structures (such as \code{SimpleGraph}), no symmetry or irreflexivity hypotheses on $\adj$, and no \code{Fintype} instance on $V$---only that $S$ is a finite set ($\texttt{Finset}\;V$).
+\end{itemize}
+
+\subsection{Constructive Finiteness via Function-Space Injection}
+\label{subsec:finiteness}
+
+Applying Mathlib's cardinality identity for dependent sums,
+\[
+  \card{\Sigma_{i : \iota} \alpha(i)} \;=\; \sum_{i : \iota} \card{\alpha(i)} \qquad (\code{Nat.card_sigma}),
+\]
+requires a \code{Finite} instance on every fiber $\alpha(i)$ (otherwise $\operatorname{Nat.card}$ defaults to $0$ on infinite types, breaking additivity). Rather than equipping \code{ContList} with an explicit \code{Fintype} enumeration via decidable filtering of list vectors, \code{finite_contList} establishes $\mathrm{Finite}(\ContList(\adj, \mathrm{dest}, k, u, S))$ in $18$ lines via two elementary injections:
+\[
+  \ContList(\adj, \mathrm{dest}, k, u, S) \;\xrightarrow{\;g\;}\; \{l : \mathrm{List}\;V \mid |l| = k \land \forall x \in l,\; x \in S\} \;\xrightarrow{\;f\;}\; (\mathrm{Fin}\;k \to S).
+\]
+Here $g$ simply forgets the $\mathrm{Nodup}$, $\mathrm{IsChain}$, and endpoint fields (injective by \code{Subtype.ext}), and $f$ maps a length-$k$ list $l$ supported in $S$ to its indexing function $i \mapsto \langle l.\mathrm{get}(i.\mathrm{cast}\;h_{\mathrm{len}}^{-1}), \dots \rangle$. Injectivity of $f$ follows directly from list extensionality (\code{List.ext_get}) and \code{congrFun}. Because $\mathrm{Fin}\;k$ and the subtype $S$ are finite, their function space $\mathrm{Fin}\;k \to S$ is automatically finite by typeclass inference, and two applications of \code{Finite.of_injective} close the goal cleanly.
+
+\subsection{The Dependent-Sum Type Equivalence (\texorpdfstring{\code{card_contList}}{card\_contList})}
+\label{subsec:bijection}
+
+We first isolate the $5$-line endpoint shift lemma \code{getLastD_cons_cons}:
+\[
+  \mathrm{getLastD}(u :: v :: l,\; u) \;=\; \mathrm{getLastD}(v :: l,\; v),
+\]
+proved by a two-branch case split on $l$ (\texttt{nil => rfl} and \texttt{cons w tl => simp [List.getLastD]}).
+
+The core inductive theorem \code{card_contList} then proceeds by structural recursion on $k \in \N$, generalizing over $u \in V$ and $S \in \mathrm{Finset}(V)$:
+
+\begin{description}
+  \item[Base case $k = 0$:] Unfolding \code{continuations} gives \texttt{if u = dest then 1 else 0}. We split via \texttt{by\_cases h : u = dest}:
+    \begin{itemize}
+      \item If $u = \mathrm{dest}$, the empty list $[]$ satisfies $|[]|=0$, $\mathrm{Nodup}([])$, vacuously $\forall x \in [],\, x \in S$, $\mathrm{IsChain}_{\adj}([u])$ (\code{List.isChain_singleton}), and $\mathrm{getLastD}([u], u) = u = \mathrm{dest}$. Any inhabitant $a$ has $a.1 = []$ by \code{List.eq_nil_of_length_eq_zero}, yielding a \code{Unique} instance and $\card{\ContList} = 1$ via \code{Nat.card_unique}.
+      \item If $u \neq \mathrm{dest}$, any inhabitant $a$ again forces $a.1 = []$, whence $u = \mathrm{getLastD}([u], u) = \mathrm{dest}$, contradicting $h$. This exhibits \code{IsEmpty}, giving $\card{\ContList} = 0$.
+    \end{itemize}
+  \item[Inductive step $k + 1$:] Unfolding \code{continuations} yields the filtered sum~\eqref{eq:cont-step} over $v \in S.\mathrm{filter}(\adj\;u)$. We construct an explicit type equivalence (\code{Equiv}):
+    \begin{equation}
+      \label{eq:sigma-equiv}
+      e \;:\; \ContList(\adj, \mathrm{dest}, k+1, u, S) \;\simeq\;
+      \sum_{v : \{v \in S.\mathrm{filter}(\adj\;u)\}} \ContList\bigl(\adj, \mathrm{dest}, k, v, S.\mathrm{erase}\;v\bigr).
+    \end{equation}
+    \begin{itemize}
+      \item \emph{Forward map \code{toFun}:} Given $\langle l, h_l \rangle$, the case $l = []$ is impossible since $k + 1 \neq 0$ (\code{Nat.succ_ne_zero}). For $l = v :: l'$, we unpack: $v \in S$ from $v \in v :: l'$; $\adj(u, v)$ and $\mathrm{IsChain}_{\adj}(v :: l')$ from \code{List.isChain_cons_cons}; $v \notin l'$ and $\mathrm{Nodup}(l')$ from \code{List.nodup_cons}. Hence $v \in S.\mathrm{filter}(\adj\;u)$, every $x \in l'$ satisfies $x \neq v$ and $x \in S$ so $x \in S.\mathrm{erase}\;v$, and \code{getLastD_cons_cons} transfers the endpoint invariant to $v :: l'$.
+      \item \emph{Inverse map \code{invFun}:} Given $\langle \langle v, h_v \rangle, a \rangle$, we prepend $v :: a.1$. Length is $k+1$; $v \notin a.1$ follows immediately because every element of $a.1$ lies in $S.\mathrm{erase}\;v$ (which excludes $v$); membership in $S$ follows from $v \in S$ and \code{Finset.mem_of_mem_erase}; chain adjacency and endpoint equality follow from \code{List.isChain_cons_cons} and \code{getLastD_cons_cons}.
+      \item \emph{Round-trip identities \code{left_inv}, \code{right_inv}:} Both hold definitionally (\code{rfl}) after destructuring the non-empty list and dependent pair!
+    \end{itemize}
+    Finally, we supply the local finiteness hypothesis $\forall v,\, \mathrm{Finite}(\ContList(\adj, \mathrm{dest}, k, v, S.\mathrm{erase}\;v))$ via \code{finite_contList}, rewrite along \code{Nat.card_congr} and \code{Nat.card_sigma}, convert the subtype sum to a \code{Finset} sum via \code{Finset.sum_coe_sort}, and close each summand by \code{Finset.sum_congr} and the recursive hypothesis \code{card_contList}.
+\end{description}
+
+\subsection{Specialization to \texorpdfstring{\code{CornerPaths}}{CornerPaths} and Declaration Traceability}
+\label{subsec:specialization}
+
+The closing theorem \code{OMA.solution} (lines~107--126) introduces $n$ and ignores the parity witness \code{_hodd}, defines the matching decidable adjacency instance for $\ladj$, and builds an identity-on-lists equivalence
+\[
+  e \;:\; \CP(n) \;\simeq\; \ContList\bigl(\ladj,\; (n,n),\; (n+1)^2 - 1,\; (0,0),\; \mathrm{univ}.\mathrm{erase}\;(0,0)\bigr).
+\]
+Its forward and backward maps both leave the list payload $a.1$ unchanged, translating solely between the two equivalent non-revisitation predicates:
+\[
+  \mathrm{Nodup}((0,0)::l) \;\;\Longleftrightarrow\;\; \mathrm{Nodup}(l) \;\land\; \bigl(\forall x \in l,\; x \in \mathrm{univ}.\mathrm{erase}\;(0,0)\bigr).
+\]
+Both round-trip proofs are literal \code{rfl}, and rewriting via \code{Nat.card_congr} immediately hands the goal to \code{MO480706Proof.card_contList}. Figure~\ref{fig:proof-dag} visualizes the full dependency structure, and Table~\ref{tab:traceability} provides exact line-by-line traceability between mathematical claims and Lean~4 declarations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.68cm and 0.95cm,
+  stmt/.style={rectangle, rounded corners=3pt, draw=teal!70!black, fill=teal!8, thick, align=center, font=\scriptsize, inner sep=5pt, minimum width=3.1cm},
+  prf/.style={rectangle, rounded corners=3pt, draw=blue!70!black, fill=blue!7, thick, align=center, font=\scriptsize, inner sep=5pt, minimum width=3.2cm},
+  main/.style={rectangle, rounded corners=3pt, draw=purple!75!black, fill=purple!10, very thick, align=center, font=\scriptsize\bfseries, inner sep=6pt, minimum width=6.6cm},
+  arr/.style={-{Stealth[length=5pt]}, thick, gray!65!black}
+]
+  % Row 1: Statement definitions
+  \node[stmt] (ladj) {\tcode{latticeAdj}\\(Stmt L9: $L_1$ dist $=1$)};
+  \node[stmt, right=of ladj] (cont) {\tcode{continuations}\\(Stmt L14: recursive sum)};
+  \node[stmt, right=of cont] (cp) {\tcode{CornerPaths}\\(Stmt L20: grid paths)};
+
+  % Row 2: ContList + helper lemmas
+  \node[prf, below=0.85cm of cont] (cl) {\tcode{ContList}\\(Proof L7: general $k$-step pool)};
+  \node[prf, below=0.75cm of ladj] (fin) {\tcode{finite_contList}\\(Proof L12: $\hookrightarrow \mathrm{Fin}\;k \to S$)};
+  \node[prf, below=0.75cm of cp] (last) {\tcode{getLastD_cons_cons}\\(Proof L31: tail shift)};
+
+  % Row 3: card_contList
+  \node[prf, below=0.85cm of cl, minimum width=6.6cm, fill=blue!11] (card) {\textbf{\tcode{card_contList}} (Proof L37--103)\\
+    Induction on $k$: base \tcode{Unique}/\tcode{IsEmpty}; step $\Sigma$-type \tcode{Equiv}\\
+    $\ContList(k+1,u,S) \simeq \sum_{v \in S.\mathrm{filter}(\adj\;u)} \ContList(k,v,S.\mathrm{erase}\;v)$};
+
+  % Row 4: OMA.solution
+  \node[main, below=0.85cm of card] (sol) {\tcode{OMA.solution} (Proof L107--126)\\
+    Drops \tcode{_hodd}; proves $\CP(n) \simeq \ContList(\ladj,(n,n),(n+1)^2-1,(0,0),\mathrm{univ}\setminus\{(0,0)\})$};
+
+  \draw[arr] (cl) -- (fin);
+  \draw[arr] (cl) -- (card);
+  \draw[arr] (cont) -- (cl);
+  \draw[arr] (fin) |- (card);
+  \draw[arr] (last) |- (card);
+  \draw[arr] (card) -- (sol);
+  \draw[arr, rounded corners=6pt] (ladj.west) -- ++(-0.55,0) |- (sol.west);
+  \draw[arr, rounded corners=6pt] (cp.east) -- ++(0.55,0) |- (sol.east);
+\end{tikzpicture}
+\caption{Dependency DAG of \code{lean/OMAStatements/S_mo_480706.lean} (teal) and \code{lean/mo-480706.lean} (blue/purple). The entire formal proof factors cleanly through the general finite-graph cardinality theorem \code{card_contList}, with the final specialization \code{OMA.solution} reducing \code{CornerPaths} via an identity-on-lists \code{Equiv} without invoking $\mathrm{Odd}(n + 1)$.}
+\label{fig:proof-dag}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Declaration-level traceability between mathematical results in this paper and the Lean~4 source files (\code{S_mo_480706.lean} and \code{mo-480706.lean}).}
+\label{tab:traceability}
+\small
+\begin{tabular}{@{}llllp{5.5cm}@{}}
+\toprule
+File & Lines & Kind & Lean~4 Identifier & Mathematical Role \\
+\midrule
+Stmt & 9--11 & \tcode{def} & \tcode{latticeAdj} & Unit $L_1$ adjacency on $\mathrm{Fin}(m)\times\mathrm{Fin}(m)$ \\
+Stmt & 14--17 & \tcode{def} & \tcode{continuations} & Recursive $(k,u,S)$ path counter, eqs.~\eqref{eq:cont-base}--\eqref{eq:cont-step} \\
+Stmt & 20--25 & \tcode{def} & \tcode{CornerPaths} & Opposite-corner Hamiltonian paths on $(n+1)^2$ grid \\
+Stmt & 27--31 & \tcode{theorem} & \tcode{main} & Target specification for odd $n+1$ \\
+\midrule
+Proof & 7--10 & \tcode{def} & \tcode{ContList} & General $k$-step simple $\adj$-chains in pool $S$ \\
+Proof & 12--29 & \tcode{lemma} & \tcode{finite_contList} & Constructive finiteness via $\hookrightarrow (\mathrm{Fin}\;k \to S)$ \\
+Proof & 31--35 & \tcode{lemma} & \tcode{getLastD_cons_cons} & Endpoint shift $(u::v::l).\mathrm{getLastD}\;u = (v::l).\mathrm{getLastD}\;v$ \\
+Proof & 37--103 & \tcode{lemma} & \tcode{card_contList} & Theorem~\ref{thm:general}: $\Sigma$-type \code{Equiv} + \code{Nat.card_sigma} \\
+Proof & 107--126 & \tcode{theorem} & \tcode{OMA.solution} & Theorem~\ref{thm:main}: drops \code{_hodd}, specializes via \code{Equiv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Verification and Transfer-Matrix Enumeration}
+\label{sec:verification}
+
+To guard against formalization drift, silent mis-specification, or single-implementation bias, we wrote a standalone pure-stdlib Python~3 verifier (\code{scripts/01_verify_artifact.py}) sharing zero code with Lean~4. It completes all four verification suites in under $1\text{ s}$ and emits the machine-readable certificate \code{reports/verification_report.json}.
+
+\subsection{Static Hygiene and General-Graph Replay of \texorpdfstring{\code{card_contList}}{card\_contList}}
+\label{subsec:static-general}
+
+First, \code{01_verify_artifact.py} hashes both Lean files and parses every non-comment declaration:
+\begin{itemize}
+  \item \code{lean/mo-480706.lean}: $126$ lines, $5{,}844$ bytes, $4$ theorems/lemmas, $1$ definition, $0$ instances, $0$ forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, \code{partial}), exact signature \texttt{theorem OMA.solution : type\_of\% @OMA.S\_mo\_480706.main}.
+  \item \code{lean/OMAStatements/S_mo_480706.lean}: $33$ lines, $1{,}246$ bytes, $3$ definitions, $1$ theorem, verbatim match to upstream commit \code{29f946d4efca}.
+\end{itemize}
+
+Second, the verifier independently implements both (i)~a verbatim recursive evaluator for \code{continuations} and (ii)~an exhaustive enumerator that builds every list element of \code{ContList} and \code{CornerPaths} while checking length, \code{Nodup}, \code{IsChain}, and endpoints on every generated witness. Table~\ref{tab:general-graphs} summarizes exact agreement across six diverse non-square/general graph test cases (including complete graphs, non-Hamiltonian step budgets, an asymmetric directed tournament, degenerate $k=0$ base cases, and the $3\times 4$ rectangular grid), confirming the full generality of Theorem~\ref{thm:general}.
+
+\begin{table}[t]
+\centering
+\caption{Independent validation of Theorem~\ref{thm:general} (\code{card_contList}) across general undirected, directed, non-Hamiltonian, and rectangular test graphs (all unmemoized, exact match).}
+\label{tab:general-graphs}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test Instance $(V, \adj, u \to \mathrm{dest}, S)$ & Steps $k$ & $|\ContList|$ & $\cont$ \\
+\midrule
+Complete graph $K_5$ (Hamiltonian, $0 \to 4$) & $4$ & $6$ & $6$ \\
+Complete graph $K_6$ (non-Hamiltonian, $0 \to 5$) & $3$ & $12$ & $12$ \\
+Asymmetric $5$-vertex directed tournament ($0 \to 4$) & $4$ & $3$ & $3$ \\
+Base case $u = \mathrm{dest}$ on $3$-vertex graph & $0$ & $1$ & $1$ \\
+Base case $u \neq \mathrm{dest}$ on $3$-vertex graph & $0$ & $0$ & $0$ \\
+Rectangular $3\times 4$ grid opposite corners ($(0,0)\to(2,3)$) & $11$ & $4$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exponential State Blowup of \texorpdfstring{\code{continuations}}{continuations} vs.\ Frontier Transfer-Matrix DP}
+\label{subsec:dp}
+
+While \code{continuations} is algebraically canonical and ideal for kernel-verified inductive bijection proofs, its state space $(k, u, S)$ tracks arbitrary subsets $S \subseteq V_{m}$ and therefore grows exponentially in the \emph{area} $m^2$ of the grid. On the $m \times m$ grid, even with full memoization, \code{continuations} visits $0$, $5$, $71$, $1{,}669$, and $89{,}949$ distinct reachable states for $m = 1, 2, 3, 4, 5$, respectively, becoming intractable around $m = 6$ or $7$.
+
+To verify larger grids independently and cross-check against OEIS~\code{A001184}~\cite{oeisA001184} and OEIS~\code{A333580}~\cite{oeisA333580}, \code{01_verify_artifact.py} includes an independent \emph{plug-connectivity frontier transfer-matrix} dynamic program (following the planar non-crossing partition encoding of Kwong--Rogers~\cite{kwong1994matrix}, Collins--Krompart~\cite{collins1997number}, and Jacobsen~\cite{jacobsen2007exact}). Sweeping cell-by-cell in row-major order across an $r \times c$ grid, the algorithm maintains only the canonical connectivity pairing of active path endpoints crossing a $1$-dimensional frontier of width $c + 1$:
+\begin{itemize}
+  \item Every vertex except $(0,0)$ and $(r-1,c-1)$ must receive degree exactly $2$ (opening a new paired arch, extending one incoming plug, or merging two \emph{distinct} components); merging two plugs belonging to the same component is forbidden because it closes an isolated loop.
+  \item The corner $(0,0)$ emits a single unpaired anchor plug (degree~$1$), and the opposite corner $(r-1,c-1)$ absorbs that unique remaining anchor plug when all other frontier slots are zero, guaranteeing a single spanning component.
+\end{itemize}
+Because planar grid paths cannot cross, the number of valid frontier states grows only exponentially in the \emph{linear width} $c$ (bounded by Motzkin/Catalan numbers) rather than the area $r c$. On the $5\times 5$ grid, this collapses peak state count from $89{,}949$ (\code{continuations}) down to just $40$ frontier states---a $2{,}249\times$ reduction---and computes the exact $9\times 9$ count ($2{,}688{,}307{,}514$ paths across $81$ vertices) in $0.167\text{ s}$ with only $1{,}414$ peak frontier states!
+
+Table~\ref{tab:square-counts} reports all exact verified counts for $1\times 1$ through $9\times 9$ square grids, confirming exact three-way agreement between exhaustive \code{CornerPaths} enumeration ($m \le 5$), Lean's \code{continuations} recurrence ($m \le 5$), the independent frontier transfer-matrix engine ($m \le 9$), and OEIS~\code{A001184} ($1, 2, 104, 111{,}712, 2{,}688{,}307{,}514$). Table~\ref{tab:rect-counts} further tabulates the complete $6\times 6$ rectangular grid array $T(r, c)$, matching all $36$ entries of OEIS~\code{A333580} verbatim, illustrating symmetry $T(r, c) = T(c, r)$, the even-even parity zeros of Proposition~\ref{prop:parity}, and the classical Collins--Krompart closed form $T(3, c) = 2^{c-2}$ for $c \ge 2$~\cite{collins1997number}.
+
+\begin{table}[t]
+\centering
+\caption{Exact enumeration of opposite-corner Hamiltonian paths $H_m = \card{\CP(m-1)}$ on $m \times m$ square grids ($1 \le m \le 9$), comparing \code{continuations} reachable states, independent frontier transfer-matrix peak states, and effective per-site growth roots $H_m^{1/m^2}$.}
+\label{tab:square-counts}
+\small
+\begin{tabular}{@{}rccrrrrr@{}}
+\toprule
+$m$ & $n$ & Parity & Steps $k$ & Exact Count $H_m$ & \tcode{continuations} states & Frontier peak & $H_m^{1/m^2}$ \\
+\midrule
+$1$ & $0$ & odd & $0$ & $1$ & $0$ & $1$ & $1.000000$ \\
+$2$ & $1$ & even & $3$ & $0$ & $5$ & $2$ & --- \\
+$3$ & $2$ & odd & $8$ & $2$ & $71$ & $5$ & $1.080060$ \\
+$4$ & $3$ & even & $15$ & $0$ & $1{,}669$ & $15$ & --- \\
+$5$ & $4$ & odd & $24$ & $104$ & $89{,}949$ & $40$ & $1.204152$ \\
+$6$ & $5$ & even & $35$ & $0$ & --- & $84$ & --- \\
+$7$ & $6$ & odd & $48$ & $111{,}712$ & --- & $228$ & $1.267717$ \\
+$8$ & $7$ & even & $63$ & $0$ & --- & $513$ & --- \\
+$9$ & $8$ & odd & $80$ & $2{,}688{,}307{,}514$ & --- & $1{,}414$ & $1.307415$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact rectangular opposite-corner Hamiltonian path counts $T(r, c)$ for $1 \le r, c \le 6$, independently computed by our frontier DP and matching OEIS~\code{A333580} on all $36$ entries. Note $T(r,c)=0$ iff $r,c$ are both even (Proposition~\ref{prop:parity}) and $T(3, c) = 2^{c-2}$ for $c \ge 2$.}
+\label{tab:rect-counts}
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$r \backslash c$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$2$ & $1$ & $0$ & $1$ & $0$ & $1$ & $0$ \\
+$3$ & $1$ & $1$ & $2$ & $4$ & $8$ & $16$ \\
+$4$ & $1$ & $0$ & $4$ & $0$ & $20$ & $0$ \\
+$5$ & $1$ & $1$ & $8$ & $20$ & $104$ & $378$ \\
+$6$ & $1$ & $0$ & $16$ & $0$ & $378$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Symmetry Orbits, Bending Statistics, and Asymptotics}
+\label{sec:structure}
+
+\subsection{Klein Four-Group Action and Forced Divisibility}
+\label{subsec:symmetries}
+
+For any odd grid side $m = n + 1 \ge 3$, the set $\mathcal{H}_m := \CP(n)$ carries a natural action of the Klein four-group $V_4 = \{\mathrm{id}, \sigma_{\mathrm{diag}}, \sigma_{\mathrm{rot}}, \sigma_{\mathrm{anti}}\} \cong C_2 \times C_2$ generated by two commuting geometric involutions on paths $P = (v_0, v_1, \dots, v_L)$ with $v_0 = (0,0)$, $v_L = (n,n)$, and $L = m^2 - 1$:
+\begin{align*}
+  \sigma_{\mathrm{diag}}(P)_i &:= (y_i, x_i) && \text{(reflection across main diagonal } x = y\text{)}, \\
+  \sigma_{\mathrm{rot}}(P)_i &:= (n - x_{L-i}, n - y_{L-i}) && \text{(}180^\circ\text{ central rotation with path reversal)}, \\
+  \sigma_{\mathrm{anti}}(P)_i &:= (n - y_{L-i}, n - x_{L-i}) && \text{(reflection across anti-diagonal } x + y = n \text{ with reversal)},
+\end{align*}
+where $v_i = (x_i, y_i)$ and $\sigma_{\mathrm{anti}} = \sigma_{\mathrm{diag}} \circ \sigma_{\mathrm{rot}}$.
+
+\begin{proposition}[Fixed-Point Structure of the $V_4$-Action]
+\label{prop:v4}
+For every odd integer $m = n + 1 \ge 3$:
+\begin{enumerate}
+  \item $\sigma_{\mathrm{diag}}$ has \emph{no} fixed points in $\mathcal{H}_m$; consequently $H_m = |\mathcal{H}_m|$ is always even, partitioned equally between East-first paths ($v_1 = (1,0)$) and North-first paths ($v_1 = (0,1)$).
+  \item $\sigma_{\mathrm{anti}}$ has \emph{no} fixed points in $\mathcal{H}_m$.
+  \item Every $V_4$-orbit in $\mathcal{H}_m$ has size either $2$ (consisting of a $\sigma_{\mathrm{rot}}$-invariant path and its diagonal mirror) or $4$ (an asymmetric quartet). In particular, if $C_m$ denotes the number of centrally symmetric ($\sigma_{\mathrm{rot}}$-fixed) paths, then $H_m \equiv C_m \pmod 4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~The first step from $v_0 = (0,0)$ must move to either $(1,0)$ or $(0,1)$, neither of which lies on the main diagonal $x = y$; hence $\sigma_{\mathrm{diag}}$ swaps the two first-step classes and fixes no path.
+(2)~Let $\tau(x,y) := (n-y, n-x)$ denote reflection across the anti-diagonal $D_- := \{(x,y) \in V_m : x + y = n\}$. Note that $\tau$ fixes every vertex of $D_-$ pointwise, and $|D_-| = m \ge 3$. Suppose for contradiction that $\sigma_{\mathrm{anti}}(P) = P$ for some Hamiltonian path $P = (v_0, \dots, v_L)$ of even length $L = m^2 - 1$. Since $P$ visits every vertex of $V_m$ exactly once, it visits all $m \ge 3$ vertices of $D_-$, so there exists at least one index $j \neq L/2$ with $v_j \in D_-$. By $\sigma_{\mathrm{anti}}$-invariance,
+\[
+  v_{L - j} \;=\; \tau(v_j) \;=\; v_j,
+\]
+contradicting simplicity ($\mathrm{Nodup}$) because $L - j \neq j$. Thus $\sigma_{\mathrm{anti}}$ has no fixed points for any odd $m \ge 3$.
+(3)~Since $\sigma_{\mathrm{diag}}$ and $\sigma_{\mathrm{anti}}$ act freely, the stabilizer of any $P \in \mathcal{H}_m$ is either $\{\mathrm{id}\}$ (orbit size $4$) or $\{\mathrm{id}, \sigma_{\mathrm{rot}}\}$ (orbit size $2$). Summing orbit sizes gives $H_m = 2 \cdot (C_m / 2) + 4 \cdot N_4 = C_m + 4 N_4$, whence $H_m \equiv C_m \pmod 4$.
+\end{proof}
+
+Notice the sharp geometric contrast behind Proposition~\ref{prop:v4}(2)--(3): reflection across the anti-diagonal fixes the entire $m$-vertex set $D_-$, which clashes with path simplicity whenever $m \ge 3$, whereas $180^\circ$ rotation $(x, y) \mapsto (n - x, n - y)$ fixes only the single center vertex $(n/2, n/2)$. Because $(n/2, n/2)$ can occupy the unique midpoint index $L/2$, centrally symmetric Hamiltonian paths exist in abundance ($C_3 = 2$, $C_5 = 16$).
+
+Exhaustive enumeration in \code{01_verify_artifact.py} confirms Proposition~\ref{prop:v4} exactly:
+\begin{itemize}
+  \item On $3\times 3$ ($H_3 = 2$): $1$ East-first and $1$ North-first path; $0$ fixed by $\sigma_{\mathrm{diag}}$, $0$ fixed by $\sigma_{\mathrm{anti}}$, $C_3 = 2$ fixed by $\sigma_{\mathrm{rot}}$ ($1$ orbit of size $2$).
+  \item On $5\times 5$ ($H_5 = 104$): $52$ East-first and $52$ North-first paths; $0$ fixed by $\sigma_{\mathrm{diag}}$, $0$ fixed by $\sigma_{\mathrm{anti}}$, $C_5 = 16$ fixed by $\sigma_{\mathrm{rot}}$; total $30$ orbits under $V_4$, decomposing into $8$ orbits of size $2$ and $22$ orbits of size $4$ ($8\cdot 2 + 22\cdot 4 = 104$).
+\end{itemize}
+
+\subsection{Exact $90^\circ$ Turn-Count Distribution on $5\times 5$}
+\label{subsec:turns}
+
+In polymer physics~\cite{oberdorf2006secondary}, each $90^\circ$ turn along a Hamiltonian grid path corresponds to a bending cost (secondary-structure stiffness). On $3\times 3$, both paths have exactly $4$ turns. On $5\times 5$, the $104$ paths span every integer turn count from $8$ (the $4$ maximally straight serpentine paths, illustrated in Figure~\ref{fig:grid-examples}(c)) to $18$ (the $6$ maximally folded zigzag paths, illustrated in Figure~\ref{fig:grid-examples}(d)), with mode $13$ ($16$ paths). Table~\ref{tab:turns} gives the complete verified histogram.
+
+\begin{table}[t]
+\centering
+\caption{Exact distribution of $90^\circ$ turns across all $H_5 = 104$ opposite-corner Hamiltonian paths on the $5\times 5$ grid (independently computed in \code{01_verify_artifact.py}).}
+\label{tab:turns}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Turns $t$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & $16$ & $17$ & $18$ & Total \\
+\midrule
+Paths & $4$ & $4$ & $14$ & $12$ & $10$ & $16$ & $14$ & $8$ & $8$ & $8$ & $6$ & $104$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Asymptotic Context and Connective Constant}
+\label{subsec:asymptotics}
+
+Returning to the asymptotic part of Nate River's question~\cite{mo480706}, let $\kappa_H := \lim_{m\to\infty,\, m\text{ odd}} H_m^{1/m^2}$ denote the per-site exponential growth constant (connective constant) of Hamiltonian walks on the square lattice $\Z^2$. From statistical mechanics:
+\begin{itemize}
+  \item \textbf{Kasteleyn's exact Manhattan-lattice lower bound~\cite{kasteleyn1963soluble}:} Restricting edges to the alternating-orientation Manhattan sublattice yields an exact Pfaffian solution with per-site growth rate $\kappa_{\mathrm{Man}} = \exp(G/\pi) \approx 1.338515$, where $G \approx 0.9159656$ is Catalan's constant, giving a rigorous lower bound $\kappa_H \ge \kappa_{\mathrm{Man}} > 1.3385$.
+  \item \textbf{Numerical transfer-matrix estimate~\cite{jacobsen2007exact}:} Extending transfer-matrix enumerations of square-lattice Hamiltonian circuits and walks up to width $20$ (and crossing Hamiltonian walks in OEIS~\code{A121788} / \code{A001184}), Jacobsen~\cite{jacobsen2007exact} established the high-precision bulk estimate
+    \[
+      \kappa_H \;=\; 1.472801 \pm 0.000010,
+    \]
+    together with boundary surface-free-energy corrections explaining why our finite-size roots $H_m^{1/m^2}$ in Table~\ref{tab:square-counts} rise monotonically from $1.080060$ ($m=3$) through $1.204152$ ($m=5$) and $1.267717$ ($m=7$) to $1.307415$ ($m=9$) as perimeter boundary suppression decays as $O(1/m)$.
+\end{itemize}
+Proving the exact analytical value of $\kappa_H$---or even tightening rigorous upper and lower bounds to high precision---remains an open frontier, complementing the formally verified finite equivalence of Theorem~\ref{thm:main}.
+
+\section{Prior-Art Audit, Methodology, and Reproducibility}
+\label{sec:reproducibility}
+
+\subsection{Primary-Source Prior-Art Audit}
+\label{subsec:prior-art}
+
+To ensure novelty of the formalization artifact and verify every bibliographic record against primary sources, \code{scripts/02_prior_art_audit.py} queried five authoritative endpoints (saved in \code{reports/prior_art_report.json}):
+\begin{enumerate}
+  \item \textbf{Upstream Git tree (\code{lefttosolve2/open-math-agents}, commit \code{29f946d4efca}):} Confirmed \code{statements/mo-480706.lean} present (authored by Marcus Buffett) and \code{proofs/mo-480706.lean} absent.
+  \item \textbf{Live \code{lefttosolve.com/api/pending} queue:} Confirmed zero competing pending proof pull requests for \code{proofs/mo-480706.lean} as of \code{2026-12-03T08:07:43Z}.
+  \item \textbf{Zenodo REST API, arXiv Atom API, and OpenAlex API:} Confirmed zero prior Zenodo preprints, arXiv manuscripts, or Lean~4 formalizations proving \code{OMA.S_mo_480706.main} or the \code{CornerPaths}--\code{continuations} equivalence.
+  \item \textbf{Crossref DOI Registry \& OEIS API:} Independently verified all ten journal/proceedings DOIs in \code{paper/refs.bib} and confirmed exact integer agreement with OEIS~\code{A001184} and OEIS~\code{A333580}.
+\end{enumerate}
+
+\subsection{Methodology Disclosure and Reproduction Instructions}
+\label{subsec:methodology}
+
+\paragraph{AI-Assisted Formalization Transparency.} The Lean~4 proof \code{lean/mo-480706.lean}, independent Python verification suite, and manuscript preparation were carried out within a human-supervised AI-assisted formal mathematics workflow (Litang Academic Club). No machine-generated reasoning step is trusted on faith: every logical deduction in Theorem~\ref{thm:main} and Theorem~\ref{thm:general} is mechanically checked by the Lean~\code{v4.33.1} trusted kernel using only standard axioms, and every numerical, structural, and transfer-matrix table in this paper is independently reproduced from scratch by \code{scripts/01_verify_artifact.py} and cross-checked against \code{paper/main.tex} by \code{scripts/03_review_harness.py}.
+
+\paragraph{Artifact Integrity and One-Command Reproduction.} Table~\ref{tab:checksums} records the cryptographic SHA-256 digests of the formal artifacts. All Python verification, Claim-Evidence auditing, and PDF compilation steps execute locally without network dependencies:
+\begin{verbatim}
+python3 scripts/01_verify_artifact.py lean/mo-480706.lean \
+        lean/OMAStatements/S_mo_480706.lean reports/verification_report.json
+python3 scripts/03_review_harness.py .
+python3 scripts/04_build_paper.py paper/main.tex
+\end{verbatim}
+To re-verify the Lean~4 proof inside the Lean kernel (pinned to \code{leanprover/lean4:v4.33.1} and Mathlib commit \code{0df444a3} in \code{lean/lakefile.toml}):
+\begin{verbatim}
+cd lean && lake exe cache get && lake build OMAStatements.S_mo_480706 \
+        && lake env lean mo-480706.lean
+\end{verbatim}
+
+\begin{table}[t]
+\centering
+\caption{Cryptographic SHA-256 integrity digests and static metrics of the Lean~4 formal artifacts.}
+\label{tab:checksums}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Artifact Path & Lines & Bytes & SHA-256 Digest \\
+\midrule
+\tcode{lean/mo-480706.lean} & $126$ & $5{,}844$ & {\tiny\texttt{\nolinkurl{6ceb2d82d88a97d3061584d0b745f6fe9af13189385e149498ac71702dcc76cc}}} \\
+\tcode{lean/OMAStatements/S_mo_480706.lean} & $33$ & $1{,}246$ & {\tiny\texttt{\nolinkurl{7e0281f8c61f2dc3edb0c331d54a7fde6df7b12b4b91525f6fe5f74464a83cec}}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+We thank Nate River for posing MathOverflow Question~480706, Sam Hopkins and Peter Taylor for their insightful comments connecting the question to Collins--Krompart~\cite{collins1997number}, checkerboard parity, and OEIS~\code{A001184}, Marcus Buffett for formalizing \code{OMA.S_mo_480706.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for maintaining the open-source proof assistant infrastructure.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

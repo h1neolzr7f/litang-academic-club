@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "returncode": 0,
+  "date": "2026-12-04",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "nanoda_checked": true,
+  "lean_kernel_checked": true,
+  "duration_sec": 293.708,
+  "total_lean_lines": 7358,
+  "sorry_outside_challenge": 0,
+  "native_decide_count": 0,
+  "tools": {
+    "comparator": true,
+    "lean4export": true,
+    "nanoda_bin": true
+  },
+  "theorems": [
+    {
+      "name": "general_lieb_robinson_bound_pure",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_kernel": "accepted",
+      "nanoda_kernel": "accepted"
+    },
+    {
+      "name": "hastings_exponential_clustering_pure",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_kernel": "accepted",
+      "nanoda_kernel": "accepted"
+    },
+    {
+      "name": "lieb_schultz_mattis_spin_half_xxz_pure",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_kernel": "accepted",
+      "nanoda_kernel": "accepted"
+    },
+    {
+      "name": "affleck_lieb_half_integer_spin_gapless_pure",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_kernel": "accepted",
+      "nanoda_kernel": "accepted"
+    },
+    {
+      "name": "aklt_periodic_unique_ground_state_and_exponential_clustering_pure",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_kernel": "accepted",
+      "nanoda_kernel": "accepted"
+    }
+  ]
+}

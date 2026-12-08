@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.65in,bottom=0.65in,left=0.78in,right=0.78in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,parsep=0pt,topsep=4pt}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Kopen}{\mathcal{K}_{\mathrm{open}}}
+\newcommand{\Ropen}{\mathcal{R}_{\mathrm{open}}}
+\newcommand{\GC}{\mathcal{GC}}
+\newcommand{\LC}{\mathcal{LC}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Formally Verified Disproof of Global Constructibility in\\ General Quasi-Compact Spaces (G\"ortz--Wedhorn Exercise 10.28(a))}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof}{\code{github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In algebraic geometry, the distinction between \emph{globally constructible} subsets (finite Boolean combinations of retro-compact open subsets) and \emph{constructible} (or locally constructible) subsets lies at the foundation of Chevalley's theorem and the constructible topology of schemes. Exercise~10.28(a) and Remark~10.40 of G\"ortz and Wedhorn's \emph{Algebraic Geometry~I: Schemes} assert that in any quasi-compact topological space~$X$, every constructible subset is globally constructible---a claim questioned on MathOverflow (Question~499696, posed by Yuhao Cheng on August~28, 2025), acknowledged in the authors' errata, and formalized in Lean~4 by \code{@thomasfredrickson} as \code{OMA.S_mo_499696.main}. We present a completely self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) refuting this claim via the elementary compact Hausdorff connected counterexample $X = [0,1] \subset \R$ and the open subset $C = (0,1]$. Because $X$ is compact, Hausdorff, and connected, its only retro-compact open subsets are $\emptyset$ and~$X$, collapsing the Boolean algebra of globally constructible subsets of~$X$ to $\{\emptyset, X\}$ and excluding~$C$. Yet $C$ is locally constructible, witnessed by the two-chart open cover $\{C, W_1\}$ with $W_1 = [0,1)$: on~$C$, $C \cap C = \mathrm{univ}_C$ is trivially globally constructible, while $W_1 \simeq_t [0,1)$ is connected and non-compact, forcing $\emptyset$ to be its sole compact open subset and rendering $C \cap W_1 = (0,1)$ \emph{vacuously} retro-compact open in~$W_1$. Notably, $C = (0,1]$ is itself open yet fails to be retro-compact in~$X$, demonstrating why a basis of quasi-compact (or retro-compact) open sets is indispensable even for open subsets. Our $124$-line ($4{,}645$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($9$ theorems/lemmas, $4$ definitions/abbreviations, $3$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is accompanied by an independent pure-Python verifier ($0.13\text{ s}$) validating a symbolic interval-algebra model ($233$ grid opens of~$X$, $144$ grid opens of~$W_1$, $50$ finite-subcover obstructions, $1{,}103$ rationals), an exhaustive audit of all $389$ labeled finite topologies on $n \le 4$ points ($5{,}930$ triples, $0$ counterexamples---illustrating why no finite or Noetherian counterexample can exist), and a comparative analysis of the compact Hausdorff Stone space $\{0\} \cup \{1/n : n \ge 1\}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Constructible sets; Globally constructible sets; Retro-compact subsets; Quasi-compact spaces; Spectral spaces; Algebraic geometry; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 54D30, 14A15 (Primary); 54G20, 06E15, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Constructible subsets provide the primary topological language for describing images of morphisms of schemes via Chevalley's theorem and for studying the patch (or constructible) topology on spectral spaces~\cite{ega4_1,ega1_1971,hochster1969prime,dickmann2019spectral}. Over an arbitrary topological space~$X$, Grothendieck and Dieudonn\'e~\cite[Ch.~0, \S2.3]{ega1_1971} introduced three interlocking notions:
+\begin{itemize}
+  \item a subset $C \subseteq X$ is \emph{retro-compact} in~$X$ if $C \cap U$ is quasi-compact for every quasi-compact open subset $U \subseteq X$ (equivalently, the inclusion $C \hookrightarrow X$ is a quasi-compact map; see Stacks Project Tag~005A~\cite{stacks_project});
+  \item $C \subseteq X$ is \emph{globally constructible} in~$X$ if it is a finite union of sets of the form $U \cap (X \setminus V)$, where $U$ and~$V$ are retro-compact open subsets of~$X$;
+  \item $C \subseteq X$ is \emph{constructible} (or \emph{locally constructible}) in~$X$ if every point $x \in X$ admits an open neighborhood $W \ni x$ such that $C \cap W$ is globally constructible in the subspace topology on~$W$.
+\end{itemize}
+Readers comparing modern references must observe a well-known terminological shift noted explicitly in Stacks Project Definition~5.15.1 (Tag~005G)~\cite{stacks_project}: what the second edition of EGA~I~\cite{ega1_1971} and G\"ortz--Wedhorn~\cite{gortz2010algebraic,gortz2020algebraic} call \emph{globally constructible} and \emph{constructible} are called \emph{constructible} and \emph{locally constructible}, respectively, in the Stacks Project. Throughout this paper, we follow the exact EGA~I / G\"ortz--Wedhorn terminology used in the formal Lean~4 statement \code{OMA.S_mo_499696.main}.
+
+In their widely used graduate textbook \emph{Algebraic Geometry~I: Schemes}~\cite{gortz2010algebraic,gortz2020algebraic}, Ulrich G\"ortz and Torsten Wedhorn state in Remark~10.40 and pose as Exercise~10.28(a) that for every \emph{quasi-compact} topological space~$X$, a subset $C \subseteq X$ is constructible if and only if it is globally constructible. On August~28, 2025, Yuhao Cheng posted MathOverflow Question~499696~\cite{mo499696} asking for a proof or counterexample to this statement, documenting the exact obstacle encountered when attempting to glue local representations along a finite open cover: a retro-compact open subset of an open subspace $W \subseteq X$ need not remain retro-compact in the ambient space~$X$. As of December~3, 2026, MathOverflow Question~499696 had zero posted answers, though two insightful comments by R.~van Dobben de Bruyn probed potential obstructions, and the textbook authors' online errata~\cite{gortz_errata} independently recorded that Exercise~10.28 and Remark~10.40 require a stronger hypothesis---such as $X$ being a quasi-compact and quasi-separated scheme (Stacks Project Lemma~28.2.5, Tag~054E~\cite{stacks_project}) or admitting a basis of retro-compact open subsets (EGA~I, Proposition~0.2.3.11~\cite{ega1_1971}).
+
+The universal claim of Exercise~10.28(a) was formalized in Lean~4~\cite{moura2021lean4,mathlib2020lean} by \code{@thomasfredrickson} as \code{OMA.S_mo_499696.main} in \code{lefttosolve2/open-math-agents}. In this paper, we present a compact, self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) exhibiting an elementary, familiar counterexample---the closed unit interval $X = [0,1]$ with the open subset $C = (0,1]$---together with a complete structural analysis of the obstruction mechanism, generalizations, impossibility of finite/Noetherian counterexamples, and an independent pure-Python verification suite.
+
+\begin{theorem}[Main Disproof Theorem, \code{OMA.disproof}]
+\label{thm:main}
+It is \emph{false} that for every quasi-compact topological space~$X$ and every subset $C \subseteq X$, $C$ is constructible if and only if $C$ is globally constructible. Explicitly, let $X = [0,1] \subset \R$ with the standard Euclidean subspace topology and let $C = (0,1] = \{y \in X \mid 0 < y\}$. Then:
+\begin{enumerate}
+  \item $X$ is quasi-compact (indeed compact, Hausdorff, and connected);
+  \item the only retro-compact open subsets of~$X$ are $\emptyset$ and~$X$, so the only globally constructible subsets of~$X$ are $\emptyset$ and~$X$; in particular, $C$ is \emph{not} globally constructible in~$X$ (nor even retro-compact in~$X$);
+  \item $C$ \emph{is} constructible (locally constructible) in~$X$, witnessed by the two-chart open cover $\{C, W_1\}$ with $W_1 = [0,1)$: inside~$C$, $C \cap C = C$ is globally constructible; inside~$W_1$, the sole compact open subset is $\emptyset$, so $C \cap W_1 = (0,1)$ is open and vacuously retro-compact in~$W_1$, hence globally constructible in~$W_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Attribution, Scope, and the Open-Set Subtlety]
+\label{rem:scope}
+Three aspects of historical attribution and mathematical scope merit clear emphasis:
+\begin{enumerate}
+  \item \textbf{Textbook erratum and positive regimes:} The falsity of Exercise~10.28(a) for general quasi-compact topological spaces is already noted in G\"ortz and Wedhorn's errata~\cite{gortz_errata}, which point to EGA~I, Proposition~0.2.3.11~\cite{ega1_1971} and Stacks Project Tag~054E~\cite{stacks_project} for the valid positive theorems. Our contribution is a completely elementary, zero-axiom, machine-checked Lean~4 refutation (\code{OMA.disproof}) of \code{OMA.S_mo_499696.main}, paired with an independent verification suite and structural taxonomy.
+  \item \textbf{Resolution of the MathOverflow open-set subtlety:} In a comment on MathOverflow Question~499696~\cite{mo499696}, R.~van Dobben de Bruyn wrote that the equivalence ``is true when $C$ is open (as any constructible subset is retrocompact), hence also when $C$ is closed. So in a counterexample, you need both opens and their complements.'' Theorem~\ref{thm:main} shows that this intuition fails in general quasi-compact spaces: $C = (0,1]$ is \emph{open} and locally constructible in $[0,1]$, yet \emph{not} retro-compact in $[0,1]$! As we analyze in Section~\ref{sec:regimes}, the implication ``constructible $\implies$ retro-compact'' secretly relies on covering each quasi-compact open set by finitely many \emph{quasi-compact} open neighborhoods on which $C$ is globally constructible---precisely the basis hypothesis absent in $[0,1]$.
+  \item \textbf{Statement fidelity:} Because Mathlib's \code{CompactSpace} and \code{IsCompact} encode quasi-compactness without assuming the Hausdorff separation axiom, \code{OMA.S_mo_499696.main} captures G\"ortz--Wedhorn Exercise~10.28(a) faithfully over arbitrary topological spaces. Even better, our counterexample $X = [0,1]$ is Hausdorff (in fact compact metrizable), showing that adding separation axioms ($T_1$, $T_2$, normality, metrizability) does \emph{not} rescue the claim.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Topological Preliminaries}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_499696.main}}{OMA.S\_mo\_499696.main}}
+
+The upstream formalization \code{OMAStatements/S_mo_499696.lean} ($49$ lines, $2{,}427$ bytes, authored by \code{@thomasfredrickson}) has SHA-256 digest
+\[
+  \tcode{1242cfd94b477cc2704cb5f1b0de3b23262a95973f87640d59f69e47b9f118d1},
+\]
+and defines the three topological predicates over an arbitrary topological space \code{X} (of universe \code{Type}, equipped with \code{TopologicalSpace}):
+\begin{align}
+  \code{RetroCompact}(C) &\;\;:\!\!\iff\;\; \forall U \subseteq X,\; \text{$U$ open} \to \text{$U$ quasi-compact} \notag \\
+  &\qquad\quad \to \text{$C \cap U$ quasi-compact}, \label{eq:def-rc} \\
+  \code{GloballyConstructible}(C) &\;\;:\!\!\iff\;\; \exists n \in \N,\; \exists U, V : \mathrm{Fin}\,n \to \mathcal{P}(X), \notag \\
+  &\qquad\quad \bigl(\forall i,\; \text{$U_i$ open} \land \code{RetroCompact}(U_i)\bigr) \notag \\
+  &\qquad\quad \land \bigl(\forall i,\; \text{$V_i$ open} \land \code{RetroCompact}(V_i)\bigr) \notag \\
+  &\qquad\quad \land C = \bigcup_{i < n} \bigl(U_i \cap (X \setminus V_i)\bigr), \label{eq:def-gc} \\
+  \code{Constructible}(C) &\;\;:\!\!\iff\;\; \forall x \in X,\; \exists W \subseteq X,\; \text{$W$ open} \land x \in W \notag \\
+  &\qquad\quad \land \code{GloballyConstructible}\bigl(\iota_W^{-1}(C)\bigr), \label{eq:def-c}
+\end{align}
+where $\iota_W : W \hookrightarrow X$ denotes the subtype inclusion (\code{Subtype.val}) endowed with the induced subspace topology on~$W$. The target theorem of \code{OMA.S_mo_499696} is:
+\begin{equation}
+\label{eq:main-stmt}
+\begin{aligned}
+  \code{main} \;:\; &\forall (X : \code{Type})\; [\code{TopologicalSpace}\;X],\; \code{CompactSpace}\;X \to \\
+  &\quad \forall C : \code{Set}\;X,\; \code{Constructible}\;C \leftrightarrow \code{GloballyConstructible}\;C.
+\end{aligned}
+\end{equation}
+To certify a refutation in the Open Math Agents protocol, \code{lean/mo-499696.lean} imports \code{OMAStatements.S_mo_499696} unchanged and proves \code{OMA.disproof} of type $\neg\,(\texttt{type\_of\%}\;\code{@OMA.S_mo_499696.main})$.
+
+\subsection{Basic Structural Properties and Vacuous Retro-Compactness}
+
+For any topological space~$Y$, denote by
+\begin{align*}
+  \Kopen(Y) &:= \{U \subseteq Y \mid U \text{ is open and quasi-compact in } Y\}, \\
+  \Ropen(Y) &:= \{U \subseteq Y \mid U \text{ is open and retro-compact in } Y\},
+\end{align*}
+and write $\GC(Y)$ and $\LC(Y)$ for the collections of globally constructible and (locally) constructible subsets of~$Y$, respectively. Three elementary properties govern the entire counterexample architecture.
+
+\begin{proposition}[Universal Building Blocks and Vacuous Retro-Compactness]
+\label{prop:basic-props}
+Let $Y$ be an arbitrary topological space.
+\begin{enumerate}
+  \item \textbf{Trivial retro-compact opens:} Both $\emptyset$ and $Y$ belong to $\Ropen(Y)$. Consequently, $Y \in \GC(Y)$ (Lemma~\code{globallyConstructible_univ}) and $\emptyset \in \GC(Y)$, and $\GC(Y) \subseteq \LC(Y)$ always holds (by taking $W = Y$ for every $x \in Y$).
+  \item \textbf{Boolean algebra structure (Stacks Tag~005H~\cite{stacks_project}):} $\GC(Y)$ is precisely the Boolean subalgebra of $\mathcal{P}(Y)$ generated by $\Ropen(Y)$. In particular, if $\Ropen(Y) = \{\emptyset, Y\}$, then $\GC(Y) = \{\emptyset, Y\}$.
+  \item \textbf{Vacuous retro-compactness principle:} If $\Kopen(Y) = \{\emptyset\}$, then \emph{every} subset $S \subseteq Y$ is retro-compact in~$Y$ (since $S \cap \emptyset = \emptyset$ is quasi-compact). In particular, $\Ropen(Y)$ coincides with the full topology of~$Y$, and every open subset of~$Y$ is globally constructible in~$Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), if $U \in \Kopen(Y)$, then $Y \cap U = U$ is quasi-compact and $\emptyset \cap U = \emptyset$ is quasi-compact, so $Y, \emptyset \in \Ropen(Y)$. Setting $n = 1$, $U_0 = Y$, and $V_0 = \emptyset$ in~\eqref{eq:def-gc} yields $Y = Y \cap (Y \setminus \emptyset) \in \GC(Y)$; taking $n = 0$ yields $\emptyset \in \GC(Y)$. Part~(2) is standard: $\Ropen(Y)$ is closed under finite intersections and finite unions, and every finite Boolean combination of elements of a bounded distributive lattice of sets can be put in disjunctive normal form as a finite union of differences $U_i \cap (Y \setminus V_i)$. For~(3), in~\eqref{eq:def-rc} the quantifier ranges exclusively over $U \in \Kopen(Y)$; when $\Kopen(Y) = \{\emptyset\}$, the condition reduces to the tautology that $S \cap \emptyset = \emptyset$ is quasi-compact. Hence every open $S \subseteq Y$ satisfies $S \in \Ropen(Y)$, and $S = S \cap (Y \setminus \emptyset) \in \GC(Y)$.
+\end{proof}
+
+Notice the striking structural tension revealed by parts~(2) and~(3) of Proposition~\ref{prop:basic-props}:
+\begin{itemize}
+  \item On a \emph{quasi-compact} space~$X$ with $\Kopen(X) = \{\emptyset, X\}$, retro-compactness is \emph{maximally restrictive} (because $X \in \Kopen(X)$ forces every $U \in \Ropen(X)$ to be quasi-compact, so $\Ropen(X) = \Kopen(X) = \{\emptyset, X\}$ and $\GC(X) = \{\emptyset, X\}$).
+  \item On a \emph{non-quasi-compact} open subspace $W \subsetneq X$ with $\Kopen(W) = \{\emptyset\}$, retro-compactness suddenly flips to being \emph{maximally permissive} (vacuously satisfied by all subsets of~$W$, so every open subset of~$W$ lies in $\GC(W)$!).
+\end{itemize}
+The entire disproof of G\"ortz--Wedhorn Exercise~10.28(a) lives inside this exact phase transition between $\Kopen(X) = \{\emptyset, X\}$ and $\Kopen(W_1) = \{\emptyset\}$.
+
+\section{The Unit-Interval Counterexample \texorpdfstring{$([0,1], (0,1])$}{([0,1], (0,1])}}
+\label{sec:counterexample}
+
+We now present the complete, self-contained proof corresponding step-by-step to \code{lean/mo-499696.lean}. Define the ambient space and the two open subsets
+\begin{align*}
+  X &:= [0,1] = \{t \in \R \mid 0 \le t \le 1\}, \\
+  C &:= \{y \in X \mid 0 < y\} = (0,1], \qquad
+  W_1 := \{y \in X \mid y < 1\} = [0,1),
+\end{align*}
+equipped with the Euclidean subspace topology inherited from~$\R$. Since $[0,1] \subset \R$ is a closed bounded interval, $X$ is compact (\code{CompactSpace}), connected (\code{PreconnectedSpace}), and Hausdorff (as a subspace of the metric space~$\R$). Both $C$ and $W_1$ are open in~$X$ (\code{isOpen_C}, \code{isOpen_W1}), being strict-inequality preimages under the continuous subtype projection $y \mapsto y \in \R$.
+
+\subsection{Part I: Collapse of Global Constructibility on \texorpdfstring{$X = [0,1]$}{X = [0,1]}}
+
+\begin{lemma}[Retro-Compact Opens in $X$, \code{retroCompact_open_eq_empty_or_univ}]
+\label{lem:rc-open-X}
+Every retro-compact open subset $U \subseteq X$ satisfies $U = \emptyset$ or $U = X$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is itself open and compact, applying \code{RetroCompact}$(U)$ to the test set $X \in \Kopen(X)$ shows that $U = U \cap X$ is compact in~$X$. Because $X$ is Hausdorff (specifically $T_2$), every compact subset of~$X$ is closed (\code{IsCompact.isClosed}). Thus $U$ is both closed and open (clopen) in~$X$. Since $X$ is connected (\code{PreconnectedSpace}), the characterization of clopen sets (\code{isClopen_iff}) forces $U = \emptyset$ or $U = X$.
+\end{proof}
+
+\begin{lemma}[Collapse of $\GC(X)$, \code{globallyConstructible_eq_empty_or_univ}]
+\label{lem:gc-X}
+Every globally constructible subset $S \subseteq X$ satisfies $S = \emptyset$ or $S = X$.
+\end{lemma}
+
+\begin{proof}
+Write $S = \bigcup_{i \in \mathrm{Fin}\,n} \bigl(U_i \cap (X \setminus V_i)\bigr)$ with $U_i, V_i \in \Ropen(X)$ for all $i$. We split into two cases:
+\begin{itemize}
+  \item If there exists an index $i$ such that $U_i \cap (X \setminus V_i) = X$, then $X \subseteq S$, so $S = X$.
+  \item Otherwise, for every index $i$, Lemma~\ref{lem:rc-open-X} gives $U_i \in \{\emptyset, X\}$ and $V_i \in \{\emptyset, X\}$. If $U_i = \emptyset$, then $U_i \cap (X \setminus V_i) = \emptyset$. If $U_i = X$, then $V_i$ cannot be $\emptyset$ (otherwise $U_i \cap (X \setminus V_i) = X$, contradicting our case assumption), so $V_i = X$ and again $U_i \cap (X \setminus V_i) = X \cap \emptyset = \emptyset$. Hence every term in the union is empty, so $S = \emptyset$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Failure of Global Constructibility, \code{not_globallyConstructible_C}]
+\label{prop:not-gc-C}
+The open subset $C = (0,1] \subseteq X$ is not globally constructible in~$X$ (and is not retro-compact in~$X$).
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $C \in \GC(X)$. By Lemma~\ref{lem:gc-X}, either $C = \emptyset$ or $C = X$. The former contradicts $1 \in C$ (since $0 < 1$), and the latter contradicts $0 \notin C$ (since $\neg(0 < 0)$). Moreover, $C$ fails to be retro-compact in~$X$ directly, because $C \cap X = (0,1]$ is not compact: its open cover $\{(1/n, 1]\}_{n \ge 2}$ admits no finite subcover (for any finite $N \ge 2$, $\bigcup_{n=2}^N (1/n, 1] = (1/N, 1]$ omits $1/(N+1) \in C$).
+\end{proof}
+
+\subsection{Part II: Local Constructibility via the Two-Chart Cover \texorpdfstring{$\{C, W_1\}$}{C and W1}}
+
+To prove that $C$ is locally constructible in~$X$, every point $x > 0$ is handled immediately by the open neighborhood $C$ itself, leaving only the boundary point $x = 0$. The heart of the construction is the complementary open chart $W_1 = [0,1) \ni 0$.
+
+\begin{lemma}[Connectedness and Absence of Non-Empty Compact Opens in $W_1$, \code{W1HomeoIco}, \code{compact_open_W1_eq_empty}]
+\label{lem:compact-open-W1}
+The subspace $W_1 = \{y \in X \mid y < 1\}$ is homeomorphic to $[0,1) \subset \R$, hence connected (\code{PreconnectedSpace}). Furthermore, every compact open subset $A \subseteq W_1$ satisfies $A = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+The explicit map $\phi : W_1 \to [0,1)$ given by $y \mapsto y$ (retaining the proof $0 \le y < 1$) and its inverse $\phi^{-1}(z) = z$ (using $z < 1 \implies z \le 1$) are mutually inverse and continuous by projection/inclusion (\code{W1HomeoIco}). Since $[0,1) \subset \R$ is preconnected (\code{isPreconnected_Ico}), its continuous image $\phi^{-1}([0,1)) = W_1$ is preconnected (\code{PreconnectedSpace}\;\code{W1}).
+
+Now let $A \subseteq W_1$ be both open and compact in~$W_1$. Because $W_1$ is Hausdorff (a subspace of the Hausdorff space~$X$), $A$ is closed in~$W_1$, hence clopen in the connected space~$W_1$. Thus $A = \emptyset$ or $A = W_1$. Suppose for contradiction that $A = W_1$. Then the image of $A = \mathrm{univ}_{W_1}$ under the continuous inclusion $\iota_{W_1} : W_1 \hookrightarrow X$ is $W_1$ itself, which would therefore be compact in~$X$. Because $X$ is Hausdorff, $W_1$ would be closed in~$X$; since $W_1$ is also open in~$X$ (\code{isOpen_W1}), $W_1$ would be clopen in the connected space~$X$, forcing $W_1 = \emptyset$ (contradicting $0 \in W_1$) or $W_1 = X$ (contradicting $1 \notin W_1$). Hence $A = \emptyset$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    endpt-closed/.style={circle, fill=blue!70!black, draw=blue!70!black, inner sep=2.1pt},
+    endpt-open/.style={circle, fill=white, draw=blue!70!black, thick, inner sep=2.1pt},
+    w1-closed/.style={circle, fill=teal!70!black, draw=teal!70!black, inner sep=2.1pt},
+    w1-open/.style={circle, fill=white, draw=teal!70!black, thick, inner sep=2.1pt},
+    obs-open/.style={circle, fill=white, draw=red!75!black, thick, inner sep=2.1pt}
+  ]
+
+  % Top Panel: Ambient Space X = [0, 1]
+  \draw[draw=black!35, rounded corners=5pt, fill=blue!3] (-7.2, 1.35) rectangle (7.2, 5.05);
+  \node[anchor=west, font=\bfseries\small, text=blue!55!black] at (-6.95, 4.72)
+    {(a) Ambient Space $X = [0,1]$: Quasi-Compact, Hausdorff, Connected};
+
+  % Highlight C = (0, 1] above X
+  \draw[line width=2.4pt, blue!70!black] (-6.12, 3.82) -- (-0.90, 3.82);
+  \node[endpt-open] at (-6.2, 3.82) {};
+  \node[endpt-closed] at (-0.90, 3.82) {};
+  \node[above=3pt, blue!70!black, font=\footnotesize\bfseries] at (-3.55, 3.82)
+    {$C = (0,1]$ (open, non-compact)};
+
+  % Base interval X = [0,1]
+  \draw[line width=1.4pt, black!70] (-6.2, 3.00) -- (-0.90, 3.00);
+  \fill[black!75] (-6.2, 3.00) circle (2.4pt);
+  \fill[black!75] (-0.90, 3.00) circle (2.4pt);
+  \node[below=4pt, font=\footnotesize] at (-6.2, 3.00) {$0$};
+  \node[below=4pt, font=\footnotesize] at (-0.90, 3.00) {$1$};
+  \node[above=3pt, black!75, font=\footnotesize] at (-3.55, 3.00) {$X = [0,1]$};
+
+  % Non-compactness cover ticks (1/n, 1]
+  \draw[red!70!black, thick, <->] (-5.5, 2.12) -- (-0.90, 2.12);
+  \node[obs-open] at (-5.5, 2.12) {};
+  \node[below=3pt, red!70!black, font=\scriptsize] at (-3.35, 2.12)
+    {Cover $\{(1/n, 1]\}_{n\ge 2}$ has no finite subcover};
+
+  % Right-side summary box in top panel (compact \scriptsize, completely clear of title and border)
+  \node[draw=blue!45!black, rounded corners=3pt, fill=white, text width=6.1cm, align=left, font=\scriptsize, inner sep=5pt] at (3.75, 2.90) {
+    \textbf{Global Collapse (Lemmas~\ref{lem:rc-open-X}--\ref{lem:gc-X}):}\\[3pt]
+    $\Kopen(X) = \{\emptyset, X\}$ \quad (compact + $T_2$ + connected)\\[1pt]
+    $\Ropen(X) = \{\emptyset, X\}$ \quad (intersect with $X \in \Kopen(X)$)\\[1pt]
+    $\GC(X) = \{\emptyset, X\}$\\[3pt]
+    $\implies C \notin \GC(X)$ \textcolor{red!75!black}{\textbf{(NOT globally constructible)}}
+  };
+
+  % Arrows down to two local charts
+  \draw[->, thick, blue!65!black] (-3.6, 1.35) -- (-3.6, 0.62);
+  \draw[->, thick, teal!65!black] (3.6, 1.35) -- (3.6, 0.62);
+  \node[font=\scriptsize, fill=white, inner sep=2pt, text=blue!65!black] at (-3.6, 0.98) {Points $x \in (0,1]$};
+  \node[font=\scriptsize, fill=white, inner sep=2pt, text=teal!65!black] at (3.6, 0.98) {Boundary point $x = 0$};
+
+  % Bottom-Left Panel: Chart 1, U = C = (0, 1]
+  \draw[draw=blue!40, rounded corners=5pt, fill=blue!3] (-7.2, -3.55) rectangle (-0.25, 0.58);
+  \node[anchor=west, font=\bfseries\small, text=blue!55!black] at (-6.95, 0.24)
+    {(b) Chart 1: $U = C = (0,1]$};
+
+  \draw[line width=2.3pt, blue!70!black] (-6.12, -0.78) -- (-1.30, -0.78);
+  \node[endpt-open] at (-6.2, -0.78) {};
+  \node[endpt-closed] at (-1.30, -0.78) {};
+  \node[below=3pt, font=\scriptsize] at (-6.2, -0.78) {$0 \notin C$};
+  \node[below=3pt, font=\scriptsize] at (-1.30, -0.78) {$1 \in C$};
+  \node[above=3pt, blue!70!black, font=\scriptsize\bfseries] at (-3.75, -0.78)
+    {$\iota_C^{-1}(C) = \mathrm{univ}_C$};
+
+  \node[anchor=north, draw=blue!45!black, rounded corners=3pt, fill=white, text width=6.25cm, align=left, font=\scriptsize, inner sep=5pt] at (-3.72, -1.58) {
+    \textbf{Trivial Global Constructibility (Prop.~\ref{prop:basic-props}):}\\[2pt]
+    $\iota_C^{-1}(C) = \mathrm{univ}_C = \mathrm{univ}_C \cap (\mathrm{univ}_C \setminus \emptyset)$\\[1pt]
+    ($n = 1,\; U_0 = \mathrm{univ}_C,\; V_0 = \emptyset$)\\[2pt]
+    $\implies \iota_C^{-1}(C) \in \GC(C)$ \textcolor{teal!60!black}{\textbf{(OK)}}
+  };
+
+  % Bottom-Right Panel: Chart 2, U = W1 = [0, 1)
+  \draw[draw=teal!45, rounded corners=5pt, fill=teal!4] (0.25, -3.55) rectangle (7.2, 0.58);
+  \node[anchor=west, font=\bfseries\small, text=teal!55!black] at (0.50, 0.24)
+    {(c) Chart 2: $U = W_1 = [0,1) \simeq_t [0,1)$};
+
+  % C cap W1 = (0, 1) cleanly below title
+  \draw[line width=2.2pt, orange!85!black] (1.38, -0.56) -- (6.12, -0.56);
+  \node[circle, fill=white, draw=orange!85!black, thick, inner sep=2.0pt] at (1.30, -0.56) {};
+  \node[circle, fill=white, draw=orange!85!black, thick, inner sep=2.0pt] at (6.20, -0.56) {};
+  \node[above=2pt, orange!75!black, font=\scriptsize\bfseries] at (3.75, -0.56)
+    {$C' = \iota_{W_1}^{-1}(C) = (0,1)$};
+
+  % W1 interval cleanly below C'
+  \draw[line width=1.4pt, teal!75!black] (1.30, -1.04) -- (6.12, -1.04);
+  \node[w1-closed] at (1.30, -1.04) {};
+  \node[w1-open] at (6.20, -1.04) {};
+  \node[below=3pt, font=\scriptsize] at (1.30, -1.04) {$0 \in W_1$};
+  \node[below=3pt, font=\scriptsize] at (6.20, -1.04) {$1 \notin W_1$};
+
+  \node[anchor=north, draw=teal!50!black, rounded corners=3pt, fill=white, text width=6.25cm, align=left, font=\scriptsize, inner sep=5pt] at (3.72, -1.58) {
+    \textbf{Vacuous Retro-Compactness (Lemma~\ref{lem:compact-open-W1}):}\\[2pt]
+    $W_1$ connected \& non-compact $\implies \Kopen(W_1) = \{\emptyset\}$\\[1pt]
+    $\implies C'$ open \& \emph{vacuously} retro-compact in $W_1$\\[2pt]
+    $\implies C' = C' \cap (W_1 \setminus \emptyset) \in \GC(W_1)$ \textcolor{teal!60!black}{\textbf{(OK)}}
+  };
+\end{tikzpicture}
+\caption{Geometric mechanism of the counterexample $(X, C) = ([0,1], (0,1])$ in \code{lean/mo-499696.lean}. \textbf{(a)}~Because $X = [0,1]$ is compact, Hausdorff, and connected, its only compact open (and hence retro-compact open) subsets are $\emptyset$ and~$X$, collapsing $\GC(X)$ to $\{\emptyset, X\}$ and excluding $C = (0,1]$. \textbf{(b)--(c)}~Covering $X$ by the two open charts $C = (0,1]$ and $W_1 = [0,1)$ makes $C$ locally constructible: on~$C$ it pulls back to $\mathrm{univ}_C$, while on~$W_1$ the disappearance of all non-empty compact open subsets ($\Kopen(W_1) = \{\emptyset\}$) renders $C' = (0,1)$ vacuously retro-compact open, hence globally constructible in~$W_1$.}
+\label{fig:counterexample}
+\end{figure}
+
+\begin{theorem}[Local Constructibility of $C$, \code{constructible_C}]
+\label{thm:constructible-C}
+The subset $C = (0,1]$ is constructible (locally constructible) in $X = [0,1]$.
+\end{theorem}
+
+\begin{proof}
+Let $x \in X = [0,1]$ be arbitrary. We distinguish two exhaustive cases (illustrated in Figure~\ref{fig:counterexample}):
+\begin{enumerate}
+  \item \emph{Case $0 < x$:} Choose the open neighborhood $U = C$, which contains~$x$ (\code{isOpen_C}). The pullback $\iota_C^{-1}(C) = \{y \in C \mid 0 < y\}$ equals the entire subspace $\mathrm{univ}_C$, which is globally constructible in~$C$ by Proposition~\ref{prop:basic-props}(1) (\code{globallyConstructible_univ}).
+  \item \emph{Case $\neg(0 < x)$:} Since $0 \le x$ in $X = [0,1]$, we have $x = 0 < 1$, so $x \in W_1$, where $W_1 = [0,1)$ is open in~$X$ (\code{isOpen_W1}). Set $C' := \iota_{W_1}^{-1}(C) \subseteq W_1$. Because $C$ is open in~$X$ and $\iota_{W_1}$ is continuous, $C'$ is open in~$W_1$. Moreover, $C'$ is \emph{retro-compact} in~$W_1$: for any compact open $A \subseteq W_1$, Lemma~\ref{lem:compact-open-W1} gives $A = \emptyset$, so $C' \cap A = \emptyset$ is trivially compact. Setting $n = 1$, $U_0 = C'$, and $V_0 = \emptyset$ in~\eqref{eq:def-gc} yields $C' = C' \cap (W_1 \setminus \emptyset) \in \GC(W_1)$.
+\end{enumerate}
+Hence every $x \in X$ admits an open neighborhood on which $C$ restricts to a globally constructible subset, establishing \code{Constructible}$(C)$.
+\end{proof}
+
+\begin{corollary}[Refutation of \code{OMA.S_mo_499696.main}, \code{OMA.disproof}]
+\label{cor:disproof}
+If the universal claim \code{OMA.S_mo_499696.main} held, instantiating it at $(X, C) = ([0,1], (0,1])$ together with Theorem~\ref{thm:constructible-C} would yield \code{GloballyConstructible}$(C)$, contradicting Proposition~\ref{prop:not-gc-C}. Consequently, \code{OMA.S_mo_499696.main} is false.
+\end{corollary}
+
+\section{Generalizations, Obstructions, and Positive Regimes}
+\label{sec:regimes}
+
+Having established the formal disproof on $[0,1]$, we situate the counterexample within the broader landscape of general topology and scheme theory, pinpointing (i)~how far the connected-Hausdorff obstruction generalizes, (ii)~why no finite or Noetherian counterexample can exist, (iii)~the exact missing hypotheses that restore the equivalence, and (iv)~why a naive extension-of-retro-compact-opens test on the convergent sequence $S = \{0\} \cup \{1/n\}$ does not itself produce a counterexample.
+
+\subsection{General Connected Compact Hausdorff Obstruction}
+
+The proof in Section~\ref{sec:counterexample} uses no metric or order structure of $[0,1]$ beyond compactness, Hausdorffness, connectedness of $X$, and connectedness of the punctured open chart $W_1 = X \setminus \{1\}$. It therefore generalizes verbatim to a wide class of classical spaces.
+
+\begin{theorem}[Punctured-Chart Obstruction on Connected Compact Hausdorff Spaces]
+\label{thm:general-hausdorff}
+Let $X$ be a connected compact Hausdorff space containing two distinct points $p \neq q$ such that the open complement $W_q := X \setminus \{q\}$ is connected. Then $C := X \setminus \{p\}$ is an open subset of~$X$ that is locally constructible in~$X$ yet neither retro-compact nor globally constructible in~$X$.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is compact, Hausdorff, and connected, Lemmas~\ref{lem:rc-open-X} and~\ref{lem:gc-X} hold verbatim, so $\Ropen(X) = \GC(X) = \{\emptyset, X\}$. Because $X$ is $T_1$, $\{p\}$ and $\{q\}$ are closed, so $C = X \setminus \{p\}$ and $W_q = X \setminus \{q\}$ are open, with $q \in C$ and $p \notin C$; hence $C \notin \{\emptyset, X\} = \GC(X)$ (and $C$ is not compact, hence not retro-compact in~$X$, since otherwise $C$ would be a proper non-empty clopen subset of~$X$). For local constructibility, $\{C, W_q\}$ is an open cover of~$X$ (as $p \neq q$). On~$C$, $\iota_C^{-1}(C) = \mathrm{univ}_C \in \GC(C)$. On~$W_q$, if $A \subseteq W_q$ is compact and open in~$W_q$, then $A$ is clopen in the connected Hausdorff space~$W_q$, so $A = \emptyset$ or $A = W_q$; the latter would make $W_q$ compact, hence clopen in~$X$, contradicting $p \in W_q$ and $q \notin W_q$. Thus $\Kopen(W_q) = \{\emptyset\}$, so $\iota_{W_q}^{-1}(C) = X \setminus \{p,q\}$ is open and vacuously retro-compact in~$W_q$, hence lies in $\GC(W_q)$.
+\end{proof}
+
+Theorem~\ref{thm:general-hausdorff} immediately yields counterexamples on every circle $S^1$, cube $[0,1]^d$, sphere $S^d$ ($d \ge 1$), compact connected topological manifold of dimension $\ge 1$, and indeed any non-degenerate Peano continuum with at least one non-cut point (in $[0,1]$, the endpoints $p = 0$ and $q = 1$ are precisely the two non-cut points!).
+
+\subsection{Impossibility of Finite and Noetherian Counterexamples}
+
+A natural question when hunting for minimal counterexamples is whether a small finite topological space (say on $3$ or $4$ points) could already violate G\"ortz--Wedhorn Exercise~10.28(a). The answer is decisively negative.
+
+\begin{proposition}[Universal Validity in Noetherian and Finite Spaces]
+\label{prop:noetherian}
+Let $X$ be any Noetherian topological space (i.e., every open subset of~$X$ is quasi-compact; equivalently, every subset of~$X$ is quasi-compact). In particular, this includes every finite topological space and every space carrying the cofinite topology. Then $\LC(X) = \GC(X)$.
+\end{proposition}
+
+\begin{proof}
+The inclusion $\GC(X) \subseteq \LC(X)$ holds in every topological space (Proposition~\ref{prop:basic-props}(1)). Conversely, suppose $C \in \LC(X)$. For each $x \in X$, choose an open neighborhood $W_x \ni x$ such that $C \cap W_x$ is globally constructible in~$W_x$:
+\[
+  C \cap W_x \;=\; \bigcup_{i=1}^{n_x} \bigl(U_{x,i} \cap (W_x \setminus V_{x,i})\bigr),
+\]
+where $U_{x,i}, V_{x,i}$ are open in~$W_x$. Since $X$ is quasi-compact (as a Noetherian space), the open cover $\{W_x\}_{x \in X}$ admits a finite subcover $X = W_{x_1} \cup \dots \cup W_{x_m}$. For each $j \in \{1,\dots,m\}$ and each $i \in \{1,\dots,n_{x_j}\}$:
+\begin{itemize}
+  \item $U_{x_j,i}$ and $V_{x_j,i}$ are open in the open subspace $W_{x_j}$, hence open in~$X$;
+  \item because $X$ is Noetherian, \emph{every} subset of~$X$ is quasi-compact, so $U_{x_j,i}$ and $V_{x_j,i}$ are automatically retro-compact in~$X$;
+  \item since $U_{x_j,i} \subseteq W_{x_j} \subseteq X$, we have the exact set identity $U_{x_j,i} \cap (W_{x_j} \setminus V_{x_j,i}) = U_{x_j,i} \cap (X \setminus V_{x_j,i})$.
+\end{itemize}
+Taking the finite union over $j = 1,\dots,m$ and $i = 1,\dots,n_{x_j}$ gives
+\[
+  C \;=\; \bigcup_{j=1}^{m} (C \cap W_{x_j}) \;=\; \bigcup_{j=1}^{m} \bigcup_{i=1}^{n_{x_j}} \bigl(U_{x_j,i} \cap (X \setminus V_{x_j,i})\bigr) \;\in\; \GC(X). \qedhere
+\]
+\end{proof}
+
+Proposition~\ref{prop:noetherian} explains why any counterexample to G\"ortz--Wedhorn Exercise~10.28(a) \emph{must} be infinite and non-Noetherian, and why our exhaustive Python check over all $389$ finite topologies on $n \le 4$ points (Section~\ref{sec:verification}) finds zero counterexamples.
+
+\subsection{Positive Regimes and Diagnosing the Extension Trap}
+
+Where, then, does G\"ortz--Wedhorn Exercise~10.28(a) hold, and why did the MathOverflow comment~\cite{mo499696} pause at the extension of retro-compact opens?
+
+\begin{proposition}[Classical Positive Regimes~\cite{ega1_1971,stacks_project}]
+\label{prop:positive-regimes}
+Let $X$ be a quasi-compact topological space. Then $\LC(X) = \GC(X)$ under either of the following standard hypotheses:
+\begin{enumerate}
+  \item \textbf{Basis of retro-compact opens (EGA~I, Prop.~0.2.3.11~\cite{ega1_1971}):} $X$ admits a basis of retro-compact open subsets (in particular, every spectral space in the sense of Hochster~\cite{hochster1969prime,dickmann2019spectral}, including every Stone space and every quasi-compact quasi-separated scheme, has $\Kopen(X) = \Ropen(X)$ forming a basis).
+  \item \textbf{Quasi-compact quasi-separated schemes (Stacks Project Tag~054E~\cite{stacks_project}):} Every quasi-compact quasi-separated scheme~$X$ admits a basis of affine (hence quasi-compact and retro-compact) open subsets, so locally constructible and globally constructible subsets coincide (Lemma~28.2.5).
+\end{enumerate}
+Under hypothesis~(1), every $C \in \LC(X)$ is indeed retro-compact in~$X$: for any $U \in \Kopen(X)$, one covers $U$ by finitely many basis elements $B_1, \dots, B_r \in \Ropen(X)$ contained in~$U$ on which $C \cap B_j \in \GC(B_j)$; each $B_j$ is quasi-compact (since $B_j = B_j \cap U$ and $B_j \in \Ropen(X)$), so each $C \cap B_j$ is quasi-compact, whence $C \cap U = \bigcup_{j=1}^r (C \cap B_j)$ is quasi-compact.
+\end{proposition}
+
+\begin{example}[The Convergent Sequence $S = \{0\} \cup \{1/n : n \ge 1\}$ and the Extension Trap]
+\label{ex:stone}
+In his comments on MathOverflow Question~499696~\cite{mo499696}, R.~van Dobben de Bruyn observed that a retro-compact open subset $V$ of an open subspace $U \subseteq X$ need not extend to a retro-compact open subset of~$X$, illustrating this failure with the compact Hausdorff space $S = \{0\} \cup \{1/n : n \ge 1\} \subset \R$ and the open subspace $U = \{1/n : n \ge 1\}$:
+\begin{itemize}
+  \item Because $U$ is discrete, its compact opens are precisely its finite subsets, so \emph{every} subset $V \subseteq U$ (for instance $V_{\mathrm{even}} = \{1/(2k) : k \ge 1\}$) is retro-compact open in~$U$.
+  \item However, the retro-compact open subsets of~$S$ are its clopen subsets: finite subsets of~$U$ and cofinite subsets of~$S$ containing~$0$. Thus $V_{\mathrm{even}}$ does \emph{not} extend to any retro-compact open of~$S$.
+  \item \emph{Crucially, $S$ is NOT a counterexample to Exercise~10.28(a)!} Because $S$ is compact, Hausdorff, and totally disconnected, $S$ is a Stone space---hence spectral---and satisfies Proposition~\ref{prop:positive-regimes}(1). In particular, $\LC(S) = \GC(S)$ consists precisely of the clopen subsets of~$S$: neither $V_{\mathrm{even}}$ nor $U = S \setminus \{0\}$ is locally constructible at~$0$, because every open neighborhood $W$ of~$0$ contains a cofinite tail $\{0\} \cup \{1/n : n \ge M\}$ homeomorphic to~$S$ itself, on which neither $V_{\mathrm{even}} \cap W$ nor $U \cap W$ is globally constructible.
+\end{itemize}
+\end{example}
+
+Table~\ref{tab:taxonomy} synthesizes this complete taxonomy across six canonical classes of quasi-compact topological spaces.
+
+\begin{table}[t]
+\centering
+\caption{Taxonomy of quasi-compact topological regimes for $\LC(X)$ vs.\ $\GC(X)$.}
+\label{tab:taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Quasi-compact space $X$} & \textbf{Noeth.?} & \textbf{Basis in $\Ropen$?} & \textbf{$\LC = \GC$?} & \textbf{Reference / Mechanism} \\
+\midrule
+Finite space ($|X| < \infty$) & Yes & Yes & \textbf{Yes} & Prop.~\ref{prop:noetherian}; all $389$ ($n \le 4$) verified \\
+Cofinite topology on $\N$ & Yes & Yes & \textbf{Yes} & Prop.~\ref{prop:noetherian} (every subset q.c.) \\
+Stone space $S = \{0\} \cup \{1/n\}$ & No & Yes (clopens) & \textbf{Yes} & Prop.~\ref{prop:positive-regimes}(1); Ex.~\ref{ex:stone} \\
+qcqs scheme / spectral space & Not nec. & Yes (affines) & \textbf{Yes} & EGA~I 0.2.3.11~\cite{ega1_1971}; Tag~054E~\cite{stacks_project} \\
+\midrule
+$X = [0,1]$ with $C = (0,1]$ & No & No ($\Ropen = \{\emptyset, X\}$) & \textbf{No} & \textbf{Thm.~\ref{thm:main} (\tcode{OMA.disproof})} \\
+Connected cpct.\ $T_2$ ($S^1, [0,1]^d$) & No & No ($\Ropen = \{\emptyset, X\}$) & \textbf{No} & Thm.~\ref{thm:general-hausdorff} ($C = X \setminus \{p\}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4 Proof Architecture and Declaration Traceability}
+\label{sec:lean}
+
+\subsection{Module Structure, Kernel Hygiene, and Dependency DAG}
+
+The complete formal disproof resides in \code{lean/mo-499696.lean} ($124$ lines, $4{,}645$ bytes), verified against Lean~\code{v4.33.1} and Mathlib revision \code{0df444a360}, with SHA-256 digest
+\[
+  \tcode{5df5bac1f6d997694db1f96ce1d116ffffff55c2a239acd45fd082064c073c0d}.
+\]
+It contains $16$ top-level declarations ($9$ theorems/lemmas, $4$ definitions/abbreviations, and $3$ typeclass instances), zero \code{sorry}, zero \code{admit}, zero \code{axiom}, zero \code{native_decide}, and zero \code{unsafe} constructs, relying strictly on Lean's three standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    scale=0.92, transform shape,
+    every node/.style={font=\scriptsize, align=center},
+    defnode/.style={draw=slate!70!black, fill=blue!6, rounded corners=3pt, inner sep=3.5pt, minimum height=0.60cm},
+    instnode/.style={draw=violet!65!black, fill=violet!7, rounded corners=3pt, inner sep=3.5pt, minimum height=0.60cm},
+    globnode/.style={draw=red!65!black, fill=red!6, rounded corners=3pt, inner sep=3.5pt, minimum height=0.60cm},
+    locnode/.style={draw=teal!65!black, fill=teal!7, rounded corners=3pt, inner sep=3.5pt, minimum height=0.60cm},
+    finalnode/.style={draw=black, fill=amber!18, thick, rounded corners=4pt, inner sep=4.5pt, minimum height=0.65cm}
+  ]
+  \definecolor{slate}{RGB}{55,85,130}
+  \definecolor{amber}{RGB}{245,180,55}
+
+  % Row 1 (y = 5.4): Ambient Space & Instances
+  \node[instnode] (compX) at (-4.8, 5.4) {\tcode{CompactSpace} \tcode{X}\\(L9--10)};
+  \node[defnode]  (X)     at (0.0,  5.4) {\tcode{X} := \tcode{Set.Icc} $(0:\R)$ $1$\\(L7)};
+  \node[instnode] (connX) at (4.8,  5.4) {\tcode{PreconnectedSpace} \tcode{X}\\(L12--13)};
+
+  % Row 2 (y = 4.0): RetroCompact collapse, C/W1 defs, W1HomeoIco
+  \node[globnode] (rcX)   at (-4.8, 4.0) {\tcode{retroCompact_open_}\\ \tcode{eq_empty_or_univ} (L15--19)};
+  \node[defnode]  (CW1)   at (0.0,  4.0) {\tcode{C}, \tcode{W1}, \tcode{isOpen_C}, \tcode{isOpen_W1}\\(L37--45)};
+  \node[defnode]  (homeo) at (4.8,  4.0) {\tcode{W1HomeoIco}\\(L58--64)};
+
+  % Row 3 (y = 2.6): Global collapse, univ GC, Preconnected W1
+  \node[globnode] (gcX)    at (-4.8, 2.6) {\tcode{globallyConstructible_}\\ \tcode{eq_empty_or_univ} (L21--35)};
+  \node[locnode]  (gcUniv) at (0.0,  2.6) {\tcode{globallyConstructible_univ}\\(L91--96)};
+  \node[instnode] (connW1) at (4.8,  2.6) {\tcode{PreconnectedSpace} \tcode{W1}\\(L66--72)};
+
+  % Row 4 (y = 1.25): not_globallyConstructible_C vs compact_open_W1_eq_empty
+  \node[globnode] (notGC)  at (-4.8, 1.25) {\tcode{not_globallyConstructible_C}\\(L47--56)};
+  \node[locnode]  (compW1) at (4.8,  1.25) {\tcode{compact_open_W1_eq_empty}\\(L74--89)};
+
+  % Row 5 (y = 0.0): constructible_C
+  \node[locnode]  (consC)  at (2.4,  0.0)  {\tcode{constructible_C}\\(L98--117)};
+
+  % Row 6 (y = -1.25): OMA.disproof
+  \node[finalnode] (disproof) at (-0.6, -1.25) {\textbf{\tcode{OMA.disproof}} : $\neg\,(\texttt{type\_of\%}\;\tcode{@OMA.S_mo_499696.main})$\\(L121--124)};
+
+  % Clean non-overlapping edges
+  \draw[->] (X) -- (compX);
+  \draw[->] (X) -- (connX);
+  \draw[->] (X) -- (CW1);
+
+  \draw[->] (compX) -- (rcX);
+  \draw[->] (connX.south west) -- ++(-0.6,-0.35) -| (rcX.north east);
+  \draw[->] (rcX) -- (gcX);
+  \draw[->] (gcX) -- (notGC);
+  \draw[->] (CW1.south west) -- (notGC.north east);
+
+  \draw[->] (CW1) -- (homeo);
+  \draw[->] (homeo) -- (connW1);
+  \draw[->] (connW1) -- (compW1);
+  \draw[->] (connX.east) to[out=-15, in=15] (compW1.east);
+  \draw[->] (CW1.south east) -- (compW1.north west);
+
+  \draw[->] (gcUniv.south) -- (consC.north west);
+  \draw[->] (compW1.south) -- (consC.north east);
+  \draw[->] (CW1.south) -- ++(0.95,-0.55) |- (consC.west);
+
+  \draw[->, thick, red!65!black] (notGC.south) -- (disproof.north west);
+  \draw[->, thick, teal!65!black] (consC.south) -- (disproof.north east);
+  \draw[->, thick, violet!65!black] (compX.west) to[out=-160, in=178] (disproof.west);
+\end{tikzpicture}
+\caption{Complete dependency DAG of all $16$ top-level declarations in \code{lean/mo-499696.lean}. Red nodes certify $\neg\,\code{GloballyConstructible}\;\code{C}$, teal nodes certify $\code{Constructible}\;\code{C}$, violet nodes supply the \code{CompactSpace} and \code{PreconnectedSpace} instances, and both branches merge cleanly into \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+Figure~\ref{fig:dag} displays the dependency DAG of the formalization, and Table~\ref{tab:traceability} provides a \code{leanblueprint}-style traceability map linking every Lean~4 declaration in both the statement and disproof files to its exact line span and mathematical counterpart in Sections~\ref{sec:statement}--\ref{sec:counterexample}.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 Declaration Traceability Table for \code{OMAStatements/S_mo_499696.lean} and \code{lean/mo-499696.lean}.}
+\label{tab:traceability}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Lean~4 Declaration} & \textbf{Kind} & \textbf{Lines} & \textbf{Mathematical Role / Paper Reference} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Statement file: \code{lean/OMAStatements/S_mo_499696.lean} ($49$ lines, $2{,}427$ bytes)}} \\
+\tcode{RetroCompact} & \code{def} & L28--29 & Retro-compactness predicate, Eq.~\eqref{eq:def-rc} \\
+\tcode{GloballyConstructible} & \code{def} & L32--35 & Finite union of $U_i \cap (X \setminus V_i)$, Eq.~\eqref{eq:def-gc} \\
+\tcode{Constructible} & \code{def} & L39--41 & Local constructibility predicate, Eq.~\eqref{eq:def-c} \\
+\tcode{main} & \code{theorem} & L43--46 & Target claim (G\"ortz--Wedhorn Ex.~10.28(a)), Eq.~\eqref{eq:main-stmt} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Disproof file: \code{lean/mo-499696.lean} ($124$ lines, $4{,}645$ bytes; namespace \code{MO499696Disproof})}} \\
+\tcode{X} & \code{abbrev} & L7 & Ambient unit interval $X = [0,1] \subset \R$ \\
+\tcode{CompactSpace}\;\tcode{X} & \code{instance} & L9--10 & Quasi-compactness of $[0,1]$ (\tcode{isCompact_Icc}) \\
+\tcode{PreconnectedSpace}\;\tcode{X} & \code{instance} & L12--13 & Connectedness of $[0,1]$ (\tcode{isPreconnected_Icc}) \\
+\tcode{retroCompact_open_eq_empty_or_univ} & \code{lemma} & L15--19 & Lemma~\ref{lem:rc-open-X}: $\Ropen(X) = \{\emptyset, X\}$ \\
+\tcode{globallyConstructible_eq_empty_or_univ} & \code{lemma} & L21--35 & Lemma~\ref{lem:gc-X}: $\GC(X) = \{\emptyset, X\}$ \\
+\tcode{C} & \code{def} & L37 & Counterexample subset $C = (0,1] = \{y \in X \mid 0 < y\}$ \\
+\tcode{W1} & \code{def} & L39 & Second open chart $W_1 = [0,1) = \{y \in X \mid y < 1\}$ \\
+\tcode{isOpen_C} & \code{lemma} & L41--42 & Openness of $C$ in~$X$ \\
+\tcode{isOpen_W1} & \code{lemma} & L44--45 & Openness of $W_1$ in~$X$ \\
+\tcode{not_globallyConstructible_C} & \code{lemma} & L47--56 & Proposition~\ref{prop:not-gc-C}: $\neg\,\code{GloballyConstructible}\;\code{C}$ \\
+\tcode{W1HomeoIco} & \code{def} & L58--64 & Explicit homeomorphism $W_1 \simeq_t [0,1)$ (Lem.~\ref{lem:compact-open-W1}) \\
+\tcode{PreconnectedSpace}\;\tcode{W1} & \code{instance} & L66--72 & Connectedness of $W_1$ transported via \tcode{W1HomeoIco} \\
+\tcode{compact_open_W1_eq_empty} & \code{lemma} & L74--89 & Lemma~\ref{lem:compact-open-W1}: $\Kopen(W_1) = \{\emptyset\}$ \\
+\tcode{globallyConstructible_univ} & \code{lemma} & L91--96 & Proposition~\ref{prop:basic-props}(1): $\mathrm{univ}_Y \in \GC(Y)$ \\
+\tcode{constructible_C} & \code{lemma} & L98--117 & Theorem~\ref{thm:constructible-C}: $\code{Constructible}\;\code{C}$ \\
+\tcode{OMA.disproof} & \code{theorem} & L121--124 & Corollary~\ref{cor:disproof}: $\neg\,(\texttt{type\_of\%}\;\tcode{@OMA.S_mo_499696.main})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key Formalization Idioms and Walkthrough}
+
+Three Mathlib engineering choices keep the formal proof in \code{lean/mo-499696.lean} concise ($124$ lines) and completely transparent:
+\begin{enumerate}
+  \item \textbf{Subtype transparency via \code{abbrev}\;\code{X}:} Declaring \code{X} as an \code{abbrev} for \code{Set.Icc}\;$(0:\R)$\;$1$ allows Lean's typeclass search to inherit \code{TopologicalSpace} and \code{T2Space} automatically from $\R$ while permitting concise local instances for \code{CompactSpace} (\code{isCompact_Icc}) and \code{PreconnectedSpace} (\code{isPreconnected_Icc}).
+  \item \textbf{Connectedness of $W_1$ via \code{W1HomeoIco}:} Rather than proving \code{PreconnectedSpace}\;\code{W1} by constructing paths or order-convexity directly inside the iterated subtype $W_1 \subseteq [0,1] \subseteq \R$, lines~58--72 build the $7$-line explicit homeomorphism \code{W1HomeoIco} between $W_1$ and \code{Set.Ico}\;$(0:\R)$\;$1$, discharging both continuity goals via \code{fun_prop} and transporting \code{isPreconnected_Ico} across the inverse homeomorphism.
+  \item \textbf{Direct finite-union dichotomy in \code{globallyConstructible_eq_empty_or_univ}:} Rather than importing abstract Boolean-algebra generation APIs, lines~21--35 branch directly via \code{by_cases} on $\exists i,\; U_i \cap (\mathrm{univ} \setminus V_i) = \mathrm{univ}$. When such an $i$ exists, monotonicity of \code{iUnion} immediately forces $C = \mathrm{univ}$; otherwise, applying \code{retroCompact_open_eq_empty_or_univ} to $U_i$ and $V_i$ reduces every summand to $\emptyset$, closing the entire global-collapse lemma in $15$ lines.
+\end{enumerate}
+
+\section{Independent Verification and Primary-Source Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Stage~1: Independent Pure-Python Verification}
+
+To complement Lean~4's kernel verification with an independent computational cross-check sharing zero code with Lean or Mathlib, we implemented a standalone pure-Python standard-library verifier (\code{scripts/01_verify_artifact.py}, runtime $0.13\text{ s}$, full output archived in \code{reports/verification_report.json}) organized into four independent modules:
+
+\begin{enumerate}
+  \item \textbf{Static Lean~4 Hygiene Audit:} Verifies exact SHA-256 digests of both Lean files, exact line/byte/declaration counts ($124$ lines / $4{,}645$ bytes / $9$ theorems and lemmas / $4$ definitions and abbreviations / $3$ instances; statement $49$ lines / $2{,}427$ bytes), comment-stripped absence of all $8$ forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, \code{partial}), exact module import, and exact \code{OMA.disproof} signature.
+  \item \textbf{Exact Symbolic Interval-Algebra Model of $([0,1], (0,1], [0,1))$:} Using exact \code{fractions.Fraction} endpoints, the verifier implements canonical disjoint interval unions with exact topological predicates (openness in~$X$, openness in~$W_1$, Heine--Borel compactness, retro-compactness, and Boolean closure). Over the rational subdivision grid $k/5$ ($m = 5$), it enumerates all $233$ grid-aligned open subsets of~$X = [0,1]$ (matching the Fibonacci count $F_{2m+3} = F_{13} = 233$) and verifies that exactly $2$ are compact open ($\emptyset, X$), exactly $2$ are retro-compact open, and the Boolean algebra of globally constructible sets has cardinality~$2$, excluding $C = (0,1]$. Restricted to $W_1 = [0,1)$, it enumerates all $144$ grid-aligned open subsets ($F_{12} = 144$), verifies that only $1$ is compact open ($\emptyset$), and confirms that all $144$ open subsets of~$W_1$---including $C \cap W_1 = (0,1)$---are vacuously retro-compact in~$W_1$. It further verifies $50$ explicit finite-subcover obstructions for $C$ and $W_1$ ($N = 2, \dots, 51$) and checks pointwise local-constructibility witnesses across all $1{,}103$ Farey rationals $p/q \in [0,1]$ with $1 \le q \le 60$ ($1{,}102$ points $x > 0$ witnessed by~$C$, and $1$ point $x = 0$ witnessed by~$W_1$).
+  \item \textbf{Exhaustive Finite-Topology Audit ($n = 1, 2, 3, 4$):} Exploiting the Alexandrov bijection between topologies and preorders on finite sets, the verifier enumerates every labeled topology on $\{0,\dots,n-1\}$ for $n \le 4$ and tests every subset $C \subseteq \{0,\dots,n-1\}$ for both global and local constructibility. As summarized in Table~\ref{tab:finite-audit}, the topology counts ($1, 4, 29, 355$; total $389$) match OEIS~A000798 and the $T_0$ counts ($1, 3, 19, 219$; total $242$) match OEIS~A001035. Across all $5{,}930$ space-subset triples---including $1{,}222$ subsets in non-$T_0$ spaces that are \emph{not} globally constructible---local and global constructibility agree in $100\%$ of cases ($0$ counterexamples), empirically corroborating Proposition~\ref{prop:noetherian}.
+  \item \textbf{Stone Space Comparison ($S = \{0\} \cup \{1/n : n \ge 1\}$):} Models all $4$ canonical subset types of~$S$ together with $10$ tail-obstruction checks (Table~\ref{tab:stone-audit}), confirming Example~\ref{ex:stone}: even though $V_{\mathrm{even}}$ and $U$ are retro-compact open in~$U$ without extending to retro-compact opens of~$S$, local and global constructibility coincide across all $4$ cases.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive finite-topology audit ($n \le 4$) confirming Proposition~\ref{prop:noetherian} via \code{scripts/01_verify_artifact.py}.}
+\label{tab:finite-audit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Labeled (A000798) & $T_0$ (A001035) & $(X,\tau,C)$ Triples & Non-$\GC$ Subsets & Counterexamples \\
+\midrule
+1 & 1 & 1 & 2 & 0 & 0 \\
+2 & 4 & 3 & 16 & 2 & 0 \\
+3 & 29 & 19 & 232 & 42 & 0 \\
+4 & 355 & 219 & 5{,}680 & 1{,}178 & 0 \\
+\midrule
+\textbf{Total} & \textbf{389} & \textbf{242} & \textbf{5{,}930} & \textbf{1{,}222} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Verification of canonical subsets in the Stone space $S = \{0\} \cup \{1/n : n \ge 1\}$ ($U = S \setminus \{0\}$; Example~\ref{ex:stone}).}
+\label{tab:stone-audit}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Subset of $S$} & \textbf{Open in $S$?} & \textbf{Retro-cpct in $U$?} & \textbf{Extends to $\Ropen(S)$?} & \textbf{In $\GC(S)$?} & \textbf{In $\LC(S)$?} \\
+\midrule
+$V_{\mathrm{even}} = \{1/(2k) : k \ge 1\}$ & Yes & Yes & No & No & No \\
+$V_{\mathrm{fin}} = \{1, 1/3, 1/5\}$ & Yes & Yes & Yes & Yes & Yes \\
+$V_{\mathrm{cofin}} = \{0\} \cup \{1/n : n \ge 4\}$ & Yes & Yes & Yes & Yes & Yes \\
+$U = \{1/n : n \ge 1\}$ & Yes & Yes & No & No & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stage~2: Primary-Source Prior-Art Audit}
+
+A primary-source audit executed on December~3, 2026 (\code{scripts/02_prior_art_audit.py}, report archived in \code{reports/prior_art_report.json}) queried five authoritative endpoints directly:
+\begin{itemize}
+  \item \textbf{Open Math Agents upstream Git tree (\code{29f946d4efca}) and live pending queue:} Confirmed \code{statements/mo-499696.lean} present on \code{main}, \code{proofs/mo-499696.lean} absent from \code{main}, and zero competing pending PRs on \code{lefttosolve.com/api/pending}.
+  \item \textbf{MathOverflow StackExchange API:} Confirmed Question~499696 (\emph{``In a quasi-compact space, constructible implies globally constructible''}, posed by Yuhao Cheng on August~28, 2025) has \code{is_answered}\;=\;\code{false} and \code{answer_count}\;=\;\code{0}.
+  \item \textbf{Zenodo and arXiv:} Confirmed zero prior formal Lean~4 disproofs or preprints dedicated to \code{mo-499696} across Zenodo records and arXiv Atom search queries.
+  \item \textbf{Crossref DOI verification:} Every DOI cited in our bibliography~\cite{gortz2010algebraic,gortz2020algebraic,ega4_1,hochster1969prime,dickmann2019spectral,moura2021lean4,mathlib2020lean} was programmatically verified against \code{api.crossref.org} ($7/7$ verified).
+\end{itemize}
+
+\section{Methodology, Tooling Disclosure, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+In accordance with transparent scientific reporting standards, we disclose that automated proof search, Lean~4 formalization, independent Python verification scripting, and LaTeX manuscript drafting were assisted by large-language-model agents working in closed verification loops with deterministic compilers and verifiers. Crucially, \emph{no mathematical claim rests on unverified AI output}: the formal disproof \code{OMA.disproof} is checked strictly by the Lean~4.33.1 kernel against the verbatim upstream statement \code{OMA.S_mo_499696.main} with zero \code{sorry} or extra axioms; all numerical claims, topological models, and finite-topology enumerations are independently recomputed by \code{scripts/01_verify_artifact.py}; and every numeric figure, SHA-256 digest, and declaration name in this manuscript is cross-checked automatically against the source artifacts by \code{scripts/03_review_harness.py}.
+
+\paragraph{Reproducibility.}
+All source files, verification scripts, and JSON audit reports are openly archived at \href{https://github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof}{\code{github.com/h1neolzr7f/constructible-vs-globally-constructible-disproof}}. Independent reproduction of the Python verification, automated claim-evidence audit, and Lean~4 kernel check requires only:
+\begin{quote}\footnotesize\ttfamily
+python3 scripts/01\_verify\_artifact.py lean/mo-499696.lean \textbackslash\\
+\hspace*{1.5em}lean/OMAStatements/S\_mo\_499696.lean reports/verification\_report.json\\[3pt]
+python3 scripts/03\_review\_harness.py .\\[3pt]
+cd lean \&\& lake exe cache get \&\& lake build OMAStatements.S\_mo\_499696 \textbackslash\\
+\hspace*{1.5em}\&\& lake env lean mo-499696.lean
+\end{quote}
+
+\paragraph{Conclusion.}
+We have presented a concise, self-contained, machine-checked Lean~4 disproof (\code{OMA.disproof}) of G\"ortz--Wedhorn Exercise~10.28(a) / MathOverflow Question~499696 (\code{OMA.S_mo_499696.main}). The unit-interval counterexample $(X, C) = ([0,1], (0,1])$ reveals with maximal clarity why quasi-compactness alone---even reinforced by Hausdorffness, normality, metrizability, and openness of~$C$---cannot bridge local and global constructibility: connectedness suppresses all non-trivial compact open subsets of~$X$ while forcing $\Kopen(W_1) = \{\emptyset\}$ on the punctured chart $W_1 = [0,1)$, thereby creating an open locally constructible subset that is neither retro-compact nor globally constructible.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

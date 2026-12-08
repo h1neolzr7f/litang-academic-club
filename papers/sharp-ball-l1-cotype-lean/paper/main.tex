@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.80in,bottom=0.80in,left=0.95in,right=0.95in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\tcode}[1]{\texttt{\scriptsize #1}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Exact Variational Optimality ($K = 8$, Unique $\varphi_2$) and Improved Explicit Constants for Ball's Hilbert-to-$\ell_1$ Lipschitz Extension Problem and Continuous $L_1(\Omega,\mu)$ Metric Markov Cotype Two}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/sharp-ball-l1-cotype-lean}{\code{github.com/h1neolzr7f/sharp-ball-l1-cotype-lean}}
+}
+
+\date{December 4, 2026 (v1.1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Keith Ball's (1992) Hilbert-to-$L_1$ Lipschitz extension problem was recently resolved affirmatively by Assaf Naor via \emph{de-H\"oldering factorization} (September~2026, \code{arXiv:2609.07564}) and independently via $\ell_1$ metric Markov cotype~$2$ by \code{openai/math} (October~2026, $C^2 = 3024$). In this paper we establish an \emph{exact zero-regularity variational characterization} of the underlying flat quartic Bregman inequality together with four analytical improvements that yield substantially smaller explicit upper bounds for global real/complex Ball extension and continuous $L_1(\Omega,\mu)$ non-reversible metric Markov cotype~$2$, all formally verified in Lean~4.34.1 + Mathlib and independently checked by the Rust \code{nanoda\_bin} kernel:
+\begin{enumerate}
+  \item \textbf{Exact existence, optimality ($K = 8$), and zero-regularity pointwise uniqueness of $\varphi_2$:} The piecewise-quadratic S-curve $\varphi_2(r) = 2r^2$ ($r\le\frac12$), $1-2(1-r)^2$ ($r>\frac12$) achieves $\mathbf{K = 8}$ ($13.5\times$ below \code{openai/math}'s $108$) via a 3-line sum-of-squares identity. Conversely, a purely finite telescoping proof on $\mathrm{Fin}\,2$ shows that \emph{any} function $\varphi:\R\to\R$ with $\varphi(0)=0, \varphi(1)=1$ (assuming \emph{zero} continuity, monotonicity, or measurability) requires $\mathbf{K \ge 8}$, and if $K = 8$ holds on $\mathrm{Fin}\,2$ then necessarily $\mathbf{\varphi(x) = \varphi_2(x)}$ for every $x \in [0,1]$.
+  \item \textbf{Boundary-potential recycling in Ball's excursion martingale:} Recycling the boundary quartic potential back into the left-hand side of our direct excursion-martingale identity boosts the anchor weight from $1$ to $3$. Rescaling gives simultaneous two-scale finite extension upper bounds $\frac{16}{3}L^2$ (anchor-to-new) and $8L^2$ (new-to-new) into continuous $L_1(\Omega,\mu;\R)$ and a global real extension upper bound $\mathbf{K_\R(H,\ell_1(\iota)) \le 2\sqrt{2} \approx 2.8284}$ ($4.5\times$ below our prior $9\sqrt{2}$).
+  \item \textbf{Inverse-geometric upper-window averaging ($G(2/(t+2)) \le 2W$) and $6\times$ anchor recycling:} Averaging over the upper window $u\in\{m+1,\dots,t\}$ with weights $w_u \propto q^{-u}$ at $p=2/(t+2)$ reduces the geometric-to-Ces\`aro comparison factor from $28$ (\code{openai/math}) to $\mathbf{2}$ (within $4/3\times$ of the exact linear subadditive lower bound $3t/(2t+1)\to 3/2$). Together with initial-potential recycling ($-8\,\mathrm{Pot}(0)$), this yields the strengthened real $L_1(\Omega,\mu;\R)$ non-reversible metric Markov cotype~$2$ bound $6\sum\pi_i\|x_i-y_i\|^2 + t\sum\pi_i A_{ij}\|y_i-y_j\|^2 \le \mathbf{32}\,W_t(x)$ ($C \le 4\sqrt{2} \approx 5.657$, a $94.5\times$ reduction in $C^2$ and $9.72\times$ in $C$ vs.\ $3024$).
+  \item \textbf{Gr\"unbaum--Rutovitz $M$-gon complex tight frames ($4/\pi$ distortion):} Equispaced complex $M$-gon projections with exact Fourier reconstruction reduce the real-to-complex norm distortion from $\sqrt{2}$ to the optimal projection limit $\mathbf{4/\pi \approx 1.2732}$, giving global complex Ball extension upper bound $\mathbf{K_\C(H,\ell_1(\iota)) \le 8\sqrt{2}/\pi \approx 3.6013}$ and continuous complex $L_1(\Omega,\mu;\C)$ metric Markov cotype~$2$ upper bounds $\mathbf{C^2 \le 512/\pi^2 + \varepsilon}$ ($\forall\,\varepsilon>0$) and clean integer $\mathbf{C^2 \le 52}$ at $M=20$ ($116.3\times$ in $C^2$ / $10.78\times$ in $C$ vs.\ $6048$).
+\end{enumerate}
+All nine headline theorems are stated purely in Mathlib primitives in \code{Challenge.lean} (zero custom definitions, zero \code{sorry} in proofs, standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only), pass single-pass dual-kernel checking (\code{Lean 4.34.1} + Rust \code{nanoda\_bin}), and are backed by a pinned \code{lake-manifest.json} and independent GitHub Actions CI.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Ball's Lipschitz extension problem; Hilbert space; $L_1$ spaces; Metric Markov cotype; Variational optimality and uniqueness; Inverse-geometric averaging; Gr\"unbaum--Rutovitz projection constant; Lean~4; Dual-kernel verification.\\
+\noindent\textbf{MSC 2020:} 46B85 (Primary); 30L05, 46E30, 49K27, 60J10, 68V15 (Secondary).
+
+\section{Introduction, Prior Art, and Main Results}
+\label{sec:intro}
+
+In his landmark 1992 paper~\cite{ball1992markov}, Keith Ball introduced Markov type and Markov cotype to extend Kirszbraun's theorem~\cite{kirszbraun1934uber} to nonlinear Banach-space targets, asking whether every $L$-Lipschitz map from a subset $S$ of a Hilbert space~$H$ into $\ell_1$ admits a global $KL$-Lipschitz extension $F : H \to \ell_1$ for a universal constant~$K$. Mendel and Naor~\cite{mendel2013nonlinear} introduced \emph{metric Markov cotype} and proved that metric Markov cotype~$2$ implies Ball's extension property from any space of Markov type~$2$, with an unspecified constant $K < \infty$.
+
+Two major breakthroughs arrived in late 2026:
+\begin{itemize}
+  \item On September~7, 2026, Assaf Naor~\cite{naor2026deholdering} introduced \emph{de-H\"oldering factorization}—factoring a Lipschitz map into a H\"older map composed with a companion map that reverses the H\"older regularity—and deduced the first affirmative resolution of Ball's 1992 Hilbert-to-$L_1$ Lipschitz extension question (along with $O(\sqrt{\log n})$ vertex cut sparsifiers via Makarychev--Makarychev and improvements to Brudnyi--Shvartsman's metric-transform modulus).
+  \item On October~5, 2026, an \code{openai/math} preprint~\cite{openai2026markovcotype} independently proved that $\ell_1(\N,\R)$ has metric Markov cotype~$2$ with squared constant $C^2 = 3024$ ($C = 12\sqrt{21}$, from a flat quartic Bregman constant $K_{\mathrm{flat}} = 108$ and a Ces\`aro comparison factor $28$), recovering Ball's extension corollary for $\ell_1(\N,\R)$ with an implicit constant $K < \infty$ via~\cite{mendel2013nonlinear}.
+\end{itemize}
+In our earlier dual-kernel verified papers~\cite{litang2026markovcotype,litang2026ballextension}, we sharpened $K_{\mathrm{flat}}$ to $81$ and the Ces\`aro constant to $24$ ($C^2 = 1944$ real, $3888$ complex), lifted the framework to continuous $L_1(\Omega,\mu)$ over arbitrary measure spaces via an axiomatic \code{HasCutDecomp} typeclass, and introduced a direct excursion-martingale proof giving explicit Ball extension upper bounds $K_\R \le 9\sqrt{2} \approx 12.73$ and $K_\C \le 18$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Quantitative comparison against Naor~\cite{naor2026deholdering}, \code{openai/math}~\cite{openai2026markovcotype}, and our earlier formalizations~\cite{litang2026markovcotype,litang2026ballextension}. Only $K_{\mathrm{flat}} = 8$ (unique $\varphi_2$) is proved \emph{exact} (matching lower bound); all global extension and Markov cotype constants are \emph{improved explicit upper bounds}. Note that $94.5\times$ and $116.3\times$ refer to the squared constant $C^2$ ($9.72\times$ and $10.78\times$ in $C$).}
+\label{tab:world-records}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Quantity / Theorem} & \textbf{Naor~\cite{naor2026deholdering} / \code{openai}~\cite{openai2026markovcotype}} & \textbf{Prior~\cite{litang2026markovcotype,litang2026ballextension}} & \textbf{This work (v1.1.0)} & \textbf{Reduction} \\
+\midrule
+Flat quartic Bregman $K_{\mathrm{flat}}$ & $108$ (\cite{openai2026markovcotype}) & $81$ & $\mathbf{8}$ (\emph{exact \& unique $\varphi_2$}) & $13.5\times$ vs.~\cite{openai2026markovcotype} \\
+Geometric-to-Ces\`aro $G(p)/W$ & $28$ (\cite{openai2026markovcotype}) & $24$ & $\mathbf{2}$ (linear lb $\frac32$) & $14.0\times$ vs.~\cite{openai2026markovcotype} \\
+Global Ball $K_\R(H,\ell_1(\iota,\R))$ & $K<\infty$ (\cite{naor2026deholdering,openai2026markovcotype}) & $9\sqrt{2} \approx 12.73$ & $\le \mathbf{2\sqrt{2} \approx 2.8284}$ & $4.5\times$ vs.~\cite{litang2026ballextension} \\
+Global Ball $K_\C(H,\ell_1(\iota,\C))$ & --- & $18$ & $\le \mathbf{8\sqrt{2}/\pi \approx 3.6013}$ & $5.0\times$ vs.~\cite{litang2026ballextension} \\
+Multi-pt $L_1(\mu;\R)$ (anc / int) & --- & $(162L^2,\, 81L^2)$ & $\mathbf{(\frac{16}{3}L^2,\, 8L^2)}$ & $30.4\times / 10.1\times$ \\
+Real $L_1(\mu;\R)$ cotype $C^2$ ($C$) & $3024$ ($54.99$, $\ell_1(\N)$) & $1944$ ($44.09$) & $\mathbf{32}$ ($4\sqrt{2}$; $6\times$ anc) & $94.5\times$ ($9.72\times$ in $C$) \\
+Complex $L_1(\mu;\C)$ cotype $C^2$ & $6048$ (naive) & $3888$ & $\mathbf{512/\pi^2+\varepsilon}$ ($\mathbf{52}$) & $116.3\times$ ($10.78\times$ in $C$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The present work is complementary to Naor's general structural factorization~\cite{naor2026deholdering}: rather than targeting qualitative factorization permanence, we isolate each quantitative bottleneck inside the quartic-potential / cut-cone approach, determine its exact variational extremizer (with zero-regularity uniqueness!), and prove substantially tighter explicit constants with full machine-checked verification (Table~\ref{tab:world-records}). Our main results—formalized in pure Mathlib in \code{Challenge.lean} and certified in \code{Solution.lean}—are as follows.
+
+\begin{theorem}[Exact Existence, Optimality ($K = 8$), and Zero-Regularity Uniqueness of $\varphi_2$]
+\label{thm:lower-bound-8}
+Consider the piecewise-quadratic function
+\begin{equation}
+\label{eq:phi2-def}
+  \varphi_2(r) \;:=\; \begin{cases} 2r^2, & r \le \tfrac12, \\ 1 - 2(1-r)^2, & r > \tfrac12, \end{cases}
+\end{equation}
+and for any function $\varphi : \R \to \R$ and constant $K \in \R$, consider the weighted quartic Bregman inequality
+\begin{equation}
+\label{eq:quartic-bregman}
+  \left(\sum_{B \in \iota} w_B |\varphi(u'_B) - \varphi(u_B)|\right)^2
+  \;\le\;
+  K \!\left[\|u' - z\|_{2,w}^4 - \|u - z\|_{2,w}^4 - 4\|u - z\|_{2,w}^2 \langle u - z,\, u' - u\rangle_w\right]
+\end{equation}
+for all $u, u' \in [0,1]^\iota$ and binary $z \in \{0,1\}^\iota$.
+\begin{enumerate}
+  \item \emph{(Existence with $K = 8$)} $\varphi_2$ satisfies~\eqref{eq:quartic-bregman} with $\mathbf{K = 8}$ on every finite weighted space $(\iota, w)$ with $w_B \ge 0$.
+  \item \emph{(Zero-regularity lower bound $K \ge 8$)} If \emph{any} function $\varphi : \R \to \R$ (with no continuity, monotonicity, or measurability hypotheses) satisfies $\varphi(0)=0$, $\varphi(1)=1$, and~\eqref{eq:quartic-bregman} on $\iota = \mathrm{Fin}\,2$ with unit weights, then $\mathbf{K \ge 8}$.
+  \item \emph{(Zero-regularity pointwise uniqueness)} If any such $\varphi : \R \to \R$ satisfies~\eqref{eq:quartic-bregman} on $\mathrm{Fin}\,2$ with $K = 8$, then necessarily $\mathbf{\varphi(x) = \varphi_2(x)}$ for \emph{every} $x \in [0,1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Improved Explicit Global Real and Complex Ball Extension Upper Bounds]
+\label{thm:ball-global}
+Let $H$ be any real inner product space (of arbitrary dimension, possibly non-separable), let $\iota$ be any index type, let $S \subseteq H$ be any subset, and let $f : H \to \ell_1(\iota,\mathbb{F})$ satisfy $\|f(s) - f(s')\|_1 \le L\|s - s'\|_H$ for all $s, s' \in S$ ($L \ge 0$).
+\begin{enumerate}
+  \item \emph{(Real target $\mathbb{F}=\R$)} There exists $F : H \to \ell_1(\iota,\R)$ with $F|_S = f|_S$ and
+  \[
+    \|F(z) - F(z')\|_1 \;\le\; 2\sqrt{2}\,L\,\|z - z'\|_H \qquad (\forall\, z, z' \in H).
+  \]
+  \item \emph{(Complex target $\mathbb{F}=\C$, Gr\"unbaum--Rutovitz bound)} There exists $F : H \to \ell_1(\iota,\C)$ with $F|_S = f|_S$ and
+  \begin{equation}
+  \label{eq:ball-complex-grunbaum}
+    \|F(z) - F(z')\|_1 \;\le\; \frac{8\sqrt{2}}{\pi}\,L\,\|z - z'\|_H \qquad (\forall\, z, z' \in H),
+  \end{equation}
+  where $8\sqrt{2}/\pi \approx 3.6013$ improves over naive real/imaginary splitting ($4L$) by $10\%$ and over~\cite{litang2026ballextension} ($18L$) by $5.0\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Simultaneous Two-Scale Finite Extension into Continuous $L_1(\Omega,\mu;\R)$]
+\label{thm:ball-Lp1-finite}
+Let $H$ be any real inner product space and $(\Omega,\mathcal{F},\mu)$ be any measure space. For any $m \ge 1$, $k \ge 0$, anchors $u_1,\dots,u_m \in H$, targets $v_1,\dots,v_k \in H$, $L$-Lipschitz map $f : \{1,\dots,m\} \to L_1(\Omega,\mu;\R)$ ($L \ge 0$), and any $\eta > 0$, there exist $y_1,\dots,y_k \in L_1(\Omega,\mu;\R)$ simultaneously satisfying
+\begin{align}
+  \|y_r - f(a)\|_{L_1(\mu)}^2 &\;\le\; \tfrac{16}{3}\,L^2\,\|v_r - u_a\|_H^2 + \eta && (\forall\, r,a), \label{eq:two-scale-a}\\
+  \|y_r - y_s\|_{L_1(\mu)}^2 &\;\le\; 8\,L^2\,\|v_r - v_s\|_H^2 + \eta && (\forall\, r,s). \label{eq:two-scale-b}
+\end{align}
+\end{theorem}
+
+\begin{remark}[Specialization to $k=1$ vs.\ Trivial Nearest-Neighbor Bound $2$]
+\label{rem:one-point}
+Specializing Theorem~\ref{thm:ball-Lp1-finite} to $k=1$ (and passing to a Tychonoff limit for $\ell_1(\iota,\R)$) gives an extension $y \in \ell_1(\iota,\R)$ with $\|y - f(s)\|_1 \le \frac{4}{\sqrt{3}}L\|z - s\|_H$ ($\frac{4}{\sqrt{3}} \approx 2.3094$, retained in \code{Challenge.lean} as \code{ball\_extension\_hilbert\_to\_l1\_real\_one\_point}). We emphasize that for $k=1$ \emph{alone}, this constant is \emph{not} optimal: in \emph{any} metric space, choosing an almost-nearest anchor $s^* \in S$ and setting $y := f(s^*)$ trivially achieves $(2+\varepsilon)L$ (hence $2L$ by compactness) via the triangle inequality. The genuine mathematical significance of $\frac{16}{3}L^2$ in Theorem~\ref{thm:ball-Lp1-finite} is that it holds \emph{simultaneously} with the pairwise bound~\eqref{eq:two-scale-b} for arbitrary $k \ge 2$ new points, whereas nearest-neighbor assignment has infinite Lipschitz constant across Voronoi boundaries.
+\end{remark}
+
+\begin{theorem}[Improved Continuous $L_1(\Omega,\mu;\R)$ and $L_1(\Omega,\mu;\C)$ Metric Markov Cotype~$2$]
+\label{thm:Lp1-cotype-sharp}
+Let $(\Omega,\mathcal{F},\mu)$ be any measure space, $n, t \ge 1$, $A \in \R^{n\times n}$ be any row-stochastic matrix, and $\pi \in \R_{\ge 0}^n$ be any stationary probability vector ($\pi^\top A = \pi^\top$, not necessarily reversible). Let $W_t(x) := \sum_{i,j=1}^n \pi_i \bigl(\frac{1}{t}\sum_{s=1}^t (A^s)_{ij}\bigr)\|x_i - x_j\|_{L_1}^2$.
+\begin{enumerate}
+  \item \emph{(Real $L_1$, $C^2 \le 32$ with $6\times$ anchor recycling)} For every $x : \{1,\dots,n\} \to L_1(\Omega,\mu;\R)$, there exists $y : \{1,\dots,n\} \to L_1(\Omega,\mu;\R)$ satisfying the anchor-strengthened inequality
+  \begin{equation}
+  \label{eq:cotype-6-32}
+    6\sum_{i=1}^n \pi_i \|x_i - y_i\|_{L_1}^2 + t \sum_{i,j=1}^n \pi_i A_{ij}\|y_i - y_j\|_{L_1}^2
+    \;\le\; 32\,W_t(x),
+  \end{equation}
+  and in particular standard metric Markov cotype~$2$ with $C^2 = 32$ ($C = 4\sqrt{2} \approx 5.657$).
+  \item \emph{(Complex $L_1$, $C^2 \le 512/\pi^2 + \varepsilon$)} For every $x : \{1,\dots,n\} \to L_1(\Omega,\mu;\C)$ and every $\varepsilon > 0$, there exists $y : \{1,\dots,n\} \to L_1(\Omega,\mu;\C)$ satisfying the standard metric Markov cotype~$2$ inequality with constant $\mathbf{512/\pi^2 + \varepsilon}$ ($512/\pi^2 \approx 51.8764$).
+  \item \emph{(Explicit clean integer $C^2 \le 52$)} Taking $M = 20$ in the Gr\"unbaum--Rutovitz frame yields the explicit integer constant $\mathbf{52}$ ($C = 2\sqrt{13} \approx 7.211$) for every $x : \{1,\dots,n\} \to L_1(\Omega,\mu;\C)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Method 1: Exact Variational Characterization of $(\varphi_2, K = 8)$}
+\label{sec:phi2}
+
+Given finite weights $w_B \ge 0$, $u, u' \in [0,1]^\iota$, and binary $z \in \{0,1\}^\iota$, write $a := u - z$ and $\delta := u' - u$, with weighted inner product $\langle f, g\rangle_w := \sum_B w_B f_B g_B$ and norm $\|f\|_{2,w}^2 := \langle f, f\rangle_w$. Expanding the quartic Bregman remainder $R := \|a+\delta\|_{2,w}^4 - \|a\|_{2,w}^4 - 4\|a\|_{2,w}^2\langle a,\delta\rangle_w$ gives the exact identity
+\begin{equation}
+\label{eq:bregman-exact}
+  R \;=\; 4\langle a, \delta\rangle_w^2 + 2\|a\|_{2,w}^2\|\delta\|_{2,w}^2 + 4\langle a,\delta\rangle_w\|\delta\|_{2,w}^2 + \|\delta\|_{2,w}^4.
+\end{equation}
+
+\subsection{3-Line Sum-of-Squares Upper Bound ($K = 8$)}
+
+The piecewise-quadratic S-curve $\varphi_2$ in~\eqref{eq:phi2-def} satisfies $\varphi_2(0)=0$, $\varphi_2(1)=1$, $\varphi_2(1-r) = 1 - \varphi_2(r)$, and the pointwise inequality
+\begin{equation}
+\label{eq:phi2-lip}
+  |\varphi_2(u') - \varphi_2(u)| \;\le\; 2\bigl|(u' - z)^2 - (u - z)^2\bigr| \;=\; 2|2a + \delta|\,|\delta|
+  \qquad (\forall\, u, u' \in [0,1],\; z \in \{0,1\}).
+\end{equation}
+Indeed, by symmetry $\varphi_2(1-r)=1-\varphi_2(r)$ we reduce to $z = 0$ and $0 \le u \le u' \le 1$: on $[0,\frac12]$ equality holds ($2u'^2 - 2u^2$); on $[\frac12, 1]$ we have $\varphi_2(u') - \varphi_2(u) = 2(u'-u)(2 - u - u') \le 2(u'-u)(u+u') = 2(u'^2 - u^2)$ since $u + u' \ge 1$; and across $\frac12$ we split at $\frac12$ and sum. Applying Cauchy--Schwarz to~\eqref{eq:phi2-lip} gives $\bigl(\sum_B w_B |\varphi_2(u'_B) - \varphi_2(u_B)|\bigr)^2 \le 4\|2a + \delta\|_{2,w}^2\|\delta\|_{2,w}^2$, and the defect $8R - 4\|2a+\delta\|_{2,w}^2\|\delta\|_{2,w}^2$ factors as an \emph{exact sum of two squares}:
+\begin{equation}
+\label{eq:sos-8}
+  8R - 4\|2a + \delta\|_{2,w}^2\|\delta\|_{2,w}^2
+  \;=\; 16\langle a, \delta\rangle_w^2 + \bigl(4\langle a, \delta\rangle_w + 2\|\delta\|_{2,w}^2\bigr)^2 \;\ge\; 0.
+\end{equation}
+Moreover, setting $u'=z$ gives $|\varphi_2(u) - z| \le 2(u-z)^2$, hence the \emph{boundary-potential recycling inequality}:
+\begin{equation}
+\label{eq:recycle-pointwise}
+  \Bigl(\sum_B w_B |\varphi_2(u_B) - z_B|\Bigr)^2 \;\le\; 4\,\|u - z\|_{2,w}^4.
+\end{equation}
+
+\subsection{Zero-Regularity Lower Bound ($K \ge 8$) and Pointwise Uniqueness ($\varphi \equiv \varphi_2$)}
+
+Let $\varphi : \R \to \R$ be \emph{any} function with $\varphi(0)=0$ and $\varphi(1)=1$ satisfying~\eqref{eq:quartic-bregman} on $\mathrm{Fin}\,2$ with constant~$K$. For any $r, h \ge 0$ with $h \le r$ and $r + h \le 1$, testing $u=(r,r)$, $u'=(r+h, r-h)$, $z=(0,0)$ makes $\langle u-z, u'-u\rangle = 0$ and $R = 8r^2h^2 + 4h^4$. By the triangle inequality,
+\begin{align*}
+  |\varphi(r+h) - \varphi(r-h)|
+  &\;\le\; |\varphi(r+h)-\varphi(r)| + |\varphi(r-h)-\varphi(r)| \\
+  &\;\le\; \sqrt{K(8r^2h^2 + 4h^4)} \;\le\; \sqrt{2K}\,(2h)(r + h),
+\end{align*}
+and symmetrically at $z=(1,1)$ we obtain $|\varphi(r+h)-\varphi(r-h)| \le \sqrt{2K}\,(2h)((1-r)+h)$.
+
+\paragraph{Lower bound $K \ge 8$.}
+Taking $h = \frac{1}{4N}$ and summing $r_j = (2j+1)h$ over $j = 0,\dots,N-1$ on $[0,\frac12]$ and symmetrically on $[\frac12, 1]$ yields
+\[
+  1 \;=\; |\varphi(1) - \varphi(0)| \;\le\; |\varphi(\tfrac12)-\varphi(0)| + |\varphi(1)-\varphi(\tfrac12)|
+  \;\le\; \sqrt{2K}\!\left(\frac14 + \frac{1}{4N}\right).
+\]
+Letting $N \to \infty$ forces $1 \le \sqrt{2K}/4$, i.e., $\mathbf{K \ge 8}$ (\code{flat\_quartic\_lower\_bound\_8}).
+
+\paragraph{Zero-regularity pointwise uniqueness at $K = 8$.}
+When $K = 8$, $\sqrt{2K} = 4$ and even simpler, $8(8r^2h^2 + 4h^4) \le (8h(r+h))^2$ requires no square roots! For \emph{any} subinterval $[a, b] \subseteq [0, 1]$ and any $N \ge 1$, subdividing into $N$ steps of half-width $h = (b-a)/(2N)$ with midpoints $r_j = a + (2j+1)h$ gives
+\[
+  |\varphi(b) - \varphi(a)|
+  \;\le\; \sum_{j=0}^{N-1} 8h\bigl(a + (2j+2)h\bigr)
+  \;=\; 2(b^2 - a^2) + \frac{2(b-a)^2}{N}.
+\]
+Letting $N \to \infty$ yields $|\varphi(b)-\varphi(a)| \le 2(b^2 - a^2)$, and symmetrically $|\varphi(b)-\varphi(a)| \le 2((1-a)^2 - (1-b)^2)$, for all $0 \le a \le b \le 1$. Now fix any $x \in [0, \frac12]$:
+\begin{align*}
+  \varphi(x) &\;\le\; |\varphi(x) - \varphi(0)| \;\le\; 2x^2, \\
+  1 - \varphi(x) &\;\le\; |1 - \varphi(\tfrac12)| + |\varphi(\tfrac12) - \varphi(x)| \;\le\; \tfrac12 + 2(\tfrac14 - x^2) \;=\; 1 - 2x^2.
+\end{align*}
+Thus $\varphi(x) = 2x^2 = \varphi_2(x)$ identically on $[0,\frac12]$, and the symmetric sandwich gives $\varphi(x) = 1 - 2(1-x)^2 = \varphi_2(x)$ identically on $[\frac12, 1]$ (\code{flat\_quartic\_unique\_extremizer}).
+
+\section{Method 2: Boundary-Potential Recycling in Ball's Excursion Martingale}
+\label{sec:ball}
+
+In our prior paper~\cite{litang2026ballextension}, we proved a direct finite-matrix \emph{excursion-martingale identity} for any finite set of anchors $u_1,\dots,u_m \in H$, targets $v_1,\dots,v_k \in H$, and non-negative dual weights $c_{r,a}$ (anchor-to-new) and $d_{r,s}$ (new-to-new). On any space $E$ admitting a finite cut-cone representation (\code{HasCutDecomp E}) with cut weights $w_B \ge 0$, binary anchor cuts $z_{a,B} \in \{0,1\}$, and exact Hilbert Dirichlet-energy minimizer $h_r \in [0,1]^\iota$, summing the Bregman identity~\eqref{eq:bregman-exact} against the excursion measure leaves an unused non-negative boundary term $K\sum_{r,a} c_{r,a} V_{z_a}(h_r)$. Applying our boundary-potential recycling inequality~\eqref{eq:recycle-pointwise} to $y_r := T(\varphi_2(h_r))$ turns that discarded term into
+\[
+  8\sum_{r,a} c_{r,a} V_{z_a}(h_r)
+  \;\ge\; 2\sum_{r,a} c_{r,a} \|y_r - f(a)\|_E^2,
+\]
+which moves onto the left-hand side and boosts the anchor coefficient from $1$ to $\mathbf{3}$:
+\begin{equation}
+\label{eq:recycle-dual}
+  3\sum_{r,a} c_{r,a} \|y_r - f(a)\|_E^2 + \sum_{r,s} d_{r,s} \|y_r - y_s\|_E^2
+  \;\le\; 8 L^2 \!\left(2\sum_{r,a} c_{r,a}\|v_r - u_a\|_H^2 + \sum_{r,s} d_{r,s}\|v_r - v_s\|_H^2\right).
+\end{equation}
+Substituting $\tilde{c}_{r,a} := \frac{1}{3}c_{r,a}$ into~\eqref{eq:recycle-dual} gives the simultaneous two-scale Hahn--Banach dual inequality
+\begin{equation}
+\label{eq:two-scale-dual}
+  \sum_{r,a} \tilde{c}_{r,a}\|y_r - f(a)\|_E^2 + \sum_{r,s} d_{r,s}\|y_r - y_s\|_E^2
+  \;\le\; L^2 \!\left(\frac{16}{3}\sum_{r,a}\tilde{c}_{r,a}\|v_r - u_a\|_H^2 + 8\sum_{r,s} d_{r,s}\|v_r - v_s\|_H^2\right).
+\end{equation}
+Finite-dimensional Hahn--Banach separation (\code{Excursion.lean}) immediately delivers Theorem~\ref{thm:ball-Lp1-finite} for every \code{HasCutDecomp E} (including continuous $L_1(\Omega,\mu;\R)$), and Tychonoff compactness on $H \times \iota \to \R$ yields Theorem~\ref{thm:ball-global}(1) with global upper bound $\sqrt{8} = \mathbf{2\sqrt{2}}$.
+
+\section{Method 3: Inverse-Geometric Upper-Window Averaging ($G(2/(t+2)) \le 2W$) and Anchor Recycling}
+\label{sec:comparison}
+
+For any stationary finite Markov chain $(A,\pi)$ on $\mathrm{Fin}\,n$ and any map $x : \mathrm{Fin}\,n \to X$ into a pseudometric space, set $D(s) := \sum_{i,j}\pi_i(A^s)_{ij}d(x_i,x_j)^2$, $W_t := \frac{1}{t}\sum_{s=1}^t D(s)$, and $G(p) := \sum_{s=0}^\infty p(1-p)^s D(s)$. By stationarity and $(a+b)^2 \le 2a^2+2b^2$, $D(0)=0$ and $D(r+s) \le 2D(r) + 2D(s)$.
+
+Let $p := \frac{2}{t+2}$ and $q := 1 - p = \frac{t}{t+2}$, so that $q/p = t/2$. Prior proofs~\cite{openai2026markovcotype,litang2026markovcotype} averaged uniformly over $u \in \{1,\dots,t\}$, incurring a factor of $28$ or $24$. Instead, for any cutoff $m < t$ ($L := t - m$), we average $D(s) \le 2D(u) + 2D(s-u)$ over the upper window $u \in \{m+1,\dots,t\}$ with \emph{inverse-geometric weights} $w_u := q^{-u} / Z$, where $Z := \sum_{u=m+1}^t q^{-u} = q^{-t}(1-q^L)/p$.
+
+\begin{proposition}[Exact Inverse-Geometric Tail Reduction]
+\label{prop:inv-geom-red}
+Whenever $Z > 2L$, the tail $T := \sum_{s=t+1}^\infty p q^s D(s)$ satisfies
+\[
+  T \;\le\; \frac{1}{Z - 2L}\sum_{k=1}^t \Bigl(2\min(k,L)\,p q^k + \mathbf{1}_{k \ge m+1}\cdot 2 q^{t+1-k}\Bigr) D(k).
+\]
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Averaging $D(s) \le 2D(u) + 2D(s-u)$ against $w_u = q^{-u}/Z$ yields
+\[
+  T \;\le\; \frac{2}{Z}\sum_{u=m+1}^t q^{-u}\!\left(\sum_{s=t+1}^\infty p q^s\right) D(u)
+           \;+\; \frac{2}{Z}\sum_{u=m+1}^t \sum_{s=t+1}^\infty p q^{s-u} D(s-u).
+\]
+In the first sum, $\sum_{s=t+1}^\infty p q^s = q^{t+1}$; in the second, substituting $r = s - u$ produces $L$ copies of $T$ plus $\min(r, L)$ copies of $p q^r D(r)$ for each $r \in \{1,\dots,t\}$. Rearranging $(1 - \frac{2L}{Z})T = \frac{Z - 2L}{Z} T$ cancels $Z$ cleanly.
+\end{proof}
+
+Adding the head $\sum_{k=1}^t p q^k D(k)$ yields $G(p) \le \sum_{k=1}^t C(t,m,k) D(k)$, and we certify $t \cdot C(t,m,k) \le 2$ for \emph{all} $t \ge 1$ and $1 \le k \le t$:
+\begin{itemize}
+  \item For $t = 1$ ($p=2/3, q=1/3$): $D(s) \le s^2 D(1)$ gives $G(2/3) \le \frac{q(2-p)}{p^2} D(1) = D(1) \le 2W_1$.
+  \item For $2 \le t \le 21$: Setting $m = 1$ ($t=2$) and $m = \lfloor t/3\rfloor$ ($3 \le t \le 21$) and clearing denominators by $2t^t(t+2)^{t+1}$ converts every bound into an exact natural-number check certified inside the Lean kernel by \code{decide} (\code{checkSmallRange\_eq\_true}).
+  \item For $t \ge 22$: Setting $m = \lfloor(2t+2)/5\rfloor$, the exact cancellation $\frac{t+2}{2t}q^{-t} \ge \frac12 e^2$ (from $e^{2y} \le \frac{1+y}{1-y}$ at $y=\frac{1}{t+1}$) gives $(Z-2L)/t \ge 1.38 - 1.7/t$, and piecewise convexity of the exponential upper envelope on $[\frac25, \frac35+\frac{2}{5t}]$ and $[\frac35+\frac{2}{5t}, 1]$ proves $t \cdot C(t,m,k) \le 2$ uniformly for all $t \ge 22$.
+\end{itemize}
+In the resolvent telescoping sum of \code{LpMarkovCotype.lean}, rather than discarding the initial potential term $-8\,\mathrm{Pot}(0) = -8\sum_i \pi_i V_{z_i}(h_i)$, we recycle it via~\eqref{eq:recycle-pointwise} ($8\,\mathrm{Pot}(0) \ge 2\sum_i \pi_i \|x_i - y_i\|_{L_1}^2$)! Combined with $q/p = t/2$ and $G(2/(t+2)) \le 2W_t$, this yields
+\[
+  3\sum_{i=1}^n \pi_i \|x_i - y_i\|_{L_1}^2 + \frac{t}{2}\sum_{i,j=1}^n \pi_i A_{ij}\|y_i - y_j\|_{L_1}^2
+  \;\le\; 8\,G\!\left(\tfrac{2}{t+2}\right)
+  \;\le\; 16\,W_t(x).
+\]
+Multiplying by $2$ gives~\eqref{eq:cotype-6-32} (\code{Lp1\_real\_markov\_cotype\_two\_6\_32}), proving Theorem~\ref{thm:Lp1-cotype-sharp}(1) with $6\times$ tighter displacement weight at $C^2 = 32$. Furthermore, \code{linear\_subadditive\_exact\_ratio} in \code{Comparison.lean} shows that for $D(s)=s^2$, $G(2/(t+2)) / W_t = \frac{3t}{2t+1} \to \frac32$, so our comparison constant~$2$ lies within $4/3\times$ of the optimum over subadditive sequences.
+
+\section{Method 4: Gr\"unbaum--Rutovitz $M$-Gon Complex Tight Frames ($4/\pi$ Distortion)}
+\label{sec:grunbaum}
+
+Transferring real $L_1$ theorems to complex $L_1(\mu;\C)$ via coordinate splitting $z \mapsto (\operatorname{Re} z, \operatorname{Im} z)$ incurs a norm distortion of $\sqrt{2}$ ($2\times$ in $C^2$). However, the classical projection constant of $\ell_2^2 \cong \C$ inside $L_1$ is the Gr\"unbaum--Rutovitz constant $\mathbf{4/\pi \approx 1.2732}$~\cite{grunbaum1960projection,rutovitz1965some}. For any $M \ge 2$, set $\theta_k := k\pi/M$ ($k \in \mathrm{Fin}\,M$) and define $J_M : \C \to \ell_1^M(\R)$ and $P_M : \ell_1^M(\R) \to \C$ by
+\[
+  (J_M z)_k \;:=\; \operatorname{Re}\bigl(e^{-i\theta_k} z\bigr), \qquad
+  P_M(g) \;:=\; \frac{2}{M}\sum_{k=0}^{M-1} e^{i\theta_k} g_k.
+\]
+\begin{lemma}[Exact Reconstruction and Telescoping Distortion $d(M) \to 4/\pi$]
+\label{lem:grunbaum-frame}
+For every $M \ge 2$, $z \in \C$, and $g \in \R^M$:
+\begin{enumerate}
+  \item $P_M(J_M z) = z$ (since $\sum_{k=0}^{M-1} e^{2ik\pi/M} = 0$);
+  \item $\|P_M(g)\|_\C \le \frac{2}{M}\|g\|_1$;
+  \item $\|J_M z\|_1 = |z|\sum_{k=0}^{M-1}|\cos(\arg z - k\pi/M)| \le \frac{1}{\sin(\pi/(2M))}\,|z|$.
+\end{enumerate}
+Consequently, the product distortion $d(M) := \frac{2}{M\sin(\pi/(2M))}$ satisfies $d(M) \to \mathbf{4/\pi}$ as $M \to \infty$, and at $M = 20$, $32\,d(20)^2 \approx 51.9832 < \mathbf{52}$.
+\end{lemma}
+
+\begin{proof}[Proof of (3)]
+Shift $\phi := \arg z$ modulo $\pi/M$ so that $\alpha_0 + j(\pi/M) \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ for $j = 0,\dots,M-1$. Then $|\cos(\phi - k\pi/M)|$ permutes to $\cos(\alpha_0 + j\pi/M) \ge 0$, and multiplying by $2\sin(\frac{\pi}{2M})$ telescopes via $2\cos(a)\sin(b) = \sin(a+b)-\sin(a-b)$ to $\sin(\alpha_0 + (M-\frac12)\frac{\pi}{M}) - \sin(\alpha_0 - \frac{\pi}{2M}) \le 2$.
+\end{proof}
+
+Lifting $(J_M, P_M)$ coordinatewise to $L_1(\Omega,\mu;\C) \to \ell_1(\mathrm{Fin}\,M; L_1(\Omega,\mu;\R))$ and $\ell_1(\iota,\C) \to \ell_1(\mathrm{Fin}\,M; \ell_1(\iota,\R))$—both satisfying \code{HasCutDecomp} via \code{hasCutDecomp\_withLp1\_fin}—yields Theorem~\ref{thm:Lp1-cotype-sharp}(2)--(3) and, inside the Tychonoff compactness loop of \code{Main.lean} (choosing $M = M(\tau)$ large enough for each finite tolerance $1/(N+1)$), proves Theorem~\ref{thm:ball-global}(2) in a single compactness pass.
+
+\section{Formal Verification, Traceability, and Reproducibility}
+\label{sec:verification}
+
+The Lean~4.34.1 + Mathlib formalization spans $6{,}601$ lines across $12$ files with zero \code{sorry} outside \code{Challenge.lean}, zero \code{native\_decide}, and zero custom axioms. Table~\ref{tab:traceability} maps each result to its exact Lean declaration and line number.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\caption{Lean~4.34.1 declaration traceability table for \code{SharpBallCotype}, \code{Challenge.lean}, and \code{Solution.lean}.}
+\label{tab:traceability}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean Declaration} & \textbf{File \& Line} \\
+\midrule
+Thm~\ref{thm:lower-bound-8}(1) (Upper $K=8$) & \tcode{flat\_quartic\_bound\_8} & \tcode{FlatPotential.lean:177} \\
+Thm~\ref{thm:lower-bound-8}(2) (Lower $8\le K$) & \tcode{variational\_flat\_potential\_optimal\_lower\_bound} & \tcode{Challenge.lean:33} \\
+Thm~\ref{thm:lower-bound-8}(3) (Unique $\varphi_2$) & \tcode{variational\_flat\_potential\_unique\_extremizer} & \tcode{Challenge.lean:47} \\
+Prop~\ref{prop:inv-geom-red} & \tcode{inverse\_geom\_window\_reduction} & \tcode{Comparison.lean:1168} \\
+$G(2/(t+2))\le 2W_t$ & \tcode{geometric\_half\_le\_2\_cesaro} & \tcode{Comparison.lean:1417} \\
+Linear ratio $3t/(2t+1)$ & \tcode{linear\_subadditive\_exact\_ratio} & \tcode{Comparison.lean:1528} \\
+Lem~\ref{lem:grunbaum-frame} (Trig bound) & \tcode{sum\_abs\_cos\_le\_inv\_sin} & \tcode{ComplexProjection.lean:166} \\
+Lem~\ref{lem:grunbaum-frame} ($M=20$ bound) & \tcode{grunbaumDist\_20\_sq\_mul\_32\_le\_52} & \tcode{ComplexProjection.lean:331} \\
+Thm~\ref{thm:ball-global}(1) ($2\sqrt{2}$) & \tcode{ball\_extension\_hilbert\_to\_l1\_real\_sharp} & \tcode{Challenge.lean:61} \\
+Rem~\ref{rem:one-point} ($k=1$, $4/\sqrt{3}$) & \tcode{ball\_extension\_hilbert\_to\_l1\_real\_one\_point} & \tcode{Challenge.lean:70} \\
+Thm~\ref{thm:ball-global}(2) ($8\sqrt{2}/\pi$) & \tcode{ball\_extension\_hilbert\_to\_l1\_complex\_grunbaum} & \tcode{Challenge.lean:79} \\
+Thm~\ref{thm:ball-Lp1-finite} ($\frac{16}{3}, 8$) & \tcode{ball\_extension\_hilbert\_to\_Lp1\_real\_finite\_sharp} & \tcode{Challenge.lean:88} \\
+Thm~\ref{thm:Lp1-cotype-sharp}(1) ($6\cdot\text{anc}, 32$) & \tcode{Lp1\_real\_markov\_cotype\_two\_6\_32} & \tcode{LpMarkovCotype.lean:377} \\
+Thm~\ref{thm:Lp1-cotype-sharp}(1) (Std $32$) & \tcode{Lp1\_real\_markov\_cotype\_two\_sharp} & \tcode{Challenge.lean:100} \\
+Thm~\ref{thm:Lp1-cotype-sharp}(2) ($512/\pi^2+\varepsilon$) & \tcode{Lp1\_complex\_markov\_cotype\_two\_grunbaum} & \tcode{Challenge.lean:114} \\
+Thm~\ref{thm:Lp1-cotype-sharp}(3) ($52$) & \tcode{Lp1\_complex\_markov\_cotype\_two\_52} & \tcode{Challenge.lean:129} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dual-kernel certification, CI, and verification scope.}
+All nine theorems in \code{Challenge.lean} vs.\ \code{Solution.lean} were checked in a single pass using \code{comparator} + \code{lean4export} + the independent Rust kernel \code{nanoda\_bin} (wall time $109.16\,\mathrm{s}$; exit code~$0$), returning \code{nanoda kernel accepts the solution}, \code{Lean default kernel accepts the solution}, and \code{Your solution is okay!}. Every theorem depends exclusively on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. Note transparently that on the Colab container host kernel where \code{comparator} ran, Linux Landlock ABI v1/v2 was unavailable (so \code{landrun} logged a non-enforced sandbox warning); independent kernel checking by both Lean~4.34.1 and Rust \code{nanoda\_bin} executed in full. To eliminate reliance on any single build log, the repository pins the exact Mathlib revision in \code{lake-manifest.json}, ships a GitHub Actions workflow (\tcode{.github/workflows/lean\_ci.yml}) that independently rebuilds \code{SharpBallCotype} and \code{Solution} and audits \code{\#print axioms}, and includes a zero-dependency Python verifier (\tcode{scripts/}\allowbreak\tcode{probe\_sharp\_ball\_cotype.py}) checking all numerical invariants.
+
+\paragraph{Automation disclosure.}
+This work was produced by Litang Academic Club ({\cjkfont 理塘学术俱乐部}) using AI-assisted mathematical discovery, Lean~4 formalization, and automated proof-engineering workflows. Every theorem statement in \code{Challenge.lean} was audited directly against standard mathematical definitions, and all proof claims are independently certified by both the Lean~4.34.1 kernel~\cite{demoura2021lean4,mathlib2020} and the Rust \code{nanoda\_bin} kernel.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.72in,bottom=0.72in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.96}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\sltwo}{\mathfrak{sl}_2(\mathbb{C})}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Disproof of the Direct Summand\\ Conjecture for Restrictions to Maximal Unipotent\\ Lie Subalgebras}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/unipotent-restriction-direct-summands}{\code{github.com/h1neolzr7f/unipotent-restriction-direct-summands}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\g$ be a finite-dimensional complex semisimple Lie algebra, $\n \le \g$ a maximal unipotent (adjoint-nilpotent) Lie subalgebra, and $(N, \rho)$ a finite-dimensional complex $\n$-module on which every element of $\n$ acts nilpotently. MathOverflow Question~443843 (posed by Leonid Positselski, with a negative answer noted in comments by Qixian Zhao and formalized in Lean~4 by \code{@Aryan-Poonacha} as \code{OMA.S_mo_443843.main}) asks whether there always exists a finite-dimensional $\g$-module $M$ such that $N$ is a direct summand of the restricted $\n$-module $\Res^{\g}_{\n}(M)$. We present a completely self-contained, formally verified disproof (\code{OMA.disproof}) in Lean~4 using the rank-$2$ semisimple Lie algebra $\g = \sltwo \times \sltwo$, its $2$-dimensional abelian maximal unipotent subalgebra $\n = \operatorname{span}_{\C}\{E_1, E_2\}$, and the $3$-dimensional nilpotent $\n$-module $N = \C[x,y]/(x,y)^2$. Notably, our formal proof avoids Weyl's complete reducibility theorem and the Casimir operator entirely: directly from the $\sltwo$ commutation relations and Fitting's lemma, we prove that every finite-dimensional complex $\sltwo$-module decomposes as $M = \ker(E) \oplus \im(F)$, which immediately yields the universal splitting identity $\ker(\sigma(E_1)\sigma(E_2)) = \ker(\sigma(E_1)) + \ker(\sigma(E_2))$ for every finite-dimensional $\g$-module $M$. Because the cyclic generator $v_0 = (1,0,0) \in N$ satisfies $\rho(E_1)\rho(E_2)v_0 = 0$ while $v_0 \notin \ker\rho(E_1) + \ker\rho(E_2)$, no $\n$-equivariant section-retraction pair $(j, p)$ with $p \circ j = \id_N$ can exist. Maximality of $\n$ is certified from scratch via the explicit cubic identity $(\ad x)^3(v) = 4(h^2 + ef)[x,v]$ on $\sltwo$. The complete $996$-line ($45{,}473$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($61$ theorems/lemmas, $16$ definitions/structures, $23$ instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked via exact rational linear algebra in Python across the Killing form ($\det = 16{,}384$), all $216$ Jacobi triples, and exact $\Hom_{\n}$-space computations over all $25$ irreducible $\g$-modules $V_a \boxtimes V_b$ ($0 \le a, b \le 4$, total dimension $225$, $178$ equivariant basis pairs) in $0.44\text{ s}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Semisimple Lie algebras; Maximal unipotent subalgebra; Representation theory; Direct summands; $\mathfrak{sl}_2$-modules; Fitting's lemma; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 17B10 (Primary); 17B20, 17B30, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A foundational theme in the representation theory of complex semisimple Lie algebras~\cite{humphreys1972introduction,fulton1991representation,serre1987complex,jacobson1962lie} is understanding how finite-dimensional $\g$-modules behave upon restriction to distinguished subalgebras---such as Cartan subalgebras $\mathfrak{h}$, Borel subalgebras $\mathfrak{b} = \mathfrak{h} \oplus \n$, and maximal unipotent (or nilpotent) radical subalgebras $\n = \bigoplus_{\alpha \in \Phi^+} \g_\alpha$. While every finite-dimensional $\g$-module is completely reducible by Weyl's theorem, the restriction $\Res^{\g}_{\n}(M)$ to a maximal unipotent subalgebra $\n$ is far from semisimple: every element $x \in \n$ acts nilpotently on $M$, so $\Res^{\g}_{\n}(M)$ is a finite-dimensional nilpotent representation of $\n$.
+
+In March 2023, Leonid Positselski posed MathOverflow Question~443843~\cite{mo443843}, asking the converse realization question: given a finite-dimensional complex semisimple Lie algebra $\g$, a maximal unipotent Lie subalgebra $\n \le \g$, and an arbitrary finite-dimensional nilpotent $\n$-module $(N, \rho)$, can one always find a finite-dimensional $\g$-module $(M, \sigma)$ such that $N$ appears as a \emph{direct summand} of $\Res^{\g}_{\n}(M)$? In comments on March 31, 2023, Qixian Zhao pointed out a negative answer for $\g = \sltwo \times \sltwo$ (confirmed in comments by Positselski), though the question remained without an accepted answer and without a complete machine-checked proof. The finite-dimensional question was subsequently formalized in Lean~4 by \code{@Aryan-Poonacha} as \code{OMA.S_mo_443843.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we present a complete, elementary, and fully machine-checked disproof of \code{OMA.S_mo_443843.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}. Our main theorem is the following formal refutation.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+Let $\g = \sltwo \times \sltwo$ be the $6$-dimensional complex semisimple Lie algebra with standard Chevalley basis $(E_1, H_1, F_1, E_2, H_2, F_2)$, let $\n = \operatorname{span}_{\C}\{E_1, E_2\} \le \g$ be its $2$-dimensional abelian maximal unipotent subalgebra, and let $N = \C^3$ be the $3$-dimensional $\n$-module $\C[x,y]/(x,y)^2$ defined by
+\[
+  \rho(a E_1 + b E_2)(v_0, v_1, v_2) = (0,\, a v_0,\, b v_0).
+\]
+Then:
+\begin{enumerate}
+  \item $\g$ is finite-dimensional and semisimple ($\rad(\g) = 0$);
+  \item $\n$ is maximal among adjoint-nilpotent (\code{Unipotent}) Lie subalgebras of $\g$;
+  \item $\rho(x)$ is nilpotent (indeed $\rho(x)^2 = 0$) for every $x \in \n$;
+  \item there exists no finite-dimensional complex $\g$-module $(M, \sigma)$ admitting $\n$-equivariant $\C$-linear maps $j : N \to M$ and $p : M \to N$ with $p \circ j = \id_N$.
+\end{enumerate}
+Consequently, the universally quantified statement \code{OMA.S_mo_443843.main} is false.
+\end{theorem}
+
+\paragraph{Weyl-Free Proof Architecture.}
+Conceptually, by Weyl's complete reducibility theorem and the classification of finite-dimensional irreducible $\sltwo \times \sltwo$-modules, every finite-dimensional $\g$-module $M$ splits into a direct sum of external tensor products $V_a \boxtimes V_b$ ($a, b \in \Z_{\ge 0}$). Upon restriction to $\n \cong \C[x,y]$, each summand $V_a \boxtimes V_b$ is isomorphic to the complete-intersection quotient $\C[x,y]/(x^{a+1}, y^{b+1})$, in which $\ker(xy) = \ker(x) + \ker(y)$ holds transparently. Formalizing Weyl's theorem (via Casimir elements or Whitehead's lemmas) inside Lean~4 from scratch is substantial, however. A key contribution of our formalization \code{mo-443843.lean} is that it \emph{bypasses Weyl's complete reducibility theorem completely}: working directly from the three $\sltwo$ commutation relations and Fitting's lemma~\cite{fitting1933theorie}, we prove that every finite-dimensional complex $\sltwo$-module satisfies
+\[
+  M = \ker(E) \oplus \im(F)
+\]
+(Theorem~\ref{thm:ker-E-im-F}). Whenever a linear endomorphism $E_2$ commutes with $E_1$ and $F_1$, this single structural decomposition immediately forces $\ker(E_1 E_2) = \ker(E_1) + \ker(E_2)$ (Corollary~\ref{cor:ker-E1-E2}), directly obstructing any $\n$-equivariant retraction onto $N = \C[x,y]/(x,y)^2$.
+
+\begin{remark}[Rank-$1$ Sharpness, Submodules/Quotients vs.\ Direct Summands, and Scope]
+\label{rem:sharpness}
+Three structural contrasts clarify the exact boundary of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \textbf{Minimal semisimple rank ($r = 2$):} For semisimple rank $1$ ($\g = \sltwo$), the maximal unipotent subalgebra $\n = \C E$ is $1$-dimensional. Any finite-dimensional nilpotent $\n$-module $(N, \rho)$ is determined by a single nilpotent endomorphism $\rho(E)$; by Jordan normal form, $N \cong \bigoplus_i J_{d_i}$ where each Jordan block $J_{d_i}$ of size $d_i$ is literally $\Res^{\sltwo}_{\n}(V_{d_i-1})$. Thus the answer is \emph{affirmative} in rank~$1$, and $\g = \sltwo \times \sltwo$ has minimal possible semisimple rank for a counterexample.
+  \item \textbf{Submodule and quotient, yet never a direct summand:} Our counterexample $N = \C[x,y]/(x,y)^2$ \emph{does} embed as an $\n$-submodule of the $4$-dimensional $\g$-module $(V_1 \boxtimes V_0) \oplus (V_0 \boxtimes V_1)$ (sending $1 \mapsto (v_{\mathrm{low}}, w_{\mathrm{low}})$, $x \mapsto (E_1 v_{\mathrm{low}}, 0)$, $y \mapsto (0, E_2 w_{\mathrm{low}})$) and \emph{does} occur as an $\n$-quotient of the $4$-dimensional $\g$-module $V_1 \boxtimes V_1 \cong \C[x,y]/(x^2, y^2)$ (by killing the $1$-dimensional socle $\C\cdot xy$). Only the \emph{direct summand} (simultaneous equivariant section and retraction) property fails! Note also that the same universal obstruction $\ker(\sigma(E_1)\sigma(E_2)) = \ker(\sigma(E_1)) + \ker(\sigma(E_2))$ rules out every finite-dimensional $\n$-module with $\ker(\rho(E_1)\rho(E_2)) \supsetneq \ker\rho(E_1) + \ker\rho(E_2)$, including the $2$-dimensional diagonal module $\C[x,y]/(x-y, x^2)$; we use the symmetric cyclic algebra $N = \C[x,y]/(x,y)^2$ as in the MathOverflow discussion.
+  \item \textbf{Infinite-dimensional scope:} As documented explicitly in the header of \code{S_mo_443843.lean}, MathOverflow Question~443843 also raised a subsequent infinite-dimensional question (allowing infinite-dimensional $\g$-modules $M$). That infinite-dimensional variant is intentionally omitted from \code{OMA.S_mo_443843.main} and lies outside the scope of Theorem~\ref{thm:main}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Explicit Counterexample}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_443843.main}}{OMA.S\_mo\_443843.main}}
+
+In \code{OMAStatements/S_mo_443843.lean} ($39$ lines, $1{,}825$ bytes, formalized by \code{@Aryan-Poonacha}), the associative endomorphism algebra $\End_{\C}(V)$ of a complex vector space $V$ is equipped with its commutator Lie ring structure \code{LieRing.ofAssociativeRing}. A Lie subalgebra $\n \le \g$ of a complex Lie algebra $\g$ is called \emph{unipotent} (\code{Unipotent}) if every element of $\n$ acts nilpotently in the ambient adjoint representation:
+\[
+  \mathrm{Unipotent}(\n) \;\;:\!\!\iff\;\; \forall x \in \n,\quad \mathrm{IsNilpotent}\bigl(\mathrm{LieModule.toEnd}\;\C\;\g\;\g\;(x : \g)\bigr).
+\]
+A \emph{maximal unipotent subalgebra} is a maximal element of the predicate \code{Unipotent} in the lattice of Lie subalgebras of $\g$ (\texttt{\small Maximal Unipotent n}): that is, $\mathrm{Unipotent}(\n)$ holds, and whenever $\mathrm{Unipotent}(\m)$ and $\n \le \m$, we have $\m \le \n$.
+
+The formal target statement \code{OMA.S_mo_443843.main} asserts:
+\begin{align*}
+  &\forall (\g : \mathrm{Type})\,[\mathrm{LieRing}\;\g]\,[\mathrm{LieAlgebra}\;\C\;\g]\,[\mathrm{FiniteDimensional}\;\C\;\g], \\
+  &\quad \mathrm{LieAlgebra.radical}\;\C\;\g = \bot \to \forall (\n : \mathrm{LieSubalgebra}\;\C\;\g),\;\mathrm{Maximal}\;\mathrm{Unipotent}\;\n \to \\
+  &\quad \forall (N : \mathrm{Type})\,[\mathrm{AddCommGroup}\;N]\,[\mathrm{Module}\;\C\;N]\,[\mathrm{FiniteDimensional}\;\C\;N] \\
+  &\qquad (\rho : \n \to_{\mathrm{Lie}[\C]} \End_{\C}(N)),\;(\forall x,\;\mathrm{IsNilpotent}(\rho\,x)) \to \\
+  &\quad \exists (M : \mathrm{Type})\,[\mathrm{AddCommGroup}\;M]\,[\mathrm{Module}\;\C\;M]\,[\mathrm{FiniteDimensional}\;\C\;M] \\
+  &\qquad (\sigma : \g \to_{\mathrm{Lie}[\C]} \End_{\C}(M))\,(j : N \to_{\C} M)\,(p : M \to_{\C} N), \\
+  &\qquad p \circ j = \id_N \;\land\; \forall x \in \n,\;\bigl(\sigma(x) \circ j = j \circ \rho(x) \;\land\; p \circ \sigma(x) = \rho(x) \circ p\bigr).
+\end{align*}
+To prove \code{OMA.disproof} (stating $\neg\,\code{OMA.S_mo_443843.main}$ via \texttt{\small type\_of\%}), we instantiate $\g$, $\n$, $N$, $\rho$ explicitly and derive a contradiction from the existential witness $(M, \sigma, j, p)$.
+
+\subsection{Explicit Realization of \texorpdfstring{$\sltwo \times \sltwo$}{sl2(C) x sl2(C)} and Semisimplicity}
+
+Rather than constructing $\sltwo$ as a subtype of $2 \times 2$ traceless matrices, \code{mo-443843.lean} defines a lightweight coordinate structure \code{SL2} with fields $(e, h, f) \in \C^3$ and explicit bilinear Lie bracket:
+\[
+  \bigl[(x_e, x_h, x_f),\, (y_e, y_h, y_f)\bigr]
+  = \bigl(2(x_h y_e - x_e y_h),\; x_e y_f - x_f y_e,\; 2(x_f y_h - x_h y_f)\bigr),
+\]
+so that the basis elements $E = (1,0,0)$, $H = (0,1,0)$, $F = (0,0,1)$ satisfy the standard Chevalley relations $[H, E] = 2E$, $[H, F] = -2F$, $[E, F] = H$. Every vector-space and Lie-ring axiom (\code{AddCommGroup}, \code{Module}, \code{LieRing}, \code{LieAlgebra}) closes in one line via extensionality (\code{SL2.ext}), simplification, and \code{ring}. The direct product $\g = \sltwo \times \sltwo$ is then defined as a pair structure \code{SL2x2} with coordinatewise operations, equipped with an explicit $\C$-linear equivalence \code{sl2x2Equiv} ($\mathrm{SL2x2} \simeq_{\C} \C^6$) yielding \code{FiniteDimensional} over $\C$ immediately, and six basis elements $E_1, H_1, F_1, E_2, H_2, F_2$.
+
+\begin{proposition}[Semisimplicity of $\sltwo \times \sltwo$, \code{sl2x2_radical_eq_bot}]
+\label{prop:semisimple}
+The radical of $\g = \sltwo \times \sltwo$ vanishes: $\rad(\g) = 0$.
+\end{proposition}
+
+\begin{proof}
+By Mathlib's characterization \code{LieAlgebra.hasTrivialRadical_iff_no_abelian_ideals}, it suffices to prove that every abelian Lie ideal $I \trianglelefteq \g$ is zero. Let $g = (g_1, g_2) \in I$; we show $g_1 = 0$ (\code{fst_eq_zero_of_abelian_ideal}), the argument for $g_2 = 0$ (\code{snd_eq_zero_of_abelian_ideal}) being identical.
+
+Assume for contradiction that $g_1 = (e, h, f) \neq 0$. We first show $F_1 \in I$ by three cases:
+\begin{itemize}
+  \item If $e \neq 0$, then $[F_1, [F_1, g]] = ((-2e) F_1)$, so $(-2e)^{-1} \cdot [F_1, [F_1, g]] = F_1 \in I$.
+  \item If $e = 0$ and $h \neq 0$, then $[F_1, g] = (2h) F_1$, so $(2h)^{-1} \cdot [F_1, g] = F_1 \in I$.
+  \item If $e = h = 0$, then $f \neq 0$ and $[H_1, g] = (-2f) F_1$, so $(-2f)^{-1} \cdot [H_1, g] = F_1 \in I$.
+\end{itemize}
+Since $I$ is an ideal and $F_1 \in I$, we also have $H_1 = [E_1, F_1] \in I$. Because $I$ is abelian, $[H_1, F_1] = 0$; however, the $f$-coordinate of $[H_1, F_1]$ in the first factor is $-2 \neq 0$, a contradiction. Thus $g_1 = 0$ and symmetrically $g_2 = 0$, so $I = 0$ and $\rad(\g) = 0$.
+\end{proof}
+
+\subsection{The $3$-Dimensional Nilpotent \texorpdfstring{$\n$-Module $N = \C[x,y]/(x,y)^2$}{n-Module N = C[x,y]/(x,y)\string^2}}
+
+We define the subalgebra $\n \le \g$ (\code{nSub}) by
+\[
+  \n = \{g = (g_1, g_2) \in \sltwo \times \sltwo : g_1.h = g_1.f = g_2.h = g_2.f = 0\} = \operatorname{span}_{\C}\{E_1, E_2\}.
+\]
+Since $[E_1, E_2] = 0$, $\n$ is a $2$-dimensional abelian Lie subalgebra of $\g$.
+
+On the $3$-dimensional complex vector space $N = \mathrm{Fin}\;3 \to \C$ (\code{NMod}), define the representation $\rho : \n \to \End_{\C}(N)$ (\code{rho}, \code{rhoLin}) by
+\[
+  \rho(x)(v_0, v_1, v_2) = \bigl(0,\; x_1.e \cdot v_0,\; x_2.e \cdot v_0\bigr),
+\]
+so that on the generators $E_1, E_2 \in \n$,
+\[
+  \rho(E_1) = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+  \qquad
+  \rho(E_2) = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix}.
+\]
+Identifying $(v_0, v_1, v_2) \leftrightarrow v_0 \cdot 1 + v_1 \cdot x + v_2 \cdot y$ makes $N$ isomorphic to the truncated polynomial algebra $\C[x,y]/(x,y)^2$ with $E_1$ acting as multiplication by $x$ and $E_2$ acting as multiplication by $y$. Because $\rho(x)$ always maps into $\{v \in N : v_0 = 0\} = \ker\rho(y)$ for all $x, y \in \n$, we have $\rho(x)\rho(y) = 0$, so $\rho$ is a Lie algebra homomorphism (trivially preserving $[\n,\n] = 0$) and $\rho(x)^2 = 0$ for every $x \in \n$ (\code{rho_nilp}).
+
+Figure~\ref{fig:action-obstruction} contrasts the action graph of $N = \C[x,y]/(x,y)^2$ with that of the $4$-dimensional tensor product $V_1 \boxtimes V_1 \cong \C[x,y]/(x^2, y^2)$, visually pinpointing the exact algebraic obstruction that prevents $N$ from splitting off as a direct summand.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  vnode/.style={circle,draw=black!80,thick,minimum size=8.5mm,inner sep=1pt,font=\small},
+  actE1/.style={->,thick,blue!75!black},
+  actE2/.style={->,thick,red!75!black},
+  actF1/.style={->,dashed,blue!50!black},
+  lbl/.style={font=\scriptsize,inner sep=1.5pt}
+]
+  % ===== PANEL (a): Counterexample N = C[x,y]/(x,y)^2 =====
+  \begin{scope}[shift={(-4.35,0)}]
+    \node[font=\small\bfseries] at (0, 2.35) {(a) Counterexample $N = \C[x,y]/(x,y)^2$};
+    \node[vnode,fill=orange!18] (v0) at (0, 1.30) {$v_0$};
+    \node[vnode,fill=gray!14] (e1) at (-1.55, -0.25) {$e_1$};
+    \node[vnode,fill=gray!14] (e2) at (1.55, -0.25) {$e_2$};
+
+    \draw[actE1] (v0) -- node[lbl,above left,blue!75!black] {$\rho(E_1)$} (e1);
+    \draw[actE2] (v0) -- node[lbl,above right,red!75!black] {$\rho(E_2)$} (e2);
+
+    % Highlight ker(E1) = ker(E2) box cleanly around e1, e2
+    \begin{pgfonlayer}{background}
+      \node[draw=teal!60!black,dashed,rounded corners=5pt,fill=teal!6,fit=(e1)(e2),inner sep=7pt] (ksum) {};
+    \end{pgfonlayer}
+    \node[font=\scriptsize,teal!55!black] at (0, -1.25) {$\ker\rho(E_1) = \ker\rho(E_2) = \operatorname{span}\{e_1, e_2\}$};
+    \node[font=\scriptsize,gray!50!black] at (0, -1.68) {(both $E_1, E_2$ annihilate $e_1$ and $e_2$)};
+    \node[font=\scriptsize,orange!70!black,align=center] at (0, -2.38)
+      {\textbf{Obstruction:} $v_0 \in \ker(\rho(E_1)\rho(E_2))$\\but $v_0 \notin \ker\rho(E_1) + \ker\rho(E_2)$};
+  \end{scope}
+
+  % ===== PANEL (b): Restriction of V_1 \boxtimes V_1 = C[x,y]/(x^2, y^2) =====
+  \begin{scope}[shift={(4.15,0)}]
+    \node[font=\small\bfseries] at (0, 2.35) {(b) Restriction $\Res^{\g}_{\n}(V_1 \boxtimes V_1) \cong \C[x,y]/(x^2, y^2)$};
+    \node[vnode,fill=white] (w00) at (0, 1.45) {$1$};
+    \node[vnode,fill=blue!12] (w10) at (-1.65, 0.30) {$x$};
+    \node[vnode,fill=red!10] (w01) at (1.65, 0.30) {$y$};
+    \node[vnode,fill=purple!15] (w11) at (0, -0.82) {$xy$};
+
+    \draw[actE1] (w00) -- node[lbl,above left,blue!75!black] {$E_1$} (w10);
+    \draw[actE2] (w00) -- node[lbl,above right,red!75!black] {$E_2$} (w01);
+    \draw[actE2] (w10) -- node[lbl,below left,red!75!black] {$E_2$} (w11);
+    \draw[actE1] (w01) -- node[lbl,below right,blue!75!black] {$E_1$} (w11);
+
+    % Subtle dashed F1 arrows curved inward with non-overlapping labels
+    \draw[actF1,bend right=24] (w10) to node[lbl,below right,blue!50!black] {$F_1$} (w00);
+    \draw[actF1,bend left=24] (w11) to node[lbl,above left,blue!50!black] {$F_1$} (w01);
+
+    % Highlight ker(E1 E2) = span{x, y, xy} = ker(E1) + ker(E2)
+    \begin{pgfonlayer}{background}
+      \node[draw=purple!55!black,dashed,rounded corners=5pt,fill=purple!5,fit=(w10)(w01)(w11),inner sep=6pt] (kprod) {};
+    \end{pgfonlayer}
+    \node[font=\scriptsize,blue!65!black] at (-1.95, -1.78) {$\ker E_1 = \operatorname{span}\{x, xy\}$};
+    \node[font=\scriptsize,red!65!black] at (1.95, -1.78) {$\ker E_2 = \operatorname{span}\{y, xy\}$};
+    \node[font=\scriptsize,purple!65!black,align=center] at (0, -2.38)
+      {\textbf{Exact splitting:} $\ker(E_1 E_2) = \operatorname{span}\{x, y, xy\}$\\$= \ker E_1 + \ker E_2$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Visual comparison of the $\n$-module action in (a) the $3$-dimensional counterexample $N = \C[x,y]/(x,y)^2$ and (b) the $4$-dimensional tensor product $V_1 \boxtimes V_1 \cong \C[x,y]/(x^2,y^2)$. Quotienting $V_1 \boxtimes V_1$ by its $1$-dimensional socle $\C\cdot xy$ yields $N$, so $N$ is an $\n$-quotient of $V_1 \boxtimes V_1$. However, every finite-dimensional $\g$-module satisfies $M = \ker(E_1) \oplus \im(F_1)$ (indicated by dashed $F_1$ arrows) and hence $\ker(E_1 E_2) = \ker(E_1) + \ker(E_2)$, whereas $v_0 \in N$ violates this identity.}
+\label{fig:action-obstruction}
+\end{figure}
+
+\section{Maximality of \texorpdfstring{$\n$}{n} via the Cubic Adjoint Identity}
+\label{sec:maximality}
+
+To certify \texttt{\small Maximal Unipotent} for \code{nSub} without invoking Borel subalgebras, root systems, or Engel's theorem from Mathlib, our proof uses a remarkably direct polynomial identity in $\sltwo$.
+
+\begin{lemma}[Cubic Adjoint Identity on $\sltwo$, \code{sl2_ad_cube}]
+\label{lem:cubic}
+For all $x = (e, h, f)$ and $v$ in $\sltwo$,
+\[
+  (\ad x)^3(v) = \bigl[x, [x, [x, v]]\bigr] = 4(h^2 + ef)\,[x, v].
+\]
+\end{lemma}
+
+\begin{proof}
+Direct coordinate expansion in $(e, h, f)$ reduces each of the three components to a polynomial identity over $\C$ (discharged automatically via \code{SL2.ext}, \code{simp}, and \code{ring}). Equivalently, in the $2 \times 2$ matrix realization $x = \begin{pmatrix} h & e \\ f & -h \end{pmatrix}$, we have $\det(x) = -(h^2 + ef)$, and the characteristic polynomial of $\ad(x)$ on $\sltwo$ is $t^3 + 4\det(x)\,t = t^3 - 4(h^2 + ef)t$.
+\end{proof}
+
+Iterating Lemma~\ref{lem:cubic} on each factor of $\g = \sltwo \times \sltwo$ gives a closed formula for all odd powers of the adjoint operator.
+
+\begin{lemma}[Odd Adjoint Powers and Nilpotency Criterion]
+\label{lem:det-zero}
+Let $g = (g_1, g_2) \in \g$ and set $\Delta_i = 4(g_i.h^2 + g_i.e \cdot g_i.f)$ for $i \in \{1, 2\}$.
+\begin{enumerate}
+  \item (\code{toEnd_odd_pow_fst}, \code{toEnd_odd_pow_snd}) For every $k \in \N$ and every $v = (v_1, v_2) \in \g$,
+  \[
+    \bigl((\ad g)^{2k+1}(v)\bigr)_i = \Delta_i^k \,[g_i, v_i] \qquad (i \in \{1, 2\}).
+  \]
+  \item (\code{sl2_det_zero_of_ad_nilp_fst}, \code{sl2_det_zero_of_ad_nilp_snd}) If $\ad(g) \in \End_{\C}(\g)$ is nilpotent, then $g_1.h^2 + g_1.e \cdot g_1.f = 0$ and $g_2.h^2 + g_2.e \cdot g_2.f = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows by induction on $k$: the base case $k = 0$ is immediate, and the inductive step uses $(\ad g)^{2(k+1)+1} = (\ad g)^2 \circ (\ad g)^{2k+1}$ together with Lemma~\ref{lem:cubic}.
+
+For Part~(2), suppose $(\ad g)^m = 0$ for some $m \in \N$. Then $(\ad g)^{2m+1} = (\ad g)^{m+1} \circ (\ad g)^m = 0$. If $\Delta_1 \neq 0$, then $\Delta_1^m \neq 0$ (since $\C$ is an integral domain, \code{pow_eq_zero_c}), so Part~(1) forces $[g_1, v_1] = 0$ for every $v \in \g$. Evaluating at $v = E_1$ and $v = F_1$ yields $2 g_1.h = 0$, $-g_1.f = 0$, and $g_1.e = 0$, whence $g_1 = 0$ and $\Delta_1 = 0$, a contradiction. Thus $\Delta_1 = 0$, i.e., $g_1.h^2 + g_1.e \cdot g_1.f = 0$. The second factor is identical (\code{sl2_det_zero_of_ad_nilp_snd}).
+\end{proof}
+
+\begin{theorem}[Maximality of $\n$, \code{nSub_maximal_unipotent}]
+\label{thm:maximal}
+The subalgebra $\n = \operatorname{span}_{\C}\{E_1, E_2\}$ is a maximal unipotent Lie subalgebra of $\g = \sltwo \times \sltwo$.
+\end{theorem}
+
+\begin{proof}
+First, if $x \in \n$, then $x_1.h = x_1.f = x_2.h = x_2.f = 0$, so Lemma~\ref{lem:cubic} (or direct expansion) immediately gives $(\ad x)^3(v) = 0$ for all $v \in \g$; hence $\ad(x)^3 = 0$ and $\n$ is unipotent.
+
+Second, let $\m \le \g$ be any unipotent Lie subalgebra containing $\n$, and let $g = (g_1, g_2) \in \m$. Since $E_1 \in \n \le \m$ and $\m$ is closed under addition, both $g$ and $g + E_1$ lie in $\m$, so both $\ad(g)$ and $\ad(g + E_1)$ are nilpotent. Applying Lemma~\ref{lem:det-zero}(2) to $g$ and to $g + E_1$ gives:
+\[
+  g_1.h^2 + g_1.e \cdot g_1.f = 0
+  \qquad\text{and}\qquad
+  g_1.h^2 + (g_1.e + 1) \cdot g_1.f = 0.
+\]
+Subtracting the first equation from the second immediately yields $g_1.f = 0$. Substituting back gives $g_1.h^2 = 0$, hence $g_1.h = 0$. Repeating the exact same shift with $E_2 \in \n \le \m$ yields $g_2.f = 0$ and $g_2.h = 0$. Therefore $g \in \n$, proving $\m \le \n$.
+\end{proof}
+
+Observe how elementary Theorem~\ref{thm:maximal} is: the entire proof of maximality takes $24$ lines of Lean~4 once Lemma~\ref{lem:det-zero} is established, requiring neither root-space decomposition nor Lie's theorem.
+
+\section{Weyl-Free \texorpdfstring{$\sltwo$}{sl2(C)} Theory and the Universal Obstruction}
+\label{sec:obstruction}
+
+In this section we establish the core representation-theoretic engine of \code{mo-443843.lean} (Section \code{SL2Rep}, lines 368--892). Throughout, let $M$ be a finite-dimensional complex vector space and let $E, H, F \in \End_{\C}(M)$ be $\C$-linear operators satisfying the $\sltwo$ commutation relations:
+\begin{equation}
+  \label{eq:sl2-rel}
+  HE - EH = 2E, \qquad HF - FH = -2F, \qquad EF - FE = H.
+\end{equation}
+We do \emph{not} assume $M$ is completely reducible or that $H$ is diagonalizable.
+
+\subsection{Generalized Eigenvector Independence and Fitting's Lemma}
+
+We first record three standard finite-dimensional linear algebra lemmas proved self-containedly in \code{mo-443843.lean}.
+
+\begin{lemma}[Shifted Nilpotent Injectivity]
+\label{lem:nilp-shift}
+Let $T \in \End_{\C}(M)$, $d, m \in \N$, and $\mu \in \C \setminus \{0\}$. If $T^d x = 0$ and $(T + \mu I)^m x = 0$, then $x = 0$ (\code{nilp_shift_inj} for $m=1$, \code{nilp_shift_pow_inj} in general).
+\end{lemma}
+
+\begin{proof}
+For $m = 1$, $(T + \mu I)x = 0$ gives $Tx = (-\mu)x$, so by induction $0 = T^d x = (-\mu)^d x$; since $\mu \neq 0$, we obtain $x = 0$ (\code{nilp_shift_inj}). For general $m$, set $S = T + \mu I$, which commutes with $T$. By induction on $m$, $T^d(Sx) = S(T^d x) = 0$ and $S^m(Sx) = S^{m+1}x = 0$ imply $Sx = 0$, reducing to the $m = 1$ case.
+\end{proof}
+
+\begin{lemma}[Termination of Generalized Eigenvector Chains, \code{gen_eigenvector_vanishes}]
+\label{lem:gen-eig}
+Let $H \in \End_{\C}(M)$, $d \in \N$, $c : \N \to \C$ an injective sequence, and $w : \N \to M$ a sequence such that $(H - c_k I)^d w_k = 0$ for all $k \in \N$. Then there exists $k \in \N$ with $w_k = 0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $w_k \neq 0$ for all $k$, and set $n = \dim_{\C}(M) + 1$. We claim that $\{w_0, \dots, w_{n-1}\}$ is $\C$-linearly independent, contradicting $\dim_{\C}(M) = n - 1$. Indeed, suppose $\sum_{i=0}^{n-1} a_i w_i = 0$ and fix $j < n$. Consider the polynomial $P_j(X) = \prod_{i \neq j} (X - c_i)^d \in \C[X]$. Since $(H - c_i I)^d w_i = 0$ for every $i \neq j$, applying $P_j(H)$ kills every summand except $i = j$, yielding $a_j P_j(H) w_j = 0$. On the other hand, writing $H - c_i I = (H - c_j I) + (c_j - c_i)I$ with $c_j - c_i \neq 0$ and applying Lemma~\ref{lem:nilp-shift} inductively over the factors of $P_j(H)$ shows that $P_j(H)$ is injective on $\ker((H - c_j I)^d)$. Because $w_j \neq 0$, $P_j(H) w_j \neq 0$, forcing $a_j = 0$.
+\end{proof}
+
+\begin{lemma}[Fitting Decomposition, \code{fitting_lemma}]
+\label{lem:fitting}
+For every $T \in \End_{\C}(M)$, there exists $d \in \N$ such that for all $k \ge d$,
+\[
+  \ker(T^k) \cap \im(T^k) = \{0\}
+  \qquad\text{and}\qquad
+  \ker(T^k) + \im(T^k) = M.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $d \in \N$ minimizing the nonnegative integer $\dim_{\C}(\im(T^d))$ (via \code{Nat.find}). For every $k \ge d$, the descending chain of images $\im(T^{2k}) \le \im(T^k) \le \im(T^d)$ stabilizes in dimension, so $\dim \im(T^{2k}) = \dim \im(T^k)$. By rank-nullity, the ascending kernels satisfy $\ker(T^k) = \ker(T^{2k})$. If $x = T^k y \in \ker(T^k) \cap \im(T^k)$, then $T^{2k} y = T^k x = 0$, so $y \in \ker(T^{2k}) = \ker(T^k)$ and hence $x = T^k y = 0$. Finally, $\dim(\ker(T^k) + \im(T^k)) = \dim\ker(T^k) + \dim\im(T^k) = \dim M$, so $\ker(T^k) + \im(T^k) = M$~\cite{fitting1933theorie}.
+\end{proof}
+
+\subsection{Commutation Shift Identities}
+
+From the $\sltwo$ relations~\eqref{eq:sl2-rel}, induction immediately yields the following operator shift identities for all $c \in \C$ and $d, r, k \in \N$:
+\begin{align}
+  (H - (c + 2r)I)^d \, E^r &= E^r \, (H - cI)^d && (\code{sl2_H_E_pow_shift_pow}), \label{eq:shift-E}\\
+  (H - cI)^d \, F &= F \, (H - (c + 2)I)^d && (\code{sl2_H_F_shift_pow}), \label{eq:shift-F}\\
+  H (F^k v) &= (\lambda - 2k) F^k v && \text{if } Hv = \lambda v\;\;(\code{sl2_H_F_pow_eig}), \label{eq:HF-eig}\\
+  E (F^{k+1} v) &= (k+1)(\lambda - k) F^k v && \text{if } Hv = \lambda v,\; Ev = 0\;\;(\code{sl2_E_F_pow_eig}), \label{eq:EF-eig}\\
+  E^{k+1} F u - F E^{k+1} u &= (k+1)(H - kI)(E^k u) && (\code{sl2_E_pow_F_comm}). \label{eq:EkF-comm}
+\end{align}
+For~\eqref{eq:EkF-comm}, the base case $k = 0$ is $EF - FE = H$, and the inductive step splits
+\[
+  E^{k+2} F u - F E^{k+2} u = E\bigl(E^{k+1} F u - F E^{k+1} u\bigr) + (EF - FE)(E^{k+1} u)
+\]
+and commutes $E$ past $(H - kI)$ via~\eqref{eq:shift-E} ($d = r = 1$) to collect $(k+1)(H - (k+2)I) + H = (k+2)(H - (k+1)I)$ applied to $E^{k+1} u$.
+
+\subsection{The Direct Sum Decomposition \texorpdfstring{$M = \ker(E) \oplus \im(F)$}{M = ker(E) + im(F)}}
+
+We now prove the key structural theorem for arbitrary finite-dimensional $\sltwo$-modules without invoking Weyl's complete reducibility theorem.
+
+\begin{theorem}[$\sltwo$ Kernel-Image Splitting]
+\label{thm:ker-E-im-F}
+Let $M$ be a finite-dimensional complex vector space and let $E, H, F \in \End_{\C}(M)$ satisfy~\eqref{eq:sl2-rel}. Then
+\[
+  M = \ker(E) \oplus \im(F),
+\]
+formalized as \code{sl2_ker_E_inf_range_F_eq_bot} and \code{sl2_ker_E_sup_range_F_eq_top}.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: $\ker(E) \cap \im(F) = \{0\}$ (\code{sl2_ker_E_inf_range_F_eq_bot}).}
+Set $W = \ker(E) \cap \im(F)$ and suppose for contradiction that $W \neq \{0\}$. First, $W$ is $H$-invariant: if $x = Fu \in W$, then $E(Hx) = H(Ex) - 2Ex = 0$ so $Hx \in \ker(E)$, and $H(Fu) = F(Hu - 2u) \in \im(F)$. Because $\C$ is algebraically closed and $W$ is nonzero and finite-dimensional, the restriction $H|_W$ possesses an eigenvalue $\lambda \in \C$ and a nonzero eigenvector $v = Fu \in W$ satisfying $Hv = \lambda v$ and $Ev = 0$ (\code{Module.End.exists_eigenvalue}).
+
+Next, we show $\lambda \in \Z_{\ge 0}$. By~\eqref{eq:HF-eig}, $w_k := F^k v$ satisfies $(H - (\lambda - 2k)I) w_k = 0$ for all $k \in \N$. Since $k \mapsto \lambda - 2k$ is injective, Lemma~\ref{lem:gen-eig} ($d = 1$) gives some $m$ with $F^m v = 0$. Let $m$ be minimal; since $v \neq 0$, $m = n + 1$ for some $n \in \N$ with $F^n v \neq 0$ and $F^{n+1} v = 0$. Applying~\eqref{eq:EF-eig} yields
+\[
+  0 = E(F^{n+1} v) = (n + 1)(\lambda - n)\, F^n v.
+\]
+As $n + 1 \neq 0$ in $\C$ and $F^n v \neq 0$, we conclude $\lambda = n \in \Z_{\ge 0}$.
+
+Now define the shifted operators $S = H - \lambda I$ and $T = H - (\lambda + 2)I$. Applying Lemma~\ref{lem:fitting} to both $S$ and $T$ gives an integer $d \ge 1$ such that
+\[
+  M = \ker(S^d) \oplus \im(S^d) = \ker(T^d) \oplus \im(T^d).
+\]
+Decompose the preimage $u$ of $v = Fu$ as $u = u_1 + T^d w$ with $u_1 \in \ker(T^d)$. By the shift identity~\eqref{eq:shift-F}, $S^d F = F T^d$, which yields two facts:
+\begin{itemize}
+  \item $F(T^d w) = S^d(Fw) \in \im(S^d)$;
+  \item $S^d(Fu_1) = F(T^d u_1) = 0$, so $Fu_1 \in \ker(S^d)$, and since $Sv = 0$ with $d \ge 1$, also $v \in \ker(S^d)$.
+\end{itemize}
+Hence $F(T^d w) = v - Fu_1 \in \ker(S^d) \cap \im(S^d) = \{0\}$, so $F(T^d w) = 0$ and therefore $F u_1 = v$ with $u_1 \in \ker((H - (\lambda + 2)I)^d)$.
+
+We now show $u_1 = 0$ by upward termination and downward induction on powers of $E$. By~\eqref{eq:shift-E}, for every $k \in \N$:
+\begin{equation}
+  \label{eq:Ek-u1-gen}
+  \bigl(H - (\lambda + 2 + 2k)I\bigr)^d (E^k u_1) = E^k \bigl(T^d u_1\bigr) = 0.
+\end{equation}
+Since $k \mapsto \lambda + 2 + 2k$ is injective, Lemma~\ref{lem:gen-eig} produces $K \in \N$ with $E^K u_1 = 0$. We prove by induction on $j \in \{0, \dots, K\}$ that $E^{K - j} u_1 = 0$: the base case $j = 0$ is $E^K u_1 = 0$. For the inductive step, set $k = K - (j + 1)$ and assume $E^{k+1} u_1 = 0$. Since $F u_1 = v$ and $E v = 0$, we also have $E^{k+1}(F u_1) = E^k(Ev) = 0$. Substituting both into~\eqref{eq:EkF-comm} gives
+\[
+  0 = E^{k+1}(F u_1) - F(E^{k+1} u_1) = (k + 1)(H - kI)(E^k u_1),
+\]
+and since $k + 1 \neq 0$, we get $(H - kI)(E^k u_1) = 0$. Rewrite this operator as
+\[
+  H - kI = \bigl(H - (\lambda + 2 + 2k)I\bigr) + (\lambda + k + 2)I.
+\]
+Crucially, because $\lambda = n \in \Z_{\ge 0}$ and $k \in \N$, the shift scalar is $\mu = n + k + 2 \neq 0$ in $\C$! Combining this with~\eqref{eq:Ek-u1-gen} and applying Lemma~\ref{lem:nilp-shift} ($m = 1$) forces $E^k u_1 = 0$. At $j = K$ ($k = 0$), we obtain $u_1 = 0$, hence $v = F u_1 = 0$, contradicting $v \neq 0$. Therefore $\ker(E) \cap \im(F) = \{0\}$.
+
+\medskip
+\noindent\textbf{Step 2: $\ker(E) + \im(F) = M$.}
+To establish \code{sl2_ker_E_sup_range_F_eq_top}, note that the $\sltwo$ involution $(E, H, F) \mapsto (F, -H, E)$ preserves the commutation relations~\eqref{eq:sl2-rel}:
+\[
+  (-H)F - F(-H) = 2F, \qquad (-H)E - E(-H) = -2E, \qquad FE - EF = -H.
+\]
+Applying Step~1 to both $(E, H, F)$ and $(F, -H, E)$ yields $\ker(E) \cap \im(F) = \{0\}$ and $\ker(F) \cap \im(E) = \{0\}$, hence
+\[
+  \dim\ker(E) + \dim\im(F) \le \dim M
+  \qquad\text{and}\qquad
+  \dim\ker(F) + \dim\im(E) \le \dim M.
+\]
+Summing these two inequalities and comparing with rank-nullity,
+\[
+  \bigl(\dim\ker(E) + \dim\im(E)\bigr) + \bigl(\dim\ker(F) + \dim\im(F)\bigr) = 2\dim M,
+\]
+forces equality in both inequalities! Thus $\dim(\ker(E) + \im(F)) = \dim\ker(E) + \dim\im(F) = \dim M$, establishing $M = \ker(E) \oplus \im(F)$.
+\end{proof}
+
+\subsection{The Commuting Splitting Corollary and Proof of Theorem~\ref{thm:main}}
+
+\begin{corollary}[Universal Splitting Identity, \code{sl2_ker_E1_E2}]
+\label{cor:ker-E1-E2}
+Let $M$ be a finite-dimensional complex vector space with operators $E_1, H_1, F_1, E_2 \in \End_{\C}(M)$ such that $(E_1, H_1, F_1)$ satisfies~\eqref{eq:sl2-rel} and $E_2$ commutes with both $E_1$ and $F_1$. Then for every $m \in M$ with $E_1(E_2 m) = 0$, there exist $a, b \in M$ such that
+\[
+  m = a + b, \qquad E_1 a = 0, \qquad E_2 b = 0.
+\]
+In other words, $\ker(E_1 E_2) = \ker(E_1) + \ker(E_2)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:ker-E-im-F}, write $m = a + F_1 u$ with $a \in \ker(E_1)$ and $u \in M$. Using $E_1 E_2 = E_2 E_1$ and $E_2 F_1 = F_1 E_2$:
+\[
+  0 = E_1 E_2(a + F_1 u) = E_2(E_1 a) + E_1(E_2 F_1 u) = 0 + E_1(F_1 E_2 u).
+\]
+Hence $F_1(E_2 u) \in \ker(E_1) \cap \im(F_1) = \{0\}$ (Theorem~\ref{thm:ker-E-im-F}). Thus $E_2(F_1 u) = F_1(E_2 u) = 0$. Setting $b = F_1 u$ gives $m = a + b$ with $E_1 a = 0$ and $E_2 b = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.disproof})]
+Suppose for contradiction that \code{OMA.S_mo_443843.main} holds. Instantiating it with $\g = \sltwo \times \sltwo$ (semisimple by Proposition~\ref{prop:semisimple}), $\n = \operatorname{span}_{\C}\{E_1, E_2\}$ (maximal unipotent by Theorem~\ref{thm:maximal}), and $(N, \rho)$ ($\rho(x)^2 = 0$ for all $x \in \n$) produces a finite-dimensional complex $\g$-module $(M, \sigma)$ and $\C$-linear maps $j : N \to M$, $p : M \to N$ satisfying $p \circ j = \id_N$ and
+\begin{equation}
+  \label{eq:equiv}
+  \sigma(x) \circ j = j \circ \rho(x)
+  \qquad\text{and}\qquad
+  p \circ \sigma(x) = \rho(x) \circ p
+  \qquad (\forall x \in \n).
+\end{equation}
+Because $\sigma : \g \to \End_{\C}(M)$ is a Lie algebra homomorphism, the operators $\sigma(E_1), \sigma(H_1), \sigma(F_1)$ satisfy~\eqref{eq:sl2-rel}, while $[E_2, E_1] = [E_2, F_1] = 0$ in $\g$ ensures that $\sigma(E_2)$ commutes with both $\sigma(E_1)$ and $\sigma(F_1)$.
+
+Let $v_0 = (1, 0, 0) \in N$ and set $m_0 = j(v_0) \in M$. Applying the left equivariance relation of~\eqref{eq:equiv} twice gives
+\[
+  \sigma(E_1)\bigl(\sigma(E_2)\,m_0\bigr) = \sigma(E_1)\bigl(j(\rho(E_2)\,v_0)\bigr) = j\bigl(\rho(E_1)\rho(E_2)\,v_0\bigr) = j(0) = 0.
+\]
+By Corollary~\ref{cor:ker-E1-E2}, there exist $a, b \in M$ with $m_0 = a + b$, $\sigma(E_1)a = 0$, and $\sigma(E_2)b = 0$. Evaluating the $1$-st coordinate of the right equivariance relation of~\eqref{eq:equiv} at $E_1$ and $a$ gives
+\[
+  (p(a))_0 = \bigl(\rho(E_1)(p(a))\bigr)_1 = \bigl(p(\sigma(E_1)a)\bigr)_1 = (p(0))_1 = 0.
+\]
+Similarly, evaluating the $2$-nd coordinate at $E_2$ and $b$ gives
+\[
+  (p(b))_0 = \bigl(\rho(E_2)(p(b))\bigr)_2 = \bigl(p(\sigma(E_2)b)\bigr)_2 = (p(0))_2 = 0.
+\]
+On the other hand, $p \circ j = \id_N$ implies
+\[
+  1 = (v_0)_0 = (p(j(v_0)))_0 = (p(m_0))_0 = (p(a))_0 + (p(b))_0 = 0 + 0 = 0,
+\]
+a contradiction. Thus \code{OMA.S_mo_443843.main} is false.
+\end{proof}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Architecture and Hygiene}
+
+The entire proof resides in a single self-contained Lean~4 file (\code{lean/mo-443843.lean}, $996$ lines, $45{,}473$ bytes) paired with the verbatim upstream statement (\code{lean/OMAStatements/S_mo_443843.lean}, $39$ lines, $1{,}825$ bytes), with cryptographic SHA-256 digests:
+\begin{align*}
+  \text{Proof SHA-256:} &\quad \texttt{\small 1311ae6999cb606e22326a145b8df259da1d4868016e076a9ab07eac19993123},\\
+  \text{Statement SHA-256:} &\quad \texttt{\small 1b02aa632e6240aa686841076b7af7043107635ad690772e9623d60c3e09fb4b}.
+\end{align*}
+Checked under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean} (commit \code{0df444a3}), the formalization contains $61$ theorems and lemmas, $16$ definitions/structures/abbreviations, and $23$ typeclass instances, satisfying strict kernel hygiene: zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{implemented_by}, or \code{partial}, relying exclusively on Lean~4's standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+Figure~\ref{fig:dag} maps the four modular pillars of \code{mo-443843.lean}, and Table~\ref{tab:traceability} provides exact line-level traceability between every result in this manuscript and its machine-checked Lean~4 declaration.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\scriptsize,minimum height=8.5mm,inner xsep=5pt,inner ysep=3pt},
+  p1/.style={box,fill=blue!8,draw=blue!60!black,minimum width=3.55cm},
+  p2/.style={box,fill=teal!8,draw=teal!60!black,minimum width=3.85cm},
+  p3/.style={box,fill=orange!10,draw=orange!70!black,minimum width=4.35cm},
+  p4/.style={box,fill=purple!8,draw=purple!60!black,minimum width=3.55cm},
+  goal/.style={box,fill=red!10,draw=red!70!black,font=\scriptsize\bfseries,minimum width=6.2cm,minimum height=9mm},
+  arr/.style={->,thick,black!70}
+]
+  % Top row: 4 pillars with wide non-overlapping centers
+  \node[p1] (sl2) at (-6.7, 3.2) {\tcode{SL2}, \tcode{SL2x2}\\(\tcode{FiniteDimensional})};
+  \node[p2] (cube) at (-2.4, 3.2) {\tcode{sl2_ad_cube}\\$(\ad x)^3 = 4(h^2{+}ef)\ad x$};
+  \node[p3] (fit) at (2.3, 3.2) {\tcode{fitting_lemma}\\ \& \tcode{gen_eigenvector_vanishes}};
+  \node[p4] (nmod) at (6.9, 3.2) {\tcode{NMod}, \tcode{rhoLin}, \tcode{rho}\\$\C[x,y]/(x,y)^2$};
+
+  % Middle row
+  \node[p1] (rad) at (-6.7, 1.55) {\tcode{sl2x2_radical_eq_bot}\\$\rad(\g) = \bot$};
+  \node[p2] (maxu) at (-2.4, 1.55) {\tcode{nSub_maximal_unipotent}\\Shift $g \mapsto g + E_i$};
+  \node[p3] (kerim) at (2.3, 1.55) {\tcode{sl2_ker_E_inf_range_F_eq_bot}\\ \tcode{sl2_ker_E_sup_range_F_eq_top}};
+  \node[p4] (nilp) at (6.9, 1.55) {\tcode{rho_nilp}\\$\rho(x)^2 = 0$};
+
+  % Sub-pillar for E1 E2
+  \node[p3] (e1e2) at (2.3, 0.05) {\tcode{sl2_ker_E1_E2}\\$\ker(E_1 E_2) = \ker(E_1) + \ker(E_2)$};
+
+  % Final goal
+  \node[goal] (disproof) at (0, -1.45) {\tcode{OMA.disproof} : $\neg\,\text{\tcode{OMA.S_mo_443843.main}}$\\Contradiction $1 = (p(m_0))_0 = 0 + 0 = 0$};
+
+  % Arrows
+  \draw[arr] (sl2) -- (rad);
+  \draw[arr] (sl2.east) -- (cube.west);
+  \draw[arr] (cube) -- (maxu);
+  \draw[arr] (fit) -- (kerim);
+  \draw[arr] (kerim) -- (e1e2);
+  \draw[arr] (nmod) -- (nilp);
+
+  \draw[arr] (rad.south) |- (disproof.west);
+  \draw[arr] (maxu.south) -- ++(0,-1.05) -| ([xshift=-1.3cm]disproof.north);
+  \draw[arr] (e1e2.south) -- ++(0,-0.42) -| ([xshift=1.3cm]disproof.north);
+  \draw[arr] (nilp.south) |- (disproof.east);
+\end{tikzpicture}%
+}
+\caption{Modular dependency graph of the $996$-line Lean~4 formalization \code{lean/mo-443843.lean}. Four independent algebraic pillars---semisimplicity of $\sltwo \times \sltwo$, cubic-adjoint maximality of $\n$, Weyl-free $\sltwo$ kernel-image splitting, and the nilpotent module $N = \C[x,y]/(x,y)^2$---converge directly into \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to machine-checked declarations in \code{lean/mo-443843.lean}.}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{MO443843.*}) & Line(s) & Proof Method \\
+\midrule
+$\sltwo$ & \tcode{SL2}, \tcode{SL2.ext}, \tcode{SL2.E}--\tcode{SL2.F} & 9, 14, 71 & Coordinate ring + \tcode{ring} \\
+$\g = \sltwo \times \sltwo$ & \tcode{SL2x2}, \tcode{sl2x2Equiv}, \tcode{E1}--\tcode{F2} & 76, 130, 147 & Product + $\C^6$ equiv. \\
+Prop.~\ref{prop:semisimple} ($\rad(\g) = 0$) & \tcode{sl2x2_radical_eq_bot} & 226 & No abelian ideals \\
+Subalgebra $\n$ & \tcode{nSub}, \tcode{E1_mem_nSub}, \tcode{E2_mem_nSub} & 238, 251, 252 & Carrier subspace \\
+Lem.~\ref{lem:cubic} (Cubic identity) & \tcode{sl2_ad_cube} & 254 & Polynomial identity \\
+Lem.~\ref{lem:det-zero} (Adjoint nilpotency) & \tcode{sl2_det_zero_of_ad_nilp_fst} & 287 & Odd-power induction \\
+Thm.~\ref{thm:maximal} (Maximality) & \tcode{nSub_maximal_unipotent} & 341 & Shift $g \mapsto g + E_i$ \\
+Lem.~\ref{lem:nilp-shift} (Shifted nilpotent) & \tcode{nilp_shift_inj}, \tcode{nilp_shift_pow_inj} & 372, 390 & Commuting induction \\
+Lem.~\ref{lem:gen-eig} (Chain vanishes) & \tcode{gen_eigenvector_vanishes} & 410 & Annihilator $\prod(X-c_i)^d$ \\
+Lem.~\ref{lem:fitting} (Fitting lemma) & \tcode{fitting_lemma} & 494 & Min $\dim\im(T^d)$ \\
+Shift identities~\eqref{eq:shift-E}--\eqref{eq:EkF-comm} & \tcode{sl2_H_E_pow_shift_pow}, \tcode{sl2_E_pow_F_comm} & 566, 640 & Induction on $r, k$ \\
+Thm.~\ref{thm:ker-E-im-F} ($\ker E \cap \im F = 0$) & \tcode{sl2_ker_E_inf_range_F_eq_bot} & 670 & Eigenvalue + Fitting \\
+Thm.~\ref{thm:ker-E-im-F} ($\ker E + \im F = M$) & \tcode{sl2_ker_E_sup_range_F_eq_top} & 828 & Involution + rank-nullity \\
+Cor.~\ref{cor:ker-E1-E2} (Splitting) & \tcode{sl2_ker_E1_E2} & 861 & Direct sum projection \\
+Counterexample $(N, \rho)$ & \tcode{NMod}, \tcode{rhoLin}, \tcode{rho}, \tcode{rho_nilp} & 896--929 & $\rho(x)^2 = 0$ \\
+Thm.~\ref{thm:main} (Disproof) & \tcode{OMA.disproof} & 936 & $1 = (p(m_0))_0 = 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Exact-Rational Matrix Verification}
+
+To provide dual assurance sharing zero code with Lean~4, we implemented a standalone Python~3 verifier (\code{scripts/01_verify_artifact.py}) using only the standard library (\code{fractions.Fraction}) for exact rational linear algebra. Running in $0.44\text{ s}$ total, it independently certifies static Lean hygiene together with three algebraic layers (archived in \code{reports/verification_report.json}):
+\begin{enumerate}
+  \item \textbf{Lie algebra structure and Cartan's criterion ($0.041\text{ s}$):} Constructs the $6 \times 6$ adjoint matrices of $\g = \sltwo \times \sltwo$ over $\Q$, verifies antisymmetry on all $36$ basis pairs and the Jacobi identity on all $216$ basis triples, and evaluates the Killing form $K_{ij} = \operatorname{tr}(\ad(X_i)\ad(X_j))$ explicitly as
+  \[
+    K = \operatorname{diag}\!\left(
+      \begin{pmatrix} 0 & 0 & 4 \\ 0 & 8 & 0 \\ 4 & 0 & 0 \end{pmatrix},\;
+      \begin{pmatrix} 0 & 0 & 4 \\ 0 & 8 & 0 \\ 4 & 0 & 0 \end{pmatrix}
+    \right),
+    \qquad \det(K) = (-128)^2 = 16{,}384 \neq 0,
+  \]
+  independently confirming semisimplicity via Cartan's criterion. It also verifies $\ad(E_i)^2 \neq 0$, $\ad(E_i)^3 = 0$, the cubic identity of Lemma~\ref{lem:cubic} across $375$ grid-basis evaluations, and the shift maximality obstruction on all $120$ non-$\n$ grid points in $\{-2,\dots,2\}^3$.
+  \item \textbf{Counterexample module $N = \Q[x,y]/(x,y)^2$ ($<0.001\text{ s}$):} Verifies $\rho(E_1)^2 = \rho(E_2)^2 = \rho(E_1)\rho(E_2) = 0$, $\dim\ker\rho(E_1) = \dim\ker\rho(E_2) = \dim(\ker\rho(E_1) + \ker\rho(E_2)) = 2 < 3 = \dim\ker(\rho(E_1)\rho(E_2))$, and $v_0 \notin \ker\rho(E_1) + \ker\rho(E_2)$ (obstruction gap dimension $1$).
+  \item \textbf{Exact $\Hom_{\n}$ non-splitting over $25$ irreducible $\g$-modules ($0.373\text{ s}$):} Constructs all $25$ irreducible modules $M = V_a \boxtimes V_b$ for $0 \le a, b \le 4$ (total dimension $225$) via exact Kronecker products over $\Q$. For every module, exact Gaussian elimination confirms: (i)~all $\sltwo \times \sltwo$ commutation relations; (ii)~$M = \ker(\sigma(E_1)) \oplus \im(\sigma(F_1))$; (iii)~$\ker(\sigma(E_1)\sigma(E_2)) = \ker(\sigma(E_1)) + \ker(\sigma(E_2))$; and (iv)~computing exact bases of the linear spaces $\Hom_{\n}(N, M)$ and $\Hom_{\n}(M, N)$, every single one of the $178$ equivariant basis pairs $(j_r, p_s)$ satisfies $(p_s \circ j_r)_{0,0} = 0$ identically! Because $(p \circ j)_{0,0}$ is bilinear in $(p, j)$, this provides an exact linear-algebraic certificate that $p \circ j = \id_N$ is unsolvable over $\C$ for all linear combinations. Table~\ref{tab:irreps} reports exact dimensions for representative irreducible summands $V_a \boxtimes V_b$ ($0 \le a \le b \le 3$).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Exact subspace and $\Hom_{\n}$ dimensions verified over $\Q$ (\code{01_verify_artifact.py}) for representative irreducible $\g$-modules $M = V_a \boxtimes V_b$. In every case, $\dim\ker E_1 + \dim\im F_1 = \dim M$, $\ker(E_1 E_2) = \ker E_1 + \ker E_2$, and $(p \circ j)_{0,0} = 0$ identically for all $(j, p) \in \Hom_{\n}(N, M) \times \Hom_{\n}(M, N)$.}
+\label{tab:irreps}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$M = V_a \boxtimes V_b$ & $\dim M$ & $\dim\ker E_1$ & $\dim\im F_1$ & $\dim\ker(E_1 E_2)$ & $\Hom_{\n}(N,M)$ & $\Hom_{\n}(M,N)$ & $\max|(p \circ j)_{0,0}|$ \\
+\midrule
+$V_0 \boxtimes V_0$ & $1$ & $1$ & $0$ & $1$ & $1$ & $2$ & $0$ \\
+$V_0 \boxtimes V_1$ & $2$ & $2$ & $0$ & $2$ & $2$ & $2$ & $0$ \\
+$V_0 \boxtimes V_2$ & $3$ & $3$ & $0$ & $3$ & $2$ & $2$ & $0$ \\
+$V_1 \boxtimes V_1$ & $4$ & $2$ & $2$ & $3$ & $3$ & $3$ & $0$ \\
+$V_1 \boxtimes V_2$ & $6$ & $3$ & $3$ & $4$ & $3$ & $3$ & $0$ \\
+$V_1 \boxtimes V_3$ & $8$ & $4$ & $4$ & $5$ & $3$ & $3$ & $0$ \\
+$V_2 \boxtimes V_2$ & $9$ & $3$ & $6$ & $5$ & $3$ & $3$ & $0$ \\
+$V_2 \boxtimes V_3$ & $12$ & $4$ & $8$ & $6$ & $3$ & $3$ & $0$ \\
+$V_3 \boxtimes V_3$ & $16$ & $4$ & $12$ & $7$ & $3$ & $3$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) checked three primary sources directly: (i)~at commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, the statement \code{statements/mo-443843.lean} (formalized by \code{@Aryan-Poonacha}) is present while \code{proofs/mo-443843.lean} is absent; (ii)~the Left to Solve live pending queue reports zero competing open proof pull requests (\code{earliest} empty as of \code{2026-12-03T05:09:19Z}); and (iii)~queries against the Zenodo, arXiv, and OpenAlex APIs returned no published preprint providing a formally verified disproof of MathOverflow Question~443843.
+
+In the interest of full methodological transparency, AI-assisted formalization, verification scripting, and manuscript editing tools were utilized during proof engineering and preparation of this preprint; mathematical validity rests solely on the machine-checked Lean~4 kernel proof and the independent exact-arithmetic Python verification. All source files and audit logs are publicly archived at \href{https://github.com/h1neolzr7f/unipotent-restriction-direct-summands}{\code{github.com/h1neolzr7f/unipotent-restriction-direct-summands}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+We have established a completely self-contained, machine-checked negative answer to the finite-dimensional direct summand question of MathOverflow Question~443843: for the minimal-rank counterexample $\g = \sltwo \times \sltwo$ with maximal unipotent subalgebra $\n = \operatorname{span}_{\C}\{E_1, E_2\}$, the $3$-dimensional nilpotent $\n$-module $N = \C[x,y]/(x,y)^2$ cannot occur as a direct summand of $\Res^{\g}_{\n}(M)$ for any finite-dimensional $\g$-module $M$.
+
+Beyond resolving \code{OMA.S_mo_443843.main}, two aspects of the formalization may be of independent interest for formalized representation theory in Lean~4:
+\begin{enumerate}
+  \item \textbf{Reusable Weyl-free $\sltwo$ splitting:} Theorem~\ref{thm:ker-E-im-F} ($M = \ker(E) \oplus \im(F)$ for any finite-dimensional complex $\sltwo$-module) is proved in under $500$ lines purely from Fitting's lemma, eigenvalue existence over $\C$, and elementary commutation shifts, without invoking Weyl's complete reducibility theorem or Casimir operators. It immediately yields the exactness obstruction $\ker(E_1 E_2) = \ker(E_1) + \ker(E_2)$ for any pair of commuting $\sltwo$-triples.
+  \item \textbf{Higher-rank and infinite-dimensional directions:} For any complex semisimple Lie algebra $\g$ of rank $\ge 2$ whose Dynkin diagram contains two orthogonal simple roots $\alpha, \beta$ (so $\g$ contains a commuting $\sltwo \times \sltwo$ Levi subalgebra with $[E_\alpha, E_\beta] = 0$), the same mechanism constrains the action of $(E_\alpha, E_\beta)$ on finite-dimensional $\g$-modules. Conversely, as noted in Remark~\ref{rem:sharpness}, the infinite-dimensional variant of MathOverflow~443843---allowing $M$ to be an infinite-dimensional $\g$-module, where coinduced modules $\Hom_{U(\n)}(U(\g), N)$ and contramodule/comodule techniques enter---presents an altogether different algebraic landscape and remains an attractive target for future formalization.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank Leonid Positselski for posing MathOverflow Question~443843~\cite{mo443843}, Qixian Zhao for identifying the negative answer in the MathOverflow discussion, \code{@Aryan-Poonacha} for formalizing \code{OMA.S_mo_443843.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\footnotesize
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

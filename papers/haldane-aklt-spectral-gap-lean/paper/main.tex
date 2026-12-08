@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.84in,bottom=0.84in,left=0.98in,right=0.98in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Dual-Kernel Verified Spectral Gaps of Periodic Spin-1 Quantum Chains:\\ Unconditional AKLT Gap ($\gamma_L \ge 1/6$), Finite-Dimensional Trotter Spatial Transfer,\\ and a $12\times$ Sharper Asymmetric Haldane Purity Bootstrap}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean}{\code{github.com/h1neolzr7f/haldane-aklt-spectral-gap-lean}}
+}
+
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present three original, self-contained, dual-kernel formally verified Lean~4.34.1 + Mathlib breakthroughs on uniform spectral gaps (one-dimensional quantum many-body mass gaps) of periodic spin-$1$ quantum spin chains. First, we give what is to our knowledge the first \emph{unconditional}, zero-hypothesis, machine-checked proof of a uniform spectral gap for the periodic spin-$1$ Affleck--Kennedy--Lieb--Tasaki (AKLT) chain: for every ring length $L \ge 4$, $H_L^{\mathrm{AKLT}}$ has an exact nonzero zero-energy valence-bond solid (VBS) ground state $\psi_L(x) = \Tr(\sigma_{x_0}\cdots \sigma_{x_{L-1}})$ and satisfies $(H_L^{\mathrm{AKLT}})^2 \ge \frac{1}{6} H_L^{\mathrm{AKLT}}$ ($\gamma_L \ge 1/6$). This combines a general formalization of Knabe's $m=3$ periodic projection theorem with a pure-kernel symmetry-reduced small-integer Cholesky and diagonal-dominance SOS certificate (maximum entry $\le 56{,}008$, zero \code{native\_decide}) for the $4$-site open AKLT gap $\gamma_3 \ge 4/9$. Second, for \emph{every} real-factorizable nearest-neighbor spin chain $-h = \sum_{\alpha=1}^d A_\alpha \otimes A_\alpha$ ($A_\alpha \in M_q(\R)$)—including the exact periodic spin-$1$ Heisenberg antiferromagnet $H_L = \sum_{j=0}^{L-1} \mathbf{S}_j \cdot \mathbf{S}_{j+1}$—we introduce an elementary \emph{finite-dimensional Trotterization space-time swap} $\Tr((K_{\mathrm{even}}(r,\varepsilon)K_{\mathrm{odd}}(r,\varepsilon))^M) = \Tr((T_M T_M^{\mathsf{T}})^r) = \sum_i \mu_i(M)^r$ ($\mu_i(M) \ge 0$), completely eliminating infinite-dimensional labeled-simplex path spaces $L^2(\Omega_b,\mu)$, Hilbert--Schmidt integral operators, and trace-class spectral theory, and yielding all four spatial-moment purity and H\"older interpolation laws unconditionally in the $M \to \infty$ limit. Third, we sharpen the double-purity Haldane gap bootstrap by pairing a factor-of-$2$ sharper purity-to-gap bound with an original \emph{asymmetric coupled tail invariant} $(p_k \le U_k,\, q_k \le \frac{1}{20} U_k)$ that cuts the asymptotic quadratic constant from $C=5$ down to $K = 2.11$, proving strictly unique ground state and uniform spectral gap $\gamma_L > 57/10000 = 0.0057$ for \emph{every} even $L \ge 60$ from the single $b = 105/4$ purity pair $S(60,105/4) \ge 7/8,\, T(120,105/4) \ge 7/8$ alone—$11.90\times$ sharper than the September~2026 preprint's $L \ge 60$ bound ($0.000479$) and $49.2\%$ sharper than its asymptotic $L \ge 2304$ bound ($0.003821$), completely eliminating its Appendix~B $3^{12}$-dimensional matrix-exponential table. All five headline theorems are stated directly in pure Mathlib with zero custom definitions in \code{Challenge.lean} and pass both the Lean~4.34.1 kernel and the independent Rust \code{nanoda\_bin} kernel via \code{comparator} + \code{lean4export}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Haldane gap; AKLT model; Knabe method; Quantum spin chains; Spectral gap; Finite-dimensional Trotterization; Spatial transfer matrix; Matrix product states; Lean~4; Dual-kernel verification.\\
+\noindent\textbf{MSC 2020:} 82B10 (Primary); 81P15, 47A75, 15A42, 68V15 (Secondary).
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In 1983, F.~D.~M.~Haldane predicted~\cite{Haldane1983PLA,Haldane1983PRL} a striking topological dichotomy in one-dimensional quantum magnetism: whereas half-integer spin Heisenberg antiferromagnetic chains are gapless, integer-spin chains—most canonically the periodic spin-$1$ Heisenberg chain
+\begin{equation}
+  H_L = \sum_{j=0}^{L-1} \mathbf{S}_j \cdot \mathbf{S}_{j+1} \quad \text{on } (\C^3)^{\otimes L}
+  \label{eq:heisenberg}
+\end{equation}
+with periodic boundary conditions $\mathbf{S}_L \equiv \mathbf{S}_0$—possess a strictly positive uniform spectral gap $\inf_L (E_1(L) - E_0(L)) > 0$ above a unique ground state (the one-dimensional lattice analogue of the Yang--Mills mass gap problem). Numerical DMRG studies~\cite{WhiteHuse1993} place the spin-$1$ Haldane gap at $\gamma_\infty \approx 0.41050$. A landmark analytic milestone was achieved by Affleck, Kennedy, Lieb, and Tasaki (AKLT)~\cite{AKLT1987,AKLT1988}, who added a biquadratic term $\frac{1}{3}(\mathbf{S}_j \cdot \mathbf{S}_{j+1})^2$ to obtain a frustration-free sum of spin-$2$ projections
+\begin{equation}
+  H_L^{\mathrm{AKLT}} = \sum_{j=0}^{L-1} P_{j,j+1}, \qquad P = \tfrac{1}{3} I + \tfrac{1}{2} h + \tfrac{1}{6} h^2,
+  \label{eq:aklt}
+\end{equation}
+with an exact matrix-product / valence-bond solid (VBS) ground state and a proven uniform spectral gap, later simplified dramatically by Knabe's finite-size criterion~\cite{Knabe1988} (see also~\cite{FannesNachtergaeleWerner1992,LemmMozgunov2019}).
+
+In September~2026, an \code{openai/math} preprint~\cite{OpenAI2026Haldane} proposed an analytic-plus-numerical framework for the pure periodic spin-$1$ Heisenberg chain~\eqref{eq:heisenberg} based on a continuous-time path-integral representation of a spatial transfer operator on $L^2(\Omega_b,\mu)$, a symmetric double-purity bootstrap $(p_j, q_j)$ initialized from numerical thermal partition-function data at $b = 21/2$, and an Appendix~B refinement requiring $3^{12}$-dimensional matrix exponentials. Notably, \cite{OpenAI2026Haldane} was released solely as an informal LaTeX preprint with \emph{no} Lean~4 formalization, relied heavily on infinite-dimensional Hilbert--Schmidt / trace-class operator theory in its Section~3, and suffered significant quantitative losses in its symmetric bootstrap ($C = 5$) and purity-to-gap conversion.
+
+In this work, we advance the rigorous theory and formal verification of 1D spin-$1$ quantum mass gaps on three independent fronts—all verified end-to-end in Lean~4.34.1 + Mathlib~\cite{Mathlib2026} and independently re-checked by the Rust \code{nanoda\_bin} kernel:
+
+\begin{theorem}[Unconditional Periodic Spin-$1$ AKLT Spectral Gap]
+\label{thm:aklt}
+\mbox{}\\
+\textup{(Lean: \code{aklt\_periodic\_uniform\_spectral\_gap\_pure}.)} For every integer $L \ge 4$, let $H_L^{\mathrm{AKLT}}$ be the periodic spin-$1$ AKLT Hamiltonian~\eqref{eq:aklt} in the Cartesian basis $\{0,1,2\}$ of $\C^3$ (where $P_{(a,b),(c,d)} = \frac{1}{2}\delta_{ac}\delta_{bd} + \frac{1}{2}\delta_{ad}\delta_{bc} - \frac{1}{3}\delta_{ab}\delta_{cd}$). Then:
+\begin{enumerate}
+  \item There exists an explicit nonzero ground state $\psi_L : (\mathrm{Fin}\, L \to \mathrm{Fin}\, 3) \to \C$ given by $\psi_L(x) = \Tr(\sigma_{x_0}\sigma_{x_1}\cdots\sigma_{x_{L-1}})$ such that $H_L^{\mathrm{AKLT}} \psi_L = 0$.
+  \item $H_L^{\mathrm{AKLT}}$ is positive semidefinite: $\operatorname{Re}\langle \psi, H_L^{\mathrm{AKLT}} \psi \rangle \ge 0$ for all $\psi$.
+  \item $H_L^{\mathrm{AKLT}}$ satisfies the uniform spectral gap inequality
+  \[
+    \frac{1}{6}\,\operatorname{Re}\langle \psi, H_L^{\mathrm{AKLT}} \psi \rangle \;\le\; \operatorname{Re}\langle \psi, (H_L^{\mathrm{AKLT}})^2 \psi \rangle \qquad \forall\,\psi \in \C^{3^L}.
+  \]
+\end{enumerate}
+In particular, the exact ground energy is $E_0(L) = 0$ and the spectral gap satisfies $\gamma_L^{\mathrm{AKLT}} \ge 1/6$ for all $L \ge 4$, with \textbf{zero} external hypotheses, \textbf{zero} numerical tables, and \textbf{zero} \code{native\_decide}.
+\end{theorem}
+
+\begin{theorem}[General Knabe $m=3$ Periodic Operator Inequality]
+\label{thm:knabe}
+\mbox{}\\
+\textup{(Lean: \code{knabe\_m3\_periodic\_spectral\_gap\_pure}.)} Let $L \ge 4$ and let $P_0,\dots,P_{L-1} \in M_N(\R)$ be real symmetric projections ($P_j^{\mathsf{T}} = P_j$, $P_j^2 = P_j$) such that non-adjacent cyclic bonds commute ($P_j P_k = P_k P_j$ whenever $k \notin \{j, j+1, j-1\} \bmod L$). If every $3$-bond open block $B_j = P_j + P_{j+1} + P_{j+2}$ satisfies $B_j^2 \ge \gamma_3 B_j$, then $H = \sum_{j=0}^{L-1} P_j$ satisfies
+\[
+  H^2 \;\ge\; \frac{3\gamma_3 - 1}{2}\, H.
+\]
+\end{theorem}
+
+\begin{theorem}[Finite-Dim Trotter Spatial Transfer for All Real-Factorizable Chains]
+\label{thm:trotter}
+\mbox{}\\
+\textup{(Lean: \code{real\_factorizable\_trotter\_spatial\_transfer\_pure}.)} Let $q \ge 1$, $d \ge 0$, and $A_1,\dots,A_d \in M_q(\R)$ be arbitrary real $q \times q$ matrices such that the two-site interaction $h = -\sum_{\alpha=1}^d A_\alpha \otimes A_\alpha$ is symmetric ($h^{\mathsf{T}} = h$). For any real energy shift $a \in \R$ and ring length $L$, let $H_L = \sum_{j=0}^{L-1} h_{j,j+1}$ with eigenvalues $\{E_k(L)\}$ and define the shifted partition function $Z(L,b) = \sum_k e^{-b(E_k(L) + a L)}$ and spatial purity $S(n,b) = Z(2n,b)/Z(n,b)^2$. Then for all even $n \ge 4$, all even $L \in [n, 2n]$, and all $b > 0$:
+\begin{align}
+  0 < S(n,b) &\le 1, &
+  1 - S(2n,b) &\le \frac{(1 - S(n,b))^2}{2 S(n,b)^2}, \label{eq:spatial-purity}\\
+  Z(L,b) &\le Z(n,b)^{L/n}, &
+  Z(2n,2b)^{L/(2n)} &\le Z(L,2b). \label{eq:spatial-holder}
+\end{align}
+In particular, taking $q = d = 3$ and $A_\alpha = G_\alpha = i S_\alpha$ ($G_\alpha^{\mathsf{T}} = -G_\alpha$), all four inequalities~\eqref{eq:spatial-purity}--\eqref{eq:spatial-holder} hold unconditionally for the exact periodic spin-$1$ Heisenberg chain~\eqref{eq:heisenberg}.
+\end{theorem}
+
+\begin{theorem}[Uniform Spin-$1$ Heisenberg Energy Bounds]
+\label{thm:energy}
+\mbox{}\\
+\textup{(Lean: \code{heisenberg\_spin1\_energy\_bounds\_pure}.)} For every $L \ge 4$ and every $\psi \in \C^{3^L}$, the periodic spin-$1$ Heisenberg Hamiltonian~\eqref{eq:heisenberg} satisfies
+\[
+  -\frac{3L}{2}\,\|\psi\|^2 \;\le\; \operatorname{Re}\langle \psi, H_L \psi \rangle \;\le\; L\,\|\psi\|^2.
+\]
+\end{theorem}
+
+\begin{theorem}[$11.9\times$ Sharper Asymmetric Haldane Gap]
+\label{thm:haldane}
+\mbox{}\\
+\textup{(Lean: \code{pure\_spin1\_heisenberg\_haldane\_gap\_sharpened\_pure}.)} For the exact periodic spin-$1$ Heisenberg Hamiltonian~\eqref{eq:heisenberg} with arbitrary real shift $a \in \R$, shifted partition function $Z(L,b) = \sum_k e^{-b(E_k(L)+aL)}$, spatial purity $S(n,b) = Z(2n,b)/Z(n,b)^2$, and physical purity $T(n,b) = Z(n,2b)/Z(n,b)^2$: if
+\begin{equation}
+  S\!\left(60, \tfrac{105}{4}\right) \ge \frac{7}{8}
+  \qquad\text{and}\qquad
+  T\!\left(120, \tfrac{105}{4}\right) \ge \frac{7}{8},
+  \label{eq:first-init}
+\end{equation}
+then for \textbf{every even} $L \ge 60$, the ground state of $H_L$ is \textbf{strictly unique} ($E_0(L) < E_k(L)$ for all $k \neq k_0$) and the spectral gap satisfies
+\[
+  E_k(L) - E_0(L) \;>\; \frac{57}{10000} \;=\; 0.0057 \qquad \forall\,k \neq k_0.
+\]
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Comparison with prior rigorous and formal work on periodic spin-$1$ quantum mass gaps.}
+\label{tab:comparison}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.6cm}
+  >{\raggedright\arraybackslash}p{2.9cm}
+  >{\raggedright\arraybackslash}p{2.9cm}
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Work} & \textbf{Model \& Scope} & \textbf{Spatial Transfer} & \textbf{Certified Gap} & \textbf{Verification} \\
+\midrule
+AKLT~\cite{AKLT1987,AKLT1988} & Periodic AKLT & MPS transfer matrix & $\gamma_L > 0$ (asymptotic) & Informal \\
+Knabe~\cite{Knabe1988} & Periodic AKLT & Local $m$-bond block & $\gamma_L \ge 1/6$ ($m=3$) & Informal \\
+OpenAI~\cite{OpenAI2026Haldane} & Spin-$1$ Heisenberg & Infinite-dim $L^2(\Omega_b,\mu)$, Hilbert--Schmidt & $0.000479$ ($L\!\ge\!60$); $0.003821$ ($L\!\ge\!2304$, App.~B) & Informal + numerical table (no Lean) \\
+\textbf{This work} & \textbf{AKLT} ($L\!\ge\!4$) + \textbf{All real-fact.\ chains} + \textbf{Heisenberg} ($2\!\mid\!L\!\ge\!60$) & \textbf{Finite-dim Trotter swap} $\Tr((T_M T_M^{\mathsf{T}})^r)$ (no $L^2(\Omega_b)$) & \textbf{AKLT: $\gamma_L \ge 1/6$ uncond.}; \textbf{Heis.: $> 0.0057$} ($11.9\times$ sharper, no App.~B) & \textbf{Lean~4.34.1 + Rust \code{nanoda\_bin}} (5/5 pure Mathlib) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest Scope Boundary]
+We highlight a clean distinction between our results. Theorems~\ref{thm:aklt}, \ref{thm:knabe}, \ref{thm:trotter}, and~\ref{thm:energy} are \textbf{100\% unconditional}—zero numerical tables, zero external hypotheses, verified from first principles in Lean~4 + Rust \code{nanoda\_bin}. Theorem~\ref{thm:haldane} proves unconditionally that the \emph{exact} spin-$1$ Heisenberg chain obeys all spatial-transfer axioms (via Theorem~\ref{thm:trotter}) and reduces the full infinite-volume Haldane gap $\gamma_L > 0.0057$ for all even $L \ge 60$ solely to the single finite-size purity pair~\eqref{eq:first-init} at $b = 105/4$ (completely eliminating the Appendix~B $3^{12}$-dimensional refinement of~\cite{OpenAI2026Haldane}), while leaving the independent machine certification of the numerical thermal partition-function values at $(L,b) \in \{(60, 105/4), (120, 105/4), (120, 105/2)\}$ as a clearly separated finite-dimensional numerical step.
+\end{remark}
+
+\section{Cartesian Spin-1 Algebra and Uniform Energy Bounds}
+\label{sec:algebra}
+
+In the real Cartesian basis $\{e_0, e_1, e_2\} = \{|x\rangle, |y\rangle, |z\rangle\}$ of $\C^3$, we define three real skew-symmetric matrices $G_\alpha \in M_3(\R)$ ($\alpha \in \{0,1,2\}$) by $(G_\alpha)_{bc} = -\varepsilon_{\alpha bc}$, so $G_\alpha^{\mathsf{T}} = -G_\alpha$. Setting $S_\alpha = i G_\alpha \in M_3(\C)$ gives Hermitian spin-$1$ matrices satisfying $[S_0, S_1] = i S_2$ (and cyclic permutations) and the Casimir identity $\sum_{\alpha=0}^2 S_\alpha^2 = 2 I_3$. Consequently, the two-site Heisenberg interaction is purely real and takes the sign-free factorized form
+\begin{equation}
+  h = \sum_{\alpha=0}^2 S_\alpha \otimes S_\alpha = -\sum_{\alpha=0}^2 G_\alpha \otimes G_\alpha = F - |\Omega\rangle\langle\Omega|,
+  \label{eq:h2bond}
+\end{equation}
+where $F(a,b;c,d) = \delta_{ad}\delta_{bc}$ is the swap operator and $|\Omega\rangle = \sum_{a=0}^2 |a,a\rangle$. Every bond term in $H_L$ is real symmetric, and the AKLT spin-$2$ projection~\eqref{eq:aklt} reduces to
+\begin{equation}
+  P_{(a,b),(c,d)} = \tfrac{1}{2}\delta_{ac}\delta_{bd} + \tfrac{1}{2}\delta_{ad}\delta_{bc} - \tfrac{1}{3}\delta_{ab}\delta_{cd} = \tfrac{1}{6}\, p^{(6)}_{(a,b),(c,d)},
+\end{equation}
+with $P^{\mathsf{T}} = P$, $P^2 = P$, and integer entries $p^{(6)}_{(a,b),(c,d)} \in \{-2,0,1,3,4\}$.
+
+For Theorem~\ref{thm:energy} (Lemma~2.2 of~\cite{OpenAI2026Haldane}), the upper bound $h \le I$ follows immediately from the sum-of-squares identity
+\[
+  \|\psi\|^2 - \operatorname{Re}\langle \psi, h\psi \rangle = \frac{1}{2}\sum_{a,b=0}^2 |\psi(a,b) - \psi(b,a)|^2 + \Bigl|\sum_{a=0}^2 \psi(a,a)\Bigr|^2 \ge 0.
+\]
+For the lower bound, we decompose $-2 H_L = \sum_{j=0}^{L-1} T_3^{(j)}$ into overlapping $3$-site triads $T_3 = -(h_{01} + h_{12})$ on $(\C^3)^{\otimes 3}$. Applying a weighted Gershgorin bound with positive weights $q(aaa) = 4$, $q(aab) = q(abb) = 3$, $q(aba) = q(abc) = 2$ (for distinct $a,b,c$) yields $\sum_{y} |(T_3)_{xy}| q(y) \le 3 q(x)$ for all $27$ configurations $x$, hence $T_3 \le 3 I$ and $H_L \ge -\frac{3L}{2} I$ for all $L \ge 4$.
+
+\section{Unconditional Periodic Spin-1 AKLT Spectral Gap ($\gamma_L \ge 1/6$)}
+\label{sec:aklt}
+
+\subsection{General Knabe $m=3$ Operator Theorem}
+For any $L \ge 4$ and real symmetric projections $P_0,\dots,P_{L-1}$ with non-adjacent commutativity, let $H = \sum_{j=0}^{L-1} P_j$, $Q_1 = \sum_j (P_j P_{j+1} + P_{j+1} P_j)$, and $Q_2 = \sum_j (P_j P_{j+2} + P_{j+2} P_j)$. Since $P_j^2 = P_j$, summing the squares of the $3$-bond blocks $B_j = P_j + P_{j+1} + P_{j+2}$ gives
+\begin{equation}
+  \sum_{j=0}^{L-1} B_j = 3 H, \qquad \sum_{j=0}^{L-1} B_j^2 = 3 H + 2 Q_1 + Q_2.
+\end{equation}
+On the other hand, expanding $H^2$ and noting that $P_j$ and $P_{j+2}$ commute (for $L \ge 4$, $j+2 \notin \{j, j+1, j-1\}$), we obtain the exact identity
+\begin{equation}
+  2 H^2 - (3H + 2Q_1 + Q_2) + H = 2 \sum_{j=0}^{L-1} \sum_{\substack{k \notin \{j, j\pm 1, j+2\}}} P_j P_k \;\ge\; 0,
+\end{equation}
+because every commuting product of symmetric projections satisfies $P_j P_k = (P_j P_k)^{\mathsf{T}}(P_j P_k) \ge 0$. Note that this handles the boundary case $L = 4$ seamlessly (where the inner sum is empty, giving exact equality $2(H^2 - H - Q_1) = Q_2$). Summing $B_j^2 \ge \gamma_3 B_j$ over $j$ gives $3\gamma_3 H \le 3H + 2Q_1 + Q_2 \le 2H^2 + H$, proving Theorem~\ref{thm:knabe}.
+
+\subsection{Pure-Kernel Symmetry-Reduced SOS Certificate for $\gamma_3 \ge 4/9$}
+To invoke Theorem~\ref{thm:knabe} with $\gamma_3 = 4/9$ (yielding $(3 \cdot \frac{4}{9} - 1)/2 = 1/6$), we must prove that the $81 \times 81$ real symmetric operator $Q_4 = H_4^2 - \frac{4}{9} H_4$ on $(\C^3)^{\otimes 4}$ is positive semidefinite (the exact gap of $H_4$ is $\gamma_3^{\mathrm{exact}} \approx 0.448956 > 4/9 = 0.4444\dots$). Direct $81 \times 81$ certification would be far too heavy for a pure-kernel proof without \code{native\_decide}. Instead, we exploit three exact symmetries of $Q_4$:
+\begin{enumerate}
+  \item \textbf{Klein-four spin parity} ($\Z_2 \times \Z_2$): $p^{(6)}$ preserves the parity of the count of each spin label $0,1,2$ in a $4$-site word, splitting $\C^{81}$ orthogonally into four invariant sectors: $A$ (even, even, even; $\dim 21$) and $B_0, B_1, B_2$ (one even, two odd; $\dim 20$ each).
+  \item \textbf{Cyclic axis rotation} ($0 \mapsto 1 \mapsto 2 \mapsto 0$): leaves $Q_4$ invariant and cyclically permutes $B_0 \to B_1 \to B_2$, reducing all four parity sectors to just $A$ and $B_0$.
+  \item \textbf{Spatial reversal} $(a,b,c,d) \mapsto (d,c,b,a)$: commutes with $Q_4$ and preserves parity, splitting $A = A_+ \oplus A_-$ ($\dim 15 + 6$) and $B_0 = B_+ \oplus B_-$ ($\dim 10 + 10$).
+\end{enumerate}
+Scaling by $108$ produces exact integer Gram matrices $M_\bullet = 108\, G(Q_4)|_\bullet$ on the four small blocks ($A_+, A_-, B_+, B_-$). The $4$-dimensional VBS kernel of $H_4$ contributes exactly one null vector $v \in \{\pm 1\}^n$ ($v_0 = 1$) to $A_+$ and one to $B_-$, which we eliminate algebraically via the pivot substitution $z' = z - z_0 v$ ($z^{\mathsf{H}} M z = (z')^{\mathsf{H}} M z' = w^{\mathsf{H}} M_{[1:,1:]} w$). On each of the four resulting strictly positive definite integer matrices $S_\bullet$ (dimensions $14, 6, 10, 9$), we exhibit an explicit integer lower-triangular factor $B_\bullet$ and power-of-two scale $K_\bullet$ such that the exact integer residual
+\[
+  R_\bullet = K_\bullet^2 S_\bullet - B_\bullet B_\bullet^{\mathsf{T}}
+\]
+is strictly diagonally dominant: $(R_\bullet)_{ii} \ge \sum_{j \neq i} |(R_\bullet)_{ij}|$. Since $R_\bullet \ge 0$ by elementary off-diagonal AM--GM and $B_\bullet B_\bullet^{\mathsf{T}} \ge 0$, we obtain $S_\bullet \ge 0$. Table~\ref{tab:aklt-cert} summarizes the tiny integer sizes; using a recursion-free 4-nested ternary sum \code{sumWord4} and pure total \code{List.getD} indexing (zero \code{panic!}, zero \code{native\_decide}), all twelve \code{decide} obligations pass both Lean~4.34.1 and Rust \code{nanoda\_bin} in seconds.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pure-kernel small-integer SOS certificates for $108 (H_4^2 - \frac{4}{9} H_4) \ge 0$ in \code{HaldaneGap.AKLTCert}.}
+\label{tab:aklt-cert}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Block} & \textbf{Parity} & \textbf{Reversal} & \textbf{Block Dim} & \textbf{VBS Kernel} & \textbf{SPD Dim} & \textbf{Scale $K$} & $\max |B_{ij}|$ \\
+\midrule
+$A_+$ & $(0,0,0)$ & $+$ & $15$ & $1$ ($v \in \{\pm 1\}^{15}$) & $14$ & $2048$ & $56{,}008$ \\
+$A_-$ & $(0,0,0)$ & $-$ & $6$  & $0$ & $6$  & $16$   & $407$ \\
+$B_+$ & $(0,1,1)$ & $+$ & $10$ & $0$ & $10$ & $512$  & $12{,}497$ \\
+$B_-$ & $(0,1,1)$ & $-$ & $10$ & $1$ ($v \in \{\pm 1\}^{10}$) & $9$  & $32$   & $785$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Cartesian Pauli VBS/MPS Ground State}
+Let $\sigma_0 = \sigma_x, \sigma_1 = \sigma_y, \sigma_2 = \sigma_z \in M_2(\C)$ be the standard Pauli matrices, and define $\psi_L(x) = \Tr(\sigma_{x_0}\sigma_{x_1}\cdots\sigma_{x_{L-1}})$ for every $L \ge 2$. Because $\sigma_a \sigma_b + \sigma_b \sigma_a = 2\delta_{ab} I_2$ and $\sum_{c=0}^2 \sigma_c^2 = 3 I_2$, the two-site projection $P$ annihilates every adjacent Pauli pair identically:
+\[
+  \sum_{c,d=0}^2 P_{(a,b),(c,d)}\, \sigma_c \sigma_d = \frac{1}{2}(\sigma_a\sigma_b + \sigma_b\sigma_a) - \frac{1}{3}\delta_{ab}\sum_{c=0}^2 \sigma_c^2 = \delta_{ab} I_2 - \delta_{ab} I_2 = 0.
+\]
+By cyclicity of the matrix trace, every bond $P_{j,j+1}$ annihilates $\psi_L$, so $H_L^{\mathrm{AKLT}} \psi_L = 0$. Finally, $\psi_L \neq 0$ for all $L \ge 2$: evaluating at $(0,0,\dots,0)$ for even $L$ gives $\Tr(\sigma_x^L) = \Tr(I_2) = 2$, while evaluating at $(0,1,2,0,\dots,0)$ for odd $L \ge 3$ gives $\Tr(\sigma_x\sigma_y\sigma_z \sigma_x^{L-3}) = \Tr(i I_2) = 2i$. Embedding $Q_4 \ge 0$ fiberwise onto every $3$-bond block of the $L$-site ring ($L \ge 4$) and applying Theorem~\ref{thm:knabe} completes the proof of Theorem~\ref{thm:aklt}.
+
+\section{Finite-Dimensional Trotterization Proof of Spatial Transfer Positivity}
+\label{sec:trotter}
+
+A major technical bottleneck of~\cite[Section~3]{OpenAI2026Haldane} is its infinite-dimensional continuous-time path-integral construction of a spatial transfer operator $T_b$ on $L^2(\Omega_b,\mu)$ (labeled time simplexes), requiring measure-theoretic product constructions, Hilbert--Schmidt integral operator verification, and trace-class product trace formulas. Here we show that the entire Section~3 machinery can be replaced by a completely elementary, \emph{strictly finite-dimensional} algebraic identity that holds for \emph{every} real-factorizable nearest-neighbor quantum spin chain.
+
+\subsection{Channel Factorization and Exact Space-Time Swap}
+Let $q \ge 1$, $d \ge 0$, and $A_1,\dots,A_d \in M_q(\R)$ with symmetric interaction $h = -\sum_{\alpha=1}^d A_\alpha \otimes A_\alpha$. For $\varepsilon \ge 0$, define the $(d+1)$-element channel alphabet $\Gamma = \{\mathrm{none}\} \cup \{\mathrm{some}\,\alpha : \alpha \in \mathrm{Fin}\, d\}$ and single-site channel matrices
+\[
+  C_\varepsilon(\mathrm{none}) = I_q, \qquad C_\varepsilon(\mathrm{some}\,\alpha) = \sqrt{\varepsilon}\, A_\alpha \in M_q(\R).
+\]
+Then the linearized two-site bond transfer matrix $K_2(\varepsilon) = I_{q^2} - \varepsilon h$ factors entrywise as
+\begin{equation}
+  K_2(\varepsilon)_{(a,b),(c,d')} = \sum_{\gamma \in \Gamma} C_\varepsilon(\gamma)_{ac}\, C_\varepsilon(\gamma)_{bd'}.
+  \label{eq:chan-factor}
+\end{equation}
+On an even ring of length $L = 2r$ ($r \ge 1$), form the even-bond and odd-bond Trotter layers $K_{\mathrm{even}}(r,\varepsilon)$ and $K_{\mathrm{odd}}(r,\varepsilon)$, which are tensor products of $K_2(\varepsilon)$ over the $r$ disjoint pairs $(2p, 2p+1)$ and $(2p+1, 2p+2 \bmod 2r)$ respectively. For any Trotter depth $M \ge 1$, define the finite-dimensional \emph{spatial transfer matrix} $T_M \in M_{(d+1)^M}(\R)$ indexed by finite channel trajectories $u, v : \mathrm{Fin}\, M \to \Gamma$:
+\begin{equation}
+  (T_M)_{u,v} \;=\; \Tr\!\left(\prod_{t=0}^{M-1} C_\varepsilon(v_t)\, C_\varepsilon(u_t)\right).
+  \label{eq:spatial-T}
+\end{equation}
+
+\begin{proposition}[Exact Finite-Dimensional Space-Time Swap]
+\label{prop:swap}
+\mbox{}\\
+\textup{(Lean: \code{trotter\_trace\_eq\_spatial\_moment}.)} For all $q, d, M \ge 1$, $r \ge 1$, and $\varepsilon \ge 0$,
+\begin{equation}
+  \Tr\!\Bigl(\bigl(K_{\mathrm{even}}(r,\varepsilon)\, K_{\mathrm{odd}}(r,\varepsilon)\bigr)^M\Bigr) \;=\; \Tr\!\bigl((T_M T_M^{\mathsf{T}})^r\bigr) \;=\; \sum_{i=1}^{(d+1)^M} \mu_i(M)^r,
+  \label{eq:swap}
+\end{equation}
+where $\mu_i(M) \ge 0$ are the eigenvalues of the finite real symmetric positive semidefinite matrix $T_M T_M^{\mathsf{T}}$.
+\end{proposition}
+
+\begin{proof}
+Expanding the left-hand side via $\Tr(W^M) = \sum_{x_0,\dots,x_{M-1}} \prod_{t} W_{x_t, x_{t+1}}$ with intermediate configurations $y_t$ between $K_{\mathrm{even}}$ and $K_{\mathrm{odd}}$, and inserting~\eqref{eq:chan-factor} on every even bond $(e_{p,t})$ and odd bond $(o_{p,t})$, the spin trajectories at each spatial site decouple completely. At odd site $2p+1$, the spin trajectory sees $(e_{p,t}, o_{p,t})$, summing to $(T_M)_{o_p, e_p}$. At even site $2(p+1) \bmod 2r$, the spin trajectory sees $(e_{p+1,t}, o_{p,t})$, summing to $(T_M)_{o_p, e_{p+1}}$. Summing over all $e_p$ and $o_p$ yields $\sum_{o} \prod_{p=0}^{r-1} (T_M T_M^{\mathsf{T}})_{o_p, o_{p+1}} = \Tr((T_M T_M^{\mathsf{T}})^r)$. Since $T_M T_M^{\mathsf{T}}$ is finite real symmetric and $\langle v, T_M T_M^{\mathsf{T}} v \rangle = \|T_M^{\mathsf{T}} v\|^2 \ge 0$, its real eigenvalues satisfy $\mu_i(M) \ge 0$ and its $r$-th power trace equals $\sum_i \mu_i(M)^r$.
+\end{proof}
+
+\subsection{Elementary Finite-Dimensional Lie--Trotter Limit}
+Using the self-contained maximum row-sum norm $\|A\|_\infty = \max_i \sum_j |A_{ij}|$ (satisfying $\|I\|_\infty = 1$, $\|AB\|_\infty \le \|A\|_\infty\|B\|_\infty$, and $|\Tr(A)| \le N \|A\|_\infty$), expanding $K_{\mathrm{even}}(r,\varepsilon)$ and $K_{\mathrm{odd}}(r,\varepsilon)$ via $\prod_p (\delta_p - \varepsilon h_p)$ shows
+\[
+  \|K_{\mathrm{even}}(r,\varepsilon)\, K_{\mathrm{odd}}(r,\varepsilon) - (I - \varepsilon H_{2r})\|_\infty \le C \varepsilon^2 \qquad (0 \le \varepsilon \le 1).
+\]
+By finite-dimensional real spectral decomposition $H_{2r} = U \operatorname{diag}(E_k) U^{\mathsf{T}}$, the exact spectral step $E_M = U \operatorname{diag}(e^{-(b/M) E_k}) U^{\mathsf{T}}$ satisfies $E_M^M = U \operatorname{diag}(e^{-b E_k}) U^{\mathsf{T}}$ and $\|E_M - (I - \frac{b}{M} H_{2r})\|_\infty \le C_1 / M^2$. Telescoping $\|A_M^M - E_M^M\|_\infty \le M \cdot (\max(1, \|A_M\|_\infty, \|E_M\|_\infty))^M \|A_M - E_M\|_\infty = O(1/M)$ yields
+\[
+  \lim_{M \to \infty} \Tr\!\Bigl(\bigl(K_{\mathrm{even}}(r,b/M)\, K_{\mathrm{odd}}(r,b/M)\bigr)^M\Bigr) = \sum_k e^{-b E_k(2r)} = Z_0(2r, b).
+\]
+At every finite $M$, the nonnegative representation $Z_M(2r) = \sum_i \mu_i(M)^r$ obeys:
+\begin{itemize}
+  \item \emph{Purity squaring}: setting $w_i = \mu_i(M)^r / Z_M(2r)$, the finite-sum identity $2\sum_{i \neq j} w_i^2 w_j^2 \le (\sum_{i \neq j} w_i w_j)^2 = (1 - P)^2$ gives $1 - P' \le (1 - P)^2 / (2 P^2)$, yielding~\eqref{eq:spatial-purity}.
+  \item \emph{Unified $\ell^p$ interpolation}: the single elementary inequality $\sum_i a_i^p \le (\sum_i a_i)^p$ ($a_i \ge 0$, $p \ge 1$) yields \emph{both} bounds in~\eqref{eq:spatial-holder}: taking $p = L/n \ge 1$ gives $Z_M(L) \le Z_M(n)^{L/n}$, while taking $p = 2n/L \ge 1$ at temperature $2b$ gives $Z_M(2n) \le Z_M(L)^{2n/L}$, i.e., $Z_M(2n)^{L/(2n)} \le Z_M(L)$.
+\end{itemize}
+Passing $M \to \infty$ and multiplying by the shift factor $e^{-b a L}$ (which cancels in $S$ and respects all powers in~\eqref{eq:spatial-holder}) proves Theorem~\ref{thm:trotter} unconditionally.
+
+\section{$11.9\times$ Sharper Asymmetric Double-Purity Haldane Bootstrap}
+\label{sec:bootstrap}
+
+We now show how two elementary analytic sharpenings yield an $11.9\times$ stronger uniform Haldane gap bound directly from the first initialization~\eqref{eq:first-init} alone, completely eliminating the Appendix~B $3^{12}$-dimensional matrix-exponential refinement of~\cite{OpenAI2026Haldane}.
+
+\subsection{Factor-of-2 Sharper Purity-to-Gap Bound}
+For any finite Boltzmann distribution $w_k = e^{-b(E_k + s)} / Z(b)$ with physical purity $T = \sum_k w_k^2 > 1/2$, let $w_0 = \max_k w_k$. Clearly $w_0 \ge T > 1/2$, so the ground state is strictly unique. Moreover, since $\sum_{k \neq 0} w_k^2 \le (\sum_{k \neq 0} w_k)^2 = (1 - w_0)^2$, we obtain the exact factor-of-$2$ sharper identity
+\begin{equation}
+  1 - T = 1 - w_0^2 - \sum_{k \neq 0} w_k^2 \;\ge\; 1 - w_0^2 - (1 - w_0)^2 \;=\; 2 w_0 (1 - w_0) \;\ge\; 2 w_0 w_k \qquad (\forall k \neq 0),
+\end{equation}
+which immediately yields (improving the factor $1/(T^2)$ of~\cite{OpenAI2026Haldane} by an exact factor of $2$):
+\begin{equation}
+  e^{-b(E_k - E_0)} = \frac{w_k}{w_0} \;\le\; \frac{1 - T}{2 w_0^2} \;\le\; \frac{1 - T}{2 T^2} \qquad (\forall k \neq 0).
+  \label{eq:factor2-gap}
+\end{equation}
+
+\subsection{Asymmetric Coupled Tail Invariant ($K = 2.11$ vs.\ Symmetric $C = 5$)}
+Given any spatial-transfer family satisfying~\eqref{eq:spatial-purity}--\eqref{eq:spatial-holder}, the coupled purity defects $p_j \ge 1 - S(n_j, b_j)$ and $q_j \ge 1 - T(2n_j, b_j)$ along $(n_{j+1}, b_{j+1}) = (2 n_j, 2 b_j)$ satisfy the exact asymmetric recurrence (with $f(u) = u^2 / (2(1-u)^2)$):
+\begin{equation}
+  p_{j+1} = f\!\bigl(1 - (1 - p_j)^2(1 - q_j)\bigr), \qquad
+  q_{j+1} = f\!\bigl(1 - (1 - q_j)^2(1 - p_{j+1})\bigr).
+  \label{eq:coupled}
+\end{equation}
+Crucially, because $p_{j+1} = O(p_j^2)$ enters $q_{j+1}$, the physical defect $q_j$ decays \emph{quadratically faster} than $p_j$, so $q_j \ll p_j$ after just a few iterations. Treating $(p_j, q_j)$ symmetrically ($p_j, q_j \le U_j$) forces $1 - (1-U)^3 \approx 3U$ and $f(3U) \approx \frac{9}{2} U^2$ (giving $C = 5$ in~\cite{OpenAI2026Haldane}). Instead, we maintain the \textbf{asymmetric invariant}
+\begin{equation}
+  1 - S(2^k n_0, 2^k b_0) \le U_k, \qquad 1 - T(2^{k+1} n_0, 2^k b_0) \le \alpha\, U_k, \qquad U_k = K^{-1} (K U_0)^{2^k}.
+  \label{eq:asym-inv}
+\end{equation}
+Because $1 - (1 - U_k)^2(1 - \alpha U_k) \le (2 + \alpha) U_k$ and $1 - (1 - \alpha U_k)^2(1 - K U_k^2) \le (2\alpha + K U_0) U_k$, the invariant~\eqref{eq:asym-inv} is preserved inductively for all $k \ge 0$ whenever
+\[
+  \frac{(2+\alpha)^2}{2(1 - (2+\alpha)U_0)^2} \le K, \qquad
+  \frac{(2\alpha + K U_0)^2}{2(1 - (2\alpha + K U_0)U_0)^2} \le \alpha K,
+\]
+cutting the quadratic contraction constant from $C = 5$ down to $K \to (2+\alpha)^2/2 \approx 2$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact rational coupled updates from $(60, 105/4, 1/8, 1/8)$ and certified dyadic gap bounds verified in \code{HaldaneGap.AsymmetricBootstrap}.}
+\label{tab:bootstrap}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{Step} & \textbf{Interval $[n_j, 2n_j]$} & $b_j$ & \textbf{Upper $p_j$} & \textbf{Upper $q_j$} & $m$ & \textbf{Gap Lower Bound} \\
+\midrule
+$0$ & $[60, 120]$    & $105/4$ & $1/8$            & $1/8$            & $1$  & $> 0.0057$ ($0.00852$) \\
+$1$ & $[120, 240]$   & $105/2$ & $1214/10^4$      & $1184/10^4$      & $1$  & $> 0.0057$ ($0.00617$) \\
+$2$ & $[240, 480]$   & $105$   & $1102/10^4$      & $995/10^4$       & $1$  & $> 0.0057$ ($0.00675$) \\
+$3$ & $[480, 960]$   & $210$   & $811/10^4$       & $586/10^4$       & $1$  & $> 0.0057$ ($0.00790$) \\
+$4$ & $[960, 1920]$  & $420$   & $333/10^4$       & $141/10^4$       & $2$  & $> 0.0057$ ($0.00795$) \\
+$5$ & $[1920, 3840]$ & $840$   & $365/10^5$       & $54/10^5$        & $8$  & $> 0.0057$ ($0.00668$) \\
+Tail & $[3840, \infty)$ & $1680 \cdot 2^k$ & $315/10^7$ & $\frac{1}{20} U_0$ & $32$ & $> 0.0057$ ($0.00572$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Applying six exact rational updates of~\eqref{eq:coupled} starting from~\eqref{eq:first-init} (Table~\ref{tab:bootstrap}) drives $(p_6, q_6)$ down to $(315/10^7,\, 7/10^7)$ at $(n_0, b_0) = (3840, 1680)$, where $q_6 / p_6 \approx 0.022 < \alpha = 1/20$. Choosing $\alpha = 1/20$ and $K = 211/100$ certifies all tail hypotheses and gives
+\[
+  \gamma_L \;>\; \frac{\log(1 / (K U_0))}{1680} \;\approx\; 0.005725 \;>\; \frac{57}{10000} = 0.0057 \qquad (\forall\text{ even } L \ge 3840).
+\]
+On each of the six initial dyadic intervals $[n_j, 2n_j]$ covering $60 \le L < 3840$, combining dyadic interpolation $T(L,b_j) \ge (1 - p_j)^2(1 - q_j)$ with~\eqref{eq:factor2-gap} and the verified elementary cubic Taylor bound $(1 - \frac{x}{m} + \frac{(x/m)^2}{2} - \frac{(x/m)^3}{6})^m \le e^{-x}$ ($m \in \{1,2,8,32\}$) closes every exponential inequality purely in $\mathbb{Q}$, proving Theorem~\ref{thm:haldane}.
+
+\section{Dual-Kernel Formal Verification and Reproducibility}
+\label{sec:verification}
+
+Our Lean~4.34.1 + Mathlib formalization comprises six modular libraries totaling $5{,}350$ lines of zero-\code{sorry} proof code ($5{,}618$ lines including \code{HaldaneGap.lean}, \code{Challenge.lean}, and \code{Solution.lean}):
+\begin{itemize}
+  \item \code{HaldaneGap.SpinAlgebra}: Cartesian spin-$1$ algebra ($G_\alpha, S_\alpha, h, P$), bond operator algebra, weighted Gershgorin triad bound, and two-site upper bound.
+  \item \code{HaldaneGap.AKLTCert}: Pure-kernel small-integer Gram, null-vector, and Cholesky diagonal-dominance SOS certificates (12 \code{decide} theorems, zero \code{native\_decide}).
+  \item \code{HaldaneGap.KnabeAKLT}: General Knabe $m=3$ theorem, Klein-four/reversal/VBS reduction for $4$-site open AKLT ($\gamma_3 \ge 4/9$), fiberwise ring embedding, and Pauli VBS ground state (Theorems~\ref{thm:aklt} and~\ref{thm:knabe}).
+  \item \code{HaldaneGap.AsymmetricBootstrap}: Finite purity squaring, factor-of-$2$ purity-to-gap theorem, asymmetric tail invariant, and $11.9\times$ sharper Haldane gap bootstrap.
+  \item \code{HaldaneGap.TrotterTransfer}: Self-contained \code{rowNorm} Lie--Trotter convergence, exact finite-dimensional space-time swap Proposition~\ref{prop:swap}, and unconditional \code{SpatialTransferFamily} construction for all real-factorizable spin chains and the exact spin-$1$ Heisenberg chain (Theorem~\ref{thm:trotter}).
+  \item \code{HaldaneGap.Main}: Lemma~2.2 periodic Heisenberg energy bounds and all five pure-Mathlib headline exports (Theorems~\ref{thm:aklt}--\ref{thm:haldane}).
+\end{itemize}
+To eliminate any risk of definition drift or kernel bugs, \code{Challenge.lean} imports \emph{only} \code{Mathlib} and states all five theorems inline using exclusively standard Mathlib types. \code{Solution.lean} proves them by delegating to \code{HaldaneGap.Main}, and the entire bundle is checked in a single pass by \code{comparator} + \code{lean4export} against both the Lean~4.34.1 default kernel and the independent Rust \code{nanoda\_bin} kernel (using only the three standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}, with zero \code{sorry} and zero \code{native\_decide}). A zero-dependency Python verifier (\code{scripts/probe\_haldane\_aklt.py}) independently cross-checks all three pillars numerically and in exact rational arithmetic.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

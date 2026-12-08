@@ -1,0 +1,25 @@
+{
+  "file": "proofs/mo-497814.lean",
+  "type": "proof",
+  "problem": "mo-497814",
+  "ok": true,
+  "polarity": "solution",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_mo_497814",
+  "target": "type_of% @OMA.S_mo_497814.main",
+  "decl": "OMA.S_mo_497814.main",
+  "prerequisite": "statements/mo-497814.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256": "8b0cd29020efcf88835b0c6c9ff9d17a441377bc411724fc2c160ecd80658bb8",
+  "bytes": 87561,
+  "lines": 1807,
+  "completed_utc": "2026-12-02T17:53:44Z",
+  "checker": "lefttosolve2/open-math-agents tools/check.sh (verdict: accepted)",
+  "submitted_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185735"
+}

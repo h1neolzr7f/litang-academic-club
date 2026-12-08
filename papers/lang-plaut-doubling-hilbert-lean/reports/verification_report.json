@@ -1,0 +1,38 @@
+{
+  "project": "lang-plaut-doubling-hilbert-lean",
+  "version": "1.0.0",
+  "verified_date": "2026-12-04",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "total_lean_lines": 3747,
+  "modules": [
+    {"name": "LangPlaut.LexMax", "lines": 208},
+    {"name": "LangPlaut.Doubling", "lines": 768},
+    {"name": "LangPlaut.GridEnergy", "lines": 500},
+    {"name": "LangPlaut.NonEmbed", "lines": 1593},
+    {"name": "LangPlaut.Main", "lines": 678}
+  ],
+  "certified_theorems": [
+    {
+      "name": "Solution.lang_plaut_l2_verbatim",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_default_kernel": "ACCEPTED",
+      "nanoda_rust_kernel": "ACCEPTED"
+    },
+    {
+      "name": "Solution.lang_plaut_l2_sharp",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_default_kernel": "ACCEPTED",
+      "nanoda_rust_kernel": "ACCEPTED"
+    },
+    {
+      "name": "Solution.lang_plaut_compact_hilbert",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_default_kernel": "ACCEPTED",
+      "nanoda_rust_kernel": "ACCEPTED"
+    }
+  ],
+  "tcb_custom_definitions": 0,
+  "sorry_count": 0,
+  "palomar_duration_sec": 113.184,
+  "python_numerical_verifier": "PASS"
+}

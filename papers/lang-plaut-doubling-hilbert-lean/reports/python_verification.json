@@ -1,0 +1,33 @@
+{
+  "exact_arithmetic": {
+    "base_diag_sq": "2/9",
+    "tail_coeff": "32/4095",
+    "total_sq_diam_over_t2": "314/1365",
+    "exact_slack_over_t2": "109/5460",
+    "slack_float": 0.019963369963369962,
+    "doubling_constant_sharp": 2484,
+    "doubling_constant_openai": 76800,
+    "improvement_factor": 30.918,
+    "crossing_separation_lower_bound": 1.004214
+  },
+  "strip_geometry_and_doubling": {
+    "strip_geometry_trials": 500,
+    "max_strip_geometry_error": 0.0,
+    "doubling_ball_trials": 200,
+    "max_intrabucket_dist_over_half_t": 0.883645,
+    "max_buckets_observed": 33
+  },
+  "finite_grid_telescoping": {
+    "grid_telescoping_trials": 15,
+    "max_rectU_grid_avg_error": 2.501640865551798e-06,
+    "max_rectV_grid_avg_error": 1.424434572474262e-06
+  },
+  "compact_cluster_doubling": {
+    "cluster_trials": 5000,
+    "min_case1_intercluster_gap_over_am": 0.485,
+    "max_case2_intermediate_clusters": 5,
+    "max_case2_total_balls": 6,
+    "compact_doubling_constant": 6170256
+  },
+  "status": "PASS"
+}

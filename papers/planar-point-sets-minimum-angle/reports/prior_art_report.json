@@ -1,0 +1,390 @@
+{
+  "generated_at_utc": "2026-12-03T05:44:59Z",
+  "problem_id": "mo-297137",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24536097",
+      "title": "Every Regular Spider Tree Is 0-Rotatable",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Levinstein, Salem"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.21850968",
+      "title": "LeanMove: Artefact for \"Tracking Borrows with Regular Expressions\" (OOPSLA 2026)",
+      "publication_date": "2026-08-08",
+      "creators": [
+        "Nowacki, Todd",
+        "Blackshear, Sam",
+        "Mitchell, John",
+        "Qadeer, Shaz"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24572740",
+      "title": "Disproof of Lassak and Szarek's Conjecture on the Centroid Banach-Mazur Distance Between a Pentagon and a Triangle",
+      "publication_date": "2026-11-26",
+      "creators": [
+        "Levinstein, Salem"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.23285912",
+      "title": "Regular Morley tetrahedra from p-secting planes",
+      "publication_date": "2026-10-10",
+      "creators": [
+        "Bhattacharjee, Deep"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22986563",
+      "title": "The Fluid Is the Witness: Viscosity as the Priced Arrow That Keeps Every Actual Flow Regular",
+      "publication_date": "2026-09-27",
+      "creators": [
+        "Islam, Mohammad F"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24536092",
+      "title": "Planar All-Even Sets Without Monotonically Contagious Triangles",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Levinstein, Salem"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.19598218",
+      "title": "Obstructive Sleep Apnea",
+      "publication_date": "2026-04-15",
+      "creators": [
+        "Manlises, Cyrel",
+        "Regular, Rosezellynda"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24703028",
+      "title": "A Proof of Graffiti.pc Conjectures 410a and 410b",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Xie, John",
+        "Huang, Daniel"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.22644489",
+      "title": "Algebraic Closure and Composite Chord Symmetry of the Regular Nonagon via Cyclotomic Polynomial Resultants in Lean 4 with Comparator",
+      "publication_date": "2026-09-07",
+      "creators": [
+        "Reed, Jonathan ƒ(n)"
+      ]
+    },
+    {
+      "query": "\"smallest angle\" \"regular\" \"Lean 4\"",
+      "doi": "10.5281/zenodo.24305626",
+      "title": "AALean: A Verified Implementation of the L*-Algorithm in Lean -- Artifact",
+      "publication_date": "2026-11-17",
+      "creators": [
+        "Mascherbauer, Dominik",
+        "Aichernig, Bernhard"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.11059064",
+      "title": "Bi-equivalent planar graphs software",
+      "publication_date": "2024-04-24",
+      "creators": [
+        "Piette, Bernard"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.24294143",
+      "title": "Filled-in peeling explorations exhaust every critical Boltzmann planar map",
+      "publication_date": "2026-11-17",
+      "creators": [
+        "Shmalo, Yitzchak"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.5556435",
+      "title": "Software for \"Theoretische und praktische Implementierung nanophotonischer Strukturen in Diamant\"",
+      "publication_date": "2021-10-08",
+      "creators": [
+        "Philipp Fuchs"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.3897/zookeys.362.6300.figure7-12",
+      "title": "Figure 7-12 from: Erwin T, M. Amundson L (2013) Beetles that live with ants (Carabidae, Pseudomorphini, Pseudomorpha Kirby, 1825): A revision of the santarita species group. ZooKeys 362: 29-54. https://doi.org/10.3897/zookeys.362.6300",
+      "publication_date": "2013-12-13",
+      "creators": [
+        "Erwin, Terry",
+        "M. Amundson, Lauren"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.21890000",
+      "title": "3D Road Geometry Coupling",
+      "publication_date": "2026-08-11",
+      "creators": [
+        "Sagmeister, Simon",
+        "Pitschi, Phillip"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.21554841",
+      "title": "Study of Microstrip Patch Antenna Using Planar Antenna Technologies",
+      "publication_date": "2022-12-30",
+      "creators": [
+        "Kumari, Reena",
+        "Mishra, (Dr.) Mahesh Chandra"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.6510067",
+      "title": "Planar Graph Classifier - GD planar input",
+      "publication_date": "2022-05-01",
+      "creators": [
+        "Hummel, Matthias"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.8285312",
+      "title": "Investigation and design methods of a compact patch antennas using 3-D MMIC for various applications",
+      "publication_date": "2023-06-30",
+      "creators": [
+        "Habeeb Bello",
+        "Khalid Idris Nazifi",
+        "Sanusi Mohammed Sadiq"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.23205958",
+      "title": "B8S16 planar, C2h.  planar NMR Isotropic =    -1.1475",
+      "publication_date": "2026-10-07",
+      "creators": [
+        "Rzepa, Henry"
+      ]
+    },
+    {
+      "query": "\"avoiding small angles\" \"planar\"",
+      "doi": "10.5281/zenodo.16141583",
+      "title": "NEW CONCEPT OF FUZZY PLANAR GRAPHS",
+      "publication_date": "2019-12-30",
+      "creators": [
+        "M. Seenu* & A. Usha**"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5061/dryad.q573n5th7",
+      "title": "Intraspecific genomic variation and local adaptation in a young hybrid species",
+      "publication_date": "2020-11-30",
+      "creators": [
+        "Cuevas, Angelica",
+        "Ravinet, Mark",
+        "Sætre, Glenn-Peter",
+        "Eroukhmanoff, Fabrice"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5962/p.297137",
+      "title": "A new species of Rhododendron (Ericaceæ) from New Guinea",
+      "publication_date": "1978",
+      "creators": [
+        "Stevens, Peter F"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-297137",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"small angles\" AND all:\"planar point\" AND all:\"regular\"",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Echoes of the hexagon: Remnants of hexagonal packing inside regular polygons",
+      "year": 2023,
+      "doi": "https://doi.org/10.1063/5.0142023",
+      "authors": [
+        "Paolo Amore",
+        "Mauricio Carrizalez",
+        "Ulises Zarate"
+      ]
+    },
+    {
+      "title": "Sharp Fourier Harmonic Bounds and Constrained Minimax Problems for Finite Circular Configurations",
+      "year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.24690192",
+      "authors": [
+        "Steven Mann"
+      ]
+    },
+    {
+      "title": "Polygon spaces and Grassmannians",
+      "year": 1996,
+      "doi": "https://doi.org/10.48550/arxiv.dg-ga/9602012",
+      "authors": [
+        "Jean-Claude Hausmann",
+        "Allen E. Knutson"
+      ]
+    },
+    {
+      "title": "The Extreme Polygons for the Self Chebyshev Radius of the Boundary",
+      "year": 2024,
+      "doi": "https://doi.org/10.1556/012.2023.04297",
+      "authors": [
+        "E. V. Nikitenko",
+        "Yu. G. Nikonorov"
+      ]
+    },
+    {
+      "title": "CERTIFIED HOPF TOMOGRAPHY: Exact Invariants, Sharp Stability, and Minimax Calibration",
+      "year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23597658",
+      "authors": [
+        "Boris Batenin",
+        "Andrei Preece"
+      ]
+    },
+    {
+      "title": "A data-driven approach for predicting stress intensity factors of a single-edge cracked plate with a random polygon-shaped void",
+      "year": 2025,
+      "doi": "https://doi.org/10.59400/mea3338",
+      "authors": [
+        "Mehrad Zargar Ershadi",
+        "Saeid Nickabadi",
+        "Majid Askari Sayar",
+        "Alireza Alidoust",
+        "Reza Ansari"
+      ]
+    },
+    {
+      "title": "Searching the Plane in the Segment Visibility Model",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2611.03161",
+      "authors": [
+        "Evangelos Kranakis"
+      ]
+    },
+    {
+      "title": "Point Cloud Generation From Multiple Angles of Voxel Grids",
+      "year": 2019,
+      "doi": "https://doi.org/10.1109/access.2019.2951420",
+      "authors": [
+        "Shumin Kong",
+        "Fangzhou Shi",
+        "Chaoyue Wang",
+        "Chang Xu"
+      ]
+    }
+  ]
+}

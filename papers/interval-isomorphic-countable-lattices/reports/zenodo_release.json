@@ -1,0 +1,56 @@
+{
+  "repo": "interval-isomorphic-countable-lattices",
+  "zenodo_record_id": 24771352,
+  "doi": "10.5281/zenodo.24771352",
+  "doi_url": "https://doi.org/10.5281/zenodo.24771352",
+  "conceptdoi": "10.5281/zenodo.24771351",
+  "conceptdoi_url": "https://doi.org/10.5281/zenodo.24771351",
+  "record_html": "https://zenodo.org/record/24771352",
+  "publication_date": "2026-12-03",
+  "version": "1.0.0",
+  "title": "Continuum Many Pairwise Non-Isomorphic Interval-Isomorphic Lattices on omega: A Formally Verified Lean 4 Proof via Priestley Duality",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    }
+  ],
+  "files": [
+    "interval-isomorphic-countable-lattices-v1.0.0.pdf",
+    "verification_report.json",
+    "mo-339700.lean",
+    "prior_art_report.json",
+    "review_harness_report.json"
+  ]
+}

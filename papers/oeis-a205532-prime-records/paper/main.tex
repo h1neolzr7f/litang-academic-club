@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.82in,bottom=0.82in,left=0.94in,right=0.94in]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}\setlength{\abovedisplayshortskip}{2.5pt}\setlength{\belowdisplayshortskip}{2.5pt}}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{microtype}
+\linespread{0.93}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds\do\_\do\.\do\/\do\-}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\kron}{\operatorname{kron}}
+\newcommand{\aU}{a_{205535}}
+\newcommand{\mNR}{m}
+\newcommand{\IsRec}{\operatorname{IsRecord}}
+\newcommand{\IsA}{\operatorname{IsA102295}}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{\texttt{\tiny\nolinkurl{#1}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Primes at Which Records of OEIS A205531 and\\ A205535 Occur: A Formally Verified Lean~4 Proof\\ of Hasler's Shift Conjecture}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  and \textbf{JKLORI}\orcidicon{0009-0003-8860-3972}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/oeis-a205532-prime-records}{\code{github.com/h1neolzr7f/oeis-a205532-prime-records}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish and formally verify in Lean~4 M.~F.~Hasler's 2012 conjecture from OEIS sequence~A205532: starting from the fifth record prime $1009$, the primes setting strict records for the Frobenius-type sequence~A205535 (equivalently~A205531 on primes) coincide term-by-term with OEIS~A102295 shifted by one index, namely $\mathrm{A205532}(n) = \mathrm{A102295}(n+1)$ for all $n > 4$ (in $0$-indexed \code{Nat.nth} notation, $\operatorname{nth}\IsRec k = \operatorname{nth}\IsA (k+1)$ for all $k \ge 4$). The proof proceeds in five self-contained algebraic and order-theoretic stages. First, a quadratic Frobenius lemma in $\F_p[X]/(X^2 - cX + 1)$ proves that for every odd prime $p$, both polynomial congruences $(X+2)^{p+1} \equiv 5 \pm 2y \pmod{p,\; X^2 \mp yX + 1}$ hold automatically whenever the Legendre symbol $\leg{y^2 - 4}{p} = -1$, collapsing the A205535 test to a pure quadratic nonresidue search. Second, factoring $y^2 - 4 = (y-2)(y+2)$ yields $\aU(p) = 0$ for $p \equiv 3 \pmod 4$, the exact shift identity $\aU(p) = \mNR(p) - 2$ whenever $p \equiv 1 \pmod 4$ and the least absolute quadratic nonresidue $\mNR(p)$ satisfies $\mNR(p) \ge 9$, and the sharp universal ceiling $\aU(p) \le 6$ whenever $p \equiv 1 \pmod 4$ and $\mNR(p) < 9$ (with the witness $y = 6$ yielding $6^2 - 4 = 2^5$ when $\mNR(p) = 2$). Third, pure kernel-checked Euler-criterion certificates (via \code{decide}, with zero \code{native_decide}) classify all primes $p < 242$, establishing exact prefix sets $\{2, 13, 61, 109\}$ (cardinality~$4$) for $\IsRec$ and $\{3, 5, 17, 73, 241\}$ (cardinality~$5$) for $\IsA$. Fourth, combining the prefix records with the small-$\mNR$ ceiling proves exact predicate equivalence $\IsRec(p) \iff \IsA(p)$ for all $p \ge 242$. Fifth, a general order-theoretic tail-shift lemma for \code{Nat.nth} transfers predicate agreement on $[242,\infty)$ directly to the shifted enumeration identity, uniformly avoiding Dirichlet's theorem on primes in arithmetic progressions. The complete Lean~4.33.1 + Mathlib artifact ($1{,}212$ lines, $52{,}741$ bytes, $51$ lemmas/theorems, $8$ definitions) has zero \code{sorry}, zero \code{admit}, zero \code{axiom}, and zero \code{native_decide}, and is independently validated in stdlib-only Python across $303$ primes ($680$ full quotient-ring polynomial evaluations for $p \le 2{,}000$) and all $85{,}714$ primes up to $1{,}100{,}000$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Quadratic nonresidues; Frobenius automorphism; Polynomial congruences; OEIS A205532; OEIS A205535; OEIS A102295; Formal verification; Lean~4.\par
+\noindent\textbf{MSC 2020:} 11A15 (Primary); 11Y11, 11T06, 68V15, 68V20 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Quadratic Frobenius and Lucas-type primality tests inspect polynomial powers in quadratic quotient rings $(\Z/n\Z)[X]/(f(X))$ whose discriminant is a quadratic nonresidue modulo~$n$~\cite{baillie1980lucas,grantham2001frobenius}. In January~2012, motivated by P.~Underwood's ``4.X Selfridge Conjecture'' primality test, M.~F.~Hasler introduced three closely related entries in the On-Line Encyclopedia of Integer Sequences (OEIS): A205535~\cite{oeisA205535}, its restriction A205531~\cite{oeisA205531} to prime moduli, and the record-setting prime sequence A205532~\cite{oeisA205532}.
+
+For a prime modulus $p$, let $\kron(D, p)$ denote the Kronecker symbol $\leg{D}{p}$: for odd primes $p$, $\kron(D, p)$ coincides with the Legendre (and Jacobi) symbol, while for $p = 2$ it equals the primitive quadratic character $\chi_8(D)$ modulo~$8$ ($0$ if $2 \mid D$, $+1$ if $D \equiv \pm 1 \pmod 8$, and $-1$ if $D \equiv \pm 3 \pmod 8$).
+
+\begin{definition}[Hasler's Polynomial Test and Sequence~A205535]
+\label{def:a205535}
+For integers $n, y \in \N$, define the predicate $\operatorname{test}(n, y)$ (\code{OMA.S_oeis_a205532.test}) to hold if and only if
+\begin{enumerate}
+  \item $\kron(y^2 - 4, n) = -1$,
+  \item $(X + 2)^{n+1} \bmod (X^2 - yX + 1) = 5 + 2y$ in $(\Z/n\Z)[X]$, and
+  \item $(X + 2)^{n+1} \bmod (X^2 + yX + 1) = 5 - 2y$ in $(\Z/n\Z)[X]$,
+\end{enumerate}
+where $g \bmod f$ denotes the unique remainder of polynomial division by the monic quadratic $f$ (\code{Polynomial.modByMonic}). Then $\aU(n) \in \Z$ (\code{OMA.S_oeis_a205532.a205535}) is defined as the least $y \in \{0, 1, \dots, n\}$ satisfying $\operatorname{test}(n, y)$, or $-1$ if no such $y$ exists.
+\end{definition}
+
+Restricting $\aU$ to primes gives $\mathrm{A205531}(k) = \aU(p_k)$, beginning
+\[
+  1,\, 0,\, 1,\, 0,\, 0,\, 3,\, 1,\, 0,\, 0,\, 1,\, 0,\, 3,\, 1,\, 0,\, 0,\, 1,\, 0,\, 5,\, 0,\, 0,\, \dots
+\]
+for $p_1 = 2, p_2 = 3, \dots, p_{20} = 71$. The record-setting primes form OEIS~A205532:
+\[
+  2,\; 13,\; 61,\; 109,\; 1009,\; 2689,\; 8089,\; 33049,\; 53881,\; 87481,\; 483289,\; 515761,\; 1083289,\; \dots
+\]
+with corresponding record values (OEIS~A205534) $1, 3, 5, 6, 9, 11, 15, 17, 21, 27, 29, 35, 39, \dots$.
+
+Independently, in February~2005, David~L.~Harden defined OEIS~A102295~\cite{oeisA102295} as the sequence of odd primes setting strict records for the smallest absolute value of a quadratic nonresidue modulo~$p$, a quantity rooted in the classical theory of prescribed quadratic characters~\cite{ankeny1952least,burgess1957distribution,lehmer1970integer}. Formally, for an odd prime $p$, let
+\begin{equation}
+\label{eq:leastNonres}
+  \mNR(p) = \min\left\{k \in \N : k \ge 1 \;\text{ and }\; \left(\leg{k}{p} = -1 \;\lor\; \leg{-k}{p} = -1\right)\right\}
+\end{equation}
+(\code{OMA.S_oeis_a205532.leastNonres}). The strict-record odd primes for $\mNR(p)$ form A102295:
+\[
+  3,\; 5,\; 17,\; 73,\; 241,\; 1009,\; 2689,\; 8089,\; 33049,\; 53881,\; 87481,\; 483289,\; 515761,\; 1083289,\; \dots
+\]
+with record values $1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, \dots$.
+
+In the comments of OEIS~A205532~\cite{oeisA205532}, Hasler observed that the two sequences diverge initially---four terms $\{2, 13, 61, 109\}$ versus five terms $\{3, 5, 17, 73, 241\}$---and then appear to lock together permanently at $1009$, conjecturing that $\mathrm{A205532}(n) = \mathrm{A102295}(n+1)$ for all $n > 4$. This conjecture was formalized in Lean~4 by \code{@rantech-za} as \code{OMA.S_oeis_a205532.main} in \code{lefttosolve2/open-math-agents}, with our verified proof submitted as PR~\#185689.
+
+\begin{definition}[Record Prime Predicates]
+\label{def:records}
+Define two predicates on $\N$:
+\begin{align*}
+  \IsRec(p) &\iff p\text{ is prime} \;\land\; \forall q < p,\; (q\text{ prime} \implies \aU(q) < \aU(p)), \\
+  \IsA(p) &\iff p\text{ is an odd prime} \;\land\; \forall q < p,\; (q\text{ odd prime} \implies \mNR(q) < \mNR(p)).
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Hasler's Shift Conjecture, \code{OMA.solution}]
+\label{thm:main}
+For every integer $k \ge 4$,
+\[
+  \operatorname{Nat.nth} \IsRec k = \operatorname{Nat.nth} \IsA (k + 1).
+\]
+In $1$-indexed OEIS notation, $\mathrm{A205532}(n) = \mathrm{A102295}(n + 1)$ for all $n \ge 5$.
+\end{theorem}
+
+\paragraph{Why the Prefix Diverges and Permanently Locks In.}
+At first glance, the definition of $\aU(p)$ involves two degree-$2$ polynomial exponentiations of exponent $p+1$, whereas $\mNR(p)$ is a purely multiplicative Legendre-symbol threshold. Our proof uncovers the exact structural mechanism connecting them:
+\begin{enumerate}
+  \item \textbf{Frobenius collapse (Section~\ref{sec:frobenius}):} For any odd prime $p$, the quadratic quotient congruences in Definition~\ref{def:a205535} are \emph{redundant} once $\leg{y^2-4}{p} = -1$, because the Frobenius endomorphism on $\F_p[X]/(X^2 - cX + 1)$ sends $X \mapsto c - X$.
+  \item \textbf{Factorization shift and the $m = 2$ anomaly (Section~\ref{sec:shift}):} Writing $y^2 - 4 = (y-2)(y+2)$ shows that when $p \equiv 1 \pmod 4$, $\aU(p) = \mNR(p) - 2$ holds for \emph{every} prime with $\mNR(p) \ge 9$, while for $\mNR(p) \in \{3, 5, 7\}$ we still have $\aU(p) \le \mNR(p) - 2 \le 5$. The \emph{sole} exception is $\mNR(p) = 2$: because $0^2 - 4 = (-1)\cdot 2^2$ is a quadratic residue when $p \equiv 1 \pmod 4$, $\aU(p)$ cannot hit $y = 0$, and instead climbs through $y \in \{1, 3, 5, 6\}$ until it is universally capped at $y = 6$, since $6^2 - 4 = 32 = 2^5$ satisfies $\leg{32}{p} = \leg{2}{p}^5 = -1$.
+  \item \textbf{Prefix separation and tail lock-in (Sections~\ref{sec:prefix}--\ref{sec:tail}):} This $m = 2$ anomaly creates the three ``spurious'' prefix records $13 \mapsto 3$, $61 \mapsto 5$, and $109 \mapsto 6$ (all having $\mNR(p) = 2$!). Once $p = 109$ achieves the sharp ceiling $\aU(109) = 6$, \emph{no} future prime with $\mNR(p) < 9$ can ever set a record for $\aU$. Symmetrically, once $p = 241$ achieves $\mNR(241) = 7$, every future A102295 record must satisfy $\mNR(p) > 7$; since $\mNR(p)$ is prime for $p \equiv 1 \pmod 4$, this forces $\mNR(p) \ge 11 \ge 9$, activating the exact bijection $\aU(p) = \mNR(p) - 2$ on both sides for all $p \ge 242$.
+  \item \textbf{Dirichlet-free \code{Nat.nth} transfer (Section~\ref{sec:tailshift}):} Because \code{Nat.nth} returns $0$ past the end of a finite set, a purely order-theoretic shift lemma on $[N, \infty)$ handles both the infinite and finite cardinality regimes uniformly, completing the Lean~4 formalization~\cite{moura2021lean4,mathlib2020} without invoking Dirichlet's theorem on primes in arithmetic progressions.
+\end{enumerate}
+
+\section{The Quadratic Frobenius Collapse Lemma}
+\label{sec:frobenius}
+
+We first show that for every odd prime $p$, the two polynomial congruences in Definition~\ref{def:a205535} follow algebraically from the single quadratic nonresidue condition $\leg{y^2 - 4}{p} = -1$.
+
+Recall that for any commutative ring $R$, a monic polynomial $f \in R[X]$, and $g, r \in R[X]$ with $\deg r < \deg f$, if $f \mid (g - r)$ then $g \bmod f = r$ (\code{modByMonic_eq_of_dvd_sub}). For any nontrivial commutative ring $R$ and $c \in R$, the quadratic $f_c(X) = X^2 - cX + 1$ is monic of degree~$2$ (\code{quad_monic_and_degree}), and every constant polynomial $C(a)$ has $\deg C(a) \le 0 < 2 = \deg f_c$ (\code{degree_C_lt_quad}).
+
+\begin{lemma}[Quadratic Frobenius Congruence, \code{frobenius_poly_congr}]
+\label{lem:frobenius}
+Let $p$ be an odd prime and $c \in \F_p = \Z/p\Z$. Suppose $(c^2 - 4)^{(p-1)/2} = -1$ in $\F_p$. Then in $\F_p[X]$,
+\[
+  (X + 2)^{p+1} \bmod (X^2 - cX + 1) = 5 + 2c.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $f = X^2 - cX + 1 \in \F_p[X]$, let $I = (f)$ be the principal ideal generated by $f$, and let $\pi : \F_p[X] \to \F_p[X]/I$ be the canonical quotient homomorphism, so $\pi(f) = 0$. Since $f$ is monic of degree~$2$ and $\deg C(5 + 2c) < 2$, it suffices by \code{modByMonic_eq_of_dvd_sub} to prove $\pi\bigl((X+2)^{p+1} - (5 + 2c)\bigr) = 0$.
+
+First, completing the square in $\F_p[X]$ gives the exact polynomial identity
+\[
+  (2X - c)^2 - (c^2 - 4) = 4(X^2 - cX + 1) = 4f.
+\]
+Applying $\pi$ yields $\pi(2X - c)^2 = \pi(c^2 - 4)$. Writing $p = 2 \cdot \lfloor p/2 \rfloor + 1$ (since $p$ is odd) and substituting the hypothesis $(c^2 - 4)^{(p-1)/2} = -1$:
+\begin{equation}
+\label{eq:frob1}
+  \pi\bigl((2X - c)^p\bigr)
+  = \pi(2X - c) \cdot \bigl(\pi(2X - c)^2\bigr)^{(p-1)/2}
+  = \pi(2X - c) \cdot \pi\bigl((c^2 - 4)^{(p-1)/2}\bigr)
+  = -\pi(2X - c).
+\end{equation}
+On the other hand, because $\F_p[X]$ has characteristic $p$ and Fermat's little theorem gives $a^p = a$ for all $a \in \F_p$ (\code{add_pow_char}, \code{ZMod.pow_card}), we have the Frobenius identity
+\begin{equation}
+\label{eq:frob2}
+  (2X - c)^p = 2^p X^p + (-c)^p = 2 X^p - c.
+\end{equation}
+Combining~\eqref{eq:frob1} and~\eqref{eq:frob2} gives $\pi(2X^p - c) + \pi(2X - c) = 0$, i.e., $2\bigl(\pi(X^p) - \pi(c - X)\bigr) = 0$. Since $p \neq 2$, the scalar $2 \in \F_p$ is invertible; multiplying by $\pi(C(2^{-1}))$ yields the conjugate-root action
+\[
+  \pi(X^p) = \pi(c - X).
+\]
+Finally, Frobenius also gives $(X + 2)^p = X^p + 2^p = X^p + 2$. Therefore,
+\begin{align*}
+  \pi\bigl((X + 2)^{p+1} - (5 + 2c)\bigr)
+  &= \pi(X^p + 2)\,\pi(X + 2) - \pi(5 + 2c) \\
+  &= \pi(c - X + 2)\,\pi(X + 2) - \pi(5 + 2c) \\
+  &= -\bigl(\pi(X)^2 - \pi(c)\pi(X) + 1\bigr) = -\pi(f) = 0. \qedhere
+\end{align*}
+\end{proof}
+
+Linking the Jacobi symbol to Euler's criterion for odd primes (\code{jacobiSym_prime} and \code{jacobiSym_eq_neg_one_iff_pow}), for every odd prime $p$ and $a \in \Z$ we have
+\[
+  \leg{a}{p} = -1 \iff (a \bmod p)^{(p-1)/2} = -1 \text{ in } \F_p.
+\]
+Note that for $a \in \Z$, trichotomy of the Legendre symbol in $\{-1, 0, 1\}$ ensures that $(a \bmod p)^{(p-1)/2} = -1$ rules out both $\leg{a}{p} = 0$ (since $0 \neq -1$) and $\leg{a}{p} = 1$ (since $1 = -1$ would imply $2 = 0$ in $\F_p$, contradicting $p \neq 2$). Applying Lemma~\ref{lem:frobenius} simultaneously to $c = y \bmod p$ and $c = -y \bmod p$---which share the identical discriminant $(\pm y)^2 - 4 = y^2 - 4$---yields the exact collapse theorem.
+
+\begin{proposition}[Redundancy of Polynomial Congruences at Odd Primes, \code{test_iff_jacobiSym}]
+\label{prop:test-collapse}
+For every odd prime $p$ and every $y \in \N$,
+\[
+  \operatorname{test}(p, y) \iff \leg{y^2 - 4}{p} = -1.
+\]
+\end{proposition}
+
+\begin{proof}
+The forward direction is immediate from Definition~\ref{def:a205535} since $\kron(D, p) = \leg{D}{p}$ for $p \neq 2$. Conversely, suppose $\leg{y^2 - 4}{p} = -1$. Then in $\F_p$, both $(y^2 - 4)^{(p-1)/2} = -1$ and $((-y)^2 - 4)^{(p-1)/2} = -1$. Applying Lemma~\ref{lem:frobenius} with $c = y$ gives $(X+2)^{p+1} \bmod (X^2 - yX + 1) = 5 + 2y$, and applying Lemma~\ref{lem:frobenius} with $c = -y$ gives $(X+2)^{p+1} \bmod (X^2 + yX + 1) = 5 - 2y$.
+\end{proof}
+
+\section{Exact Shift Identity and the Universal Ceiling at Small \texorpdfstring{$\mNR(p)$}{m(p)}}
+\label{sec:shift}
+
+We now analyze $\aU(p)$ and $\mNR(p)$ across all primes, splitting naturally into $p = 2$, $p \equiv 3 \pmod 4$, and $p \equiv 1 \pmod 4$.
+
+\begin{lemma}[Base Case $p = 2$, \code{a205535_two}]
+\label{lem:p2}
+$\aU(2) = 1$.
+\end{lemma}
+
+\begin{proof}
+At $y = 0$, $\kron(-4, 2) = \chi_8(-4) = 0 \neq -1$, so $\neg\operatorname{test}(2, 0)$. At $y = 1$, $\kron(-3, 2) = \chi_8(-3) = -1$. In $\F_2[X]$, $2 = 0$, $-1 = 1$, $5 = 1$, and $X^2 \pm X + 1 = X^2 + X + 1$; furthermore $(X + 2)^3 - 1 = X^3 + 1 = (X^2 + X + 1)(X + 1)$ in $\F_2[X]$, so both congruences reduce to $C(1) = C(5 \pm 2)$. Thus $\operatorname{test}(2, 1)$ holds and $y = 1$ is minimal.
+\end{proof}
+
+For any odd prime $p$, the finite field $\F_p$ has characteristic $\neq 2$ and therefore contains a nonsquare $a \in \F_p^\times$ (\code{FiniteField.exists_nonsquare}), yielding $1 \le a.\mathrm{val} < p$ with $\leg{a.\mathrm{val}}{p} = -1$ (\code{exists_jacobiSym_neg_one}). Consequently, the defining set in~\eqref{eq:leastNonres} is nonempty, and its minimum $\mNR(p)$ satisfies $1 \le \mNR(p) < p$, either $\leg{\mNR(p)}{p} = -1$ or $\leg{-\mNR(p)}{p} = -1$, and $\leg{\pm k}{p} \neq -1$ for all $1 \le k < \mNR(p)$ (\code{leastNonres_spec}).
+
+By the first supplementary law of quadratic reciprocity (\code{jacobiSym.at_neg_one}, formalized in \code{jacobiSym_neg_one_of_mod_four}), $\leg{-1}{p} = -1$ if $p \equiv 3 \pmod 4$ and $\leg{-1}{p} = +1$ if $p \equiv 1 \pmod 4$.
+
+\begin{lemma}[Primes $p \equiv 3 \pmod 4$]
+\label{lem:mod4-3}
+If $p$ is prime and $p \equiv 3 \pmod 4$, then $\aU(p) = 0$ (\code{a205535_eq_zero_of_mod_four_eq_three}) and $\mNR(p) = 1$ (\code{leastNonres_eq_one_of_mod_four_eq_three}).
+\end{lemma}
+
+\begin{proof}
+Since $p \neq 2$, $\leg{2}{p}^2 = 1$, so $\leg{0^2 - 4}{p} = \leg{-1}{p}\leg{2}{p}^2 = -1$. By Proposition~\ref{prop:test-collapse}, $\operatorname{test}(p, 0)$ holds, forcing $\aU(p) = 0$. Similarly, $\leg{-1}{p} = -1$ puts $k = 1$ into the set~\eqref{eq:leastNonres}, forcing $\mNR(p) = 1$.
+\end{proof}
+
+Now suppose $p$ is prime with $p \equiv 1 \pmod 4$, so $\leg{-1}{p} = 1$. Then:
+\begin{itemize}
+  \item Every $k$ with $1 \le k < \mNR(p)$ satisfies $k < p$, hence $p \nmid k$ and $\leg{k}{p} \neq 0$; by minimality of $\mNR(p)$, $\leg{k}{p} = +1$ (\code{jacobiSym_eq_one_of_lt_leastNonres}).
+  \item Because $\leg{-\mNR(p)}{p} = \leg{-1}{p}\leg{\mNR(p)}{p} = \leg{\mNR(p)}{p}$, we always have $\leg{\mNR(p)}{p} = -1$ (\code{leastNonres_jacobiSym_of_mod_four_eq_one}).
+  \item $\mNR(p)$ is necessarily prime (\code{leastNonres_prime_of_mod_four_eq_one}): $\mNR(p) \neq 1$ since $\leg{1}{p} = 1$, and if $\mNR(p) = d e$ with $2 \le d < \mNR(p)$, then $1 \le e < \mNR(p)$, giving the contradiction $-1 = \leg{\mNR(p)}{p} = \leg{d}{p}\leg{e}{p} = 1 \cdot 1 = 1$.
+\end{itemize}
+
+This brings us to the two central arithmetic theorems of the proof.
+
+\begin{theorem}[Exact Shift Identity for $\mNR(p) \ge 9$, \code{a205535_eq_leastNonres_sub_two}]
+\label{thm:shift}
+Let $p$ be a prime with $p \equiv 1 \pmod 4$ and $\mNR(p) \ge 9$. Then
+\[
+  \aU(p) = \mNR(p) - 2.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $m = \mNR(p) < p$, so $m - 2 \le p$. At $y = m - 2$, we factor
+\[
+  (m - 2)^2 - 4 = (m - 4) m.
+\]
+Since $m \ge 9$, we have $1 \le m - 4 < m$, so $\leg{m - 4}{p} = +1$, while $\leg{m}{p} = -1$. By multiplicativity of the Jacobi symbol,
+\[
+  \leg{(m - 2)^2 - 4}{p} = \leg{m - 4}{p}\leg{m}{p} = 1 \cdot (-1) = -1,
+\]
+and hence $\operatorname{test}(p, m - 2)$ holds by Proposition~\ref{prop:test-collapse}.
+
+To prove minimality, let $0 \le y < m - 2$ and suppose for contradiction that $\operatorname{test}(p, y)$ holds, so $\leg{y^2 - 4}{p} = -1$. Factoring $y^2 - 4 = (y - 2)(y + 2)$, we have $1 \le y + 2 < m$, so $\leg{y + 2}{p} = +1$ and therefore $\leg{y - 2}{p} = -1$. We examine three exhaustive cases:
+\begin{itemize}
+  \item If $y = 2$, then $\leg{y - 2}{p} = \leg{0}{p} = 0 \neq -1$.
+  \item If $y < 2$, then $y - 2 = -(2 - y)$ with $1 \le 2 - y \le 2 < m$; since $\leg{-1}{p} = 1$, we get $\leg{y - 2}{p} = \leg{2 - y}{p} = +1 \neq -1$.
+  \item If $y > 2$, then $1 \le y - 2 < m - 4 < m$, so $\leg{y - 2}{p} = +1 \neq -1$.
+\end{itemize}
+Every case is impossible. Hence $y = m - 2$ is the least nonnegative integer passing $\operatorname{test}(p, y)$, proving $\aU(p) = m - 2$.
+\end{proof}
+
+\begin{theorem}[Universal Small-$\mNR$ Ceiling, \code{a205535_le_six_of_leastNonres_lt_nine}]
+\label{thm:small-m}
+Let $p$ be a prime with $p \equiv 1 \pmod 4$ and $\mNR(p) < 9$. Then
+\[
+  \aU(p) \le 6.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $m = \mNR(p)$ is prime and $m < 9$, we have $m \in \{2, 3, 5, 7\}$. In each case we exhibit an explicit witness $y \le \min(6, p)$ with $\leg{y^2 - 4}{p} = -1$, which implies $\aU(p) \le y \le 6$ by Proposition~\ref{prop:test-collapse} (\code{a205535_le_of_jacobiSym}):
+\begin{itemize}
+  \item \textbf{Case $m = 2$:} If $p = 5$, choose $y = 1 \le 5$; then $1^2 - 4 = -3$ satisfies $(-3)^2 \equiv 4 \equiv -1 \pmod 5$, so $\leg{-3}{5} = -1$ and $\aU(5) \le 1 \le 6$. If $p > 5$, then $p \ge 6$ and we choose $y = 6 \le p$; then
+  \[
+    6^2 - 4 = 32 = 2^5 \implies \leg{6^2 - 4}{p} = \leg{2}{p}^5 = (-1)^5 = -1,
+  \]
+  giving $\aU(p) \le 6$.
+  \item \textbf{Case $m = 3$:} Choose $y = 1 \le p$. Then $1^2 - 4 = (-1) \cdot 3$, so $\leg{1^2 - 4}{p} = \leg{-1}{p}\leg{3}{p} = 1 \cdot (-1) = -1$, giving $\aU(p) \le 1 \le 6$.
+  \item \textbf{Case $m = 5$:} Here $5 = m < p$, so $y = 3 \le p$ gives $3^2 - 4 = 5$, $\leg{3^2 - 4}{p} = \leg{5}{p} = -1$, and $\aU(p) \le 3 \le 6$.
+  \item \textbf{Case $m = 7$:} Here $7 = m < p$, so $y = 5 \le p$ gives $5^2 - 4 = 21 = 3 \cdot 7$. Since $3 < 7 = m$, $\leg{3}{p} = +1$, whence $\leg{21}{p} = \leg{3}{p}\leg{7}{p} = 1 \cdot (-1) = -1$, giving $\aU(p) \le 5 \le 6$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Sharpness of the Ceiling $y = 6$]
+Every bound in the proof of Theorem~\ref{thm:small-m} is sharp: for $m \in \{3, 5, 7\}$, the argument of Theorem~\ref{thm:shift} actually shows $\aU(p) = m - 2 \in \{1, 3, 5\}$ identically; for $m = 2$, the prime $p = 109 \equiv 1 \pmod 4$ has $\leg{2}{109} = -1$ while $\leg{3}{109} = \leg{5}{109} = \leg{7}{109} = +1$, forcing $y \in \{0, 1, 2, 3, 4, 5\}$ all to fail and uniquely attaining $\aU(109) = 6$ via $6^2 - 4 = 2^5$. This explains why all three odd prefix records of A205532---$p = 13$ ($\aU = 3$), $p = 61$ ($\aU = 5$), and $p = 109$ ($\aU = 6$)---have $\mNR(p) = 2$!
+\end{remark}
+
+\section{Kernel-Checked Euler-Criterion Prefix Certificates (\texorpdfstring{$p < 242$}{p < 242})}
+\label{sec:prefix}
+
+To bridge the finite prefix $p < 242$ with the asymptotic regime $p \ge 242$ inside the Lean~4 kernel without trusting external computation (\code{native_decide}), our formalization builds a compact, provably sound computational decision engine whose certificates are reduced entirely inside the kernel by \code{decide}.
+
+\begin{enumerate}
+  \item \textbf{Verified binary modular exponentiation (\code{powModAux}, \code{powModAux_eq}):} A fuel-indexed square-and-multiply function $\operatorname{powModAux}(\mathrm{fuel}, b, e, m)$ is proved by induction on $\mathrm{fuel}$ to satisfy $\operatorname{powModAux}(\mathrm{fuel}, b, e, m) = b^e \bmod m$ whenever $e < 2^{\mathrm{fuel}}$. With $\mathrm{fuel} = 8$, this covers every exponent $p/2 < 121 < 256 = 2^8$ for $p < 242$.
+  \item \textbf{Verified small primality test (\code{isPrimeSmall}, \code{isPrimeSmall_iff}):} Since $17^2 = 289 > 242$, an integer $n < 242$ is prime if and only if $n \ge 2$ and no prime $d \in \{2, 3, 5, 7, 11, 13\}$ with $d < n$ divides $n$. This provides a fast Boolean primality oracle certified equivalent to \code{Nat.Prime} on $[0, 242)$.
+  \item \textbf{Verified Euler-criterion oracle (\code{eulerNegOne}, \code{eulerNegOne_iff}):} Defining
+  \[
+    \operatorname{eulerNegOne}(a, p) \coloneqq \operatorname{decide}\bigl(\operatorname{powModAux}(8, (a \bmod p)_{\N}, \lfloor p/2 \rfloor, p) = p - 1\bigr),
+  \]
+  we prove that for every odd prime $p < 242$ and every $a \in \Z$, $\operatorname{eulerNegOne}(a, p) = \mathrm{true} \iff \leg{a}{p} = -1$.
+  \item \textbf{Certified point values and chunked range bounds:} Helper lemmas \code{a205535_eq_of_cert} and \code{leastNonres_eq_of_cert} certify the exact record values
+  \[
+    \aU(13) = 3,\quad \aU(61) = 5,\quad \aU(109) = 6,
+  \]
+  and
+  \[
+    \mNR(3) = 1,\quad \mNR(5) = 2,\quad \mNR(17) = 3,\quad \mNR(73) = 5,\quad \mNR(241) = 7
+  \]
+  (\code{a205535_13} through \code{leastNonres_241}). Meanwhile, Boolean range checkers \code{checkUAt} and \code{checkMAt} are verified across $[0, 242)$ in six $41$-element blocks ($[0,41), [41,82), \dots, [205,246)$) via \code{checkU_lt_242} and \code{checkM_lt_242}, yielding \code{a205535_prefix_bounds} and \code{leastNonres_prefix_bounds}: for every prime $p < 242$,
+  \begin{align*}
+    2 < p < 13 &\implies \aU(p) \le 1, & 13 < p < 61 &\implies \aU(p) \le 3, \\
+    61 < p < 109 &\implies \aU(p) \le 5, & 109 < p < 242 &\implies \aU(p) \le 6,
+  \end{align*}
+  and simultaneously
+  \[
+    5 < p < 17 \implies \mNR(p) \le 2,\quad 17 < p < 73 \implies \mNR(p) \le 3,\quad 73 < p < 241 \implies \mNR(p) \le 5.
+  \]
+\end{enumerate}
+
+Combining the certified point values with the interval upper bounds yields exact classifications of both record predicates below $242$.
+
+\begin{proposition}[Exact Prefix Characterization, \code{isRecord_lt_242}, \code{isA102295_lt_242}]
+\label{prop:prefix}
+For every $n < 242$:
+\begin{align*}
+  \IsRec(n) &\iff n \in \{2, 13, 61, 109\}, \\
+  \IsA(n) &\iff n \in \{3, 5, 17, 73, 241\}.
+\end{align*}
+In particular, $\operatorname{Nat.count} \IsRec 242 = 4$ (\code{count_isRecord_242}) and $\operatorname{Nat.count} \IsA 242 = 5$ (\code{count_isA102295_242}).
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Complete comparison of all $9$ record-setting prime events across OEIS~A205532 and OEIS~A102295 in the divergent prefix $p < 242$. Notice that every odd prefix record of A205532 ($p \in \{13, 61, 109\}$) occurs at $\mNR(p) = 2$, culminating in the sharp ceiling $\aU(109) = 6$.}
+\label{tab:prefix}
+\footnotesize
+\begin{tabular}{@{}r@{\hspace{8pt}}r@{\hspace{8pt}}r@{\hspace{8pt}}c@{\hspace{10pt}}l@{\hspace{10pt}}l@{\hspace{10pt}}l@{}}
+\toprule
+$p$ & $p \bmod 4$ & $\aU(p)$ & $\mNR(p)$ & A205532? & A102295? & Witness $y^2 - 4$ for $\aU(p)$ \\
+\midrule
+$2$   & $2$ & $1$ & --- & \textbf{Yes} ($k=0$) & No (even)            & $1^2 - 4 = -3$, $\chi_8(-3) = -1$ \\
+$3$   & $3$ & $0$ & $1$ & No                   & \textbf{Yes} ($j=0$) & $0^2 - 4 = -4$, $\leg{-4}{3} = -1$ \\
+$5$   & $1$ & $1$ & $2$ & No                   & \textbf{Yes} ($j=1$) & $1^2 - 4 = -3 \equiv 2 \pmod 5$ \\
+$13$  & $1$ & $3$ & $2$ & \textbf{Yes} ($k=1$) & No                   & $3^2 - 4 = 5$, $\leg{5}{13} = -1$ \\
+$17$  & $1$ & $1$ & $3$ & No                   & \textbf{Yes} ($j=2$) & $1^2 - 4 = -3$, $\leg{-3}{17} = -1$ \\
+$61$  & $1$ & $5$ & $2$ & \textbf{Yes} ($k=2$) & No                   & $5^2 - 4 = 21 = 3\cdot 7$ \\
+$73$  & $1$ & $3$ & $5$ & No                   & \textbf{Yes} ($j=3$) & $3^2 - 4 = 5$, $\leg{5}{73} = -1$ \\
+$109$ & $1$ & $6$ & $2$ & \textbf{Yes} ($k=3$) & No                   & $6^2 - 4 = 32 = 2^5$ (ceiling) \\
+$241$ & $1$ & $5$ & $7$ & No                   & \textbf{Yes} ($j=4$) & $5^2 - 4 = 21 = 3\cdot 7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:prefix} displays all nine prefix record events below $242$, showing how the two record sequences interleave before locking together at $p = 1009$.
+
+\section{Exact Tail Agreement for \texorpdfstring{$p \ge 242$}{p >= 242}}
+\label{sec:tail}
+
+Armed with Theorems~\ref{thm:shift} and~\ref{thm:small-m} and the two anchor certificates $\aU(109) = 6$ and $\mNR(241) = 7$, the exact equivalence of the two record predicates on $[242, \infty)$ is remarkably crisp.
+
+\begin{theorem}[Tail Predicate Equivalence, \code{isRecord_iff_isA102295_of_ge}]
+\label{thm:tail}
+For every integer $p \ge 242$,
+\[
+  \IsRec(p) \iff \IsA(p).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove both directions separately.
+
+\medskip\noindent\textbf{($\Longrightarrow$)} Assume $\IsRec(p)$ and $p \ge 242$. Then $p$ is an odd prime, and comparing $p$ against the smaller prime $109 < 242 \le p$ gives
+\[
+  \aU(p) > \aU(109) = 6.
+\]
+By Lemma~\ref{lem:mod4-3}, $p \not\equiv 3 \pmod 4$ (otherwise $\aU(p) = 0 \le 6$), so $p \equiv 1 \pmod 4$. By Theorem~\ref{thm:small-m}, $\mNR(p) \ge 9$ (otherwise $\aU(p) \le 6$). Hence Theorem~\ref{thm:shift} applies, giving $\aU(p) = \mNR(p) - 2$.
+
+Now let $q < p$ be any odd prime. If $\mNR(q) < 9$, then $\mNR(q) < 9 \le \mNR(p)$ immediately. Otherwise $\mNR(q) \ge 9$; by Lemma~\ref{lem:mod4-3}, $q \equiv 1 \pmod 4$, so Theorem~\ref{thm:shift} gives $\aU(q) = \mNR(q) - 2$. Because $\IsRec(p)$ gives $\aU(q) < \aU(p)$, we obtain $\mNR(q) - 2 < \mNR(p) - 2$, hence $\mNR(q) < \mNR(p)$. Thus $\IsA(p)$ holds.
+
+\medskip\noindent\textbf{($\Longleftarrow$)} Assume $\IsA(p)$ and $p \ge 242$. Comparing $p$ against the smaller odd prime $241 < 242 \le p$ gives
+\[
+  \mNR(p) > \mNR(241) = 7.
+\]
+By Lemma~\ref{lem:mod4-3}, $p \equiv 1 \pmod 4$ (otherwise $\mNR(p) = 1 \le 7$). Since $\mNR(p)$ is prime (\code{leastNonres_prime_of_mod_four_eq_one}), $\mNR(p) \neq 8$, which forces $\mNR(p) \ge 9$. Theorem~\ref{thm:shift} therefore gives
+\[
+  \aU(p) = \mNR(p) - 2 \ge 7.
+\]
+Now let $q < p$ be any prime. We verify $\aU(q) < \aU(p)$ across all four cases for $q$:
+\begin{itemize}
+  \item If $q = 2$, Lemma~\ref{lem:p2} gives $\aU(2) = 1 < 7 \le \aU(p)$.
+  \item If $q \equiv 3 \pmod 4$, Lemma~\ref{lem:mod4-3} gives $\aU(q) = 0 < 7 \le \aU(p)$.
+  \item If $q \equiv 1 \pmod 4$ and $\mNR(q) < 9$, Theorem~\ref{thm:small-m} gives $\aU(q) \le 6 < 7 \le \aU(p)$.
+  \item If $q \equiv 1 \pmod 4$ and $\mNR(q) \ge 9$, Theorem~\ref{thm:shift} gives $\aU(q) = \mNR(q) - 2$; since $\IsA(p)$ yields $\mNR(q) < \mNR(p)$, we conclude $\aU(q) < \aU(p)$.
+\end{itemize}
+Therefore $\IsRec(p)$ holds.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Axes: x = 2.0 * log10(p) (0 to 12.6, representing p from 1 to 2e6)
+  % y = 0.145 * val (0 to 6.38, representing value 0 to 44)
+  % Prefix shading: p < 242 => log10(242)=2.384 => x = 4.768
+  \fill[yellow!14!orange!10] (0,0) rectangle (4.768, 6.2);
+  \fill[blue!4] (4.768,0) rectangle (12.6, 6.2);
+
+  % Grid lines (horizontal)
+  \foreach \v/\y in {0/0, 6/0.87, 10/1.45, 20/2.90, 30/4.35, 40/5.80} {
+    \draw[gray!22, thin] (0,\y) -- (12.6,\y);
+  }
+  % Grid lines (vertical, powers of 10)
+  \foreach \e/\x in {0/0, 1/2.0, 2/4.0, 3/6.0, 4/8.0, 5/10.0, 6/12.0} {
+    \draw[gray!22, thin] (\x,0) -- (\x,6.2);
+  }
+
+  % Universal ceiling y = 6 for m < 9
+  \draw[orange!80!black, dashed, thick] (0, 0.87) -- (6.008, 0.87);
+  \node[orange!75!black, font=\scriptsize, anchor=south west] at (0.10, 0.92) {Ceiling $\aU \le 6$ ($\mNR < 9$)};
+
+  % Threshold line N = 242
+  \draw[red!70!black, densely dashdotted, thick] (4.768, 0) -- (4.768, 6.2);
+  \node[red!70!black, font=\scriptsize\bfseries, fill=white, inner sep=1.5pt, anchor=north] at (4.768, 6.10) {$N = 242$};
+
+  % Zone labels
+  \node[font=\scriptsize\bfseries, text=brown!70!black] at (2.35, 5.65) {Divergent Prefix ($p < 242$)};
+  \node[font=\scriptsize, text=brown!70!black] at (2.35, 5.25) {$4$ A205532 vs.\ $5$ A102295};
+  \node[font=\scriptsize\bfseries, text=blue!60!black] at (7.65, 5.65) {Permanent Lock-In ($p \ge 242$)};
+  \node[font=\scriptsize, text=blue!60!black] at (7.65, 5.25) {$\IsRec(p) \iff \IsA(p)$};
+  \node[font=\scriptsize, text=blue!60!black] at (7.65, 4.88) {$\aU(p) = \mNR(p) - 2$};
+
+  % A102295 step function (running record of leastNonres m(p))
+  % Points (2*log10(p), 0.145*val):
+  % 3: (0.954, 0.145), 5: (1.398, 0.290), 17: (2.461, 0.435), 73: (3.727, 0.725),
+  % 241: (4.764, 1.015), 1009: (6.008, 1.595), 2689: (6.859, 1.885), 8089: (7.816, 2.465),
+  % 33049: (9.038, 2.755), 53881: (9.463, 3.335), 87481: (9.884, 4.205),
+  % 483289: (11.368, 4.495), 515761: (11.425, 5.365), 1083289: (12.070, 5.945)
+  \draw[teal!70!black, very thick]
+    (0.954, 0.145) -| (1.398, 0.290) -| (2.461, 0.435) -| (3.727, 0.725)
+    -| (4.764, 1.015) -| (6.008, 1.595) -| (6.859, 1.885) -| (7.816, 2.465)
+    -| (9.038, 2.755) -| (9.463, 3.335) -| (9.884, 4.205) -| (11.368, 4.495)
+    -| (11.425, 5.365) -| (12.070, 5.945) -- (12.55, 5.945);
+
+  % A205532 step function (running record of a205535(p), i.e., A205534)
+  % Points (2*log10(p), 0.145*val):
+  % 2: (0.602, 0.145), 13: (2.228, 0.435), 61: (3.571, 0.725), 109: (4.075, 0.870),
+  % 1009: (6.008, 1.305), 2689: (6.859, 1.595), 8089: (7.816, 2.175),
+  % 33049: (9.038, 2.465), 53881: (9.463, 3.045), 87481: (9.884, 3.915),
+  % 483289: (11.368, 4.205), 515761: (11.425, 5.075), 1083289: (12.070, 5.655)
+  \draw[blue!75!black, very thick]
+    (0.602, 0.145) -| (2.228, 0.435) -| (3.571, 0.725) -| (4.075, 0.870)
+    -| (6.008, 1.305) -| (6.859, 1.595) -| (7.816, 2.175) -| (9.038, 2.465)
+    -| (9.463, 3.045) -| (9.884, 3.915) -| (11.368, 4.205) -| (11.425, 5.075)
+    -| (12.070, 5.655) -- (12.55, 5.655);
+
+  % Markers for A102295
+  \foreach \x/\y in {0.954/0.145, 1.398/0.290, 2.461/0.435, 3.727/0.725, 4.764/1.015,
+                     6.008/1.595, 6.859/1.885, 7.816/2.465, 9.038/2.755, 9.463/3.335,
+                     9.884/4.205, 11.368/4.495, 11.425/5.365, 12.070/5.945} {
+    \fill[teal!70!black] (\x,\y) circle (1.7pt);
+  }
+  % Markers for A205532
+  \foreach \x/\y in {0.602/0.145, 2.228/0.435, 3.571/0.725, 4.075/0.870,
+                     6.008/1.305, 6.859/1.595, 7.816/2.175, 9.038/2.465, 9.463/3.045,
+                     9.884/3.915, 11.368/4.205, 11.425/5.075, 12.070/5.655} {
+    \fill[blue!75!black] (\x,\y) circle (1.7pt);
+  }
+
+  % Annotate key primes
+  \node[font=\tiny, blue!75!black, anchor=north] at (4.075, 0.78) {$109$};
+  \node[font=\tiny, teal!70!black, anchor=south west] at (4.82, 1.05) {$241$};
+  \node[font=\tiny, black, anchor=south east] at (6.02, 1.66) {$1009$};
+  \node[font=\tiny, black, anchor=south east] at (7.83, 2.52) {$8089$};
+  \node[font=\tiny, black, anchor=south east] at (9.89, 4.26) {$87481$};
+  \node[font=\tiny, black, anchor=south east] at (12.06, 5.98) {$1083289$};
+
+  % Vertical gap brace at p = 8089..33049
+  \draw[<->, purple!75!black, thick] (8.42, 2.175) -- (8.42, 2.465);
+  \node[font=\scriptsize, purple!75!black, anchor=north] at (8.42, 2.12) {$\Delta = 2$};
+
+  % Axes
+  \draw[->, thick] (0,0) -- (12.75,0) node[right, font=\footnotesize] {$\log_{10} p$};
+  \draw[->, thick] (0,0) -- (0,6.35) node[above, font=\footnotesize] {Record value};
+
+  % X ticks
+  \foreach \e/\x/\lbl in {0/0/$10^0$, 1/2.0/$10^1$, 2/4.0/$10^2$, 3/6.0/$10^3$, 4/8.0/$10^4$, 5/10.0/$10^5$, 6/12.0/$10^6$} {
+    \draw (\x,0) -- (\x,-0.10) node[below, font=\scriptsize] {\lbl};
+  }
+  % Y ticks
+  \foreach \v/\y in {0/0, 6/0.87, 10/1.45, 20/2.90, 30/4.35, 40/5.80} {
+    \draw (0,\y) -- (-0.10,\y) node[left, font=\scriptsize] {$\v$};
+  }
+
+  % Legend
+  \draw[fill=white, draw=gray!50, rounded corners=2pt] (0.28, 3.45) rectangle (4.42, 4.55);
+  \draw[teal!70!black, very thick] (0.48, 4.25) -- (1.02, 4.25);
+  \fill[teal!70!black] (0.75, 4.25) circle (1.7pt);
+  \node[font=\scriptsize, anchor=west] at (1.10, 4.25) {A102295: $\mNR(p)$};
+  \draw[blue!75!black, very thick] (0.48, 3.75) -- (1.02, 3.75);
+  \fill[blue!75!black] (0.75, 3.75) circle (1.7pt);
+  \node[font=\scriptsize, anchor=west] at (1.10, 3.75) {A205532: $\aU(p)$};
+\end{tikzpicture}
+\caption{Running record values of $\mNR(p)$ (OEIS~A102295, teal) and $\aU(p)$ (OEIS~A205532/A205534, blue) across all primes $p \le 1{,}100{,}000$. Below the threshold $N = 242$, the $\mNR(p) = 2$ anomaly pushes $\aU(p)$ through $3, 5, 6$ at $p = 13, 61, 109$ up to the sharp universal ceiling $y = 6$, while A102295 accumulates five records through $p = 241$ ($\mNR = 7$). For all $p \ge 242$, every jump occurs at the exact same prime with constant vertical separation $\mNR(p) - \aU(p) = 2$.}
+\label{fig:records}
+\end{figure}
+
+Figure~\ref{fig:records} visualizes this transition across all $85{,}714$ primes up to $1{,}100{,}000$: below $N = 242$, the two step functions step independently ($4$ blue steps vs.\ $5$ teal steps), whereas for every prime $p \ge 242$ the two curves move in exact vertical lockstep with constant separation $\Delta = 2$.
+
+\section{General \texorpdfstring{\code{Nat.nth}}{Nat.nth} Tail-Shift Lemma and Main Theorem}
+\label{sec:tailshift}
+
+To pass from tail predicate agreement (Theorem~\ref{thm:tail}) and prefix counts (Proposition~\ref{prop:prefix}) to the exact \code{Nat.nth} identity in Theorem~\ref{thm:main}, we prove a completely general order-theoretic shift lemma that works uniformly for \emph{both} infinite and finite predicate sets.
+
+\begin{lemma}[Tail Counting Conservation, \code{count_tail_shift}]
+\label{lem:count-shift}
+Let $P, Q : \N \to \mathrm{Prop}$ and $N, a, b \in \N$. Suppose $P(n) \iff Q(n)$ for all $n \ge N$, $\operatorname{Nat.count} P N = a$, and $\operatorname{Nat.count} Q N = b$. Then for every $m \ge N$,
+\[
+  \operatorname{Nat.count} P m + b = \operatorname{Nat.count} Q m + a.
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $m \ge N$. The base case $m = N$ is immediate from $a + b = b + a$. For the step $m \to m + 1$ with $m \ge N$, the equivalence $P(m) \iff Q(m)$ ensures that $\operatorname{Nat.count} P (m+1) - \operatorname{Nat.count} P m = \operatorname{Nat.count} Q (m+1) - \operatorname{Nat.count} Q m \in \{0, 1\}$, preserving the invariant.
+\end{proof}
+
+Moreover, tail agreement implies $\{n : P(n)\}$ is infinite if and only if $\{n : Q(n)\}$ is infinite (\code{infinite_iff_of_eq_on_tail}), because any witness $n > \max(k, N)$ satisfies $n \ge N$ and hence transfers directly between $P$ and $Q$.
+
+\begin{proposition}[General \code{Nat.nth} Tail-Shift Lemma, \code{nth_shift_of_eq_on_tail}]
+\label{prop:nth-shift}
+Under the hypotheses of Lemma~\ref{lem:count-shift}, for every $j \in \N$,
+\[
+  \operatorname{Nat.nth} P (a + j) = \operatorname{Nat.nth} Q (b + j).
+\]
+\end{proposition}
+
+\begin{proof}
+We split on whether $S_P = \{n : P(n)\}$ is infinite or finite:
+\begin{itemize}
+  \item \textbf{Infinite case:} Set $x = \operatorname{Nat.nth} P (a + j)$. Then $P(x)$ holds and $\operatorname{Nat.count} P x = a + j$ (\code{Nat.nth_mem_of_infinite}, \code{Nat.count_nth_of_infinite}). We must have $x \ge N$: if $x < N$, monotonicity of \code{Nat.count} yields
+  \[
+    a + j + 1 = \operatorname{Nat.count} P x + 1 = \operatorname{Nat.count} P (x + 1) \le \operatorname{Nat.count} P N = a,
+  \]
+  a contradiction. Therefore $x \ge N$, so $Q(x)$ holds by tail agreement, and Lemma~\ref{lem:count-shift} yields $\operatorname{Nat.count} Q x = b + j$. Applying \code{Nat.nth_count} to $Q(x)$ immediately gives $\operatorname{Nat.nth} Q (b + j) = x$.
+  \item \textbf{Finite case:} Both $S_P$ and $S_Q = \{n : Q(n)\}$ are finite (\code{infinite_iff_of_eq_on_tail}), hence bounded above by some $M, M'$. Setting $B = \max(N, M + 1, M' + 1)$, every element of $S_P$ and $S_Q$ lies below $B$, so $|S_P| = \operatorname{Nat.count} P B$ and $|S_Q| = \operatorname{Nat.count} Q B$. By Lemma~\ref{lem:count-shift} at $m = B$, $|S_P| + b = |S_Q| + a$. If $a + j < |S_P|$, the identical argument as in the infinite case (using \code{Nat.nth_mem_of_lt_card} and \code{Nat.count_nth_of_lt_card_finite}) proves $x = \operatorname{Nat.nth} P (a + j) \ge N$, $Q(x)$, and $\operatorname{Nat.count} Q x = b + j$, yielding $\operatorname{Nat.nth} Q (b + j) = x$. If instead $a + j \ge |S_P|$, then $b + j \ge |S_Q|$, so \code{Nat.nth_of_card_le} gives $\operatorname{Nat.nth} P (a + j) = 0 = \operatorname{Nat.nth} Q (b + j)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.solution})]
+Apply Proposition~\ref{prop:nth-shift} with $P = \IsRec$, $Q = \IsA$, $N = 242$, $a = 4$, $b = 5$, using Theorem~\ref{thm:tail} for tail agreement on $[242, \infty)$ and Proposition~\ref{prop:prefix} for $\operatorname{Nat.count} \IsRec 242 = 4$ and $\operatorname{Nat.count} \IsA 242 = 5$. For any $k \ge 4$, setting $j = k - 4$ yields $4 + j = k$ and $5 + j = k + 1$, whence $\operatorname{Nat.nth} \IsRec k = \operatorname{Nat.nth} \IsA (k + 1)$.
+\end{proof}
+
+\begin{remark}[Avoidance of Dirichlet's Theorem]
+Mathematically, both $\IsRec$ and $\IsA$ are infinite sets: for any finite list of primes $q_1, \dots, q_r$, quadratic reciprocity and the Chinese Remainder Theorem specify a coprime congruence class forcing $-1, q_1, \dots, q_r$ all to be quadratic residues modulo~$p$, and Dirichlet's theorem guarantees infinitely many primes $p$ in that class (with $\mNR(p) > q_r$). By structuring Proposition~\ref{prop:nth-shift} to cover finite and infinite sets simultaneously, our Lean~4 formalization avoids pulling in analytic $L$-function machinery completely while proving the exact theorem statement verbatim.
+\end{remark}
+
+\section{Formalization Architecture and Declaration Traceability}
+\label{sec:formalization}
+
+The complete Lean~4 proof resides in \code{lean/oeis-a205532.lean} ($1{,}212$ lines, $52{,}741$ bytes, $51$ theorems/lemmas, $8$ definitions), importing only the upstream problem statement \code{OMAStatements.S_oeis_a205532} ($83$ lines, $4{,}244$ bytes) built on Lean~4 \code{v4.33.1} and Mathlib (pinned revision \code{0df444a360ea}). Every finite check uses Lean's kernel-checked \code{decide} tactic ($119$ occurrences), with \emph{zero} occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}, or \code{partial}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  node distance=0.52cm and 0.40cm,
+  box/.style={draw=black!65, rounded corners=3pt, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.80cm},
+  s1/.style={box, fill=blue!8},
+  s2/.style={box, fill=teal!8},
+  s3/.style={box, fill=orange!10},
+  s4/.style={box, fill=purple!8},
+  s5/.style={box, fill=green!10, thick},
+  arr/.style={->, >=Stealth, thick, black!70}
+]
+  % Row 1: Frobenius + Kernel Oracles
+  \node[s1, text width=4.0cm] (frob) {\textbf{Sec.~2: Frobenius}\\ \tcode{frobenius_poly_congr}\\ $(X+2)^{p+1}\equiv 5+2c$};
+  \node[s1, text width=4.1cm, right=0.45cm of frob] (collapse) {\textbf{Test Collapse}\\ \tcode{test_iff_jacobiSym}\\ $\operatorname{test}(p,y)\!\iff\!\leg{y^2-4}{p}=-1$};
+  \node[s3, text width=4.4cm, right=0.45cm of collapse] (euler) {\textbf{Sec.~4: Kernel Oracles}\\ \tcode{powModAux_eq}, \tcode{isPrimeSmall_iff}\\ \tcode{eulerNegOne_iff} ($p<242$)};
+
+  % Row 2: Shift + Ceiling + Prefix Classification
+  \node[s2, text width=4.0cm, minimum height=1.18cm, below=0.55cm of frob] (shift) {\textbf{Sec.~3: Shift ($m\ge 9$)}\\ \tcode{a205535_eq_leastNonres_sub_two}\\ $\aU(p) = \mNR(p) - 2$};
+  \node[s2, text width=4.1cm, minimum height=1.18cm, below=0.55cm of collapse] (ceil) {\textbf{Small-$m$ Ceiling ($m<9$)}\\ \tcode{a205535_le_six_of_leastNonres_lt_nine}\\ $\aU(p) \le 6$ ($6^2-4=2^5$)};
+  \node[s3, text width=4.4cm, minimum height=1.18cm, below=0.55cm of euler] (prefix) {\textbf{Prefix Classification}\\ \tcode{isRecord_lt_242} ($4$ terms)\\ \tcode{isA102295_lt_242} ($5$ terms)};
+
+  % Row 3: Tail Lock-In + Nat.nth Transfer
+  \node[s4, text width=5.6cm, minimum height=1.05cm, below=0.72cm of $(shift.south)!0.5!(ceil.south)$] (tail) {\textbf{Sec.~5: Tail Lock-In ($p \ge 242$)}\\ \tcode{isRecord_iff_isA102295_of_ge}\\ $\IsRec(p) \iff \IsA(p)$};
+  \node[s5, text width=5.6cm, minimum height=1.05cm, right=0.65cm of tail] (nth) {\textbf{Sec.~6: \tcode{Nat.nth} Transfer}\\ \tcode{nth_shift_of_eq_on_tail} $\longrightarrow$ \tcode{OMA.solution}\\ $\operatorname{nth}\IsRec k = \operatorname{nth}\IsA(k+1)$};
+
+  \draw[arr] (frob) -- (collapse);
+  \draw[arr] (collapse) -- (shift);
+  \draw[arr] (collapse) -- (ceil);
+  \draw[arr] (collapse.south east) -- (prefix.north west);
+  \draw[arr] (euler) -- (prefix);
+  \draw[arr] (shift.south) -- ++(0,-0.25) -| ([xshift=-1.1cm]tail.north);
+  \draw[arr] (ceil.south) -- ++(0,-0.25) -| ([xshift=0.5cm]tail.north);
+  \draw[arr] ([xshift=-0.8cm]prefix.south) -- ++(0,-0.36) -| ([xshift=1.9cm]tail.north);
+  \draw[arr] ([xshift=0.3cm]prefix.south) -- ([xshift=0.9cm]nth.north);
+  \draw[arr] (tail) -- (nth);
+\end{tikzpicture}
+\caption{Five-stage dependency DAG of the Lean~4 proof \code{lean/oeis-a205532.lean}. Section~2 collapses both polynomial congruences to a Legendre symbol; Section~3 derives the exact shift ($m \ge 9$) and sharp ceiling ($m < 9$); Section~4 certifies all primes $p < 242$ via pure kernel \code{decide}; Section~5 proves exact tail equivalence for $p \ge 242$; Section~6 concludes \code{OMA.solution} via the finite/infinite-uniform \code{Nat.nth} tail-shift lemma.}
+\label{fig:dag}
+\end{figure}
+
+Figure~\ref{fig:dag} charts the dependency structure across all five sections, and Table~\ref{tab:traceability} provides a \code{leanblueprint}-style traceability map from each mathematical result in this paper to its exact Lean~4 declaration and source line in \code{lean/oeis-a205532.lean}.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table mapping mathematical components to exact identifiers and line numbers in \code{lean/oeis-a205532.lean} (1{,}212 lines total).}
+\label{tab:traceability}
+\scriptsize
+\begin{tabular}{@{}l@{\hspace{7pt}}l@{\hspace{7pt}}r@{\hspace{8pt}}l@{}}
+\toprule
+Ref. & Lean~4 Declaration & Line & Role in Formal Proof \\
+\midrule
+Sec.~\ref{sec:frobenius} & \texttt{jacobiSym\_prime} & L9 & $\mathrm{jacobiSym}(a, p) = \mathrm{legendreSym}\;p\;a$ \\
+Sec.~\ref{sec:frobenius} & \texttt{modByMonic\_eq\_of\_dvd\_sub} & L14 & Remainder uniqueness from ideal membership \\
+Sec.~\ref{sec:frobenius} & \texttt{quad\_monic\_and\_degree} & L19 & $X^2 - cX + 1$ monic of degree $2$ \\
+Lem.~\ref{lem:frobenius} & \texttt{frobenius\_poly\_congr} & L43 & $(X+2)^{p+1} \bmod (X^2 - cX + 1) = 5 + 2c$ \\
+Sec.~\ref{sec:frobenius} & \texttt{jacobiSym\_eq\_neg\_one\_iff\_pow} & L110 & Euler criterion equivalence for odd prime $p$ \\
+Prop.~\ref{prop:test-collapse} & \texttt{test\_iff\_jacobiSym} & L137 & $\operatorname{test}(p,y) \iff \leg{y^2-4}{p} = -1$ \\
+Lem.~\ref{lem:p2} & \texttt{a205535\_two} & L173 & Base evaluation $\aU(2) = 1$ \\
+Sec.~\ref{sec:shift} & \texttt{leastNonres\_spec} & L232 & Existence and minimality of $\mNR(p) < p$ \\
+Lem.~\ref{lem:mod4-3} & \texttt{a205535\_eq\_zero\_of\_mod\_four\_eq\_three} & L269 & $p \equiv 3 \pmod 4 \implies \aU(p) = 0$ \\
+Lem.~\ref{lem:mod4-3} & \texttt{leastNonres\_eq\_one\_of\_mod\_four\_eq\_three} & L290 & $p \equiv 3 \pmod 4 \implies \mNR(p) = 1$ \\
+Sec.~\ref{sec:shift} & \texttt{leastNonres\_prime\_of\_mod\_four\_eq\_one} & L327 & $p \equiv 1 \pmod 4 \implies \mNR(p)$ prime \\
+Thm.~\ref{thm:shift} & \texttt{a205535\_eq\_leastNonres\_sub\_two} & L356 & $p \equiv 1 \pmod 4,\; \mNR(p) \ge 9 \implies \aU(p) = \mNR(p) - 2$ \\
+Thm.~\ref{thm:small-m} & \texttt{a205535\_le\_six\_of\_leastNonres\_lt\_nine} & L414 & $p \equiv 1 \pmod 4,\; \mNR(p) < 9 \implies \aU(p) \le 6$ \\
+Sec.~\ref{sec:prefix} & \texttt{powModAux}, \texttt{powModAux\_eq} & L477 & Fuel-indexed square-and-multiply soundness \\
+Sec.~\ref{sec:prefix} & \texttt{isPrimeSmall}, \texttt{isPrimeSmall\_iff} & L506 & Certified primality oracle for $n < 242$ \\
+Sec.~\ref{sec:prefix} & \texttt{eulerNegOne}, \texttt{eulerNegOne\_iff} & L565 & Certified Legendre $-1$ oracle for $p < 242$ \\
+Sec.~\ref{sec:prefix} & \texttt{checkU\_lt\_242}, \texttt{checkM\_lt\_242} & L720 & Six $41$-element \texttt{decide} range certificates \\
+Prop.~\ref{prop:prefix} & \texttt{isRecord\_lt\_242}, \texttt{isA102295\_lt\_242} & L803 & Exact prefixes $\{2,13,61,109\}$ \& $\{3,5,17,73,241\}$ \\
+Thm.~\ref{thm:tail} & \texttt{isRecord\_iff\_isA102295\_of\_ge} & L976 & Exact predicate equivalence for $p \ge 242$ \\
+Lem.~\ref{lem:count-shift} & \texttt{count\_tail\_shift} & L1064 & $\mathrm{count}\,P\,m + b = \mathrm{count}\,Q\,m + a$ \\
+Sec.~\ref{sec:tailshift} & \texttt{infinite\_iff\_of\_eq\_on\_tail} & L1083 & Tail-agreement preservation of infinitude \\
+Prop.~\ref{prop:nth-shift} & \texttt{nth\_shift\_of\_eq\_on\_tail} & L1100 & General \texttt{Nat.nth} tail-shift lemma \\
+Prop.~\ref{prop:prefix} & \texttt{count\_isRecord\_242}, \texttt{count\_isA102295\_242} & L1172 & Prefix cardinalities $4$ and $5$ below $242$ \\
+Thm.~\ref{thm:main} & \texttt{OMA.solution} & L1202 & Main theorem ($\forall k \ge 4$, shifted \texttt{Nat.nth}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual Verification, Numerical Audit, and Prior-Art Check}
+\label{sec:verification}
+
+To guard against both statement misformalization and transcription errors, we pair the Lean~4 kernel proof with an independent pure-stdlib Python verifier (\code{scripts/01_verify_artifact.py}) that shares zero code with Lean and emits \code{reports/verification_report.json}.
+
+\paragraph{Cryptographic Integrity and Static Kernel Hygiene.}
+The companion repository pins both exact Lean files:
+\begin{itemize}
+  \item Proof file \code{lean/oeis-a205532.lean}: $1{,}212$ lines, $52{,}741$ bytes, $51$ theorems/lemmas, $8$ definitions, $119$ \code{decide} calls, $0$ forbidden tokens, SHA-256 digest:
+  \begin{center}
+    \code{9d47ab0fab86b1cd52095c6586121c401e5b8102fcd064f6230d66e547475d44}
+  \end{center}
+  \item Statement file \code{lean/OMAStatements/S_oeis_a205532.lean}: $83$ lines, $4{,}244$ bytes, SHA-256 digest:
+  \begin{center}
+    \code{36bf8f8262325286ba5aff956058b587946ff8af35a30afa90fea034128ee5eb}
+  \end{center}
+\end{itemize}
+
+\paragraph{Independent Exact Arithmetic Verification.}
+The Python verifier executes two completely independent checks in $0.53$\,s:
+\begin{enumerate}
+  \item \textbf{Direct polynomial quotient-ring test ($p \le 2{,}000$):} Implementing explicit binary exponentiation in $(\Z/p\Z)[X]/(X^2 \mp yX + 1)$, it directly evaluates the full three-clause Definition~\ref{def:a205535} across all $303$ primes $p \le 2{,}000$ ($680$ polynomial-test evaluations), confirming $0$ discrepancies with Proposition~\ref{prop:test-collapse} and an exact $30/30$ match with the published terms of OEIS~A205531~\cite{oeisA205531}.
+  \item \textbf{Exhaustive structural \& record check ($p \le 1{,}100{,}000$):} Sieving all $85{,}714$ primes up to $1{,}100{,}000$---comprising $p = 2$, $42{,}896$ primes with $p \equiv 3 \pmod 4$, $40{,}216$ primes with $p \equiv 1 \pmod 4$ and $\mNR(p) < 9$, and $2{,}601$ primes with $p \equiv 1 \pmod 4$ and $\mNR(p) \ge 9$---it confirms every structural theorem in Sections~\ref{sec:shift}--\ref{sec:tail} with $0$ exceptions, verifies the sharp per-$m$ maxima $\max_{m=2}\aU = 6$, $\max_{m=3}\aU = 1$, $\max_{m=5}\aU = 3$, $\max_{m=7}\aU = 5$, checks all $85{,}661$ tail primes $p \ge 242$ with $0$ record disagreements, and reproduces all $13$ terms of A205532 / A205534 and all $14$ terms of A102295 in range (Table~\ref{tab:tail}).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Independently verified tail lock-in terms ($k = 4,\dots,12$) across all $85{,}714$ primes $p \le 1{,}100{,}000$. Every prime simultaneously achieves $\mathrm{A205532}(n) = \mathrm{A102295}(n+1)$ (with $n = k+1$) and $\aU(p) = \mNR(p) - 2$.}
+\label{tab:tail}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$0$-idx $k$ & $1$-idx $n$ & Record Prime $p$ & $\aU(p)$ (A205534) & $\mNR(p)$ (A102295 val) & $\mNR(p) - \aU(p)$ \\
+\midrule
+$4$  & $5$  & $1{,}009$     & $9$  & $11$ & $2$ \\
+$5$  & $6$  & $2{,}689$     & $11$ & $13$ & $2$ \\
+$6$  & $7$  & $8{,}089$     & $15$ & $17$ & $2$ \\
+$7$  & $8$  & $33{,}049$    & $17$ & $19$ & $2$ \\
+$8$  & $9$  & $53{,}881$    & $21$ & $23$ & $2$ \\
+$9$  & $10$ & $87{,}481$    & $27$ & $29$ & $2$ \\
+$10$ & $11$ & $483{,}289$   & $29$ & $31$ & $2$ \\
+$11$ & $12$ & $515{,}761$   & $35$ & $37$ & $2$ \\
+$12$ & $13$ & $1{,}083{,}289$ & $39$ & $41$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primary-Source Prior-Art Audit.}
+Our automated audit script (\code{scripts/02_prior_art_audit.py}, output in \code{reports/prior_art_report.json}) queried five primary sources on December~3, 2026:
+\begin{enumerate}
+  \item Upstream commit \code{29f946d4efca}: \code{statements/oeis-a205532.lean} is present on \code{main}, whereas \code{proofs/oeis-a205532.lean} is absent (in \code{lefttosolve2/open-math-agents}).
+  \item Live \code{lefttosolve.com/api/pending} queue: zero competing pending pull requests existed for \code{proofs/oeis-a205532.lean} prior to our submission (PR~\#185689).
+  \item Zenodo REST API, arXiv Atom API, and OpenAlex Scholarly API: zero prior preprints or peer-reviewed articles prove or formalize Hasler's OEIS~A205532 shift conjecture.
+\end{enumerate}
+
+\section{Attribution and Methodology Disclosure}
+\label{sec:disclosure}
+
+We gratefully credit M.~F.~Hasler for introducing OEIS~A205531, A205532, and A205535 and formulating the shift conjecture~\cite{oeisA205532}, P.~Underwood for the underlying 4.X Selfridge Conjecture test, David~L.~Harden for introducing OEIS~A102295~\cite{oeisA102295}, and \code{@rantech-za} for formalizing the benchmark statement \code{OMA.S_oeis_a205532.main} in \code{lefttosolve2/open-math-agents}.
+
+In accordance with transparent formal-mathematics reporting practices, AI-assisted theorem-proving and engineering workflows were employed during proof search, Lean~4 tactic synthesis, and independent verification scripting. Every logical deduction in the proof is mechanically checked end-to-end by the trusted Lean~4.33.1 kernel against the exact upstream statement, with zero unproven assumptions and full cryptographic reproducibility in the companion GitHub repository.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,151 @@
+Command exited with code 0.
+
+Command output:
+=== LAKE BUILD EXIT: 0 (86.1s) ===
+⚠ [8927/8938] Replayed Challenge
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:100:8: declaration uses `sorry`
+warning: Challenge.lean:114:8: declaration uses `sorry`
+warning: Challenge.lean:129:8: declaration uses `sorry`
+✔ [8929/8938] Built SharpBallCotype.FlatPotential (24s)
+✔ [8930/8938] Built SharpBallCotype.CutCone (6.4s)
+✔ [8931/8938] Built SharpBallCotype.ComplexProjection (10s)
+✔ [8932/8938] Built SharpBallCotype.Excursion (19s)
+✔ [8933/8938] Built SharpBallCotype.LpMarkovCotype (14s)
+⚠ [8934/8938] Built SharpBallCotype.Main (19s)
+warning: SharpBallCotype/Main.lean:137:33: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: SharpBallCotype/Main.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:222:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:227:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:227:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:227:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:238:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:238:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:238:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:250:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:250:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:250:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:250:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:265:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:269:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:269:70: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:276:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:626:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:626:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:631:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:631:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:631:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:651:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:651:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:651:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:672:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:672:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:672:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:672:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:695:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:699:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:699:68: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:704:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [8935/8938] Built SharpBallCotype (4.2s)
+✔ [8937/8938] Built Solution (5.3s)
+Build completed successfully (8938 jobs).
+
+=== AXIOMS EXIT: 0
+'variational_flat_potential_optimal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'variational_flat_potential_unique_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_real_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_real_one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_complex_grunbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_Lp1_real_finite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_real_markov_cotype_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_complex_markov_cotype_two_grunbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_complex_markov_cotype_two_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== COMPARATOR EXIT: 0 (109.16s) ===
+Building Challenge
+⚠ [8924/8925] Replayed Challenge
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:100:8: declaration uses `sorry`
+warning: Challenge.lean:114:8: declaration uses `sorry`
+warning: Challenge.lean:129:8: declaration uses `sorry`
+Build completed successfully (8925 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, variational_flat_potential_optimal_lower_bound, variational_flat_potential_unique_extremizer, ball_extension_hilbert_to_l1_real_sharp, ball_extension_hilbert_to_l1_real_one_point, ball_extension_hilbert_to_l1_complex_grunbaum, ball_extension_hilbert_to_Lp1_real_finite_sharp, Lp1_real_markov_cotype_two_sharp, Lp1_complex_markov_cotype_two_grunbaum, Lp1_complex_markov_cotype_two_52, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [8932/8934] Replayed SharpBallCotype.Main
+warning: SharpBallCotype/Main.lean:137:33: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: SharpBallCotype/Main.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:222:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:227:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:227:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:227:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:238:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:238:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:238:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:250:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:250:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:250:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:250:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:265:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:269:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:269:70: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:276:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:626:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:626:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:631:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:631:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:631:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:651:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:651:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:651:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:672:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:672:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:672:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:672:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:695:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:699:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:699:68: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:704:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Build completed successfully (8934 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, variational_flat_potential_optimal_lower_bound, variational_flat_potential_unique_extremizer, ball_extension_hilbert_to_l1_real_sharp, ball_extension_hilbert_to_l1_real_one_point, ball_extension_hilbert_to_l1_complex_grunbaum, ball_extension_hilbert_to_Lp1_real_finite_sharp, Lp1_real_markov_cotype_two_sharp, Lp1_complex_markov_cotype_two_grunbaum, Lp1_complex_markov_cotype_two_52, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+=== COMPARATOR STDERR ===
+[landrun:warn] 2026/12/04 13:25:41 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:41 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:41 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/04 13:25:46 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:46 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:46 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/04 13:25:56 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:56 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/04 13:25:56 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/04 13:26:01 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/04 13:26:01 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/04 13:26:01 Landlock is not available on this kernel: the sandbox is disabled entirely
+[landrun:warn] 2026/12/04 13:26:37 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/04 13:26:37 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/04 13:26:37 Landlock is not available on this kernel: the sandbox is disabled entirely
+
+
+STDERR: /tmp/ipykernel_1331/373034167.py:7: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dst)
+
+LOCAL EXIT: 0

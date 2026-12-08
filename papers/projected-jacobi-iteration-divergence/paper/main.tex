@@ -1,0 +1,772 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.80in,right=0.80in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\LCP}{\mathrm{LCP}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Globally Convergent Jacobi Iteration Can Diverge\\ Under Orthant Projection: A Formally Verified Disproof}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/projected-jacobi-iteration-divergence}{\code{github.com/h1neolzr7f/projected-jacobi-iteration-divergence}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical stationary linear iterative methods such as Jacobi iteration $x^{(k+1)} = J x^{(k)} + D^{-1}b$ converge globally from every starting point $x^{(0)} \in \R^n$ if and only if the iteration matrix $J = I - D^{-1}A$ satisfies $\rho(J) < 1$. When nonnegativity constraints $x \ge 0$ are enforced at each step by coordinatewise Euclidean projection $P(z)_i = \max(z_i, 0)$, the resulting orthant-projected Jacobi map $F = P \circ T$ becomes piecewise affine and nonlinear, raising the question---posed on MathOverflow (Question~26365) and formalized in Lean~4 as \code{OMA.S_mo_26365.main}---of whether global convergence of unconstrained Jacobi iteration always transfers to projected Jacobi iteration. We present a self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}, $110$ lines, $4{,}199$ bytes, $9$ theorems/lemmas, $3$ definitions; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) answering this question in the strongest possible negative. For the $3 \times 3$ unimodular unit-diagonal integer matrix $A$ with rows $(1,-2,2)$, $(-1,1,-2)$, $(1,2,1)$ and right-hand side $b = (1,1,0)^{\mathsf{T}}$, the Jacobi iteration matrix $J = I - A$ is \emph{nilpotent of index~$3$} ($J^3 = 0$, $\rho(J) = 0$), so unconstrained Jacobi iteration terminates at the unique solution $y^* = A^{-1}b = (11, -2, -7)^{\mathsf{T}}$ in at most $3$ steps from \emph{every} $x \in \R^3$. Yet under coordinatewise orthant projection from $x^{(0)} = 0$, the iterates remain trapped on the invariant boundary face $\{x_2 = 0\}$, where the exposed $2 \times 2$ principal block $J_{\{0,1\}}$ has spectral radius $\rho(J_{\{0,1\}}) = \sqrt{2} > 1$, forcing unbounded exponential divergence $\|F^k(0)\|_\infty = \Theta(2^{k/2}) \to +\infty$. Beyond the formal Lean~4 refutation, we prove three complementary structural results: (i)~exact closed-form even/odd formulas for $F^k(0)$, (ii)~infeasibility of $\LCP(-b, A)$ via the identity $(Ax - b)_0 + (Ax - b)_1 = -x_1 - 2 \le -2 < 0$, implying that $F$ has no fixed point and diverges exponentially from \emph{every} $x^{(0)} \in \R^3$, and (iii)~sharp dimension minimality, proving that for $n \in \{1, 2\}$, $\rho(J) < 1$ \emph{does} guarantee global convergence of projected Jacobi via a two-step $\ell_\infty$ contraction $\|F^2(x) - F^2(y)\|_\infty \le \rho(J)^2 \|x - y\|_\infty$. An independent pure-Python exact-arithmetic verifier (\code{fractions.Fraction}) cross-checks all algebraic identities, $1{,}000$ unconstrained rational orbits, $40$ exact projected iterates, $1{,}000$ nonnegative starting trajectories, and $500$ mixed-sign $2 \times 2$ systems.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Projected Jacobi iteration; Linear complementarity problem; Nilpotent iteration matrix; Orthant projection; Spectral radius; Feedback severing; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 65F10 (Primary); 90C33, 15B48, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Stationary matrix-splitting methods---most prominently the Jacobi, Gauss--Seidel, and successive overrelaxation (SOR) iterations---form the backbone of classical numerical linear algebra~\cite{varga2000matrix,berman1994nonnegative}. Given a nonsingular matrix $A \in \R^{n \times n}$ with nonzero diagonal entries $D = \operatorname{diag}(A_{11}, \dots, A_{nn})$ and a vector $b \in \R^n$, the unconstrained Jacobi step is the affine map
+\[
+  T(x) \;:=\; D^{-1}\bigl(b - (A - D)x\bigr) \;=\; Jx + D^{-1}b, \qquad J := I - D^{-1}A.
+\]
+By the fundamental convergence theorem for stationary linear iterations~\cite{varga2000matrix}, the sequence $T^k(x)$ converges to the unique solution $y^* = A^{-1}b$ from \emph{every} starting vector $x \in \R^n$ if and only if the spectral radius satisfies $\rho(J) < 1$.
+
+In constrained optimization, free-boundary partial differential equations, and contact mechanics, one frequently replaces the linear system $Ax = b$ by the linear complementarity problem $\LCP(-b, A)$: find $x \in \R^n$ such that
+\begin{equation}
+\label{eq:lcp}
+  x \ge 0, \qquad Ax - b \ge 0, \qquad x^{\mathsf{T}}(Ax - b) = 0,
+\end{equation}
+where inequalities are understood componentwise~\cite{cottle2009linear}. Since the pioneering work of Cryer~\cite{cryer1971solution} on projected SOR for symmetric positive-definite (SPD) quadratic programs, followed by the general symmetric splitting theory of Mangasarian~\cite{mangasarian1977solution} and the nonsymmetric matrix-splitting convergence theorems of Ahn~\cite{ahn1981solution} and Pang~\cite{pang1984necessary}, a standard algorithmic paradigm is to compose a linear splitting step with the Euclidean projection onto the nonnegative orthant $\Rnn^n$:
+\[
+  P(z)_i \;:=\; \max(z_i, 0), \qquad F \;:=\; P \circ T.
+\]
+When $A$ has strictly positive diagonal entries, fixed points of the projected Jacobi map $F$ coincide identically with solutions of $\LCP(-b, A)$ (Lemma~\ref{lem:fixed-lcp}).
+
+Because $P$ is nonexpansive in every coordinate ($|P(u)_i - P(v)_i| \le |u_i - v_i|$), it is tempting to ask whether the nonlinear projection $P$ can ever \emph{destabilize} an already globally convergent linear iteration. On May~29, 2010, \code{user6358} posed MathOverflow Question~26365~\cite{mo26365} titled \emph{``Convergence of Projected Gauss-Seidel''}, asking whether the standard sufficient criteria for Gauss--Seidel (SPD or strictly/irreducibly diagonally dominant) carry over to projected Gauss--Seidel, and adding:
+\begin{quote}\itshape
+  Similarly, does the convergence criterion for Jacobi iteration also hold for the Projected Jacobi?
+\end{quote}
+In the sole comment on the thread, S.~Carnahan pointed out that the general convergence criterion for non-projected stationary iteration is a spectral radius strictly less than~$1$, adding candidly: \emph{``Unfortunately, I don't know what projecting does to the spectrum.''} As of December~2026, MathOverflow Question~26365 remained unanswered ($0$ answers).
+
+The general Jacobi-to-projected-Jacobi implication was formalized in Lean~4 in \code{lefttosolve2/open-math-agents} as \code{OMA.S_mo_26365.main}: if $A \in \R^{n \times n}$ has nonzero diagonal entries and unconstrained Jacobi iteration converges from every starting vector $x \in \R^n$, must orthant-projected Jacobi iteration converge from every nonnegative starting vector $x \in \Rnn^n$? In this paper, we present a compact, self-contained, kernel-verified Lean~4 disproof (\code{OMA.disproof}) inside Lean~\code{v4.33.1} + Mathlib~\cite{moura2021lean4,mathlib2020lean}, together with an exact structural explanation of what orthant projection does to the spectrum of $J$.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+The universal implication \code{OMA.S_mo_26365.main} is false. Specifically, let $n = 3$ and consider the integer matrix $A \in \R^{3 \times 3}$ and vector $b \in \R^3$ defined by
+\[
+  A \;=\;
+  \begin{pmatrix}
+    1 & -2 & 2 \\
+    -1 & 1 & -2 \\
+    1 & 2 & 1
+  \end{pmatrix},
+  \qquad
+  b \;=\;
+  \begin{pmatrix}
+    1 \\ 1 \\ 0
+  \end{pmatrix},
+  \qquad
+  y^* \;=\;
+  \begin{pmatrix}
+    11 \\ -2 \\ -7
+  \end{pmatrix}.
+\]
+Then:
+\begin{enumerate}
+  \item Every diagonal entry of $A$ is nonzero ($A_{ii} = 1 \neq 0$ for all $i \in \mathrm{Fin}\,3$).
+  \item The unconstrained Jacobi map $T = \code{jacobi}\;A\;b$ satisfies $T^k(x) = y^*$ for every $x \in \R^3$ and every integer $k \ge 3$ (equivalently, $J = I - A$ is nilpotent of index~$3$ with $\rho(J) = 0$). In particular, unconstrained Jacobi iteration converges to $y^*$ from every starting point $x \in \R^3$.
+  \item Starting from $x^{(0)} = 0 \in \Rnn^3$, the orthant-projected Jacobi iterates $x^{(k)} = (P \circ T)^k(0)$ satisfy
+    \[
+      x_0^{(k)} \ge k, \qquad x_1^{(k)} \ge k, \qquad x_2^{(k)} = 0 \qquad \text{for all } k \in \N,
+    \]
+    and therefore fail to converge in $\R^3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope, Positive Regimes, and Separation of Criteria]
+\label{rem:scope}
+It is essential to distinguish two regimes embedded in MathOverflow Question~26365~\cite{mo26365}:
+\begin{enumerate}
+  \item \textbf{Positive sufficient classes (SPD and $H_+$-matrices):} When $A$ is strictly or irreducibly diagonally dominant with positive diagonal (more generally, an $H_+$-matrix, meaning $\rho(|J|) < 1$ where $|J|_{ij} = |J_{ij}|$), coordinatewise nonexpansiveness of $P$ yields the componentwise contraction inequality $|F(x) - F(y)| \le |J|\,|x - y|$, guaranteeing global convergence of projected Jacobi (and projected Gauss--Seidel) to the unique solution of $\LCP(-b, A)$~\cite{ahn1981solution,pang1984necessary,cottle2009linear}. Likewise, for SPD matrices, projected Gauss--Seidel / projected SOR is globally convergent by Cryer's theorem~\cite{cryer1971solution}.
+  \item \textbf{General spectral-radius criterion ($\rho(J) < 1$):} By contrast, unconstrained Jacobi converges globally whenever $\rho(J) < 1$, which permits cancellation among mixed signs in $J$ even when $\rho(|J|) > 1$. Theorem~\ref{thm:main} resolves \code{OMA.S_mo_26365.main} by showing that this general criterion fails in the sharpest conceivable way: our matrix achieves $\rho(J) = 0$ (exact $3$-step finite termination), while $\rho(|J|) = 1 + \sqrt{5} \approx 3.236068 > 1$, and orthant projection destroys the sign cancellation by clamping $x_2 \equiv 0$, unleashing an unstable $2 \times 2$ principal subblock with $\rho(J_{\{0,1\}}) = \sqrt{2} > 1$.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Overview of additional results.}
+Section~\ref{sec:statement} documents the exact Lean~4 formal statement \code{OMA.S_mo_26365.main} and analyzes the algebraic and spectral anatomy of $(A, b)$, including nilpotency $J^3 = 0$, the exact inverse $A^{-1} = I + J + J^2$, and the comparison spectrum $\rho(|J|) = 1 + \sqrt{5}$. Section~\ref{sec:dynamics} presents the Lean~4 inductive divergence proof from $x^{(0)} = 0$, derives exact closed-form even/odd exponential recurrences for $F^k(0)$, and visualizes the phase-space dichotomy between $3$-step convergence and exponential blow-up. Section~\ref{sec:structure} extends the analysis beyond the Lean proof with two sharp structural theorems: (i)~strict infeasibility of $\LCP(-b, A)$ implying exponential divergence from \emph{every} $x^{(0)} \in \R^3$ (Theorem~\ref{thm:global-div}), and (ii)~exact dimension minimality showing that $n = 3$ is the smallest dimension in which such a counterexample can exist, since for $n \in \{1, 2\}$ the condition $\rho(J) < 1$ always forces $F^2$ to be a strict contraction in $\|\cdot\|_\infty$ (Theorem~\ref{thm:dim-min}). Sections~\ref{sec:lean} and~\ref{sec:verification} provide full \code{leanblueprint}-style declaration traceability, independent pure-Python verification statistics, and our primary-source prior-art audit.
+
+\section{Formal Statement and Algebraic Anatomy of the Counterexample}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_26365.main}}{OMA.S\_mo\_26365.main}}
+
+The upstream file \code{OMAStatements/S_mo_26365.lean} ($24$ lines, $985$ bytes, SHA-256 prefix \code{25ac8b191558}) defines three mathematical primitives over Mathlib's \code{Matrix} and \code{Filter}/\code{Topology} libraries:
+\begin{align*}
+  \code{jacobi}\;A\;b\;x\;i &\;:=\; \frac{b_i - \sum_{j \in \mathrm{Fin}\,n \setminus \{i\}} A_{ij}\,x_j}{A_{ii}}, \\
+  \code{projection}\;x\;i &\;:=\; \max(x_i, 0), \\
+  \code{convergesFrom}\;\mathit{step}\;x &\;:\!\!\iff\; \exists y : \mathrm{Fin}\,n \to \R,\quad \mathrm{Tendsto}\bigl(k \mapsto \mathit{step}^{[k]}(x),\; \mathrm{atTop},\; \mathcal{N}(y)\bigr).
+\end{align*}
+Here $\mathit{step}^{[k]}$ denotes $k$-fold function iteration (\code{Function.iterate}) and $\mathcal{N}(y)$ is the product-topology neighborhood filter on $\mathrm{Fin}\,n \to \R \cong \R^n$. The target statement is then:
+\begin{quote}
+\code{theorem} \code{main} : $\forall\,(n : \N)\,(A : \mathrm{Matrix}\,(\mathrm{Fin}\,n)\,(\mathrm{Fin}\,n)\,\R)\,(b : \mathrm{Fin}\,n \to \R),$ \\
+\hspace*{1.2em} $(\forall i,\, A\,i\,i \neq 0) \to (\forall x,\, \code{convergesFrom}\;(\code{jacobi}\;A\;b)\;x) \to$ \\
+\hspace*{1.2em} $\forall x,\, (\forall i,\, 0 \le x\,i) \to \code{convergesFrom}\;(\code{projection} \circ \code{jacobi}\;A\;b)\;x$.
+\end{quote}
+Because the conjecture is false, our solution file \code{lean/mo-26365.lean} proves the exact negation target required by the Open Math Agents disproof interface:
+\[
+  \code{theorem}\;\code{OMA.disproof} : \neg\,(\code{type_of\%}\;\code{@OMA.S_mo_26365.main}).
+\]
+
+\subsection{Nilpotency of \texorpdfstring{$J$}{J} and Three-Step Global Convergence}
+
+Recall our $3 \times 3$ system $(A, b)$ from Theorem~\ref{thm:main}. Its diagonal part is the identity matrix $D = I_3$, its determinant is
+\[
+  \det(A) \;=\; 1(1 + 4) - (-2)(-1 + 2) + 2(-2 - 1) \;=\; 5 + 2 - 6 \;=\; 1,
+\]
+and its unconstrained Jacobi iteration matrix is $J = I_3 - D^{-1}A = I_3 - A$:
+\[
+  J \;=\;
+  \begin{pmatrix}
+    0 & 2 & -2 \\
+    1 & 0 & 2 \\
+    -1 & -2 & 0
+  \end{pmatrix}.
+\]
+Coordinatewise, the Jacobi map $T = \code{jacobi}\;A\;b$ acts on $x = (x_0, x_1, x_2)^{\mathsf{T}} \in \R^3$ by (\code{jacobi_eval}):
+\begin{equation}
+\label{eq:jacobi-eval}
+  T(x) \;=\; Jx + b \;=\;
+  \begin{pmatrix}
+    1 + 2x_1 - 2x_2 \\
+    1 + x_0 + 2x_2 \\
+    -x_0 - 2x_1
+  \end{pmatrix}.
+\end{equation}
+Computing the successive matrix powers of $J$ reveals a remarkable algebraic collapse:
+\[
+  J^2 \;=\;
+  \begin{pmatrix}
+    4 & 4 & 4 \\
+    -2 & -2 & -2 \\
+    -2 & -2 & -2
+  \end{pmatrix} \neq 0,
+  \qquad
+  J^3 \;=\; J \cdot J^2 \;=\;
+  \begin{pmatrix}
+    0 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & 0
+  \end{pmatrix} \;=\; 0.
+\]
+Hence $J$ is nilpotent of index~$3$, its characteristic polynomial is $p_J(\lambda) = \det(\lambda I_3 - J) = \lambda^3$, and its spectral radius is identically $\rho(J) = 0$. Notice also that the Neumann series for $A^{-1} = (I_3 - J)^{-1}$ truncates finitely at order~$2$:
+\[
+  A^{-1} \;=\; I_3 + J + J^2 \;=\;
+  \begin{pmatrix}
+    5 & 6 & 2 \\
+    -1 & -1 & 0 \\
+    -3 & -4 & -1
+  \end{pmatrix},
+  \qquad
+  y^* \;=\; A^{-1}b \;=\;
+  \begin{pmatrix}
+    11 \\ -2 \\ -7
+  \end{pmatrix}.
+\]
+
+\begin{proposition}[Three-Step Global Convergence, \code{jacobi_three}--\code{jacobi_converges}]
+\label{prop:jacobi-conv}
+For every $x \in \R^3$ and every integer $k \ge 3$, we have $T^k(x) = y^* = (11, -2, -7)^{\mathsf{T}}$. Consequently, $T^k(x) \to y^*$ as $k \to \infty$ for all $x \in \R^3$.
+\end{proposition}
+
+\begin{proof}
+Expanding the affine iteration three times gives
+\[
+  T^3(x) \;=\; J^3 x + (I_3 + J + J^2)b \;=\; 0 \cdot x + A^{-1}b \;=\; y^*,
+\]
+independent of $x \in \R^3$ (certified directly by linear elimination in \code{jacobi_three}). Direct evaluation in~\eqref{eq:jacobi-eval} verifies that $y^*$ is a fixed point:
+\[
+  T(11, -2, -7) \;=\; \bigl(1 + 2(-2) - 2(-7),\; 1 + 11 + 2(-7),\; -11 - 2(-2)\bigr)^{\mathsf{T}} \;=\; (11, -2, -7)^{\mathsf{T}}
+\]
+(\code{jacobi_fixed}). An immediate induction on $m = k - 3 \ge 0$ shows $T^{3+m}(x) = y^*$ for all $k \ge 3$ (\code{jacobi_iter_ge_three}). Since the sequence $k \mapsto T^k(x)$ is eventually equal to the constant sequence $k \mapsto y^*$ on $\{k \in \N : k \ge 3\}$, it converges to $y^*$ in the product topology on $\R^3$ (\code{jacobi_converges}).
+\end{proof}
+
+\subsection{Spectral Separation: \texorpdfstring{$\rho(J) = 0$}{rho(J) = 0} versus \texorpdfstring{$\rho(|J|) = 1 + \sqrt{5}$}{rho(|J|) = 1 + sqrt(5)}}
+
+Why does a matrix with $\rho(J) = 0$ violate the positive convergence theorems for projected splitting methods~\cite{ahn1981solution,pang1984necessary,cottle2009linear}? The decisive invariant is the \emph{entrywise modulus} $|J|$ and the associated Ostrowski comparison matrix $M(A) = I_3 - |J|$:
+\[
+  |J| \;=\;
+  \begin{pmatrix}
+    0 & 2 & 2 \\
+    1 & 0 & 2 \\
+    1 & 2 & 0
+  \end{pmatrix},
+  \qquad
+  M(A) \;=\; I_3 - |J| \;=\;
+  \begin{pmatrix}
+    1 & -2 & -2 \\
+    -1 & 1 & -2 \\
+    -1 & -2 & 1
+  \end{pmatrix}.
+\]
+A direct cofactor expansion gives $\det M(A) = -15 < 0$, and the characteristic polynomial of $|J|$ factors cleanly over $\Z$:
+\[
+  p_{|J|}(\lambda) \;=\; \det(\lambda I_3 - |J|) \;=\; \lambda^3 - 8\lambda - 8 \;=\; (\lambda + 2)(\lambda^2 - 2\lambda - 4).
+\]
+Its eigenvalues are $-2$, $1 - \sqrt{5}$, and $1 + \sqrt{5}$, whence
+\[
+  \rho(|J|) \;=\; 1 + \sqrt{5} \;\approx\; 3.2360679775 \;>\; 1.
+\]
+Recall that $A$ is an $H$-matrix if and only if $M(A)$ is an $M$-matrix, which for a unit-diagonal matrix is equivalent to $\rho(|J|) < 1$~\cite{berman1994nonnegative}. Thus $A$ is emphatically \emph{not} an $H$-matrix: the vanishing of $\rho(J) = 0$ relies entirely on destructive interference between the positive $2$-cycle $x_0 \leftrightarrow x_1$ (whose $2 \times 2$ principal subblock $J_{\{0,1\}} = \bigl(\begin{smallmatrix} 0 & 2 \\ 1 & 0 \end{smallmatrix}\bigr)$ satisfies $J_{\{0,1\}}^2 = 2I_2$ and $\rho(J_{\{0,1\}}) = \sqrt{2} > 1$) and the stabilizing negative feedback loops routed through the third coordinate $x_2$. Notice that the unique unconstrained fixed point $y^* = (11, -2, -7)^{\mathsf{T}}$ has $y^*_2 = -7 < 0$ (and $y^*_1 = -2 < 0$), so any unconstrained orbit must cross deeply into the half-space $\{x_2 < 0\}$ to benefit from this negative feedback.
+
+\section{Orthant-Projected Dynamics and Exact Exponential Divergence}
+\label{sec:dynamics}
+
+\subsection{The Formal Inductive Divergence Proof (\texorpdfstring{\code{proj_iter_bounds}, \code{not_proj_converges}}{proj\_iter\_bounds, not\_proj\_converges})}
+
+Let $F := P \circ T = \code{projection} \circ \code{jacobi}\;A\;b$, and denote by $x^{(k)} := F^k(0)$ the projected Jacobi orbit initialized at the nonnegative origin $x^{(0)} = (0, 0, 0)^{\mathsf{T}} \in \Rnn^3$. Applying $P$ coordinatewise to~\eqref{eq:jacobi-eval} yields
+\begin{equation}
+\label{eq:proj-jacobi}
+  F(v) \;=\;
+  \begin{pmatrix}
+    \max(1 + 2v_1 - 2v_2,\; 0) \\
+    \max(1 + v_0 + 2v_2,\; 0) \\
+    \max(-v_0 - 2v_1,\; 0)
+  \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Inductive Unboundedness and Divergence, \code{proj_iter_bounds}, \code{not_proj_converges}]
+\label{thm:lean-div}
+For every $k \in \N$, the iterate $x^{(k)} = F^k(0)$ satisfies
+\begin{equation}
+\label{eq:lean-bounds}
+  k \;\le\; x_0^{(k)}, \qquad k \;\le\; x_1^{(k)}, \qquad x_2^{(k)} \;=\; 0.
+\end{equation}
+Consequently, the sequence $(x^{(k)})_{k \ge 0}$ does not converge to any point $y \in \R^3$.
+\end{theorem}
+
+\begin{proof}
+We prove~\eqref{eq:lean-bounds} by induction on $k \in \N$ (\code{proj_iter_bounds}). For $k = 0$, $x^{(0)} = (0,0,0)^{\mathsf{T}}$ satisfies~\eqref{eq:lean-bounds} trivially. Assuming~\eqref{eq:lean-bounds} holds at index $k$ and writing $v = x^{(k)}$, we have $v_0 \ge k \ge 0$, $v_1 \ge k \ge 0$, and $v_2 = 0$. Substituting into~\eqref{eq:proj-jacobi}:
+\begin{align*}
+  T(v)_0 &= 1 + 2v_1 - 2(0) \ge 1 + 2k \ge k + 1 \implies F(v)_0 = \max(T(v)_0, 0) \ge k + 1, \\
+  T(v)_1 &= 1 + v_0 + 2(0) \ge 1 + k = k + 1 \implies F(v)_1 = \max(T(v)_1, 0) \ge k + 1, \\
+  T(v)_2 &= -v_0 - 2v_1 \le 0 \implies F(v)_2 = \max(T(v)_2, 0) = 0.
+\end{align*}
+This completes the induction.
+
+For non-convergence (\code{not_proj_converges}), suppose toward a contradiction that $x^{(k)} \to y$ in $\R^3$. By continuity of the coordinate projection onto index~$0$ (\code{tendsto_pi_nhds}), we have $x_0^{(k)} \to y_0$ in $\R$. Since $(-\infty, y_0 + 1)$ is a neighborhood of $y_0$ (\code{Iio_mem_nhds}), there exists $N \in \N$ such that $x_0^{(k)} < y_0 + 1$ for all $k \ge N$. By the Archimedean property (\code{exists_nat_gt}), choose $M \in \N$ with $M > y_0 + 1$, and set $K = \max(N, M)$. Then~\eqref{eq:lean-bounds} yields
+\[
+  y_0 + 1 \;<\; M \;\le\; K \;\le\; x_0^{(K)} \;<\; y_0 + 1,
+\]
+a contradiction. Thus $\neg\,\code{convergesFrom}\;F\;0$. Instantiating \code{OMA.S_mo_26365.main} at $n = 3$, $A$, $b$, and $x^{(0)} = 0$ (together with $A_{ii} \neq 0$ and Proposition~\ref{prop:jacobi-conv}) immediately proves \code{OMA.disproof}.
+\end{proof}
+
+\subsection{Exact Closed-Form Exponential Growth}
+
+The linear lower bound $x_0^{(k)}, x_1^{(k)} \ge k$ in Theorem~\ref{thm:lean-div} is intentionally minimal for Lean~4 kernel proof economy, yet the true divergence is \emph{exponential}. Because $x_2^{(k)} = 0$ and $x_0^{(k)}, x_1^{(k)} \ge 0$ for all $k \ge 0$, the orthant projection is inactive on the first two coordinates for every $k \ge 1$, so the orbit evolves by the exact linear recurrence
+\begin{equation}
+\label{eq:exact-rec}
+  x_0^{(k+1)} \;=\; 1 + 2x_1^{(k)}, \qquad x_1^{(k+1)} \;=\; 1 + x_0^{(k)}, \qquad x_2^{(k+1)} \;=\; 0.
+\end{equation}
+
+\begin{proposition}[Exact Closed-Form Projected Trajectory]
+\label{prop:closed-form}
+For every integer $m \ge 0$, the orthant-projected Jacobi iterates from $x^{(0)} = 0$ satisfy
+\begin{align*}
+  x^{(2m)}   &\;=\; \bigl(3(2^m - 1),\; 2^{m+1} - 2,\; 0\bigr)^{\mathsf{T}}, \\
+  x^{(2m+1)} &\;=\; \bigl(2^{m+2} - 3,\; 3 \cdot 2^m - 2,\; 0\bigr)^{\mathsf{T}}.
+\end{align*}
+In particular, $\lim_{k \to \infty} \|x^{(k)}\|_\infty^{1/k} = \sqrt{2} = \rho(J_{\{0,1\}})$, and the direction vector $x^{(k)} / \|x^{(k)}\|_2$ oscillates in the first quadrant around the dominant Perron eigenvector $(\sqrt{2}, 1, 0)^{\mathsf{T}}$ of $J_{\{0,1\}}$, with aspect ratios $x_0^{(2m)} / x_1^{(2m)} = 3/2$ and $x_0^{(2m+1)} / x_1^{(2m+1)} \to 4/3$ as $m \to \infty$.
+\end{proposition}
+
+\begin{proof}
+Substituting~\eqref{eq:exact-rec} into itself decouples the two coordinates at stride~$2$:
+\[
+  x_0^{(k+2)} = 2 x_0^{(k)} + 3, \qquad x_1^{(k+2)} = 2 x_1^{(k)} + 2.
+\]
+With base values $x^{(0)} = (0,0,0)^{\mathsf{T}}$ and $x^{(1)} = (1,1,0)^{\mathsf{T}}$, rewriting $x_0^{(k)} + 3$ and $x_1^{(k)} + 2$ yields pure doubling recurrences $(x_0^{(k+2)} + 3) = 2(x_0^{(k)} + 3)$ and $(x_1^{(k+2)} + 2) = 2(x_1^{(k)} + 2)$. Solving separately for even $k = 2m$ (initial shifted values $3$ and $2$) and odd $k = 2m + 1$ (initial shifted values $4$ and $3$) immediately produces the stated formulas. Since $x_0^{(k)} \ge x_1^{(k)}$ for all $k \ge 0$ and $x_0^{(k)} = \Theta(2^{k/2})$, we obtain $\lim_{k\to\infty} \|x^{(k)}\|_\infty^{1/k} = \sqrt{2}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact side-by-side iterate comparison from $x^{(0)} = (0,0,0)^{\mathsf{T}}$ for unconstrained Jacobi $T^k(0)$, orthant-projected Jacobi $F^k(0)$, and orthant-projected Gauss--Seidel $\mathrm{PGS}^k(0)$ on $(A, b)$. Unconstrained Jacobi hits $y^* = (11,-2,-7)^{\mathsf{T}}$ identically at $k = 3$; both projected methods clamp $x_2 \equiv 0$ and blow up exponentially.}
+\label{tab:iterates}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Step $k$ & Unconstrained Jacobi $T^k(0)$ & Projected Jacobi $F^k(0)$ & Projected Gauss--Seidel $\mathrm{PGS}^k(0)$ \\
+\midrule
+$0$  & $(0,\; 0,\; 0)$       & $(0,\; 0,\; 0)$                     & $(0,\; 0,\; 0)$ \\
+$1$  & $(1,\; 1,\; 0)$       & $(1,\; 1,\; 0)$                     & $(1,\; 2,\; 0)$ \\
+$2$  & $(3,\; 2,\; -3)$      & $(3,\; 2,\; 0)$                     & $(5,\; 6,\; 0)$ \\
+$3$  & $(11,\; -2,\; -7)$    & $(5,\; 4,\; 0)$                     & $(13,\; 14,\; 0)$ \\
+$4$  & $(11,\; -2,\; -7)$    & $(9,\; 6,\; 0)$                     & $(29,\; 30,\; 0)$ \\
+$5$  & $(11,\; -2,\; -7)$    & $(13,\; 10,\; 0)$                   & $(61,\; 62,\; 0)$ \\
+$6$  & $(11,\; -2,\; -7)$    & $(21,\; 14,\; 0)$                   & $(125,\; 126,\; 0)$ \\
+$7$  & $(11,\; -2,\; -7)$    & $(29,\; 22,\; 0)$                   & $(253,\; 254,\; 0)$ \\
+$8$  & $(11,\; -2,\; -7)$    & $(45,\; 30,\; 0)$                   & $(509,\; 510,\; 0)$ \\
+$9$  & $(11,\; -2,\; -7)$    & $(61,\; 46,\; 0)$                   & $(1{,}021,\; 1{,}022,\; 0)$ \\
+$10$ & $(11,\; -2,\; -7)$    & $(93,\; 62,\; 0)$                   & $(2{,}045,\; 2{,}046,\; 0)$ \\
+\midrule
+$20$ & $(11,\; -2,\; -7)$    & $(3{,}069,\; 2{,}046,\; 0)$         & $(2{,}097{,}149,\; 2{,}097{,}150,\; 0)$ \\
+$40$ & $(11,\; -2,\; -7)$    & $(3{,}145{,}725,\; 2{,}097{,}150,\; 0)$ & $(2^{41}-3,\; 2^{41}-2,\; 0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:iterates} contrasts the exact integer trajectories of unconstrained Jacobi, projected Jacobi, and projected Gauss--Seidel starting from $x^{(0)} = 0$. Notice the decisive bifurcation at $k = 2$: unconstrained Jacobi computes $T^2(0) = (3, 2, -3)^{\mathsf{T}}$, whose negative third component $x_2^{(2)} = -3$ drives $T^3(0)$ directly into the exact fixed point $y^* = (11, -2, -7)^{\mathsf{T}}$ at the very next step. Projected Jacobi truncates $-3$ to $0$, giving $F^2(0) = (3, 2, 0)^{\mathsf{T}}$ and initiating unbounded $\Theta(2^{k/2})$ growth ($x_0^{(20)} = 3{,}069$, $x_0^{(40)} = 3{,}145{,}725$). Figure~\ref{fig:phase} depicts both the $(x_0, x_1)$ phase portrait (with $x_2$ height annotations) and the logarithmic growth-versus-termination curves.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex]
+  % ==================== PANEL (a): Phase Portrait ====================
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (-1.05, 5.18) {(a) Phase-space projection onto $(x_0, x_1)$};
+
+    % Coordinate axes: scale 0.12 cm/unit; origin at (0.35, 1.35)
+    \begin{scope}[shift={(0.35, 1.35)}]
+      % Shaded nonnegative quadrant (x0 >= 0, x1 >= 0) representing invariant face x2 = 0
+      \fill[orange!8] (0, 0) rectangle (4.35, 3.05);
+      \node[font=\tiny\itshape, orange!75!black, anchor=north west, align=left] at (0.10, 2.98) {Invariant face $\mathcal{F}$\\[-1pt]$\{x_0, x_1 \ge 0,\; x_2 = 0\}$};
+
+      % Subtle grid
+      \foreach \gx in {1,2,3} {
+        \draw[gray!20, very thin] (\gx*1.2, -1.05) -- (\gx*1.2, 3.05);
+      }
+      \foreach \gy in {1,2} {
+        \draw[gray!20, very thin] (-1.05, \gy*1.2) -- (4.35, \gy*1.2);
+      }
+
+      % Axes
+      \draw[->, thick, black!75] (-1.05, 0) -- (4.55, 0) node[right, font=\scriptsize] {$x_0$};
+      \draw[->, thick, black!75] (0, -1.08) -- (0, 3.22) node[left=2pt, font=\scriptsize] {$x_1$};
+
+      % Tick labels (scale 0.12 cm/unit)
+      \foreach \xv in {10, 20, 30} {
+        \draw (\xv*0.12, -0.06) -- (\xv*0.12, 0.06);
+        \node[below, font=\tiny, black!70] at (\xv*0.12, -0.06) {$\xv$};
+      }
+      \foreach \yv in {10, 20} {
+        \draw (-0.06, \yv*0.12) -- (0.06, \yv*0.12);
+        \node[left, font=\tiny, black!70] at (-0.06, \yv*0.12) {$\yv$};
+      }
+
+      % Dominant eigenray x0 = sqrt(2) * x1
+      \draw[dashed, orange!60!black, thin] (0, 0) -- (3.95, 3.95/1.41421);
+      \node[font=\tiny, orange!75!black, rotate=35, anchor=south] at (2.55, 1.88) {eigenray $x_0 = \sqrt{2}\,x_1$};
+
+      % Unconstrained orbit 1: (0,0,0) -> (1,1,0) -> (3,2,-3) -> (11,-2,-7)
+      \coordinate (U0) at (0*0.12, 0*0.12);
+      \coordinate (U1) at (1*0.12, 1*0.12);
+      \coordinate (U2) at (3*0.12, 2*0.12);
+      \coordinate (YS) at (11*0.12, -2*0.12);
+      \draw[->, teal!75!black, thick] (U0) -- (U1);
+      \draw[->, teal!75!black, thick] (U1) -- (U2);
+      \draw[->, teal!75!black, thick] (U2) -- (YS);
+
+      % Unconstrained orbit 2: (1,1,1) -> (1,4,-3) -> (15,-4,-9) -> (11,-2,-7)
+      \coordinate (V0) at (1*0.12, 1*0.12);
+      \coordinate (V1) at (1*0.12, 4*0.12);
+      \coordinate (V2) at (15*0.12, -4*0.12);
+      \draw[->, blue!65!black, densely dashed, semithick] (V0) -- (V1);
+      \draw[->, blue!65!black, densely dashed, semithick] (V1) -- (V2);
+      \draw[->, blue!65!black, densely dashed, semithick] (V2) -- (YS);
+
+      % Projected Jacobi orbit from (0,0,0)
+      \coordinate (P2) at (3*0.12, 2*0.12);
+      \coordinate (P3) at (5*0.12, 4*0.12);
+      \coordinate (P4) at (9*0.12, 6*0.12);
+      \coordinate (P5) at (13*0.12, 10*0.12);
+      \coordinate (P6) at (21*0.12, 14*0.12);
+      \coordinate (P7) at (29*0.12, 22*0.12);
+
+      \draw[->, red!75!black, very thick] (P2) -- (P3);
+      \draw[->, red!75!black, very thick] (P3) -- (P4);
+      \draw[->, red!75!black, very thick] (P4) -- (P5);
+      \draw[->, red!75!black, very thick] (P5) -- (P6);
+      \draw[->, red!75!black, very thick] (P6) -- (P7);
+
+      % Points
+      \fill[black] (U0) circle (1.8pt);
+      \fill[teal!75!black] (U1) circle (1.6pt);
+      \fill[teal!75!black] (U2) circle (1.9pt);
+      \fill[blue!65!black] (V1) circle (1.6pt);
+      \fill[blue!65!black] (V2) circle (1.6pt);
+      \foreach \p in {P3,P4,P5,P6,P7} {
+        \fill[red!75!black] (\p) circle (1.8pt);
+      }
+      \node[star, star points=5, star point ratio=2.2, fill=teal!80!black, draw=black, inner sep=1.3pt] at (YS) {};
+
+      % Non-overlapping annotations
+      \node[font=\tiny, anchor=north east] at (-0.08, -0.06) {$x^{(0)}\!=\!(0,0,0)$};
+      \node[font=\tiny, blue!65!black, anchor=east] at ($(V1)+(-0.14,0.18)$) {$T(1,1,1)$};
+      \draw[blue!50!black, very thin] ($(V1)+(-0.14,0.16)$) -- (V1);
+      \node[font=\tiny, teal!75!black, anchor=west] at ($(U2)+(0.34,0.02)$) {split at $k\!=\!2$ ($x_2\!=\!-3$ vs.\ $0$)};
+      \draw[teal!60!black, very thin] ($(U2)+(0.32,0.02)$) -- (U2);
+      \node[font=\tiny\bfseries, teal!75!black, anchor=north west] at ($(YS)+(-0.98,-0.32)$) {$y^*\!=\!(11,-2,-7)$};
+      \draw[teal!70!black, very thin] ($(YS)+(-0.22,-0.30)$) -- (YS);
+      \node[font=\tiny, blue!65!black, anchor=west] at ($(V2)+(0.10,-0.12)$) {$(15,-4,-9)$};
+      \node[font=\tiny, red!75!black, anchor=south east] at ($(P5)+(-0.08,0.12)$) {$F^5\!=\!(13,10,0)$};
+      \node[font=\tiny, red!75!black, anchor=north west] at ($(P6)+(0.08,-0.04)$) {$F^6\!=\!(21,14,0)$};
+      \node[font=\tiny\bfseries, red!75!black, anchor=north west] at ($(P7)+(0.06,-0.04)$) {$F^7\to\infty$};
+    \end{scope}
+  \end{scope}
+
+  % ==================== PANEL (b): Semi-log Growth vs Termination ====================
+  \begin{scope}[xshift=7.05cm, yshift=0cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0.0, 5.18) {(b) Norm evolution ($\log_{10}$ scale, $k = 0,\dots,10$)};
+
+    \begin{scope}[shift={(0.65, 0.35)}]
+      % Axes: k in [0, 10] -> x in [0, 5.0] (scale 0.50); log10(val) in [-0.5, 3.6] -> y in [0, 4.1]
+      \draw[gray!20, very thin] (0, 0.5) grid[xstep=1.0, ystep=1.0] (5.0, 3.5);
+      \draw[->, thick, black!75] (0, 0) -- (5.25, 0) node[right, font=\scriptsize] {$k$};
+      \draw[->, thick, black!75] (0, 0) -- (0, 4.22) node[left=2pt, font=\scriptsize] {$\log_{10}$};
+
+      \foreach \kv in {0,2,4,6,8,10} {
+        \draw (\kv*0.50, -0.06) -- (\kv*0.50, 0.06);
+        \node[below, font=\tiny, black!70] at (\kv*0.50, -0.06) {$\kv$};
+      }
+      \foreach \lv/\lbl in {0.5/$10^0$, 1.5/$10^1$, 2.5/$10^2$, 3.5/$10^3$} {
+        \draw (-0.06, \lv) -- (0.06, \lv);
+        \node[left, font=\tiny, black!70] at (-0.06, \lv) {\lbl};
+      }
+      % Zero-error baseline indicator
+      \draw[dotted, teal!70!black, semithick] (0, 0.12) -- (5.0, 0.12);
+      \node[font=\tiny, teal!70!black, anchor=west] at (1.70, 0.25) {exact $0$ error for all $k \ge 3$};
+
+      % Unconstrained error ||T^k(0) - y*||_inf
+      \draw[teal!75!black, very thick]
+        (0*0.50, 1.541) -- (1*0.50, 1.500) -- (2*0.50, 1.403) -- (3*0.50, 0.12) -- (10*0.50, 0.12);
+      \foreach \kx/\ky in {0/1.541, 1/1.500, 2/1.403, 3/0.12, 6/0.12, 10/0.12} {
+        \fill[teal!75!black] (\kx*0.50, \ky) circle (1.7pt);
+      }
+
+      % Projected Jacobi ||F^k(0)||_inf
+      \draw[red!75!black, very thick]
+        (1*0.50, 0.500) -- (2*0.50, 0.977) -- (3*0.50, 1.199) -- (4*0.50, 1.454) --
+        (5*0.50, 1.614) -- (6*0.50, 1.822) -- (7*0.50, 1.962) -- (8*0.50, 2.153) --
+        (9*0.50, 2.285) -- (10*0.50, 2.468);
+      \foreach \kx/\ky in {1/0.500, 2/0.977, 3/1.199, 4/1.454, 5/1.614, 6/1.822, 7/1.962, 8/2.153, 9/2.285, 10/2.468} {
+        \fill[red!75!black] (\kx*0.50, \ky) circle (1.6pt);
+      }
+
+      % Projected Gauss-Seidel ||PGS^k(0)||_inf
+      \draw[violet!75!black, thick, densely dashdotted]
+        (1*0.50, 0.801) -- (2*0.50, 1.278) -- (3*0.50, 1.646) -- (4*0.50, 1.977) --
+        (5*0.50, 2.292) -- (6*0.50, 2.600) -- (7*0.50, 2.905) -- (8*0.50, 3.208) --
+        (9*0.50, 3.509) -- (10*0.50, 3.811);
+      \foreach \kx/\ky in {1/0.801, 2/1.278, 3/1.646, 4/1.977, 5/2.292, 6/2.600, 7/2.905, 8/3.208, 9/3.509, 10/3.811} {
+        \fill[violet!75!black] (\kx*0.50, \ky) circle (1.5pt);
+      }
+
+      % Legend box (top-left)
+      \node[draw=gray!45, fill=white, rounded corners=2pt, inner sep=3.2pt, anchor=north west, font=\tiny, align=left] at (0.14, 4.02) {
+        \textcolor{violet!75!black}{\rule[2pt]{10pt}{1.1pt}}~$\|\mathrm{PGS}^k(0)\|_\infty \sim 2^{k+1}$\\
+        \textcolor{red!75!black}{\rule[2pt]{10pt}{1.3pt}}~$\|F^k(0)\|_\infty \sim (\sqrt{2})^k$\\
+        \textcolor{teal!75!black}{\rule[2pt]{10pt}{1.3pt}}~$\|T^k(0)-y^*\|_\infty = 0$ ($k\!\ge\!3$)
+      };
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{Divergence of orthant-projected Jacobi iteration versus $3$-step termination of unconstrained Jacobi iteration on $(A, b)$. \textbf{(a)}~Projection to $(x_0, x_1)$: unconstrained orbits from $(0,0,0)^{\mathsf{T}}$ (solid teal) and $(1,1,1)^{\mathsf{T}}$ (dashed blue) enter the negative-$x_2$ half-space and snap onto $y^* = (11,-2,-7)^{\mathsf{T}}$ at step $k = 3$; orthant projection clamps $x_2 = 0$ at $k = 2$, trapping $F^k(0)$ (red) on the invariant face $\mathcal{F} = \{x_0, x_1 \ge 0,\; x_2 = 0\}$ along the eigenray $x_0 = \sqrt{2}\,x_1$. \textbf{(b)}~Logarithmic magnitude comparison: unconstrained error vanishes identically for $k \ge 3$, whereas $\|F^k(0)\|_\infty$ grows at rate $\sqrt{2}$ and projected Gauss--Seidel grows at rate $2$.}
+\label{fig:phase}
+\end{figure}
+
+\section{Complementarity Infeasibility, Global Divergence, and Dimension Minimality}
+\label{sec:structure}
+
+While Theorem~\ref{thm:lean-div} suffices to refute \code{OMA.S_mo_26365.main} from the single nonnegative starting point $x^{(0)} = 0$, the witness $(A, b)$ exhibits far deeper structural rigidity. In this section we establish two complementary mathematical theorems (independently verified in Python alongside our Lean~4 artifact) clarifying (i)~whether \emph{any} starting point in $\R^3$ can converge under $F$, and (ii)~whether a counterexample can exist in dimension $n \le 2$.
+
+\subsection{Infeasibility of \texorpdfstring{$\LCP(-b, A)$}{LCP(-b, A)} and Global Divergence from All of \texorpdfstring{$\R^3$}{R\^{}3}}
+
+\begin{lemma}[Fixed Points of Projected Jacobi Coincide with $\LCP(-b, A)$]
+\label{lem:fixed-lcp}
+Let $A \in \R^{n \times n}$ have strictly positive diagonal entries $A_{ii} > 0$, let $b \in \R^n$, and let $F = P \circ T$ be the orthant-projected Jacobi map. A vector $x \in \R^n$ satisfies $F(x) = x$ if and only if $x$ solves $\LCP(-b, A)$ in~\eqref{eq:lcp}.
+\end{lemma}
+
+\begin{proof}
+For each coordinate $i$, $x_i = \max(T(x)_i, 0)$ holds if and only if $x_i \ge 0$, $x_i \ge T(x)_i$, and $x_i\bigl(x_i - T(x)_i\bigr) = 0$. Since $A_{ii} > 0$ and $x_i - T(x)_i = A_{ii}^{-1}(Ax - b)_i$, these three conditions are equivalent to $x_i \ge 0$, $(Ax - b)_i \ge 0$, and $x_i(Ax - b)_i = 0$. Summing the nonnegative terms $x_i(Ax - b)_i$ gives $x^{\mathsf{T}}(Ax - b) = 0$.
+\end{proof}
+
+\begin{theorem}[Global Divergence from Every Starting Point in $\R^3$]
+\label{thm:global-div}
+For the matrix $(A, b)$ of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item Every $x \in \Rnn^3$ satisfies the Farkas-type infeasibility identity
+    \begin{equation}
+    \label{eq:farkas}
+      (Ax - b)_0 + (Ax - b)_1 \;=\; -x_1 - 2 \;\le\; -2 \;<\; 0.
+    \end{equation}
+    Hence $\LCP(-b, A)$ is strictly infeasible, and the projected Jacobi map $F = P \circ T$ possesses \emph{no fixed point} anywhere in $\R^3$.
+  \item For \emph{every} starting vector $x^{(0)} \in \R^3$ (not necessarily nonnegative), the orbit enters the invariant face $\mathcal{F} = \Rnn^2 \times \{0\}$ by step $k = 2$ (and by step $k = 1$ whenever $x^{(0)} \in \Rnn^3$), satisfies the componentwise comparison $F^k(x^{(0)}) \ge F^{k-2}(0)$ for all $k \ge 2$, and therefore diverges exponentially to $(+\infty, +\infty, 0)^{\mathsf{T}}$ at exact rate $\sqrt{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), adding the first two rows of $Ax - b$ cancels both $x_0$ and $x_2$:
+\[
+  (x_0 - 2x_1 + 2x_2 - 1) + (-x_0 + x_1 - 2x_2 - 1) \;=\; -x_1 - 2.
+\]
+Whenever $x \in \Rnn^3$, we have $x_1 \ge 0$, so $(Ax - b)_0 + (Ax - b)_1 \le -2 < 0$, making $Ax - b \ge 0$ impossible. By Lemma~\ref{lem:fixed-lcp} (and $\operatorname{im}(F) \subseteq \Rnn^3$), $F$ has no fixed point in $\R^3$. Since $F$ is continuous, no orbit $F^k(x^{(0)})$ can converge.
+
+For part~(2), let $x^{(0)} \in \R^3$ be arbitrary. Because $P$ maps into $\Rnn^3$, $x^{(1)} = F(x^{(0)}) \in \Rnn^3$. Applying~\eqref{eq:proj-jacobi} to $x^{(1)} \ge 0$ gives $T(x^{(1)})_2 = -x_0^{(1)} - 2x_1^{(1)} \le 0$, so $x_2^{(2)} = F(x^{(1)})_2 = 0$ and thus $x^{(2)} \in \mathcal{F} = \Rnn^2 \times \{0\}$ (when $x^{(0)} \in \Rnn^3$, the same argument yields $x^{(1)} \in \mathcal{F}$ already at $k = 1$). On the invariant face $\mathcal{F}$,~\eqref{eq:proj-jacobi} reduces to the positive-slope affine map $(v_0, v_1, 0) \mapsto (1 + 2v_1, 1 + v_0, 0)$, which preserves $\mathcal{F}$ and is componentwise order-preserving: $u, v \in \mathcal{F}$ with $u \le v$ implies $F(u) \le F(v)$. Since $x^{(2)} \ge 0$ in $\mathcal{F}$, induction on $k \ge 2$ yields $F^k(x^{(0)}) = F^{k-2}(x^{(2)}) \ge F^{k-2}(0)$. By Proposition~\ref{prop:closed-form}, both $F^k(x^{(0)})_0$ and $F^k(x^{(0)})_1$ diverge at rate $\Theta(2^{k/2})$.
+\end{proof}
+
+Theorem~\ref{thm:global-div} sharpens Theorem~\ref{thm:main} into an all-or-nothing dichotomy: on $(A, b)$, unconstrained Jacobi iteration converges in at most $3$ steps from \emph{every} point in $\R^3$, while orthant-projected Jacobi iteration diverges exponentially to $+\infty$ from \emph{every} point in $\R^3$.
+
+\subsection{Exact Dimension Minimality: \texorpdfstring{$n = 3$}{n = 3} Is Sharp}
+
+Can orthant projection destabilize a globally convergent Jacobi iteration in dimension $n = 1$ or $n = 2$? Remarkably, the answer is \emph{no}: dimension $n = 3$ is the exact minimal threshold for divergence.
+
+\begin{theorem}[Sharp Dimension Minimality]
+\label{thm:dim-min}
+Let $n \in \{1, 2\}$, let $A \in \R^{n \times n}$ have nonzero diagonal entries, and let $b \in \R^n$. If unconstrained Jacobi iteration $T = \code{jacobi}\;A\;b$ converges from every $x \in \R^n$, then orthant-projected Jacobi iteration $F = P \circ T$ possesses a unique fixed point $x^* \in \Rnn^n$ and converges globally to $x^*$ from every $x \in \R^n$.
+\end{theorem}
+
+\begin{proof}
+For $n = 1$, $T(x) = b_0 / A_{00}$ is constant, so $F(x) = \max(b_0 / A_{00}, 0)$ converges in a single step from every $x \in \R$.
+
+For $n = 2$, write the Jacobi step as $T(x_0, x_1) = (c_0 + \alpha x_1,\; c_1 + \beta x_0)$ where $c_i = b_i / A_{ii}$, $\alpha = -A_{01}/A_{00}$, and $\beta = -A_{10}/A_{11}$. The Jacobi iteration matrix is
+\[
+  J \;=\;
+  \begin{pmatrix}
+    0 & \alpha \\
+    \beta & 0
+  \end{pmatrix},
+\]
+whose eigenvalues are $\pm\sqrt{\alpha\beta}$ (real if $\alpha\beta \ge 0$, purely imaginary if $\alpha\beta < 0$), so $\rho(J) = \sqrt{|\alpha\beta|}$. Because $T$ converges from every $x \in \R^2$, necessarily $\rho(J) < 1$, i.e., $|\alpha\beta| < 1$. Note that this holds \emph{regardless of the signs of $\alpha$ and $\beta$}!
+
+Now exploit the scalar $1$-Lipschitz property $|\max(u, 0) - \max(v, 0)| \le |u - v|$ of coordinatewise orthant projection. For any $x, y \in \R^2$:
+\begin{align*}
+  |F(x)_0 - F(y)_0| &\;=\; \bigl|\max(c_0 + \alpha x_1, 0) - \max(c_0 + \alpha y_1, 0)\bigr| \;\le\; |\alpha|\,|x_1 - y_1|, \\
+  |F(x)_1 - F(y)_1| &\;=\; \bigl|\max(c_1 + \beta x_0, 0) - \max(c_1 + \beta y_0, 0)\bigr| \;\le\; |\beta|\,|x_0 - y_0|.
+\end{align*}
+Applying these two inequalities to $(F(x), F(y))$ yields the two-step bound
+\begin{align*}
+  |F^2(x)_0 - F^2(y)_0| &\;\le\; |\alpha|\,|F(x)_1 - F(y)_1| \;\le\; |\alpha\beta|\,|x_0 - y_0|, \\
+  |F^2(x)_1 - F^2(y)_1| &\;\le\; |\beta|\,|F(x)_0 - F(y)_0| \;\le\; |\alpha\beta|\,|x_1 - y_1|.
+\end{align*}
+Taking maxima over $i \in \{0, 1\}$ gives the strict $\ell_\infty$-norm contraction
+\[
+  \|F^2(x) - F^2(y)\|_\infty \;\le\; \rho(J)^2\,\|x - y\|_\infty, \qquad \rho(J)^2 = |\alpha\beta| < 1.
+\]
+By the Banach fixed-point theorem on the complete metric space $(\R^2, \|\cdot\|_\infty)$, the map $F^2$ admits a \emph{unique} fixed point $x^* \in \R^2$, and $F^{2m}(z) \to x^*$ for every $z \in \R^2$. Moreover,
+\[
+  F^2\bigl(F(x^*)\bigr) \;=\; F\bigl(F^2(x^*)\bigr) \;=\; F(x^*),
+\]
+so $F(x^*)$ is also a fixed point of $F^2$; by uniqueness, $F(x^*) = x^*$ (and hence $x^* \in \operatorname{im}(F) \subseteq \Rnn^2$). Finally, for any $x \in \R^2$, both the even subsequence $F^{2m}(x) \to x^*$ and the odd subsequence $F^{2m+1}(x) = F^{2m}(F(x)) \to x^*$ converge to the same limit $x^*$, whence $F^k(x) \to x^*$ as $k \to \infty$.
+\end{proof}
+
+Geometrically, the reason $n = 2$ never fails is transparent: a $2 \times 2$ zero-diagonal matrix $J$ has only a single cycle ($0 \leftrightarrow 1$), so $\rho(|J|) = \sqrt{|\alpha\beta|} = \rho(J)$ identically! Only at $n \ge 3$ can multiple directed cycles of opposite sign coexist in the interaction graph of $J$, creating a strict gap $\rho(J) < 1 < \rho(|J|)$ that orthant projection can tear open by severing one coordinate's feedback edges. Figure~\ref{fig:mechanism} illustrates this exact feedback-severing topology.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex,
+  vnode/.style={circle, draw=black!75, thick, minimum size=0.98cm, font=\small\bfseries, fill=blue!7},
+  cnode/.style={circle, draw=red!75!black, very thick, minimum size=0.98cm, font=\small\bfseries, fill=red!10},
+  dead/.style={circle, draw=gray!65, dashed, thick, minimum size=0.98cm, font=\small\bfseries, fill=gray!10, text=gray!70},
+  elbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.4pt}
+]
+  % ==================== LEFT: Unconstrained Feedback Graph ====================
+  \begin{scope}[xshift=0cm]
+    \node[font=\footnotesize\bfseries, anchor=south] at (2.1, 3.25) {(a) Unconstrained Jacobi $J$: $\rho(J) = 0$ ($J^3 = 0$)};
+
+    \node[vnode] (x0) at (0.35, 2.35) {$x_0$};
+    \node[vnode] (x1) at (3.85, 2.35) {$x_1$};
+    \node[vnode, fill=teal!12, draw=teal!75!black] (x2) at (2.1, 0.35) {$x_2$};
+
+    % Unstable 2-cycle between x0 and x1
+    \draw[->, orange!80!black, very thick, bend left=20] (x1) to node[elbl, text=orange!80!black, above=1pt] {$+2$} (x0);
+    \draw[->, orange!80!black, very thick, bend left=20] (x0) to node[elbl, text=orange!80!black, below=1pt] {$+1$} (x1);
+
+    % Stabilizing negative feedback edges through x2
+    \draw[->, teal!75!black, thick, bend right=18] (x0) to node[elbl, text=teal!75!black, left=2pt] {$-1$} (x2);
+    \draw[->, teal!75!black, thick, bend right=18] (x2) to node[elbl, text=teal!75!black, right=2pt] {$-2$} (x0);
+    \draw[->, teal!75!black, thick, bend left=18] (x1) to node[elbl, text=teal!75!black, right=2pt] {$-2$} (x2);
+    \draw[->, teal!75!black, thick, bend left=18] (x2) to node[elbl, text=teal!75!black, left=2pt] {$+2$} (x1);
+
+    \node[font=\scriptsize, text=black!75, align=center] at (2.1, -0.72) {
+      Positive $2$-cycle gain $+2$ is cancelled by\\
+      negative $3$-cycles through $x_2 < 0$ $\implies J^3 = 0$.
+    };
+  \end{scope}
+
+  % ==================== CENTER ARROW ====================
+  \draw[->, line width=1.8pt, red!70!black] (4.85, 1.55) -- (6.95, 1.55)
+    node[midway, above=3pt, font=\scriptsize\bfseries, text=red!75!black] {Orthant projection}
+    node[midway, below=3pt, font=\scriptsize, text=red!75!black] {$P(z)_i = \max(z_i, 0)$};
+
+  % ==================== RIGHT: Clamped Face Graph ====================
+  \begin{scope}[xshift=7.85cm]
+    \node[font=\footnotesize\bfseries, anchor=south] at (2.1, 3.25) {(b) Projected Face $\mathcal{F}$: $\rho(J_{\{0,1\}}) = \sqrt{2} > 1$};
+
+    \node[cnode] (y0) at (0.35, 2.35) {$x_0$};
+    \node[cnode] (y1) at (3.85, 2.35) {$x_1$};
+    \node[dead] (y2) at (2.1, 0.35) {$x_2\!=\!0$};
+
+    % Unchecked positive 2-cycle
+    \draw[->, red!75!black, ultra thick, bend left=20] (y1) to node[elbl, text=red!75!black, above=1pt] {$+2$} (y0);
+    \draw[->, red!75!black, ultra thick, bend left=20] (y0) to node[elbl, text=red!75!black, below=1pt] {$+1$} (y1);
+
+    % Severed edges
+    \draw[->, gray!45, dashed, bend right=18] (y0) to (y2);
+    \draw[->, gray!45, dashed, bend right=18] (y2) to (y0);
+    \draw[->, gray!45, dashed, bend left=18] (y1) to (y2);
+    \draw[->, gray!45, dashed, bend left=18] (y2) to (y1);
+
+    % Red cut markers
+    \node[font=\scriptsize\bfseries, text=red!75!black, fill=white, inner sep=0.5pt] at (1.05, 1.28) {$\times$};
+    \node[font=\scriptsize\bfseries, text=red!75!black, fill=white, inner sep=0.5pt] at (3.15, 1.28) {$\times$};
+
+    \node[font=\scriptsize, text=red!75!black, align=center] at (2.1, -0.72) {
+      Clamping $x_2 \equiv 0$ severs negative feedback;\\
+      unchecked $2$-cycle blows up as $\Theta(2^{k/2})$.
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{The structural feedback-severing mechanism behind Theorem~\ref{thm:main}. \textbf{(a)}~In the unconstrained Jacobi graph of $J$ (edge $j \to i$ weighted $J_{ij}$), the unstable positive $2$-cycle $x_0 \leftrightarrow x_1$ (loop product $+2$) is exactly annihilated at order~$3$ by negative feedback loops passing through $x_2$. \textbf{(b)}~Because $T(x)_2 = -x_0 - 2x_1 \le 0$ for all $x \in \Rnn^3$, orthant projection clamps $x_2 \equiv 0$ in a single step, severing every feedback path through $x_2$ and leaving the unstable $2 \times 2$ block $J_{\{0,1\}}$ ($\rho = \sqrt{2} > 1$) free to diverge exponentially.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Comparison with Gauss--Seidel and \texorpdfstring{$H$}{H}-Matrix Regimes}
+
+To situate $(A, b)$ within the broader matrix-splitting landscape of~\cite{varga2000matrix,berman1994nonnegative,cottle2009linear}, write $A = D + L + U$ with $D = I_3$, strictly lower part $L$, and strictly upper part $U$. The unconstrained Gauss--Seidel iteration matrix is
+\[
+  G_{\mathrm{GS}} \;=\; -(D + L)^{-1}U \;=\;
+  \begin{pmatrix}
+    0 & 2 & -2 \\
+    0 & 2 & 0 \\
+    0 & -6 & 2
+  \end{pmatrix},
+\]
+whose characteristic polynomial is $\det(\lambda I_3 - G_{\mathrm{GS}}) = \lambda(\lambda - 2)^2$, giving $\rho(G_{\mathrm{GS}}) = 2 > 1$. Thus $(A, b)$ is simultaneously a textbook illustration of why the Stein--Rosenberg theorem requires $J \ge 0$: when $J$ has mixed signs, unconstrained Jacobi can converge in $3$ steps ($\rho(J) = 0$) even while unconstrained Gauss--Seidel diverges ($\rho(G_{\mathrm{GS}}) = 2$). Under orthant projection from $x^{(0)} = 0$, projected Gauss--Seidel also clamps $x_2^{(k)} = 0$ at every step and obeys the coupled sequential recurrence $x_0^{(k+1)} = 1 + 2x_1^{(k)}$, $x_1^{(k+1)} = 1 + x_0^{(k+1)} = 2 + 2x_1^{(k)}$, yielding the even faster exact blow-up $\mathrm{PGS}^k(0) = (2^{k+1}-3,\; 2^{k+1}-2,\; 0)^{\mathsf{T}}$ for all $k \ge 1$ (Table~\ref{tab:iterates}). Table~\ref{tab:regimes} summarizes the sharp boundary between convergent and divergent projected Jacobi regimes.
+
+\begin{table}[t]
+\centering
+\caption{Summary of convergence versus divergence regimes for orthant-projected Jacobi iteration $F = P \circ T$ given global convergence of unconstrained Jacobi ($\rho(J) < 1$).}
+\label{tab:regimes}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Matrix / Dimension Regime & Key Invariant & Projected Jacobi Behavior & Source / Result \\
+\midrule
+$n \in \{1, 2\}$, arbitrary signs & $\rho(|J|) = \rho(J) < 1$ & Global convergence & Thm.~\ref{thm:dim-min} ($F^2$ contraction) \\
+$n \ge 3$, $H_+$-matrix (incl.\ SDD) & $\rho(|J|) < 1$, $D > 0$ & Global convergence & Ahn~\cite{ahn1981solution}, Pang~\cite{pang1984necessary} \\
+$n \ge 3$, $J \ge 0$ (nonnegative) & $\rho(|J|) = \rho(J) < 1$ & Global convergence & Berman--Plemmons~\cite{berman1994nonnegative} \\
+$n = 3$, $(A, b)$ of Thm.~\ref{thm:main} & $\rho(J) = 0$, $\rho(|J|) = 1+\sqrt{5}$ & Diverges $\Theta(2^{k/2})$ on $\R^3$ & Thms.~\ref{thm:main}, \ref{thm:global-div} (\tcode{OMA.disproof}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4 Formalization Architecture and Declaration Traceability}
+\label{sec:lean}
+
+Our formalization \code{lean/mo-26365.lean} is engineered for maximal transparency, zero trusted reflection (\code{native_decide} is never used), and minimal dependency footprint. Every algebraic step is discharged by exact polynomial ring normalization (\code{ring}) and linear real arithmetic (\code{linarith}), while every topological step relies solely on standard Mathlib lemmas for constant filters (\code{tendsto_const_nhds}), product-space convergence (\code{tendsto_pi_nhds}), and open-ray neighborhoods (\code{Iio_mem_nhds}).
+
+\begin{itemize}
+  \item \textbf{Proof file} (\code{lean/mo-26365.lean}): $110$ lines, $4{,}199$ bytes, $9$ theorems/lemmas, $3$ definitions;\\
+        SHA-256: \tcode{9d68fef42300d6e94f8fbce4f9a83b89317e7c7e03c5630a12eed0348e6ac712}.
+  \item \textbf{Statement file} (\code{lean/OMAStatements/S_mo_26365.lean}): $24$ lines, $985$ bytes, $1$ theorem, $3$ definitions;\\
+        SHA-256: \tcode{25ac8b191558b24ed66b073794a04701b5555e8cbc85072c1ab52e5b0cea96d5}.
+\end{itemize}
+
+Static hygiene inspection confirms zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, or \code{extern}, and verifies that the top-level theorem matches the exact negation signature \code{theorem} \code{OMA.disproof} : $\neg\,(\code{type_of\%}\;\code{@OMA.S_mo_26365.main})$. Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical component in Sections~\ref{sec:statement}--\ref{sec:dynamics} to its exact Lean~4 declaration and line range.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration traceability table mapping every mathematical component of the disproof to its exact declaration and line range in \code{lean/mo-26365.lean}.}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical Component & Lean~4 Declaration(s) & Line(s) \\
+\midrule
+Counterexample matrix $A$, vector $b$, fixed point $y^*$ & \tcode{A}, \tcode{b}, \tcode{yStar} & L12--L17 \\
+Nonzero diagonal condition ($\forall i,\; A_{ii} \neq 0$) & \tcode{A_diag_ne_zero} & L19--L21 \\
+Explicit coordinate expansion of \tcode{jacobi}\;\tcode{A}\;\tcode{b}\;\tcode{x} & \tcode{jacobi_eval} & L23--L28 \\
+Exact $3$-step collapse $T^3(x) = y^*$ (nilpotency $J^3=0$) & \tcode{jacobi_three} & L30--L36 \\
+Fixed-point verification $T(y^*) = y^*$ & \tcode{jacobi_fixed} & L38--L42 \\
+Stationarity $T^k(x) = y^*$ for all $k \ge 3$ & \tcode{jacobi_iter_ge_three} & L44--L52 \\
+Global convergence of unconstrained Jacobi ($\forall x$) & \tcode{jacobi_converges} & L54--L58 \\
+Inductive bounds $k \le x_0^{(k)},\; k \le x_1^{(k)},\; x_2^{(k)} = 0$ & \tcode{proj_iter_bounds} & L60--L85 \\
+Topological divergence $\neg\,\code{convergesFrom}\;(P \circ T)\;0$ & \tcode{not_proj_converges} & L87--L100 \\
+Top-level refutation of \tcode{OMA.S_mo_26365.main} & \tcode{OMA.disproof} & L104--L110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notice how cleanly the Lean proof avoids constructing matrix eigenvalues, characteristic polynomials, or spectral radii altogether: instead of invoking a general Perron--Frobenius or Jordan-normal-form theorem, \code{jacobi_three} expands $T^3(x)$ in $7$ lines via three calls to \code{jacobi_eval} plus \code{linarith}, directly witnessing $J^3 = 0$ at the coordinate level. Similarly, \code{proj_iter_bounds} avoids closed-form exponentials and proves the sufficient linear lower bound $k \le x_0^{(k)}$ in $26$ lines, making the entire kernel-checked refutation only $110$ lines long.
+
+\section{Independent Verification, Prior-Art Audit, and Disclosure}
+\label{sec:verification}
+
+\subsection{Independent Pure-Python Exact-Arithmetic Verification}
+
+To provide dual verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} uses only the Python~3 standard library (\code{fractions.Fraction} exact rational arithmetic) and executes in $1.052\text{ s}$ (results archived in \code{reports/verification_report.json}):
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} confirms exact SHA-256 digests, line/byte/declaration counts ($110$ lines / $4{,}199$ bytes / $9$ theorems-lemmas / $3$ definitions for the proof; $24$ lines / $985$ bytes / $1$ theorem / $3$ definitions for the statement), zero forbidden tokens, and exact \code{OMA.disproof} type signature match.
+  \item \textbf{Exact matrix and spectral algebra:} verifies $\det(A) = 1$, $J^2 \neq 0$, $J^3 = 0$, $p_J(\lambda) = \lambda^3$ ($\rho(J) = 0$), $A^{-1} = I_3 + J + J^2$, $A y^* = b$, $p_{|J|}(\lambda) = \lambda^3 - 8\lambda - 8$ ($\rho(|J|) = 1 + \sqrt{5} \approx 3.2360679775$), $\det M(A) = -15$, $J_{\{0,1\}}^2 = 2I_2$ ($\rho(J_{\{0,1\}}) = \sqrt{2} \approx 1.4142135624$), and unconstrained Gauss--Seidel spectral radius $\rho(G_{\mathrm{GS}}) = 2$.
+  \item \textbf{Unconstrained Jacobi global $3$-step termination:} tests $1{,}000$ exact rational starting vectors (including standard basis vectors, $0$, $y^*$, and pseudo-random fractions in $[-50, 50]^3$), confirming $T^k(x) = y^*$ identically for all $k \in \{3, \dots, 10\}$ on every single start.
+  \item \textbf{Projected Jacobi exact divergence and LCP infeasibility:} verifies Proposition~\ref{prop:closed-form} and Theorem~\ref{thm:lean-div} exactly through $k = 40$, reaching $x^{(20)} = (3{,}069,\, 2{,}046,\, 0)^{\mathsf{T}}$ and $x^{(40)} = (3{,}145{,}725,\, 2{,}097{,}150,\, 0)^{\mathsf{T}}$, checks the infeasibility identity $(Ax - b)_0 + (Ax - b)_1 = -x_1 - 2 \le -2$ across $1{,}000$ nonnegative rational vectors (confirming $1$-step entry into $\{x_2 = 0\}$ and $\min \|F^{20}(x^{(0)})\|_\infty = 3{,}069$), and cross-checks the projected Gauss--Seidel blow-up $(2^{k+1}-3,\, 2^{k+1}-2,\, 0)^{\mathsf{T}}$.
+  \item \textbf{Dimension minimality ($n = 2$) cross-check:} evaluates $500$ random mixed-sign $2 \times 2$ systems with $\rho(J) < 1$, confirming the two-step contraction bound $\|F^2(x) - F^2(y)\|_\infty \le \rho(J)^2 \|x - y\|_\infty$ (maximum observed ratio $1.0$) and global convergence to a unique fixed point in every trial (maximum residual $2.234 \times 10^{-11}$ after $600$ steps).
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit}
+
+Before publication, \code{scripts/02_prior_art_audit.py} queried primary scholarly and platform APIs directly (archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} on commit \code{29f946d4efca}, \code{statements/mo-26365.lean} is present, \code{proofs/mo-26365.lean} is absent, and the live \code{/api/pending} queue reports zero competing submissions (\code{0-COMP}).
+  \item \textbf{MathOverflow Question~26365:} queried via the StackExchange REST API, confirming creation date \code{2010-05-29} by \code{user6358}, one comment by S.~Carnahan, and \code{answer_count}\,$= 0$ as of December~2026.
+  \item \textbf{Scholarly repositories and DOI verification:} Zenodo and arXiv queries returned zero existing formal proofs or preprints addressing \code{mo-26365}, and Crossref API queries independently verified all $9$ peer-reviewed and archival BibTeX DOIs~\cite{cryer1971solution,mangasarian1977solution,ahn1981solution,pang1984necessary,cottle2009linear,varga2000matrix,berman1994nonnegative,moura2021lean4,mathlib2020lean}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 disproof \code{lean/mo-26365.lean} and the companion verification, prior-art audit, and typesetting scripts were developed with AI-assisted formalization and auditing workflows. Mathematical soundness does not rely on any language model or heuristic: every logical inference of Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical, algebraic, and structural claim in this manuscript is independently re-verified by deterministic pure-Python code and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank \code{user6358} for posing MathOverflow Question~26365~\cite{mo26365}, S.~Carnahan for the insightful spectral comment on the thread, the maintainers of \code{lefttosolve2/open-math-agents} for formalizing \code{OMA.S_mo_26365.main}, and the Lean~4 and Mathlib communities~\cite{moura2021lean4,mathlib2020lean}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

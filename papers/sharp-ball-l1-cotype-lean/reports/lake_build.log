@@ -1,0 +1,72 @@
+Command exited with code 0.
+
+Command output:
+=== LAKE BUILD EXIT: 0 (30.9s)
+⚠ [8932/8938] Replayed Challenge
+warning: Challenge.lean:30:8: declaration uses `sorry`
+warning: Challenge.lean:44:8: declaration uses `sorry`
+warning: Challenge.lean:53:8: declaration uses `sorry`
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:71:8: declaration uses `sorry`
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:97:8: declaration uses `sorry`
+warning: Challenge.lean:112:8: declaration uses `sorry`
+⚠ [8934/8938] Built SharpBallCotype.Main (20s)
+warning: SharpBallCotype/Main.lean:118:33: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: SharpBallCotype/Main.lean:203:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:203:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:208:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:208:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:208:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:219:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:219:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:219:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:231:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:231:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:231:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:231:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:246:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:250:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:250:70: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:257:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:607:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:607:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:612:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:612:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:612:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:632:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:632:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:632:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:653:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:653:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:653:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:653:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SharpBallCotype/Main.lean:676:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: SharpBallCotype/Main.lean:680:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SharpBallCotype/Main.lean:680:68: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SharpBallCotype/Main.lean:685:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [8935/8938] Built SharpBallCotype (4.5s)
+✔ [8937/8938] Built Solution (5.6s)
+Build completed successfully (8938 jobs).
+
+=== AXIOMS EXIT: 0
+'variational_flat_potential_optimal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_real_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_real_one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_l1_complex_grunbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball_extension_hilbert_to_Lp1_real_finite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_real_markov_cotype_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_complex_markov_cotype_two_grunbaum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lp1_complex_markov_cotype_two_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FOUND TOOL: /content/palomar-tools/nanoda_lib/target/release/nanoda_bin
+FOUND TOOL: /content/palomar-tools/nanoda_lib/target/release/build/nanoda_lib/4e83fe07b3fc20b3/out/nanoda_bin
+FOUND TOOL: /content/palomar-tools/comparator/.lake/build/bin/comparator
+FOUND TOOL: /content/palomar-tools/lean4export/.lake/build/bin/lean4export
+
+STDERR: /tmp/ipykernel_1518/2217592025.py:6: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall(dst)
+
+LOCAL EXIT: 0
