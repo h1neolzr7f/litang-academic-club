@@ -7,7 +7,9 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-这里是几位朋友出于兴趣一起搭着玩的 **Lean 4 形式化验证归档站**（非正式学术机构），主要用来集中存放自研 **AI 形式化验证 Harness** 的批量实测产出，现收录 **43 个**零 `sorry`、零 `native_decide` 的公开仓库（合计 **69,871 行** Lean 4 代码、**438 页**配套手稿与 43 枚 Zenodo 归档时间戳）。
+这里是几位朋友出于兴趣一起搭着玩的 **Lean 4 形式化验证归档站**（非正式学术机构），主要用来集中存放自研 **AI 形式化验证 Harness** 的批量实测产出，现将全部 **43 篇**零 `sorry`、零 `native_decide` 的成果统一收拢于本单仓 [`papers/`](papers/) 目录下（合计 **69,871 行** Lean 4 代码、**438 页**配套手稿与 43 枚 Zenodo 归档时间戳）。
+
+> **📦 预印本读者指引（Monorepo Archive）**：如果你是从 Zenodo 预印本 / DOI 或外部链接寻找原独立仓库，原 43 个零散仓已统一合并进本仓 [`papers/<原仓库名>/`](papers/) 目录（含完整 Lean 源码、PDF、SHA-256 与审计报告），直接在本页下表或 `papers/` 检索即可。
 
 <sub>Informal hobbyist archive storing 43 machine-checked Lean 4 + Mathlib outputs (69,871 LOC) produced by an automated LLM formalization harness (open anti-cheat verifier &amp; failure-mode notes at <code>h1neolzr7f/lean-harness-audit</code>). Not a formal research institute; not peer-reviewed.</sub>
 
