@@ -55,8 +55,319 @@ def esc(s):
 
 
 MONOREPO_BASE = "https://github.com/h1neolzr7f/litang-academic-club"
+PAGES_BASE = "https://h1neolzr7f.github.io/litang-academic-club"
 CATALOG_AUDIT_WORKFLOW = f"{MONOREPO_BASE}/actions/workflows/verify-catalog.yml"
 CATALOG_AUDIT_BADGE = f"{CATALOG_AUDIT_WORKFLOW}/badge.svg"
+INDEXNOW_KEY = "e778f83e19c72329db3cf7eb14fb5fe7"
+HF_SPACE_URL = "https://huggingface.co/spaces/master-is-six/verified-ai-systems-lab"
+
+SYSTEMS_PREPRINTS = [
+    {
+        "slug": "spectr-gbv-erratum-zerosort",
+        "id": "sys-01",
+        "version": "1.0.3",
+        "date": "2026-12-09",
+        "highwire_date": "2026/12/09",
+        "doi": "10.5281/zenodo.24999008",
+        "zenodo_id": "24999008",
+        "zenodo_url": "https://zenodo.org/records/24999008",
+        "github_url": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort",
+        "pdf_url": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/releases/download/v1.0.3/main.pdf",
+        "ci_badge": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/actions/workflows/verify.yml/badge.svg",
+        "ci_url": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/actions/workflows/verify.yml",
+        "page_url": f"{PAGES_BASE}/systems/spectr-gbv-erratum-zerosort/",
+        "title": "A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers",
+        "short_zh": "SpecTr-GBV (arXiv:2604.25925v1) 机检反驳与 ZeroSort / ZeroSync 无损多草稿验证器",
+        "badge_label": "Pure Lean 4.36.0 (14 Theorems) · CUDA ZeroSync · Erratum",
+        "bibtex_key": "litangking2026spectrgbv",
+        "keywords": [
+            "SpecTr-GBV",
+            "arXiv:2604.25925",
+            "ZeroSort",
+            "ZeroSync",
+            "speculative decoding",
+            "optimal transport",
+            "Lean 4",
+            "formal verification",
+            "CUDA",
+            "erratum",
+            "LLM inference",
+        ],
+        "abstract": (
+            "We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim "
+            "(Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), "
+            "together with a formally verified zero-sort family of lossless multi-draft speculative decoding verifiers. "
+            "An executable finite-state probabilistic interpreter of SpecTr-GBV Algorithm 1 in pure Lean 4.36.0 core "
+            "(14 public theorems, 494 lines, zero Mathlib, zero sorry, standard axioms only) proves exact emission "
+            "755/810 = 151/162 != 9/10 (TV = 13/405 with H) and 1829/2025 != 9/10 (TV = 13/4050 without H), and proves "
+            "that the Eq. (4) 0/0 singularity at p = q = [1/2, 1/2] is reached with positive probability 2/9 (with H) "
+            "and 1/9 (without H). Across a 20x20 rational grid, 380/380 pairs are distorted (max TV = 11/100); on "
+            "V = 1,000 Zipf (N = 100,000), distortion scales with K in {2, 4, 8} (TV = 0.1343 to 0.2195). As a drop-in "
+            "replacement, 11 constructive rational-model Lean theorems certify Repaired Greedy-OT (with support-collapse "
+            "repair) and Traversal-WOR telescoping. On equal-work [B, L=4, V=151,936] NVIDIA Tesla T4 CUDA benchmarks, "
+            "ZeroSync Greedy-OT achieves 1.73x (B=1) and 1.84x (B=8) complete draft+verify speedup over batched Sort-GBV "
+            "(3.50x over serial Lazy at B=8), with 0 explicit Python syncs and 1 disclosed internal ATen multinomial sync."
+        ),
+        "summary_zh": (
+            "纯核心 Lean 4.36.0（14 条定理，零 Mathlib/sorry）可执行解释器反驳 SpecTr-GBV (arXiv:2604.25925v1) 定理 4.2："
+            "证明 Eq. (4) 0/0 奇点在 p=q 时以 2/9 概率真实可达，并给出 11 条构造性定理认证的 ZeroSort / ZeroSync 替换方案"
+            "（Tesla T4 同等工作量 CUDA 实测 draft+verify 提速 1.73x–1.84x）。"
+        ),
+        "metrics": [
+            ("Formal Proof", "Pure Lean 4.36.0 core (14 public theorems, 494 lines, 0 Mathlib, 0 sorry)"),
+            ("Exact Distortion (V=2, K=2, L=1)", "755/810 = 151/162 != 9/10 (TV = 13/405 with H); 1829/2025 (TV = 13/4050 without H)"),
+            ("Reachable Eq. (4) 0/0 Singularity", "Positive probability 2/9 (with H) and 1/9 (without H) at p = q = [1/2, 1/2]"),
+            ("Empirical Zipf Distortion (V=1,000)", "TV = 0.1343 to 0.2195 for K in {2,4,8}; Repaired Greedy-OT at Oracle AR floor (Chi2 <= 24.82)"),
+            ("Equal-Work T4 CUDA ZeroSync", "1.73x (B=1) and 1.84x (B=8) complete draft+verify over batched Sort-GBV (3.50x vs serial Lazy at B=8)"),
+            ("CUDA Sync Audit", "0 explicit Python .item()/.any() syncs; 1 internal ATen multinomial sync transparently disclosed"),
+        ],
+        "extra_links": [],
+    },
+    {
+        "slug": "veriroute-sq8-dynamic-ann",
+        "id": "sys-02",
+        "version": "1.0.3",
+        "date": "2026-12-09",
+        "highwire_date": "2026/12/09",
+        "doi": "10.5281/zenodo.24999009",
+        "zenodo_id": "24999009",
+        "zenodo_url": "https://zenodo.org/records/24999009",
+        "github_url": "https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann",
+        "engine_url": "https://github.com/h1neolzr7f/veric-systems",
+        "pdf_url": "https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann/releases/download/v1.0.3/main.pdf",
+        "ci_badge": "https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann/actions/workflows/verify.yml/badge.svg",
+        "ci_url": "https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann/actions/workflows/verify.yml",
+        "page_url": f"{PAGES_BASE}/systems/veriroute-sq8-dynamic-ann/",
+        "title": "VeriRoute-SQ8: Machine-Checked Outlier-Resistant Dynamic Graph Vector Search with 4x Traversal Code Compression and Quiescent-Read Concurrency",
+        "short_zh": "VeriRoute-SQ8 抗离群值动态图向量检索与 veric-systems (C99+AVX2)",
+        "badge_label": "Pure Lean 4.36.0 (28 Theorems) · C99+AVX2 · Dynamic ANN",
+        "bibtex_key": "litangking2026veriroute",
+        "keywords": [
+            "VeriRoute-SQ8",
+            "veric-systems",
+            "dynamic ANN",
+            "approximate nearest neighbor search",
+            "vector search",
+            "FWHT",
+            "Walsh-Hadamard transform",
+            "scalar quantization",
+            "AVX2",
+            "SIMD",
+            "C99",
+            "Lean 4",
+            "formal verification",
+            "SIFT-1M",
+        ],
+        "abstract": (
+            "We present VeriRoute-SQ8, a zero-dependency C99+AVX2 dynamic graph vector routing architecture "
+            "(implemented in veric-systems v1.5.3) backed by 28 machine-checked theorems in pure Lean 4.36.0 core "
+            "(817 lines, 38,987 bytes, zero Mathlib, zero sorry, standard axioms only). The proofs certify 64-bit "
+            "versioned-edge ABA-safe deletion (and a 16-bit wrap counterexample at 65536), sorted RobustPrune and "
+            "repaired RP-Tuning reachability, zero-sqrt CRouting pruning and lossless prefix early-exit, inductive "
+            "Block-128 FWHT butterfly-stage and cyclic-shift rational L2^2 isometry, per-coordinate unclipped rational "
+            "quantization L2^2 error bounds, and all-stage AVX2 int32 overflow freedom up to D = 32,768. Lock-free "
+            "concurrency is explicitly scoped to quiescent read-only queries (8-thread GCC TSan 0 data races), and 4x "
+            "compression denotes traversal working-set SQ8 codes (4,117 B/vec total on 768D with FP32 reranking; pure "
+            "SQ8-only mode supported via rerank_k=-1). Across equal-API, equal-recall M=32 Pareto sweeps (20,000 x 768D): "
+            "on real BAAI/bge-base-en-v1.5 embeddings (ag_news, 1.23x ratio), VeriRoute-SQ8 beats paired FP32 MERIT by "
+            "1.82x at equal R@10 = 0.958, surpasses USearch I8 (0.9136 cap -> 0.9680), and survives 50% in-place deletion "
+            "at R@10 = 0.9642 (0 rebuilds, 0 stale IDs, 0 slot growth); on a synthetic 12x-outlier 768D stress test, it "
+            "achieves equal-recall Pareto dominance at R@10 = 0.9925 (3,655 QPS, P99 = 387 us) over FAISS HNSWFlat "
+            "(R@10 = 0.9912, 2,050 QPS, P99 = 1,406 us; 1.78x QPS & 3.64x lower P99) and FAISS HNSWSQ (0.9712 cap), "
+            "while Raw SQ8 (0.493) and USearch I8 (0.071) collapse. On SIFT-1M (1M x 128D), it achieves 1.70x-1.96x 1T "
+            "speedup over paired FP32 with zero Recall@10 loss and 500,000 in-place deletions with 0 rebuilds."
+        ),
+        "summary_zh": (
+            "零依赖单头文件 C99+AVX2 动态图向量检索（veric-systems v1.5.3），配 28 条纯核心 Lean 4.36.0 定理"
+            "（FWHT 等距、AVX2 int32 无溢出至 D=32768、64-bit ABA 安全删除与静默只读无锁 8T TSan 0 竞争）；"
+            "SIFT-1M 50% 原地删除零重建，768D BGE 达 1.82x 加速，12x 离群场景对 FAISS HNSWFlat 实现同召回 Pareto 占优。"
+        ),
+        "metrics": [
+            ("Formal Proof", "Pure Lean 4.36.0 core (28 public theorems, 817 lines, 0 Mathlib, 0 sorry)"),
+            ("Concurrency & Memory Scope", "Quiescent read-only lock-free (8T GCC TSan 0 races); 4x traversal SQ8 codes (4,117 B/vec total on 768D w/ FP32 rerank)"),
+            ("Real BGE-768D (ag_news, 20k)", "1.82x vs paired FP32 at R@10=0.958 (3,350 vs 1,841 QPS); 50% deletes at R@10=0.9642 (0 rebuilds, 0 stale IDs)"),
+            ("12x-Outlier 768D Pareto", "R@10=0.9925 (3,655 QPS, P99=387 us) vs FAISS HNSWFlat (R@10=0.9912, 2,050 QPS, P99=1,406 us: 1.78x QPS, 3.64x lower P99)"),
+            ("Million-Scale SIFT-1M (1M x 128D)", "1.70x-1.96x 1T over paired FP32 (R@10 0.8625 vs 0.8619); 500k (50%) in-place deletes, 0 rebuilds, 0 slot growth"),
+            ("C99+AVX2 Engine", "veric-systems v1.5.3 (single-header C99+AVX2/BMI2, ASan/UBSan/TSan CI, Python FFI)"),
+        ],
+        "extra_links": [
+            ("veric-systems v1.5.3 (C99+AVX2 Engine)", "https://github.com/h1neolzr7f/veric-systems"),
+        ],
+    },
+]
+
+
+def build_system_paper_html(sp):
+    authors_meta = "\n".join(
+        f'  <meta name="citation_author" content="{esc(n)}" />'
+        + (f'\n  <meta name="citation_author_orcid" content="{o}" />' if i == 0 else "")
+        for i, (n, o, _) in enumerate(MEMBERS)
+    )
+    kw_str = ", ".join(sp["keywords"])
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": sp["title"],
+        "name": sp["title"],
+        "abstract": sp["abstract"],
+        "description": sp["abstract"],
+        "datePublished": sp["date"],
+        "version": sp["version"],
+        "inLanguage": "en",
+        "identifier": sp["doi"],
+        "sameAs": [f"https://doi.org/{sp['doi']}", sp["zenodo_url"]],
+        "url": sp["page_url"],
+        "mainEntityOfPage": sp["page_url"],
+        "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": sp["pdf_url"],
+            "encodingFormat": "application/pdf",
+        },
+        "codeRepository": sp["github_url"],
+        "keywords": sp["keywords"],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": True,
+        "publisher": {"@type": "Organization", "name": "Zenodo"},
+        "author": [
+            {
+                "@type": "Person",
+                "name": n,
+                "identifier": f"https://orcid.org/{o}",
+                "affiliation": {"@type": "Organization", "name": "Litang Academic Club"},
+            }
+            for n, o, _ in MEMBERS
+        ],
+    }
+    bib_authors = " and ".join(n for n, _, _ in MEMBERS)
+    bibtex = (
+        f"@misc{{{sp['bibtex_key']},\n"
+        f"  title        = {{{sp['title']}}},\n"
+        f"  author       = {{{bib_authors}}},\n"
+        f"  year         = {{2026}},\n"
+        f"  month        = {{dec}},\n"
+        f"  version      = {{v{sp['version']}}},\n"
+        f"  publisher    = {{Zenodo}},\n"
+        f"  doi          = {{{sp['doi']}}},\n"
+        f"  url          = {{https://doi.org/{sp['doi']}}}\n"
+        f"}}"
+    )
+    metrics_rows = "\n".join(
+        f"      <tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>"
+        for k, v in sp["metrics"]
+    )
+    extra_btns = "".join(
+        f'      <a class="btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(lbl)}</a>\n'
+        for lbl, u in sp.get("extra_links", [])
+    )
+    kw_badges = "".join(f'<span class="kw">{esc(k)}</span>' for k in sp["keywords"])
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(sp['title'])} — Litang Academic Club</title>
+  <meta name="description" content="{esc(sp['abstract'][:300])}" />
+  <link rel="canonical" href="{esc(sp['page_url'])}" />
+  <meta name="citation_title" content="{esc(sp['title'])}" />
+{authors_meta}
+  <meta name="citation_publication_date" content="{esc(sp['highwire_date'])}" />
+  <meta name="citation_online_date" content="{esc(sp['highwire_date'])}" />
+  <meta name="citation_doi" content="{esc(sp['doi'])}" />
+  <meta name="citation_pdf_url" content="{esc(sp['pdf_url'])}" />
+  <meta name="citation_abstract_html_url" content="{esc(sp['page_url'])}" />
+  <meta name="citation_keywords" content="{esc(kw_str)}" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_technical_report_institution" content="Litang Academic Club" />
+  <meta name="citation_technical_report_number" content="v{esc(sp['version'])}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{esc(sp['title'])}" />
+  <meta property="og:description" content="{esc(sp['abstract'][:260])}" />
+  <meta property="og:url" content="{esc(sp['page_url'])}" />
+  <script type="application/ld+json">{json.dumps(jsonld_obj, ensure_ascii=False)}</script>
+  <style>
+    :root {{ --bg: #f8f9fa; --surface: #ffffff; --ink: #1a202c; --muted: #4a5568; --border: #e2e8f0; --accent: #1d4ed8; --accent-soft: #eff6ff; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }}
+    .wrap {{ max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }}
+    .crumb {{ font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }}
+    .crumb a {{ color: var(--accent); text-decoration: none; }}
+    .card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px 26px; margin-bottom: 18px; }}
+    .pill {{ display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }}
+    h1 {{ font-size: 1.6rem; line-height: 1.3; margin: 0 0 10px; }}
+    .authors {{ font-size: 14px; color: var(--muted); margin: 0 0 12px; }}
+    .authors a {{ color: var(--accent); text-decoration: none; }}
+    .meta {{ font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }}
+    .btn {{ display: inline-block; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 500; }}
+    .btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .btn-primary {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
+    .btn-primary:hover {{ color: #fff; opacity: 0.92; }}
+    h2 {{ font-size: 1.12rem; margin: 0 0 10px; }}
+    .notice {{ background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 12px 15px; font-size: 13.5px; color: #78350f; margin-bottom: 18px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
+    th, td {{ text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }}
+    th {{ width: 28%; color: var(--muted); font-weight: 600; }}
+    .kws {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }}
+    .kw {{ font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 2px 8px; color: var(--muted); }}
+    pre {{ background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 0; }}
+    footer {{ font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 22px; }}
+    footer a {{ color: var(--accent); text-decoration: none; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="../../">Litang Academic Club (理塘学术俱乐部)</a> / Verified AI Systems &amp; Errata Preprints / <code>{esc(sp['slug'])}</code></nav>
+
+    <article class="card">
+      <div class="pill">{esc(sp['badge_label'])}</div>
+      <h1>{esc(sp['title'])}</h1>
+      <p class="authors">
+        <strong>litangking</strong> (<a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">ORCID: 0009-0004-8721-354X</a>), yv bian, hanhai bei, freeman, 12gg, YAN SANG, JKLORI, zorda, Jasm1ne · Litang Academic Club
+      </p>
+      <div class="meta">
+        <span>Version: <strong>v{esc(sp['version'])}</strong></span>
+        <span>Date: <strong>{esc(sp['date'])}</strong></span>
+        <span>DOI: <a href="https://doi.org/{esc(sp['doi'])}" target="_blank" rel="noopener">{esc(sp['doi'])}</a></span>
+        <span>License: CC-BY-4.0 (Preprint) / MIT (Code)</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="{esc(sp['pdf_url'])}" target="_blank" rel="noopener">Download Preprint PDF (v{esc(sp['version'])})</a>
+        <a class="btn" href="{esc(sp['github_url'])}" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="{esc(sp['zenodo_url'])}" target="_blank" rel="noopener">Zenodo Record ({esc(sp['doi'])})</a>
+{extra_btns}        <a class="btn" href="{HF_SPACE_URL}" target="_blank" rel="noopener">Live Interactive Lab (HF Space)</a>
+      </div>
+    </article>
+
+    <div class="notice">
+      <strong>Scope &amp; Review Boundary:</strong> Neither a Zenodo DOI, green public CI, nor machine-checked pure-core Lean 4.36.0 lemmas constitute independent peer review. All claim-to-evidence anchors and reproducibility scripts live in the linked GitHub repository.
+    </div>
+
+    <section class="card">
+      <h2>Abstract</h2>
+      <p>{esc(sp['abstract'])}</p>
+      <div class="kws">{kw_badges}</div>
+    </section>
+
+    <section class="card">
+      <h2>Verified Key Metrics (v{esc(sp['version'])})</h2>
+      <table>
+{metrics_rows}
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>BibTeX Citation</h2>
+      <pre>{esc(bibtex)}</pre>
+    </section>
+
+    <footer>
+      <span>Litang Academic Club · <a href="../../">Back to Main Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">sitemap.xml</a></span>
+      <span>Maintainer ORCID: <a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">0009-0004-8721-354X</a></span>
+    </footer>
+  </div>
+</body>
+</html>
+"""
 
 
 def paper_blob_url(p, relpath):
@@ -150,8 +461,69 @@ def build():
                     for idx, p in enumerate(papers_sorted, 1)
                 ],
             },
+            {
+                "@type": "ItemList",
+                "name": "Verified AI Systems & Errata Preprints (Pure Lean 4.36.0 Core + Systems Benchmarks)",
+                "numberOfItems": len(SYSTEMS_PREPRINTS),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": idx,
+                        "item": {
+                            "@type": "ScholarlyArticle",
+                            "name": sp["title"],
+                            "description": sp["abstract"],
+                            "identifier": sp["doi"],
+                            "sameAs": [f"https://doi.org/{sp['doi']}", sp["zenodo_url"]],
+                            "url": sp["page_url"],
+                            "codeRepository": sp["github_url"],
+                            "datePublished": sp["date"],
+                            "license": "https://creativecommons.org/licenses/by/4.0/",
+                            "isAccessibleForFree": True,
+                            "keywords": sp["keywords"],
+                            "publisher": {"@type": "Organization", "name": "Zenodo"},
+                            "author": [
+                                {"@type": "Person", "name": n, "identifier": f"https://orcid.org/{o}"}
+                                for n, o, _ in MEMBERS
+                            ],
+                        },
+                    }
+                    for idx, sp in enumerate(SYSTEMS_PREPRINTS, 1)
+                ],
+            },
         ],
     }
+
+    # 2B. Build Verified AI Systems & Errata Preprint Cards + Standalone Scholar Pages
+    systems_cards = []
+    for sp in SYSTEMS_PREPRINTS:
+        sys_dir = os.path.join(DOCS, "systems", sp["slug"])
+        os.makedirs(sys_dir, exist_ok=True)
+        with open(os.path.join(sys_dir, "index.html"), "w", encoding="utf-8") as fp:
+            fp.write(build_system_paper_html(sp))
+        extra_html = "".join(
+            f' · <a href="{esc(u)}" target="_blank" rel="noopener">{esc(lbl)}</a>'
+            for lbl, u in sp.get("extra_links", [])
+        )
+        systems_cards.append(
+            f'<article class="paper dk-card" data-id="{esc(sp["id"])}">\n'
+            f'  <div class="paper-top">\n'
+            f'    <span class="pid">{esc(sp["id"])}</span>\n'
+            f'    <span class="tag tag-dk">{esc(sp["badge_label"])}</span>\n'
+            f'    <span class="paper-stats">v{esc(sp["version"])} · {esc(sp["date"])}</span>\n'
+            f'  </div>\n'
+            f'  <h3 class="paper-title"><a href="systems/{esc(sp["slug"])}/">{esc(sp["title"])}</a></h3>\n'
+            f'  <p class="paper-summary">{esc(sp["summary_zh"])}</p>\n'
+            f'  <div class="paper-links">\n'
+            f'    <a href="systems/{esc(sp["slug"])}/"><strong>Scholar 摘要页 &amp; BibTeX</strong></a> · '
+            f'<a href="{esc(sp["pdf_url"])}" target="_blank" rel="noopener">PDF (v{esc(sp["version"])})</a> · '
+            f'<a href="https://doi.org/{esc(sp["doi"])}" target="_blank" rel="noopener">DOI: {esc(sp["doi"])}</a> · '
+            f'<a href="{esc(sp["github_url"])}" target="_blank" rel="noopener">GitHub</a>'
+            f'{extra_html} · '
+            f'<a href="{HF_SPACE_URL}" target="_blank" rel="noopener">Live HF Space</a>\n'
+            f'  </div>\n'
+            f'</article>\n'
+        )
 
     # 3A. Render Tier 0 Dual-Kernel Flagship Cards
     dk_cards = []
@@ -529,6 +901,14 @@ def build():
       </div>
     </div>
 
+    <section id="verified-ai-systems">
+      <h2>零、Verified AI Systems &amp; Errata Preprints（纯核心 Lean 4.36.0 系统验证与勘误预印本 · {len(SYSTEMS_PREPRINTS)} 篇）</h2>
+      <p class="subtitle">独立于下方 43 篇 Mathlib 归档的 AI 系统工程预印本：采用零 Mathlib 纯核心 Lean 4.36.0 机检定理 + C99/AVX2 或 CUDA 同等工作量实测，配有独立 Google Scholar 摘要页、Zenodo DOI 与 <a href="{HF_SPACE_URL}" target="_blank" rel="noopener">Hugging Face 交互实验室</a>（非同行评审）。</p>
+      <div class="flagship-list">
+        {"".join(systems_cards)}
+      </div>
+    </section>
+
     <section id="dual-kernel">
       <h2>一、双内核验证集（A 组 · Lean 4.34.1 + Rust <code>nanoda_bin</code> · {len(dk_flagships)} 仓）</h2>
       <p class="subtitle">以下 {len(dk_flagships)} 仓共 {dk_theorems} 条陈述在纯 Mathlib <code>Challenge.lean</code>（零自定义 TCB）下声明，单趟通过 Lean 4.34.1 与独立 Rust <code>nanoda_bin</code> 双内核归档审计（合计 {dk_lines:,} 行；历史 Lean 编译对应原提交，合仓根工作流仅执行 Catalog audit，不自动重跑 Lean）；陈述与文献原题的等价性欢迎专业人士直接审阅 <code>Challenge.lean</code>。</p>
@@ -723,6 +1103,23 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         "- Critical Limitation (Logical Soundness != Literature Equivalence): Lean 4 + Rust nanoda_bin dual-kernel checking and public GitHub Actions CI prove ONLY that the formal proof is logically sound given `Challenge.lean` (0 sorry, 0 native_decide, standard axioms `{propext, Classical.choice, Quot.sound}`). They do NOT automatically certify that `Challenge.lean` matches the exact intended scope of an open literature problem; external specialist review is required for statement fidelity.",
         "- External Review Yardstick: Self-archived Zenodo DOIs serve only as immutable archival timestamps. Meaningful external validation comes from third-party benchmark PR review (e.g. lefttosolve2/open-math-agents) and independent inspection of `Challenge.lean`.",
         "",
+        "## Verified AI Systems & Errata Preprints (Standalone Pure Lean 4.36.0 Core + Systems Benchmarks)",
+        f"- Live Interactive Lab (Hugging Face Space): {HF_SPACE_URL}",
+        "",
+    ]
+    for idx, sp in enumerate(SYSTEMS_PREPRINTS, 1):
+        extra_txt = "".join(f" | {lbl}: {u}" for lbl, u in sp.get("extra_links", []))
+        llms.append(
+            f"### S.{idx}. [{sp['id']}] ({sp['badge_label']}, v{sp['version']}, {sp['date']})\n"
+            f"- Title: {sp['title']}\n"
+            f"- Scholar Landing Page: {sp['page_url']}\n"
+            f"- DOI: https://doi.org/{sp['doi']} | Zenodo Record: {sp['zenodo_url']} | Direct PDF: {sp['pdf_url']}\n"
+            f"- GitHub: {sp['github_url']}{extra_txt} | Interactive Lab: {HF_SPACE_URL}\n"
+            f"- Abstract: {sp['abstract']}\n"
+            f"- Keywords: {', '.join(sp['keywords'])}\n"
+        )
+
+    llms += [
         f"## Group A: Dual-Kernel Verified Stress-Test Set ({len(dk_flagships)} Repos — Lean 4.34.1 + Rust nanoda_bin, Pure Mathlib TCB)",
         "",
     ]
@@ -785,12 +1182,17 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
     with open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8") as fp:
         fp.write("\n".join(llms) + "\n")
 
-    # 6. Build docs/sitemap.xml and docs/robots.txt
-    upd = data["updated"]
+    # 6. Build docs/sitemap.xml, docs/robots.txt, and IndexNow key file
+    upd = max(data["updated"], max(sp["date"] for sp in SYSTEMS_PREPRINTS))
+    sys_urls = "".join(
+        f'  <url><loc>{sp["page_url"]}</loc><lastmod>{sp["date"]}</lastmod></url>\n'
+        for sp in SYSTEMS_PREPRINTS
+    )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/</loc><lastmod>{upd}</lastmod></url>\n'
+        f'{sys_urls}'
         f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/llms.txt</loc><lastmod>{upd}</lastmod></url>\n'
         f'  <url><loc>https://h1neolzr7f.github.io/litang-academic-club/papers.json</loc><lastmod>{upd}</lastmod></url>\n'
         '</urlset>\n'
@@ -799,6 +1201,8 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         fp.write(sitemap)
     with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as fp:
         fp.write("User-agent: *\nAllow: /\nSitemap: https://h1neolzr7f.github.io/litang-academic-club/sitemap.xml\n")
+    with open(os.path.join(DOCS, f"{INDEXNOW_KEY}.txt"), "w", encoding="utf-8") as fp:
+        fp.write(INDEXNOW_KEY)
 
     # 7. Rebuild README.md with calm, honest Harness-archive structure
     rm = [
@@ -832,6 +1236,24 @@ cd litang-academic-club/papers/sharp-ball-l1-cotype-lean && lake exe cache get &
         f"  2. **B–D 组第三方 OMA 基准（{oma_count} / {oma_count} 仓 · Lean 4.33.1）**：目标陈述 `lean/OMAStatements/S_*.lean` 由第三方预先冻结，各条目保留归档 Lean 工作流定义（`Archived Lean workflow`）与 `DEVIATIONS.md`（其中 D 组 {len(literal_notes)} 仓明确标注 `SCOPE CAVEAT`）。",
         f"  3. **目录审计（Catalog audit）**：[`verify-catalog.yml`](.github/workflows/verify-catalog.yml) 校验全部 {data['total_papers']} 条 Zenodo 记录在线状态、归档 SHA-256、零禁用词扫描与配置的 Python 检查；**该工作流不重跑 Lean 编译器**，只有提供匹配提交的 Lean 运行链接时才表示 Lean 已重跑。",
         "- **非期刊同行评审**：Zenodo DOI 仅作为开放时间戳备份，所有条目均未经传统数学期刊同行评审。",
+        "",
+        "---",
+        "",
+        "## Verified AI Systems & Errata Preprints（纯核心 Lean 4.36.0 系统验证与勘误预印本）",
+        "",
+        f"以下 {len(SYSTEMS_PREPRINTS)} 篇独立系统工程预印本采用纯核心 Lean 4.36.0（零 Mathlib）+ CUDA / C99+AVX2 实测，并配有 [Hugging Face 交互实验室]({HF_SPACE_URL}) 与独立 Google Scholar 摘要页（独立于下方 43 篇 Mathlib 归档）：",
+        "",
+        "| 预印本 | 核心结论与验证规模 | DOI / Scholar 页 / 仓库 / PDF |",
+        "| :--- | :--- | :--- |",
+    ]
+    for sp in SYSTEMS_PREPRINTS:
+        extra_md = "".join(f" · [{lbl}]({u})" for lbl, u in sp.get("extra_links", []))
+        rm.append(
+            f"| **{sp['short_zh']}** (`v{sp['version']}`) | {sp['summary_zh']} | "
+            f"[Scholar 页]({sp['page_url']}) · [PDF]({sp['pdf_url']}) · "
+            f"[DOI: {sp['doi']}](https://doi.org/{sp['doi']}) · [GitHub]({sp['github_url']}){extra_md} |"
+        )
+    rm += [
         "",
         "---",
         "",

@@ -31,6 +31,17 @@
 
 ---
 
+## Verified AI Systems & Errata Preprints（纯核心 Lean 4.36.0 系统验证与勘误预印本）
+
+以下 2 篇独立系统工程预印本采用纯核心 Lean 4.36.0（零 Mathlib）+ CUDA / C99+AVX2 实测，并配有 [Hugging Face 交互实验室](https://huggingface.co/spaces/master-is-six/verified-ai-systems-lab) 与独立 Google Scholar 摘要页（独立于下方 43 篇 Mathlib 归档）：
+
+| 预印本 | 核心结论与验证规模 | DOI / Scholar 页 / 仓库 / PDF |
+| :--- | :--- | :--- |
+| **SpecTr-GBV (arXiv:2604.25925v1) 机检反驳与 ZeroSort / ZeroSync 无损多草稿验证器** (`v1.0.3`) | 纯核心 Lean 4.36.0（14 条定理，零 Mathlib/sorry）可执行解释器反驳 SpecTr-GBV (arXiv:2604.25925v1) 定理 4.2：证明 Eq. (4) 0/0 奇点在 p=q 时以 2/9 概率真实可达，并给出 11 条构造性定理认证的 ZeroSort / ZeroSync 替换方案（Tesla T4 同等工作量 CUDA 实测 draft+verify 提速 1.73x–1.84x）。 | [Scholar 页](https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/) · [PDF](https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/releases/download/v1.0.3/main.pdf) · [DOI: 10.5281/zenodo.24999008](https://doi.org/10.5281/zenodo.24999008) · [GitHub](https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort) |
+| **VeriRoute-SQ8 抗离群值动态图向量检索与 veric-systems (C99+AVX2)** (`v1.0.3`) | 零依赖单头文件 C99+AVX2 动态图向量检索（veric-systems v1.5.3），配 28 条纯核心 Lean 4.36.0 定理（FWHT 等距、AVX2 int32 无溢出至 D=32768、64-bit ABA 安全删除与静默只读无锁 8T TSan 0 竞争）；SIFT-1M 50% 原地删除零重建，768D BGE 达 1.82x 加速，12x 离群场景对 FAISS HNSWFlat 实现同召回 Pareto 占优。 | [Scholar 页](https://h1neolzr7f.github.io/litang-academic-club/systems/veriroute-sq8-dynamic-ann/) · [PDF](https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann/releases/download/v1.0.3/main.pdf) · [DOI: 10.5281/zenodo.24999009](https://doi.org/10.5281/zenodo.24999009) · [GitHub](https://github.com/h1neolzr7f/veriroute-sq8-dynamic-ann) · [veric-systems v1.5.3 (C99+AVX2 Engine)](https://github.com/h1neolzr7f/veric-systems) |
+
+---
+
 ## A 组 · 双内核验证集（Lean 4.34.1 + Rust `nanoda_bin` · 6 仓）
 
 用作 Harness 长证明与防作弊双内核流水线的压力测试集，共 **31 条纯 Mathlib 陈述**、**32,266 行** Lean 4.34.1 代码（每仓均可直接查阅 `Challenge.lean` 核对陈述范围）：

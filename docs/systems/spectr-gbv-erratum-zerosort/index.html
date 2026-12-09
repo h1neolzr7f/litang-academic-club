@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers — Litang Academic Club</title>
+  <meta name="description" content="We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim (Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), together with a formally verified zero-sort family of lossless multi-draft speculative decoding verifiers. " />
+  <link rel="canonical" href="https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/" />
+  <meta name="citation_title" content="A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers" />
+  <meta name="citation_author" content="litangking" />
+  <meta name="citation_author_orcid" content="0009-0004-8721-354X" />
+  <meta name="citation_author" content="yv bian" />
+  <meta name="citation_author" content="hanhai bei" />
+  <meta name="citation_author" content="freeman" />
+  <meta name="citation_author" content="12gg" />
+  <meta name="citation_author" content="YAN SANG" />
+  <meta name="citation_author" content="JKLORI" />
+  <meta name="citation_author" content="zorda" />
+  <meta name="citation_author" content="Jasm1ne" />
+  <meta name="citation_publication_date" content="2026/12/09" />
+  <meta name="citation_online_date" content="2026/12/09" />
+  <meta name="citation_doi" content="10.5281/zenodo.24999008" />
+  <meta name="citation_pdf_url" content="https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/releases/download/v1.0.3/main.pdf" />
+  <meta name="citation_abstract_html_url" content="https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/" />
+  <meta name="citation_keywords" content="SpecTr-GBV, arXiv:2604.25925, ZeroSort, ZeroSync, speculative decoding, optimal transport, Lean 4, formal verification, CUDA, erratum, LLM inference" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_technical_report_institution" content="Litang Academic Club" />
+  <meta name="citation_technical_report_number" content="v1.0.3" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers" />
+  <meta property="og:description" content="We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim (Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), together with a formally verified zero-sort family of lossless mult" />
+  <meta property="og:url" content="https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers", "name": "A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers", "abstract": "We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim (Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), together with a formally verified zero-sort family of lossless multi-draft speculative decoding verifiers. An executable finite-state probabilistic interpreter of SpecTr-GBV Algorithm 1 in pure Lean 4.36.0 core (14 public theorems, 494 lines, zero Mathlib, zero sorry, standard axioms only) proves exact emission 755/810 = 151/162 != 9/10 (TV = 13/405 with H) and 1829/2025 != 9/10 (TV = 13/4050 without H), and proves that the Eq. (4) 0/0 singularity at p = q = [1/2, 1/2] is reached with positive probability 2/9 (with H) and 1/9 (without H). Across a 20x20 rational grid, 380/380 pairs are distorted (max TV = 11/100); on V = 1,000 Zipf (N = 100,000), distortion scales with K in {2, 4, 8} (TV = 0.1343 to 0.2195). As a drop-in replacement, 11 constructive rational-model Lean theorems certify Repaired Greedy-OT (with support-collapse repair) and Traversal-WOR telescoping. On equal-work [B, L=4, V=151,936] NVIDIA Tesla T4 CUDA benchmarks, ZeroSync Greedy-OT achieves 1.73x (B=1) and 1.84x (B=8) complete draft+verify speedup over batched Sort-GBV (3.50x over serial Lazy at B=8), with 0 explicit Python syncs and 1 disclosed internal ATen multinomial sync.", "description": "We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim (Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), together with a formally verified zero-sort family of lossless multi-draft speculative decoding verifiers. An executable finite-state probabilistic interpreter of SpecTr-GBV Algorithm 1 in pure Lean 4.36.0 core (14 public theorems, 494 lines, zero Mathlib, zero sorry, standard axioms only) proves exact emission 755/810 = 151/162 != 9/10 (TV = 13/405 with H) and 1829/2025 != 9/10 (TV = 13/4050 without H), and proves that the Eq. (4) 0/0 singularity at p = q = [1/2, 1/2] is reached with positive probability 2/9 (with H) and 1/9 (without H). Across a 20x20 rational grid, 380/380 pairs are distorted (max TV = 11/100); on V = 1,000 Zipf (N = 100,000), distortion scales with K in {2, 4, 8} (TV = 0.1343 to 0.2195). As a drop-in replacement, 11 constructive rational-model Lean theorems certify Repaired Greedy-OT (with support-collapse repair) and Traversal-WOR telescoping. On equal-work [B, L=4, V=151,936] NVIDIA Tesla T4 CUDA benchmarks, ZeroSync Greedy-OT achieves 1.73x (B=1) and 1.84x (B=8) complete draft+verify speedup over batched Sort-GBV (3.50x over serial Lazy at B=8), with 0 explicit Python syncs and 1 disclosed internal ATen multinomial sync.", "datePublished": "2026-12-09", "version": "1.0.3", "inLanguage": "en", "identifier": "10.5281/zenodo.24999008", "sameAs": ["https://doi.org/10.5281/zenodo.24999008", "https://zenodo.org/records/24999008"], "url": "https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/", "mainEntityOfPage": "https://h1neolzr7f.github.io/litang-academic-club/systems/spectr-gbv-erratum-zerosort/", "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/releases/download/v1.0.3/main.pdf", "encodingFormat": "application/pdf"}, "codeRepository": "https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort", "keywords": ["SpecTr-GBV", "arXiv:2604.25925", "ZeroSort", "ZeroSync", "speculative decoding", "optimal transport", "Lean 4", "formal verification", "CUDA", "erratum", "LLM inference"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Zenodo"}, "author": [{"@type": "Person", "name": "litangking", "identifier": "https://orcid.org/0009-0004-8721-354X", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "yv bian", "identifier": "https://orcid.org/0009-0002-6149-1264", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "hanhai bei", "identifier": "https://orcid.org/0009-0002-3372-995X", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "freeman", "identifier": "https://orcid.org/0009-0004-0913-7297", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "12gg", "identifier": "https://orcid.org/0009-0001-2046-7703", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "YAN SANG", "identifier": "https://orcid.org/0009-0001-8935-8572", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "JKLORI", "identifier": "https://orcid.org/0009-0003-8860-3972", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "zorda", "identifier": "https://orcid.org/0009-0003-7762-847X", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}, {"@type": "Person", "name": "Jasm1ne", "identifier": "https://orcid.org/0009-0002-4589-3749", "affiliation": {"@type": "Organization", "name": "Litang Academic Club"}}]}</script>
+  <style>
+    :root { --bg: #f8f9fa; --surface: #ffffff; --ink: #1a202c; --muted: #4a5568; --border: #e2e8f0; --accent: #1d4ed8; --accent-soft: #eff6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }
+    .crumb { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .crumb a { color: var(--accent); text-decoration: none; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px 26px; margin-bottom: 18px; }
+    .pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+    h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 10px; }
+    .authors { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+    .authors a { color: var(--accent); text-decoration: none; }
+    .meta { font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { color: #fff; opacity: 0.92; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    .notice { background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 12px 15px; font-size: 13.5px; color: #78350f; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { width: 28%; color: var(--muted); font-weight: 600; }
+    .kws { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .kw { font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 2px 8px; color: var(--muted); }
+    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 0; }
+    footer { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="../../">Litang Academic Club (理塘学术俱乐部)</a> / Verified AI Systems &amp; Errata Preprints / <code>spectr-gbv-erratum-zerosort</code></nav>
+
+    <article class="card">
+      <div class="pill">Pure Lean 4.36.0 (14 Theorems) · CUDA ZeroSync · Erratum</div>
+      <h1>A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers</h1>
+      <p class="authors">
+        <strong>litangking</strong> (<a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">ORCID: 0009-0004-8721-354X</a>), yv bian, hanhai bei, freeman, 12gg, YAN SANG, JKLORI, zorda, Jasm1ne · Litang Academic Club
+      </p>
+      <div class="meta">
+        <span>Version: <strong>v1.0.3</strong></span>
+        <span>Date: <strong>2026-12-09</strong></span>
+        <span>DOI: <a href="https://doi.org/10.5281/zenodo.24999008" target="_blank" rel="noopener">10.5281/zenodo.24999008</a></span>
+        <span>License: CC-BY-4.0 (Preprint) / MIT (Code)</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort/releases/download/v1.0.3/main.pdf" target="_blank" rel="noopener">Download Preprint PDF (v1.0.3)</a>
+        <a class="btn" href="https://github.com/h1neolzr7f/spectr-gbv-erratum-zerosort" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="https://zenodo.org/records/24999008" target="_blank" rel="noopener">Zenodo Record (10.5281/zenodo.24999008)</a>
+        <a class="btn" href="https://huggingface.co/spaces/master-is-six/verified-ai-systems-lab" target="_blank" rel="noopener">Live Interactive Lab (HF Space)</a>
+      </div>
+    </article>
+
+    <div class="notice">
+      <strong>Scope &amp; Review Boundary:</strong> Neither a Zenodo DOI, green public CI, nor machine-checked pure-core Lean 4.36.0 lemmas constitute independent peer review. All claim-to-evidence anchors and reproducibility scripts live in the linked GitHub repository.
+    </div>
+
+    <section class="card">
+      <h2>Abstract</h2>
+      <p>We present a machine-checked Lean 4.36.0 refutation of the distribution-preservation claim (Theorem 4.2 and Algorithm 1 both with and without H) of SpecTr-GBV (Lin et al., arXiv:2604.25925v1), together with a formally verified zero-sort family of lossless multi-draft speculative decoding verifiers. An executable finite-state probabilistic interpreter of SpecTr-GBV Algorithm 1 in pure Lean 4.36.0 core (14 public theorems, 494 lines, zero Mathlib, zero sorry, standard axioms only) proves exact emission 755/810 = 151/162 != 9/10 (TV = 13/405 with H) and 1829/2025 != 9/10 (TV = 13/4050 without H), and proves that the Eq. (4) 0/0 singularity at p = q = [1/2, 1/2] is reached with positive probability 2/9 (with H) and 1/9 (without H). Across a 20x20 rational grid, 380/380 pairs are distorted (max TV = 11/100); on V = 1,000 Zipf (N = 100,000), distortion scales with K in {2, 4, 8} (TV = 0.1343 to 0.2195). As a drop-in replacement, 11 constructive rational-model Lean theorems certify Repaired Greedy-OT (with support-collapse repair) and Traversal-WOR telescoping. On equal-work [B, L=4, V=151,936] NVIDIA Tesla T4 CUDA benchmarks, ZeroSync Greedy-OT achieves 1.73x (B=1) and 1.84x (B=8) complete draft+verify speedup over batched Sort-GBV (3.50x over serial Lazy at B=8), with 0 explicit Python syncs and 1 disclosed internal ATen multinomial sync.</p>
+      <div class="kws"><span class="kw">SpecTr-GBV</span><span class="kw">arXiv:2604.25925</span><span class="kw">ZeroSort</span><span class="kw">ZeroSync</span><span class="kw">speculative decoding</span><span class="kw">optimal transport</span><span class="kw">Lean 4</span><span class="kw">formal verification</span><span class="kw">CUDA</span><span class="kw">erratum</span><span class="kw">LLM inference</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Verified Key Metrics (v1.0.3)</h2>
+      <table>
+      <tr><th>Formal Proof</th><td>Pure Lean 4.36.0 core (14 public theorems, 494 lines, 0 Mathlib, 0 sorry)</td></tr>
+      <tr><th>Exact Distortion (V=2, K=2, L=1)</th><td>755/810 = 151/162 != 9/10 (TV = 13/405 with H); 1829/2025 (TV = 13/4050 without H)</td></tr>
+      <tr><th>Reachable Eq. (4) 0/0 Singularity</th><td>Positive probability 2/9 (with H) and 1/9 (without H) at p = q = [1/2, 1/2]</td></tr>
+      <tr><th>Empirical Zipf Distortion (V=1,000)</th><td>TV = 0.1343 to 0.2195 for K in {2,4,8}; Repaired Greedy-OT at Oracle AR floor (Chi2 &lt;= 24.82)</td></tr>
+      <tr><th>Equal-Work T4 CUDA ZeroSync</th><td>1.73x (B=1) and 1.84x (B=8) complete draft+verify over batched Sort-GBV (3.50x vs serial Lazy at B=8)</td></tr>
+      <tr><th>CUDA Sync Audit</th><td>0 explicit Python .item()/.any() syncs; 1 internal ATen multinomial sync transparently disclosed</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>BibTeX Citation</h2>
+      <pre>@misc{litangking2026spectrgbv,
+  title        = {A Machine-Checked Refutation of SpecTr-GBV (arXiv:2604.25925) and Zero-Sort Lossless Multi-Draft Speculative Verifiers},
+  author       = {litangking and yv bian and hanhai bei and freeman and 12gg and YAN SANG and JKLORI and zorda and Jasm1ne},
+  year         = {2026},
+  month        = {dec},
+  version      = {v1.0.3},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24999008},
+  url          = {https://doi.org/10.5281/zenodo.24999008}
+}</pre>
+    </section>
+
+    <footer>
+      <span>Litang Academic Club · <a href="../../">Back to Main Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">sitemap.xml</a></span>
+      <span>Maintainer ORCID: <a href="https://orcid.org/0009-0004-8721-354X" target="_blank" rel="noopener">0009-0004-8721-354X</a></span>
+    </footer>
+  </div>
+</body>
+</html>
